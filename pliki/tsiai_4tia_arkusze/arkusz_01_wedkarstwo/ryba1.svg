@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Sum europejski — grafika poglądowa">
+  <defs>
+    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="fishBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="55%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#water)"/>
+  <path d="M0 190 Q100 175 200 190 T400 190 L400 260 L0 260 Z" fill="#0284c7" opacity="0.35"/>
+  <path d="M0 215 Q100 202 200 215 T400 215 L400 260 L0 260 Z" fill="#0369a1" opacity="0.45"/>
+  <!-- Ciało ryby -->
+  <path d="M95 130 C130 82, 235 80, 295 118 L345 90 L335 130 L345 170 L295 142 C235 178, 130 176, 95 130 Z" fill="url(#fishBody)" stroke="#1e293b" stroke-width="3"/>
+  <!-- Płetwa grzbietowa i brzuszna -->
+  <path d="M180 91 L215 62 L235 90 Z" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+  <path d="M195 162 L222 186 L240 158 Z" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+  <!-- Wąsy suma -->
+  <path d="M100 132 Q72 145 58 164" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M103 136 Q78 156 72 174" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Oko i skrzela -->
+  <circle cx="122" cy="119" r="6" fill="#ffffff"/>
+  <circle cx="123" cy="119" r="3" fill="#0f172a"/>
+  <path d="M150 105 Q162 130 150 154" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <!-- Bąbelki -->
+  <circle cx="70" cy="88" r="6" fill="#ffffff" opacity="0.7"/>
+  <circle cx="84" cy="64" r="4" fill="#ffffff" opacity="0.7"/>
+  <circle cx="62" cy="52" r="3" fill="#ffffff" opacity="0.7"/>
+  <text x="200" y="242" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#ffffff">Sum europejski (Silurus glanis)</text>
+</svg>

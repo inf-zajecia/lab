@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ściąga Python 3 i Schematy Blokowe (INF.04) — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../../kursy/pp_1tp.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Wróć do zadań PP</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Ściąga Python 3 i Schematy Blokowe (INF.04)</h1>
+      <p>Podstawy programowania — 1TPa / 1TPb</p>
+    </section>
+    <article class="week-card">
+      <div class="week-body"><h4>1. Symbole schematów blokowych</h4>
+<ul><li><strong>Owal (Terminator):</strong> Start / Koniec algorytmu.</li><li><strong>Równoległobok:</strong> Wejście (<code>input</code>) i Wyjście (<code>print</code>).</li><li><strong>Prostokąt:</strong> Operacja obliczeniowa / przypisanie zmiennej.</li><li><strong>Romb:</strong> Warunek decyzyjny (<code>TAK</code> / <code>NIE</code>).</li></ul>
+<h4>2. Typy danych, wejście i konwersje</h4>
+<div class="code-wrap"><div class="code-bar"><span>python</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>imie = input(&quot;Podaj imie: &quot;)     # zawsze str
+wiek = int(input(&quot;Wiek: &quot;))       # liczba calkowita
+cena = float(input(&quot;Cena: &quot;))     # liczba zmiennoprzecinkowa (kropka!)</code></pre></div>
+<h4>3. Instrukcje warunkowe i pętle</h4>
+<div class="code-wrap"><div class="code-bar"><span>python</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>if punkty &gt;= 50:
+    print(&quot;Zaliczone&quot;)
+elif punkty &gt;= 40:
+    print(&quot;Blisko progu&quot;)
+else:
+    print(&quot;Do poprawy&quot;)
+
+for i in range(1, 6):   # 1, 2, 3, 4, 5
+    print(i)</code></pre></div>
+<h4>4. Listy, słowniki, funkcje, pliki i <code>try/except</code></h4>
+<div class="code-wrap"><div class="code-bar"><span>python</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>oceny = [4, 5, 3]
+oceny.append(6)
+
+uczen = {&quot;imie&quot;: &quot;Jan&quot;, &quot;klasa&quot;: &quot;1TPa&quot;}
+
+def pole(a, b=1):
+    return a * b
+
+with open(&quot;dane.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    linie = f.readlines()</code></pre></div></div>
+    </article>
+  </main>
+  <footer class="site-footer">przedmiotyzawodowecos · Technikum Cosinus Gdańsk</footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

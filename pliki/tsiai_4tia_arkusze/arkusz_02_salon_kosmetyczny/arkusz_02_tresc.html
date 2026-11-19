@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arkusz 02 — Salon Kosmetyczny (HTML + CSS + JS DOM) — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../../../kursy/tsiai_4tia.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Wróć do pracowni TSiAI</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Arkusz 02 — Salon Kosmetyczny (HTML + CSS + JS DOM)</h1>
+      <p>Symulacja arkusza praktycznego CKE INF.03 (150 minut)</p>
+    </section>
+    <article class="week-card">
+      <div class="week-body"><h4>ARKUSZ EGZAMINACYJNY (SYMULACJA INF.03) — ZADANIE NR 02: „Salon Kosmetyczny”</h4>
+<p><strong>Kwalifikacja:</strong> INF.03 (<em>Tworzenie i administrowanie stronami i aplikacjami internetowymi oraz bazami danych</em>)<br><strong>Czas na wykonanie zadania:</strong> <strong>150 minut</strong><br><strong>Katalog roboczy:</strong> Folder w <code>C:\xampp\htdocs\</code> nazwany Twoim numerem <code>PESEL</code> (np. <code>06210100000</code>).</p>
+<hr>
+<h4>Uwaga do środowiska ćwiczeniowego</h4>
+<p>Na egzaminie państwowym w paczce startowej otrzymujesz zdjęcia <code>.jpg</code>/<code>.png</code> do przygotowania w programie <strong>GIMP</strong>. W niniejszym repozytorium wzorcowym w celu bezbłędnego wyświetlenia w przeglądarce i XAMPP bez plików binarnych zastosowano zasoby <code>.svg</code> (<code>salon_obraz1.svg</code>, <code>salon_obraz2.svg</code>, <code>salon_logo.svg</code>), natomiast wymagania GIMP opisane poniżej należy przećwiczyć podczas zajęć na plikach rastrowych.</p>
+<hr>
+<h4>Polecenie do wykonania</h4>
+<p>Wykonaj dwustronicową witrynę internetową salonu kosmetycznego z interaktywnym kalkulatorem kosztów zabiegów w języku JavaScript.</p>
+<h4>1. Grafika komputerowa (ćwiczenie GIMP na egzaminie / zasoby SVG w repozytorium)</h4>
+<ul><li>W warunkach egzaminacyjnych otwórz w <strong>GIMP</strong> pliki zdjęciowe salonu:</li><li>Wykadruj zdjęcie zabiegu twarzy do proporcji <code>4:3</code> i przeskaluj do szerokości dokładnie <strong><code>320 px</code></strong> (wysokość <code>240 px</code>), wyeksportuj jako obraz w formacie JPG.</li><li>Usuń jednolite białe tło z pliku logo (dodając <strong>kanał alfa</strong>), przytnij do zawartości i wyeksportuj jako obraz PNG z przezroczystością o szerokości <strong><code>180 px</code></strong>.</li><li>W tym projekcie wzorcowym osadź na stronach przygotowane grafiki <strong><code>salon_obraz1.svg</code></strong>, <strong><code>salon_obraz2.svg</code></strong> oraz <strong><code>salon_logo.svg</code></strong>.</li></ul>
+<h4>2. Witryna internetowa (<code>index.html</code> i <code>uslugi.html</code>)</h4>
+<p>Utwórz dwie powiązane ze sobą strony w standardzie <strong>HTML5</strong> (<code>lang=&quot;pl&quot;</code>, kodowanie <code>UTF-8</code>), obie podpięte pod wspólny arkusz <strong><code>styl.css</code></strong> oraz wspólny skrypt <strong><code>skrypt.js</code></strong>, o tytule karty: <strong><code>Usługi kosmetyczne</code></strong>.</p>
+<p>Układ blokowy na obu podstronach jest identyczny:</p>
+<ul><li>Kontener główny (<code>&lt;div id=&quot;kontener&quot;&gt;</code> lub <code>&lt;main&gt;</code>) dzielący ekran na <strong>lewy panel (<code>25%</code>)</strong> oraz <strong>prawą część (<code>75%</code>)</strong>, a poniżej <strong>stopkę (<code>&lt;footer&gt;</code>)</strong> o szerokości <code>100%</code>.</li><li><strong>Lewy panel (<code>#lewy</code>)</strong> składa się z dwóch bloków ułożonych jeden pod drugim:</li><li><strong>Blok lewy górny (<code>#lewy-menu</code>):</strong></li><li>Nagłówek <code>&lt;h2&gt;</code> o treści <code>W ofercie</code>,</li><li>Lista punktowana <code>&lt;ul&gt;</code> zawierająca hiperłącza do obu stron (<code>Strona główna</code> -&gt; <code>index.html</code>, <code>Kalkulator usług</code> -&gt; <code>uslugi.html</code>) oraz podpunkty: <code>Zabiegi na twarz</code>, <code>Zabiegi na dłonie</code>, <code>Masaże relaksacyjne</code>.</li><li><strong>Blok lewy dolny (<code>#lewy-foto</code>):</strong></li><li>Wyśrodkowane logo salonu <strong><code>salon_logo.svg</code></strong> (<code>alt=&quot;Logo Salonu Kosmetycznego Lilia&quot;</code>),</li><li>Grafika <strong><code>salon_obraz1.svg</code></strong> (<code>alt=&quot;Zabieg pielęgnacyjny twarzy&quot;</code>),</li><li>Podpis i numer telefonu kontaktowego: <code>Recepcja: 58 300 44 12</code>.</li><li><strong>Prawy obszar (<code>#prawy</code>)</strong> składa się z dwóch bloków jeden pod drugim:</li><li><strong>Blok prawy górny (<code>#prawy-baner</code>):</strong></li><li>Nagłówek <code>&lt;h1&gt;</code> o treści <code>Salon Kosmetyczny „Lilia” w Gdańsku</code>.</li><li><strong>Blok prawy główny (<code>#prawy-tresc</code>):</strong></li><li><strong>Na stronie <code>index.html</code>:</strong></li><li>Nagłówek <code>&lt;h2&gt;</code> o treści <code>Witamy w naszym salonie</code>,</li><li>Krótki opis gabinetu (minimum dwa akapity) oraz tabela z 3 przykładowymi pakietami promocyjnymi,</li><li>Grafika <strong><code>salon_obraz2.svg</code></strong> (<code>alt=&quot;Strefa relaksu i masażu&quot;</code>),</li><li>Interaktywny przycisk <code>Pokaż promocję dnia</code> (<code>id=&quot;btnPromo&quot;</code>) wyświetlający w akapicie <code>id=&quot;promoKomunikat&quot;</code> aktualną zniżkę dnia.</li><li><strong>Na stronie <code>uslugi.html</code>:</strong></li><li>Nagłówek <code>&lt;h2&gt;</code> o treści <code>Sprawdź cenę swojej wizyty</code>,</li><li>Formularz kalkulatora z pięcioma polami wyboru <strong><code>checkbox</code></strong> (każde z odpowiednim <code>&lt;label&gt;</code> i wartością ceny w atrybucie <code>value</code>):</li><li><code>Peeling kawitacyjny</code> — <strong>45</strong> zł</li><li><code>Maska nawilżająca</code> — <strong>30</strong> zł</li><li><code>Masaż twarzy</code> — <strong>25</strong> zł</li><li><code>Manicure hybrydowy</code> — <strong>80</strong> zł</li><li><code>Regulacja brwi</code> — <strong>20</strong> zł</li><li>Dodatkowe pole <code>checkbox</code> o <code>id=&quot;stalyKlient&quot;</code>: <code>Posiadam Kartę Stałego Klienta (-15% rabatu)</code>,</li><li>Przycisk <code>Oblicz cenę</code> (<code>type=&quot;button&quot;</code>, <code>id=&quot;btnOblicz&quot;</code>),</li><li>Akapit wynikowy <code>&lt;p id=&quot;wynik&quot;&gt;&lt;/p&gt;</code> do wypisywania obliczonej ceny oraz listy wybranych usług.</li><li><strong>Stopka (<code>&lt;footer&gt;</code>):</strong></li><li>Treść: <code>Autor: [Twój numer PESEL] | Technikum Cosinus Gdańsk</code>.</li></ul>
+<h4>3. Styl CSS (<code>styl.css</code>)</h4>
+<ol><li>Reset <code>box-sizing: border-box</code> oraz krój pisma dla <code>body</code>: <code>&quot;Trebuchet MS&quot;, Verdana, sans-serif</code>.</li><li>Układ strony: kontener główny w Flexbox (<code>display: flex</code>), lewa kolumna <code>width: 25%</code>, prawa kolumna <code>width: 75%</code> (bez spadania prawego bloku pod lewy).</li><li>Kolorystyka dokładnie według specyfikacji:</li><li><code>#lewy-menu</code> oraz <code>footer</code>: tło <code>#4A1D3D</code>, tekst <code>#FFFFFF</code>, padding <code>20px</code>.</li><li><code>#lewy-foto</code>: tło <code>#FCE7F3</code>, padding <code>18px</code>, wyśrodkowany tekst i obrazy z marginesem wewnętrznym i ramką <code>2px solid #BE185D</code>.</li><li><code>#prawy-baner</code>: tło <code>#9D174D</code>, tekst <code>#FFFFFF</code>, wyśrodkowanie, padding <code>26px 20px</code>.</li><li><code>#prawy-tresc</code>: tło <code>#FFF1F2</code>, padding <code>26px</code>, kolor nagłówków <code>#831843</code>.</li><li><strong>Menu i przyciski:</strong> odsyłacze w <code>#lewy-menu</code> w kolorze <code>#FCE7F3</code>, bez podkreślenia, z wyraźnym efektem <code>:hover</code> (<code>background-color: #DB2777; color: #FFFFFF; padding-left: 8px</code>). Przyciski z tłem <code>#BE185D</code>, tekstem <code>#FFFFFF</code>, zaokrągleniem <code>6px</code> i <code>:hover</code> zmieniającym tło na <code>#831843</code>.</li><li><strong>Tabela na <code>index.html</code>:</strong> <code>border-collapse: collapse</code>, ramki <code>1px solid #BE185D</code>, nagłówek z tłem <code>#9D174D</code> i białym tekstem, efekt <code>:hover</code> wierszy <code>#FCE7F3</code>.</li></ol>
+<h4>4. Skrypt JavaScript (<code>skrypt.js</code>)</h4>
+<ol><li>Plik <code>skrypt.js</code> podpięty na obu stronach <strong>nie może generować żadnych błędów <code>null</code> w Konsoli</strong> na podstronie, na której brakuje kalkulatora lub przycisku promocji (zastosuj warunki sprawdzające istnienie elementów w DOM).</li><li>Po kliknięciu przycisku <code>Oblicz cenę</code> na <code>uslugi.html</code>:</li><li>Skrypt sumuje wartości wszystkich zaznaczonych zabiegów (klasa np. <code>usluga</code>).</li><li>Jeśli żaden zabieg nie został wybrany — wypisuje komunikat: <code>Nie wybrano żadnego zabiegu. Zaznacz co najmniej jedną usługę.</code> (wyróżniony kolorem <code>#9F1239</code>).</li><li>Jeśli zaznaczono co najmniej jeden zabieg oraz zaznaczono <code>Karta Stałego Klienta</code> — odejmuje <code>15%</code> rabatu i wypisuje dokładnie w formacie: <code>Cena zabiegów (z rabatem 15%): XX.XX zł</code> oraz wypisuje w nawiasie kwotę przed rabatem.</li><li>Jeśli nie zaznaczono rabatu — wypisuje: <code>Cena zabiegów: XX.XX zł</code>.</li><li>Na stronie <code>index.html</code> kliknięcie przycisku <code>Pokaż promocję dnia</code> wyświetla (lub przełącza) informację o pakiecie promocyjnym tygodnia w <code>#promoKomunikat</code>.</li></ol></div>
+    </article>
+  </main>
+  <footer class="site-footer">przedmiotyzawodowecos · Technikum Cosinus Gdańsk</footer>
+  <script src="../../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+[INFO] 08:00 Start serwera
+[WARN] 08:14 Wysokie zuzycie RAM (84%)
+[ERROR] 08:21 Brak polaczenia z baza
+[INFO] 08:25 Polaczenie przywrocone

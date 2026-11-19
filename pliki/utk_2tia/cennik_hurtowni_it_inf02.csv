@@ -1,0 +1,20 @@
+Kod;Nazwa_pozycji;Cena_NETTO_zl;Uwagi
+CPU-1;Procesor AMD Ryzen 5 7600 (AM5, ma iGPU Radeon, box);700.00;iGPU obecne
+CPU-2;Procesor Intel Core i5-12400F (LGA1700, brak iGPU, box);450.00;Wymaga osobnej karty GPU
+MB-1;Plyta glowna B650M mATX (AM5, DDR5, 2x M.2 NVMe, DP+HDMI);450.00;DDR5
+MB-2;Plyta glowna B760M mATX (LGA1700, DDR4, 2x M.2 NVMe, DP+HDMI);400.00;DDR4
+RAM-1;Pamiec RAM 32 GB (2x16 GB) DDR5-6000 CL30;400.00;DDR5
+RAM-2;Pamiec RAM 32 GB (2x16 GB) DDR4-3200 CL16;250.00;DDR4
+SSD-1;Dysk SSD 1 TB M.2 2280 NVMe PCIe 4.0;300.00;1 TB NVMe
+SSD-2;Dysk SSD 500 GB 2.5 SATA III;150.00;500 GB SATA
+PSU-1;Zasilacz ATX 550 W 80 PLUS Bronze (linia +12V: 540 W);220.00;80 PLUS Bronze
+PSU-2;Zasilacz ATX 600 W bez certyfikatu (linia +12V: 300 W);120.00;Brak certyfikatu
+OB-1;Obudowa mATX Mesh (max cooler 160 mm, max GPU 320 mm);200.00;Przewiewna
+MON-1;Monitor 27 IPS QHD 2560x1440 (DP+HDMI, tylko kabel zasilajacy);750.00;Brak kabla DP
+MON-2;Monitor 24 TN Full HD 1920x1080 (VGA+HDMI);400.00;Matryca TN
+KAB-1;Kabel DisplayPort 1.4 1.8 m;30.00;Kabel cyfrowy DP
+PER-1;Zestaw przewodowy klawiatura + mysz USB;80.00;Zestaw USB
+LIS-1;Listwa przeciwprzepieciowa 5 gniazd (1050 J);70.00;Ochrona >= 1000 J
+OS-1;Microsoft Windows 11 Pro PL (licencja komercyjna);500.00;Licencja Pro
+USL-1;Usluga: montaz podzespolow i testy diagnostyczne;100.00;Serwis
+USL-2;Usluga: instalacja i konfiguracja OS + sterownikow;100.00;Serwis

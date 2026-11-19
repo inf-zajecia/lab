@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Przedmioty Zawodowe Cosinus — Materiały dla Uczniów</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>przedmiotyzawodowecos</span>
+      </a>
+      <nav class="nav-links" aria-label="Przedmioty">
+        <a class="nav-pill" href="kursy/pp_1tp.html">PP (1TP)</a>
+        <a class="nav-pill" href="kursy/utk_1tia.html">UTK (1TIa)</a>
+        <a class="nav-pill" href="kursy/utk_2tia.html">UTK (2TIa)</a>
+        <a class="nav-pill" href="kursy/wiai_1tpb.html">WiAI (1TPb)</a>
+        <a class="nav-pill" href="kursy/wiai_4tia.html">WiAI (4TIa)</a>
+        <a class="nav-pill" href="kursy/tsiai_4tia.html">TSiAI (4TIa)</a>
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Materiały do zajęć — Technikum Informatyczne i Programistyczne Cosinus Gdańsk</h1>
+      <p>Wszystkie prezentacje z lekcji, karty pracy, treści zadań domowych na ocenę (wraz z tabelą wymagań na oceny 2–6) oraz pliki startowe i bazy danych <code>.sql</code> w jednym miejscu — bez konieczności drukowania.</p>
+      <div class="meta-row">
+        <span class="meta-chip">📘 Kwalifikacje CKE: INF.02 · INF.03 · INF.04</span>
+        <span class="meta-chip">📅 Semestr: 15 tygodni nauki</span>
+        <span class="meta-chip">🎯 Egzamin praktyczny CKE: próg 75% | test: 50%</span>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Filtruj po klasie, nazwie przedmiotu lub kwalifikacji (np. 4TIa, INF.03, PHP, Python)..." aria-label="Filtruj przedmioty">
+      </div>
+    </div>
+
+    <section class="cards-grid" aria-label="Lista przedmiotów i grup">
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasy 1TPa &amp; 1TPb · Kwalifikacja INF.04</span>
+          <h2>Podstawy programowania (PP)</h2>
+          <p>Python 3 od podstaw: algorytmy, schematy blokowe, zmienne, warunki, pętle, listy, słowniki, funkcje, Euklides, pliki tekstowe oraz porównanie z C++. (15 lekcji + 6 zadań domowych).</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/pp_1tp.html">Zadania i prace domowe →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_PP_1TP_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasa 1TIa · Kwalifikacja INF.02</span>
+          <h2>Urządzenia techniki komputerowej (1TIa)</h2>
+          <p>BHP i ESD, systemy BIN/HEX/OCT, prawo Ohma, bramki logiczne, płyty główne, CPU, RAM, dyski i macierze RAID, zasilacze, montaż PC, BIOS/UEFI, MBR/GPT, instalacja Windows i Linux. (T1–T15 + 6 prac domowych).</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/utk_1tia.html">Zadania i laboratoria →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasa 2TIa · Kwalifikacja INF.02</span>
+          <h2>Urządzenia techniki komputerowej (2TIa)</h2>
+          <p>Monitory, drukarki, skanery, interfejsy I/O, laptopy, kody POST, diagnostyka S.M.A.R.T., zasilacze UPS, normy CE/RoHS/WEEE, modernizacja sprzętu i kosztorysowanie INF.02. (15 lekcji + 5 prac domowych).</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/utk_2tia.html">Zadania i kosztorysy →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasa 1TPb · Kwalifikacja INF.03</span>
+          <h2>Witryny i aplikacje internetowe (1TPb)</h2>
+          <p>Od podstaw: protokół HTTP, semantyczny HTML5, grafika webowa w GIMP, CSS3, Box Model, Flexbox, CSS Grid, Responsive Web Design (RWD), walidacja W3C/WCAG oraz start w JavaScript. (T1–T15 + 6 prac domowych).</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/wiai_1tpb.html">Zadania HTML/CSS/RWD →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasa 4TIa · Kwalifikacja INF.03 (Egzamin)</span>
+          <h2>Witryny i aplikacje internetowe (4TIa)</h2>
+          <p>Poziom egzaminacyjny INF.03: JavaScript ES6+ i model DOM, walidacja formularzy, PHP 8, GET/POST, sesje i ciasteczka, PHP + MySQL (<code>mysqli</code>), bezpieczeństwo, WordPress oraz próbny test 40 pytań CKE.</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/wiai_4tia.html">Zadania JS/PHP/MySQL →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+
+      <article class="course-card">
+        <div>
+          <span class="course-tag">Klasa 4TIa · Pracownia CKE INF.03</span>
+          <h2>Tworzenie stron i aplikacji (TSiAI)</h2>
+          <p>5h/tydz. warsztatu praktycznego pod egzamin INF.03: folder PESEL, GIMP, kwerendy.txt i zrzuty phpMyAdmin, PHP+MySQL, JS DOM, 3 kompletne arkusze symulacyjne z plikami startowymi + 5 mini-arkuszy domowych i projekt.</p>
+        </div>
+        <div class="course-actions">
+          <a class="btn-primary" href="kursy/tsiai_4tia.html">Warsztaty i arkusze CKE →</a>
+          <a class="btn-secondary" href="prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html">Slajdy (HTML5)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="info-panel">
+      <h2>Zasady na zajęciach i zaliczenie przedmiotu (skrót PSO)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Element oceny</th>
+              <th>Waga</th>
+              <th>Ważne zasady dla ucznia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Projekt zaliczeniowy / Próbny egzamin CKE</strong></td>
+              <td>3</td>
+              <td>Obowiązkowy na koniec semestru; na pracowni 4TIa obowiązuje standardowy próg zdawalności CKE <strong>75%</strong> w części praktycznej.</td>
+            </tr>
+            <tr>
+              <td><strong>Sprawdzian / Kolokwium</strong></td>
+              <td>3</td>
+              <td>Poprawa oceny niedostatecznej możliwa w ciągu 2 tygodni od oddania prac.</td>
+            </tr>
+            <tr>
+              <td><strong>Zadania domowe na ocenę (PD)</strong></td>
+              <td>2</td>
+              <td>Każde zadanie ma na stronie dokładną tabelę kryteriów na oceny <strong>2–6</strong>. Oddając pracę, uczeń odpowiada krótko na 1–2 pytania dotyczące własnego kodu lub obliczeń.</td>
+            </tr>
+            <tr>
+              <td><strong>Praca na lekcji i plusy (+)</strong></td>
+              <td>1</td>
+              <td>3 plusy (+) za aktywność zamieniają się w ocenę <strong>5 (bardzo dobry)</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="info-panel">
+      <h2>Przydatne linki zewnętrzne do powtórek egzaminacyjnych</h2>
+      <ul>
+        <li><a href="https://arkusze.pl" target="_blank" rel="noopener">arkusze.pl</a> — archiwum oficjalnych arkuszy pisemnych i praktycznych CKE (INF.02, INF.03, INF.04)</li>
+        <li><a href="https://egzamin-informatyk.pl" target="_blank" rel="noopener">egzamin-informatyk.pl</a> oraz <a href="https://ee-informatyk.pl" target="_blank" rel="noopener">ee-informatyk.pl</a> — bezpłatne testy online z bazy 40 pytań CKE</li>
+        <li><a href="https://zpe.gov.pl" target="_blank" rel="noopener">zpe.gov.pl</a> — darmowe e-materiały MEN do kształcenia zawodowego (branża teleinformatyczna INF)</li>
+        <li><a href="https://developer.mozilla.org/pl/" target="_blank" rel="noopener">MDN Web Docs</a> — oficjalna dokumentacja HTML5, CSS3 i JavaScript</li>
+        <li><a href="https://validator.w3.org/" target="_blank" rel="noopener">Walidator W3C HTML</a> oraz <a href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener">Walidator W3C CSS</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    przedmiotyzawodowecos · Materiały dydaktyczne dla uczniów Technikum Cosinus Gdańsk (ul. Jana Heweliusza 11)
+  </footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>

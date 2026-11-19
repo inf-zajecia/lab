@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podstawy programowania – Semestr 1 | Technikum Cosinus Gdańsk (1TPa / 1TPb)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-code: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-purple: #c084fc;
+      --font-scale: 1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    select {
+      max-width: 340px;
+      font-weight: 600;
+    }
+
+    button:hover:not(:disabled), select:hover {
+      background: #273549;
+      border-color: var(--accent);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    button.active-notes {
+      background: #0369a1;
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .counter {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0 8px;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    /* Progress strip */
+    .progress-track {
+      height: 4px;
+      background: #1e293b;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-green));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Main workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .slide-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      font-size: calc(18px * var(--font-scale));
+      line-height: 1.5;
+    }
+
+    .slide-inner {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slide-header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .room-badge {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: calc(32px * var(--font-scale));
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--accent-green);
+      font-size: calc(18px * var(--font-scale));
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: calc(19px * var(--font-scale));
+      color: var(--accent);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    code.inline {
+      background: #1e293b;
+      color: var(--accent-amber);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(15.5px * var(--font-scale));
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(30, 41, 59, 0.35);
+    }
+
+    /* Code blocks */
+    .code-card {
+      background: var(--bg-code);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .code-head span.lang-pill {
+      color: var(--accent-amber);
+    }
+
+    .copy-btn {
+      padding: 3px 9px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.48;
+      color: #e2e8f0;
+    }
+
+    /* Syntax highlight tokens */
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-string  { color: #86efac; }
+    .tok-kw      { color: #f472b6; font-weight: 700; }
+    .tok-builtin { color: #38bdf8; }
+    .tok-num     { color: #fbbf24; }
+    .tok-op      { color: #cbd5e1; }
+
+    /* Callouts */
+    .task-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-left: 5px solid var(--accent-green);
+      border-radius: 10px;
+      padding: 13px 18px;
+    }
+
+    .task-title {
+      color: var(--accent-green);
+      font-weight: 700;
+      font-size: calc(16px * var(--font-scale));
+      margin-bottom: 4px;
+    }
+
+    .warn-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-left: 5px solid var(--accent-amber);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    .warn-box strong {
+      color: var(--accent-amber);
+    }
+
+    /* Title Slide Special Cards */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .hero-stat {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .hero-stat .k {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-stat .v {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 14.5px;
+    }
+
+    .roadmap-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .roadmap-item:hover {
+      border-color: var(--accent);
+      background: #273549;
+    }
+
+    .roadmap-item b {
+      color: var(--accent-amber);
+    }
+
+    /* Presenter Notes Drawer */
+    .notes-drawer {
+      width: 390px;
+      max-width: 42vw;
+      background: #0f172a;
+      border-left: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .notes-drawer.hidden {
+      display: none;
+    }
+
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+
+    .notes-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .note-sec {
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+
+    .note-sec h3 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .note-sec.pitfall h3 { color: var(--accent-rose); }
+    .note-sec.analogy h3 { color: var(--accent-green); }
+    .note-sec.live h3    { color: var(--accent-amber); }
+
+    /* Footer */
+    .footer-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 20px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    kbd {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: Consolas, monospace;
+      color: var(--text);
+      font-size: 11.5px;
+    }
+
+    @media (max-width: 980px) {
+      .grid, .hero-grid, .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .notes-drawer {
+        position: fixed;
+        right: 0;
+        top: 52px;
+        bottom: 28px;
+        width: 92vw;
+        max-width: 420px;
+        z-index: 50;
+      }
+      .brand-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <a href="../index.html" class="brand-text" style="color:inherit;text-decoration:none;">← Portal ucznia • PP 1TP</a>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" title="Poprzedni slajd (Strzałka w lewo)">← Poprzedni</button>
+      <select id="slideSelect" aria-label="Wybierz lekcję"></select>
+      <span class="counter" id="counter">1 / 17</span>
+      <button id="nextBtn" title="Następny slajd (Strzałka w prawo lub Spacja)">Następny →</button>
+      <button id="fontDownBtn" title="Zmniejsz czcionkę">A-</button>
+      <button id="fontUpBtn" title="Powiększ czcionkę pod rzutnik">A+</button>
+    </div>
+  </header>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="workspace">
+    <main class="slide-stage" id="slideStage">
+      <div class="slide-inner" id="slideContainer"></div>
+    </main>
+  </div>
+
+  <footer class="footer-hint">
+    <span>Technikum Cosinus w Gdańsku, ul. Jana Heweliusza 11 • Kwalifikacja INF.04 (Technik programista 351406)</span>
+    <span>Nawigacja: <kbd>←</kbd> <kbd>→</kbd> <kbd>Spacja</kbd> | Początek/Koniec: <kbd>Home</kbd> <kbd>End</kbd></span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlightCode(rawCode, lang) {
+    const isCpp = (lang || "").toLowerCase().includes("c++");
+    const keywords = isCpp
+      ? new Set(["int", "double", "float", "bool", "char", "void", "if", "else", "for", "while", "return", "break", "continue", "using", "namespace", "true", "false", "include"])
+      : new Set(["def", "return", "if", "elif", "else", "for", "in", "while", "break", "continue", "try", "except", "with", "as", "assert", "and", "or", "not", "True", "False", "None", "import"]);
+    const builtins = isCpp
+      ? new Set(["std", "cout", "cin", "endl", "string", "main", "pow"])
+      : new Set(["print", "input", "range", "len", "type", "int", "float", "str", "bool", "list", "dict", "tuple", "open", "round", "abs", "repr", "enumerate"]);
+
+    // Single-pass tokenizer so HTML spans never collide
+    const tokenRegex = isCpp
+      ? /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#include|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g
+      : /(#[^\n]*|"""[\s\S]*?"""|'''[\s\S]*?'''|f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+
+    let out = "";
+    let lastIdx = 0;
+    let match;
+    while ((match = tokenRegex.exec(rawCode)) !== null) {
+      out += escapeHtml(rawCode.slice(lastIdx, match.index));
+      const tok = match[0];
+      if (tok.startsWith("#") && !isCpp || tok.startsWith("//") || tok.startsWith("/*")) {
+        out += '<span class="tok-comment">' + escapeHtml(tok) + "</span>";
+      } else if (tok === "#include") {
+        out += '<span class="tok-kw">' + escapeHtml(tok) + "</span>";
+      } else if (tok.startsWith('"') || tok.startsWith("'") || tok.startsWith('f"') || tok.startsWith("f'")) {
+        out += '<span class="tok-string">' + escapeHtml(tok) + "</span>";
+      } else if (/^\d/.test(tok)) {
+        out += '<span class="tok-num">' + escapeHtml(tok) + "</span>";
+      } else if (keywords.has(tok)) {
+        out += '<span class="tok-kw">' + escapeHtml(tok) + "</span>";
+      } else if (builtins.has(tok)) {
+        out += '<span class="tok-builtin">' + escapeHtml(tok) + "</span>";
+      } else {
+        out += escapeHtml(tok);
+      }
+      lastIdx = tokenRegex.lastIndex;
+    }
+    out += escapeHtml(rawCode.slice(lastIdx));
+    return out;
+  }
+
+  function formatInline(text) {
+    // Converts `code` and **bold** safely
+    const escaped = escapeHtml(text);
+    return escaped
+      .replace(/`([^`]+)`/g, '<code class="inline">$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  const SLIDES = [
+    {
+      isTitle: true,
+      navTitle: "Slajd 0: Strona tytułowa i plan semestru",
+      badge: "SEMESTR 1 • TECHNIK PROGRAMISTA 351406 • INF.04",
+      title: "Podstawy programowania – Klasy 1TPa i 1TPb",
+      subtitle: "Technikum Cosinus w Gdańsku, ul. Jana Heweliusza 11"
+    },
+    {
+      navTitle: "Lekcja 1: Organizacja, BHP Pracowni i print()",
+      badge: "LEKCJA 1 / 15 • INF.04.1, INF.04.2, INF.04.4",
+      title: "Organizacja zajęć, BHP stanowiska IT i pierwszy program",
+      subtitle: "Jak działa program, IDE (VS Code / IDLE) oraz instrukcja print()",
+      bullets: [
+        "**BHP w pracowni (`INF.04.1`):** zero napojów i jedzenia przy klawiaturze; górna krawędź monitora na linii oczu; łokcie pod kątem ok. `90°`; nie ciągniemy za kable.",
+        "**Kod i tłumacze:** kod źródłowy `.py` wykonuje **interpreter** Pythona linia po linii (w **C++** **kompilator** tłumaczy cały program przed uruchomieniem).",
+        "**IDE (VS Code / IDLE):** edytor z kolorowaniem składni, podpowiedziami i terminalem.",
+        "**Komentarz `#`:** notatka dla człowieka — komputer całkowicie ją ignoruje."
+      ],
+      warn: "Pamiętaj o zapisie pliku (`Ctrl + S`) z rozszerzeniem `.py` oraz o wielkości liter (`print`, nigdy `Print`)!",
+      codes: [
+        {
+          lang: "Python 3",
+          title: "witaj.py — pierwszy skrypt",
+          code: '# Mój pierwszy program w Technikum Cosinus - Pracownia\nprint("Cześć, Gdańsk!")\nprint("Klasa 1TP – cel: kwalifikacja INF.04")\n\n# Porównanie z C++ (kompilacja):\n# cout << "Cześć, Gdańsk!" << endl;'
+        }
+      ],
+      task: "Karta Pracy L1: Utwórz `L01_zad1.py`, wpisz komentarz `#` z imieniem i wypisz 3 linie wizytówki, a w `L01_zad2.py` narysuj ramkę z `=` i `|`."
+    },
+    {
+      navTitle: "Lekcja 2: Algorytmy, schematy blokowe i pseudokod",
+      badge: "LEKCJA 2 / 15 • INF.04.3, INF.04.9",
+      title: "Algorytm w praktyce: specyfikacja, schematy i pseudokod",
+      subtitle: "Planowanie rozwiązania przed dotknięciem klawiatury (Flowgorithm / diagrams.net)",
+      bullets: [
+        "**Algorytm:** skończony, jednoznaczny ciąg kroków prowadzący od **danych wejściowych** do **wyniku**.",
+        "**Specyfikacja problemu:** określ **Wejście** (co dostajesz), **Warunki** i **Wyjście** (co ma powstać).",
+        "**Złota zasada:** najpierw logika w pseudokodzie lub na schemacie, dopiero potem kod!"
+      ],
+      table: {
+        headers: ["Kształt bloku", "Rola w schemacie", "Przykład zapisu"],
+        rows: [
+          ["Owal", "Początek i koniec algorytmu", "`START` / `STOP`"],
+          ["Równoległobok", "Wejście / Wyjście danych", "`Wczytaj wiek` / `Wypisz wynik`"],
+          ["Prostokąt", "Operacja / obliczenie", "`reszta = kasa - 4.80`"],
+          ["Romb", "Decyzja (zawsze 2 strzałki: `TAK` / `NIE`)", "`Czy kasa >= 4.80?`"]
+        ]
+      },
+      codes: [
+        {
+          lang: "Pseudokod",
+          title: "Algorytm wstępu na salę kinową (wiek >= 15)",
+          code: 'SPECYFIKACJA:\n  Wejście: wiek (liczba całkowita)\n  Wyjście: decyzja o wstępie\n\nPSEUDOKOD:\n1. START\n2. Wczytaj wiek\n3. Jeżeli wiek >= 15 to:\n     Wypisz "Wchodzisz na film"\n   w przeciwnym razie:\n     Wypisz "Brak wstępu (od 15 lat)"\n4. STOP'
+        }
+      ],
+      task: "Karta Pracy L2: Narysuj w Flowgorithm / diagrams.net schemat automatu biletowego SKM (cena 4.80 zł) oraz zapisz go w pseudokodzie."
+    },
+    {
+      navTitle: "Lekcja 3: Zmienne, typy danych, konwersja i input()",
+      badge: "LEKCJA 3 / 15 • INF.04.3, INF.04.4 • Po lekcji: ZD1",
+      title: "Zmienne, typy danych i pobieranie danych przez input()",
+      subtitle: "int, float, str, bool, rzutowanie typów oraz formatowanie f-stringami",
+      bullets: [
+        "**Zmienna (`snake_case`):** nazwane miejsce w pamięci (np. `rok_urodzenia = 2011` — bez spacji i polskich znaków).",
+        "**Złota zasada:** `input()` **ZAWSZE** zwraca napis (`str`)! Do liczenia użyj `int(...)` lub `float(...)`.",
+        "**f-string:** `f\"Masz {wiek} lat\"` pozwala wstawiać zmienne w `{ }` i zaokrąglać `:.2f`."
+      ],
+      table: {
+        headers: ["Typ w Pythonie", "Nazwa (INF.04.3)", "Przykłady wartości"],
+        rows: [
+          ["`int`", "Całkowity (stałoprzecinkowy)", "`15`, `-3`, `2026`"],
+          ["`float`", "Zmiennoprzecinkowy (z kropką!)", "`4.75`, `36.6`, `-0.5`"],
+          ["`str`", "Łańcuchowy (tekst w cudzysłowie)", "`\"Gdańsk\"`, `\"15\"`"],
+          ["`bool`", "Logiczny (wielka litera!)", "`True`, `False`"]
+        ]
+      },
+      codes: [
+        {
+          lang: "Python 3",
+          title: "konwersja_i_fstring.py",
+          code: 'imie = input("Jak masz na imię? ")\nrok = int(input("Podaj rok urodzenia: "))\nwzrost = float(input("Wzrost w m (np. 1.75): "))\n\nwiek = 2026 - rok\nprint("Typ zmiennej wiek:", type(wiek))\nprint(f"Cześć {imie}! Masz ok. {wiek} lat i {wzrost:.2f} m.")'
+        }
+      ],
+      task: "Karta Pracy L3: Napisz kalkulator czasu dojazdu do szkoły w minutach. 📌 Po lekcji zadane: **ZD1 – Mój Budżet Ucznia** (oddanie przed L5)."
+    },
+    {
+      navTitle: "Lekcja 4: Operatory arytmetyczne, porównania i logika",
+      badge: "LEKCJA 4 / 15 • INF.04.2, INF.04.3, INF.04.4",
+      title: "Operatory arytmetyczne, porównania i logika (Python vs C++)",
+      subtitle: "Dzielenie całkowite //, reszta modulo %, potęga ** oraz and / or / not",
+      table: {
+        headers: ["Kategoria", "Python 3", "C++ (INF.04)", "Przykład działania"],
+        rows: [
+          ["Arytmetyka", "`//` (całk.), `%` (reszta), `**`", "`/` (na `int`), `%`, `pow()`", "`17 // 5 == 3`, `17 % 5 == 2`, `2 ** 3 == 8`"],
+          ["Porównania", "`==`, `!=`, `<`, `<=`, `>`, `>=`", "`==`, `!=`, `<`, `<=`, `>`, `>=`", "`x % 2 == 0` -> `True` dla parzystych"],
+          ["Logiczne", "`and`, `or`, `not`", "`&&`, `||`, `!`", "`x >= 10 and x <= 50`"]
+        ]
+      },
+      warn: "Pojedyncze `=` to **przypisanie** wartości do pudełka, a podwójne `==` to **porównanie** (pytanie: czy są równe?)!",
+      codes: [
+        {
+          lang: "Python 3",
+          title: "operatory.py — przelicznik czasu i testy logiczne",
+          code: 'minuty = 145\ngodz = minuty // 60       # 2 pełne godziny\nreszta = minuty % 60      # 25 pozostałych minut\nprint(f"{minuty} min = {godz} godz. i {reszta} min.")\n\nn = int(input("Podaj liczbę całkowitą: "))\nparzysta = (n % 2 == 0)\nw_zakresie = (n >= 10 and n <= 50)\nprint(f"Parzysta: {parzysta}, w [10, 50]: {w_zakresie}")'
+        }
+      ],
+      task: "Karta Pracy L4: Przelicz kwotę (np. `88 zł`) na najmniejszą liczbę banknotów `50, 20, 10` i monet `1 zł` za pomocą `//` i `%`."
+    },
+    {
+      navTitle: "Lekcja 5: Instrukcje warunkowe if, elif, else",
+      badge: "LEKCJA 5 / 15 • INF.04.3, INF.04.4, INF.04.8 • Po lekcji: ZD2",
+      title: "Instrukcje warunkowe if, elif, else i zagnieżdżanie",
+      subtitle: "Rozgałęzianie programu, dwukropek :, wcięcia 4 spacje i kolejność warunków",
+      bullets: [
+        "**Składnia Pythona:** zamiast klamer `{ }` z C++ stawiamy dwukropek `:` oraz równe wcięcia (**4 spacje / `Tab`**).",
+        "**Zasada `if / elif / else`:** wykona się **TYLKO JEDNA** gałąź — pierwsza prawdziwa od góry!",
+        "**Kolejność progów:** sprawdzaj od wartości skrajnych / najwyższych (np. `>= 90` przed `>= 50`).",
+        "**Zagnieżdżanie:** warunek `if` może stać wewnątrz innego `if` (dodatkowe wcięcie 8 spacji)."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "ocena_z_testu.py",
+          code: 'punkty = int(input("Podaj punkty (0-100): "))\n\nif punkty < 0 or punkty > 100:\n    print("Błąd: podaj liczbę z zakresu 0–100!")\nelse:\n    if punkty >= 90:\n        print("Ocena: 5 (bardzo dobry)")\n    elif punkty >= 75:\n        print("Ocena: 4 (dobry)")\n    elif punkty >= 50:\n        print("Ocena: 3 (dostateczny)")\n    else:\n        print("Ocena: 1 (poprawka)")'
+        }
+      ],
+      task: "Karta Pracy L5: Napisz kasę biletową kina z priorytetem wieku (`<7` -> 0 zł, `<=26` z legitymacją -> 19 zł, `>=65` -> 21 zł). 📌 Po lekcji: **ZD2 – Automat SKM**!"
+    },
+    {
+      navTitle: "Lekcja 6: Pętla iteracyjna for i funkcja range()",
+      badge: "LEKCJA 6 / 15 • INF.04.3, INF.04.4",
+      title: "Pętla iteracyjna for i funkcja range()",
+      subtitle: "Automatyzacja powtarzalnych zadań, wzorzec licznika i akumulatora",
+      bullets: [
+        "**Kiedy `for`?** Gdy znamy liczbę powtórzeń lub przechodzimy po kolejnych elementach.",
+        "**Zasada `range(start, stop, krok)`:** **start wchodzi, stop odpada!**",
+        "**Akumulator sumy:** zmienną `suma = 0` ustawiamy **PRZED** pętlą, a w środku dopisujemy `suma += liczba`.",
+        "**Wypisywanie w jednej linii:** `print(i, end=\" \")`."
+      ],
+      table: {
+        headers: ["Wywołanie", "Wygenerowany ciąg liczb"],
+        rows: [
+          ["`range(5)`", "`0, 1, 2, 3, 4` (5 liczb, od zera, bez 5)"],
+          ["`range(1, 6)`", "`1, 2, 3, 4, 5` (od 1 do 5 włącznie)"],
+          ["`range(2, 11, 2)`", "`2, 4, 6, 8, 10` (krok co 2)"],
+          ["`range(5, 0, -1)`", "`5, 4, 3, 2, 1` (odliczanie w dół z krokiem -1)"]
+        ]
+      },
+      codes: [
+        {
+          lang: "Python 3",
+          title: "sumowanie_wydatkow.py",
+          code: 'for sek in range(5, 0, -1):\n    print(sek, end=" ")\nprint("START!")\n\ndni = int(input("Z ilu dni zsumować wydatki? "))\nsuma = 0   # Zawsze zerujemy PRZED pętlą!\nfor nr in range(1, dni + 1):\n    kwota = float(input(f"Dzień {nr} (zł): "))\n    suma += kwota\nprint(f"Razem wydano: {suma:.2f} zł")'
+        }
+      ],
+      task: "Karta Pracy L6: Wypisz 3 serie `range`, policz sumę, średnią i liczbę liczb dodatnich, a na gwiazdkę ⭐ narysuj prostokąt z `*` zagnieżdżoną pętlą."
+    },
+    {
+      navTitle: "Lekcja 7: Pętla while, break, continue i walidacja",
+      badge: "LEKCJA 7 / 15 • INF.04.3, INF.04.4, INF.04.8 • Po lekcji: ZD3",
+      title: "Pętla warunkowa while, break, continue i walidacja danych",
+      subtitle: "Powtarzanie do spełnienia warunku, wyjście awaryjne i kontrola błędnych wpisów",
+      bullets: [
+        "**Kiedy `while`?** Gdy liczba obrotów NIE jest z góry znana (*„powtarzaj, dopóki warunek jest prawdziwy”*).",
+        "**`break`:** hamulec bezpieczeństwa — natychmiast przerywa całą pętlę.",
+        "**`continue`:** przeskakuje resztę bieżącego kroku i wraca na początek `while`.",
+        "**Ratunek przy pętli nieskończonej:** kliknij w terminal i wciśnij **`Ctrl + C`**!"
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "walidacja_ocen.py",
+          code: 'suma = 0\nile = 0\nwhile True:\n    ocena = int(input("Podaj ocenę (1-6, 0 kończy): "))\n    if ocena == 0:\n        break               # wyjście z pętli\n    if ocena < 1 or ocena > 6:\n        print("Błędny zakres — pomijam!")\n        continue            # wracamy na górę while\n    suma += ocena\n    ile += 1\n\nprint(f"Poprawnych ocen: {ile}, suma: {suma}")'
+        }
+      ],
+      task: "Karta Pracy L7: Zabezpiecz sejf (max 3 próby), dziennik ocen i sumę cyfr liczby (`% 10` i `// 10`). 📌 Po lekcji: **ZD3 – Zgadnij Kod Sejfu** (do L9)!"
+    },
+    {
+      navTitle: "Lekcja 8: Sprawdzian śródsemestralny / Warsztat praktyczny",
+      badge: "LEKCJA 8 / 15 • INF.04.3, INF.04.4, INF.04.8",
+      title: "Sprawdzian śródsemestralny i diagnostyka błędów",
+      subtitle: "Połowa semestru: czytanie komunikatów terminala i samodzielny kod (30 min)",
+      bullets: [
+        "**Zasady pracy (jak na egzaminie INF.04):** pracujesz samodzielnie w VS Code / IDLE **bez internetu i czatów AI**.",
+        "**Jak czytać czerwone błędy terminala?** Zawsze najpierw spójrz na **ostatnią linię** (typ błędu) i **numer wiersza (`line X`)**.",
+        "**Najczęstsza piątka błędów z L1–L7:** `SyntaxError` (brak `:` lub `\"`), `IndentationError` (złe wcięcia), `TypeError` (brak `int()`), `ValueError` (przecinek zamiast kropki), zły `range`."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "ROZGRZEWKA (wspólnie przed startem — znajdź 3 błędy!)",
+          code: 'limit = input("Do ilu liczyć? ")   # Błąd 1: brak int()\nfor i in range(1, limit)           # Błąd 2: brak : (oraz + 1)\n    if i % 2 = 0:                  # Błąd 3: = zamiast ==\n        print(i)'
+        }
+      ],
+      task: "Karta Pracy L8 (30 min): 1) Napraw 5 usterek w `L08_zad1.py` -> 2) Analizator temperatur tygodnia `L08_zad2.py` -> 3) ⭐ Mini-kalkulator w pętli."
+    },
+    {
+      navTitle: "Lekcja 9: Listy (list) – indeksy, wycinki i metody",
+      badge: "LEKCJA 9 / 15 • INF.04.3, INF.04.4, INF.04.9",
+      title: "Listy (list) – indeksowanie, wycinki i metody",
+      subtitle: "Dynamiczna kolekcja danych, slicing [start:stop] oraz iteracja pętlą for",
+      bullets: [
+        "**Lista `[ ]`:** przechowuje wiele wartości w jednej zmiennej. Indeksy zaczynają się od **`0`**, a od końca od **`-1`**!",
+        "**Wycinki (slicing):** `lista[1:4]` pobiera indeksy `1, 2, 3` (start wchodzi, stop odpada). `len(lista)` podaje długość.",
+        "**Metody modyfikujące w miejscu:** `.append(x)`, `.remove(wartość)`, `.pop(indeks)`, `.sort()`."
+      ],
+      warn: "Metody `.sort()`, `.append()`, `.remove()` zmieniają listę w miejscu i zwracają **`None`**! Nigdy nie pisz `lista = lista.sort()`!",
+      codes: [
+        {
+          lang: "Python 3",
+          title: "lista_ocen.py",
+          code: 'oceny = [4, 5, 3, 6, 4]\noceny.append(5)          # [4, 5, 3, 6, 4, 5]\noceny.remove(3)          # usuwa pierwszą trójkę\noceny.sort()             # [4, 4, 5, 5, 6]\n\nprint("Pierwsza:", oceny[0], "| Ostatnia:", oceny[-1])\nprint("Wycinek [1:3]:", oceny[1:3])\n\nsuma = 0\nfor ocena in oceny:\n    suma += ocena\nprint(f"Średnia: {suma / len(oceny):.2f}")'
+        }
+      ],
+      task: "Karta Pracy L9: Zarządzaj listą gier (`L09_zad1.py`), policz sumę/średnią/maksimum z 6 liczb bez `sum()`/`max()` (`L09_zad2.py`), ⭐ filtr zdawalności INF.04."
+    },
+    {
+      navTitle: "Lekcja 10: Napisy (str) i metody tekstowe (parsowanie)",
+      badge: "LEKCJA 10 / 15 • INF.04.3, INF.04.4, INF.04.9 • Po lekcji: ZD4",
+      title: "Napisy (str) jako ciągi znaków i parsowanie tekstu",
+      subtitle: "Niemutowalność napisów oraz metody .strip(), .lower(), .split(), .join(), .replace()",
+      bullets: [
+        "**Podobieństwo do list:** działają `s[0]`, `s[-1]`, `len(s)`, wycinki `s[::-1]` (odwrócenie) i operator `\"a\" in s`.",
+        "**Różnica — niemutowalność:** nie zmienisz jednej litery w środku (`s[0] = \"A\"` da `TypeError`). Metody zwracają **NOWY napis**, więc musisz go przypisać: `s = s.strip()`!"
+      ],
+      table: {
+        headers: ["Metoda", "Co robi?", "Przykład"],
+        rows: [
+          ["`.strip()`", "Usuwa spacje/znaki nowej linii z brzegów", "`\"  Jan \".strip()` -> `\"Jan\"`"],
+          ["`.lower()` / `.upper()`", "Małe / WIELKIE litery", "`\"1tpa\".upper()` -> `\"1TPA\"`"],
+          ["`.replace(a, b)`", "Podmienia wszystkie `a` na `b`", "`\"1,5\".replace(\",\", \".\")`"],
+          ["`.split(sep)`", "Tnie napis na **listę** po separatorze", "`\"a;b;c\".split(\";\")` -> `[\"a\",\"b\",\"c\"]`"],
+          ["`sep.join(lista)`", "Łączy listę napisów w jeden napis", "`\"-\".join([\"1\",\"2\"])` -> `\"1-2\"`"]
+        ]
+      },
+      codes: [
+        {
+          lang: "Python 3",
+          title: "parser_csv.py",
+          code: 'surowy = "   jAn ; kowalski ; 1tpa   "\npola = surowy.strip().split(";")\nimie = pola[0].strip().capitalize()\nnazwisko = pola[1].strip().capitalize()\nklasa = pola[2].strip().upper()\nprint(f"{imie} {nazwisko} ({klasa})")'
+        }
+      ],
+      task: "Karta Pracy L10: Detektor palindromów (`L10_zad1.py`), parser ocen CSV (`L10_zad2.py`). 📌 Po lekcji: **ZD4 – Analizator Zgłoszeń i Generator Loginów** (do L12)."
+    },
+    {
+      navTitle: "Lekcja 11: Słowniki (dict) i krotki (tuple)",
+      badge: "LEKCJA 11 / 15 • INF.04.3, INF.04.4, INF.04.11",
+      title: "Słowniki (dict) i krotki (tuple) – modelowanie rekordów",
+      subtitle: "Stałe krotki, rozpakowywanie oraz tablice asocjacyjne klucz–wartość",
+      table: {
+        headers: ["Kolekcja", "Nawiasy", "Mutowalna?", "Zastosowanie praktyczne"],
+        rows: [
+          ["**Lista (`list`)**", "`[1, 2, 3]`", "TAK", "Dynamiczna lista wyników, historia wpisów"],
+          ["**Krotka (`tuple`)**", "`(54.35, 18.64)`", "NIE", "Stałe dane (GPS, RGB), zwracanie kilku wartości"],
+          ["**Słownik (`dict`)**", "`{\"imie\": \"Jan\"}`", "TAK", "Rekord z nazwanymi polami (**klucz -> wartość**)"]
+        ]
+      },
+      bullets: [
+        "**Bezpieczny odczyt ze słownika:** `slownik.get(\"klucz\", \"domyślna\")` chroni przed awarią `KeyError`!",
+        "**Iteracja po parach:** `for klucz, wartosc in slownik.items():`."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "rekordy.py",
+          code: 'szkola_gps = (54.354, 18.647)\nszer, dlug = szkola_gps   # rozpakowanie krotki\n\ngra = {"tytul": "Wiedźmin 3", "rok": 2015}\ngra["ocena"] = 9.8        # dodanie nowego klucza\nprint(gra.get("wydawca", "Brak danych"))\n\nfor k, w in gra.items():\n    print(f"{k}: {w}")'
+        }
+      ],
+      task: "Karta Pracy L11: Kasa sklepiku szkolnego ze słownikiem cen (bez `KeyError`!) oraz ⭐ ranking turnieju na liście słowników."
+    },
+    {
+      navTitle: "Lekcja 12: Funkcje (def), parametry i return",
+      badge: "LEKCJA 12 / 15 • INF.04.3, INF.04.4, INF.04.8 • Po lekcji: ZD5",
+      title: "Funkcje (def), parametry, wartości domyślne i return",
+      subtitle: "Dekompozycja problemu na moduły zgodnie z zasadą DRY (Don't Repeat Yourself)",
+      bullets: [
+        "**Definicja i wywołanie:** `def` tylko tworzy przepis — funkcja wykona się dopiero wtedy, gdy ją **wywołasz** `nazwa(...)`!",
+        "**Parametry domyślne:** stoją zawsze na końcu nawiasu, np. `def oblicz(cena, rabat=10):`.",
+        "**`print()` vs `return`:** `print()` tylko drukuje na ekran i oddaje **`None`**; **`return`** przekazuje wynik do zmiennej i **natychmiast kończy funkcję**.",
+        "**Zmienne lokalne:** zmienne utworzone wewnątrz funkcji znikają po jej zakończeniu."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "funkcje_koszyk.py",
+          code: 'def oblicz_cene_po_rabacie(cena, rabat_proc=10):\n    """Oblicza cenę końcową po odjęciu rabatu."""\n    znizka = cena * (rabat_proc / 100)\n    return round(cena - znizka, 2)\n\n# Korzystamy z wartości zwróconych przez return:\nmysz = oblicz_cene_po_rabacie(120)       # rabat domyślny 10%\nklaw = oblicz_cene_po_rabacie(200, 25)   # własny rabat 25%\nprint(f"Razem do zapłaty: {mysz + klaw:.2f} zł")'
+        }
+      ],
+      task: "Karta Pracy L12: Napisz funkcje zwracające wynik + funkcję `analizuj_oceny(lista)` zwracającą krotkę `(min, max, sr)`. 📌 Po lekcji: **ZD5 – Magazyn Gier**!"
+    },
+    {
+      navTitle: "Lekcja 13: Algorytmy liczbowe (NWD, pierwsze) i C++",
+      badge: "LEKCJA 13 / 15 • INF.04.3, INF.04.4, INF.04.9",
+      title: "Klasyczne algorytmy na liczbach całkowitych oraz C++",
+      subtitle: "Dzielniki, algorytm Euklidesa (NWD), test pierwszości i porównanie z C++",
+      bullets: [
+        "**Algorytm Euklidesa (NWD):** dopóki `b != 0`, zastępuj `(a, b)` parą `(b, a % b)`. Gdy `b == 0`, wynik to `a`.",
+        "**Liczba pierwsza:** dzieli się tylko przez `1` i siebie (uwaga: `0` i `1` NIE są pierwsze!). Wystarczy sprawdzać dzielniki do `d * d <= n`.",
+        "**Python vs C++ (INF.04):** Python ma typowanie dynamiczne; w C++ deklarujesz typy statycznie (`int`, `double`, `bool`, `string`), kończysz instrukcje średnikiem `;` i używasz klamer `{ }`."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "algorytmy_liczbowe.py",
+          code: 'def nwd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\ndef czy_pierwsza(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True'
+        },
+        {
+          lang: "C++",
+          title: "Porównanie składni w C++ (statyczne typy)",
+          code: '#include <iostream>\nusing namespace std;\n\nint nwd(int a, int b) {\n    while (b != 0) {\n        int reszta = a % b;\n        a = b;\n        b = reszta;\n    }\n    return a;\n}'
+        }
+      ],
+      task: "Karta Pracy L13: Wyznacz dzielniki liczby (`L13_zad1.py`), NWD/NWW i skróć ułamek (`L13_zad2.py`), ⭐ wypisz wszystkie 25 liczb pierwszych z zakresu `2..100`."
+    },
+    {
+      navTitle: "Lekcja 14: Pliki tekstowe, wyjątki i testy (assert)",
+      badge: "LEKCJA 14 / 15 • INF.04.4, INF.04.8, INF.04.9 • Po lekcji: ZD6",
+      title: "Pliki tekstowe (with open), wyjątki i testowanie",
+      subtitle: "Trwałe zapisywanie danych, try/except oraz przypadki brzegowe z assert",
+      bullets: [
+        "**Menedżer `with open(sciezka, tryb, encoding=\"utf-8\") as f:`** bezpiecznie zamyka plik automatycznie po wyjściu z wcięcia.",
+        "**Tryby:** `\"r\"` – odczyt, `\"w\"` – zapis od zera (**wymazuje stary plik!**), `\"a\"` – dopisanie na końcu.",
+        "**Wyjątki `try / except`:** przechwytują `ValueError` lub `FileNotFoundError`, żeby program nie padł.",
+        "**Testowanie (`INF.04.8`):** sprawdzaj przez `assert` przypadek **typowy**, **brzegowy** (`0`, pusta lista) i **błędny**."
+      ],
+      codes: [
+        {
+          lang: "Python 3",
+          title: "pliki_wyjatki_testy.py",
+          code: 'with open("dziennik.txt", "a", encoding="utf-8") as f:\n    f.write("Nowy wpis z pracowni\\n")\n\ntry:\n    with open("dziennik.txt", "r", encoding="utf-8") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print("Brak pliku!")\n\ndef rabat(cena, proc):\n    return None if (cena < 0 or proc < 0 or proc > 100) else round(cena * (1 - proc / 100), 2)\n\nassert rabat(100, 20) == 80.0   # typowy\nassert rabat(50, 0) == 50.0     # brzegowy\nassert rabat(-10, 10) is None   # błędny'
+        }
+      ],
+      task: "Karta Pracy L14: Zapisz i odczytaj `tematy_1TP.txt`, stwórz odporny rejestr `wydatki.txt` oraz 5 testów `assert`. 📌 **Zadane: Projekt Zaliczeniowy Semestru (ZD6)**!"
+    },
+    {
+      navTitle: "Lekcja 15: Finał semestru, quiz INF.04 i obrona ZD6",
+      badge: "LEKCJA 15 / 15 • INF.04.3, INF.04.4, INF.04.8, INF.04.10, INF.04.11",
+      title: "Podsumowanie semestru, próbny test INF.04 i obrona projektów",
+      subtitle: "Przebieg lekcji finałowej w pracowni i wystawienie ocen za Semestr 1",
+      bullets: [
+        "**00:04–00:14 (10 min):** Próbny mini-test w formule pisemnej CKE **INF.04** (10 pytań zamkniętych ABCD z Karty Pracy L15) + wspólne sprawdzenie odpowiedzi.",
+        "**00:14–00:38 (24 min):** Indywidualne obrony **Projektu Zaliczeniowego (ZD6)** przy stanowiskach (ok. 90 sek na osobę):",
+        "  • uruchomienie projektu i przejście testów `assert`,",
+        "  • test wpisania błędnych danych (`try/except`) oraz trwałości zapisu w `.txt` po restarcie,",
+        "  • **2 pytania ustne** wskazane przez nauczyciela w kodzie.",
+        "**W międzyczasie:** *peer testing* w parach wg checklisty 15.2 z Karty Pracy!",
+        "**00:38–00:45:** Podsumowanie postępów klasy i wystawienie ocen semestralnych."
+      ],
+      warn: "Pamiętaj: nawet prostszy, ale **własny i w pełni rozumiany** projekt wygrywa na obronie z kodem bezmyślnie skopiowanym z internetu/AI!",
+      codes: [
+        {
+          lang: "Python 3",
+          title: "Szybka checklista wymagań ZD6 przed podejściem nauczyciela",
+          code: '# 1. Struktury danych: lista słowników lub krotek\n# 2. Dekompozycja: min. 4 funkcje (def + return)\n# 3. Trwałość: with open(..., encoding="utf-8")\n# 4. Odporność: try / except (FileNotFoundError, ValueError)\n# 5. Jakość: min. 3 testy assert (typowy, brzegowy, błędny)'
+        }
+      ],
+      task: "Karta Pracy L15: Rozwiąż 10 pytań testowych INF.04, sprawdź projekt kolegi z ławki według Zadania 15.2, a po zaliczonej obronie spróbuj Zadania 15.3 ⭐."
+    },
+    {
+      navTitle: "Slajd 16: Ściągawka egzaminacyjna INF.04",
+      badge: "PODSUMOWANIE SEMESTRU 1 • ŚCIĄGAWKA EGZAMINACYJNA INF.04",
+      title: "Ściągawka Semestralna INF.04 – Python 3 & C++",
+      subtitle: "Najważniejsze konstrukcje, różnice i pułapki pod egzamin zawodowy (351406)",
+      singleCol: true,
+      table: {
+        headers: ["Obszar", "Python 3 (Zasada i składnia)", "C++ / Typowa pułapka INF.04"],
+        rows: [
+          ["**Wejście / Wyjście**", "`x = int(input())`, `print(f\"{x:.2f}\")`", "`cin >> x; cout << x;` • Uwaga: `input()` zawsze zwraca `str`!"],
+          ["**Typy proste**", "`int`, `float`, `str`, `bool` (`True`/`False`)", "`int`, `double`, `string`, `bool` (`true`/`false`)"],
+          ["**Operatory**", "`//` (całkowite), `%` (reszta), `**`, `and`, `or`, `not`", "`/` (na `int` daje wynik całkowity!), `&&`, `||`, `!`"],
+          ["**Warunki i pętle**", "`if/elif/else:`, `for i in range(a, b):`, `while`", "`if (...) {}`, `for (int i=a; i<b; i++)` • `range(a, b)` bez `b`!"],
+          ["**Kolekcje**", "`list [ ]`, `tuple ()`, `dict {k: v}` (`.get()`)", "Indeksy od **`0`**, ostatni w Pythonie `[-1]`; napisy są niemutowalne"],
+          ["**Funkcje**", "`def f(a, b=1): return a + b`", "Brak `return` = funkcja zwraca `None`; `return` kończy funkcję"],
+          ["**Pliki i testy**", "`with open(p, \"a\", encoding=\"utf-8\") as f:` + `try/except`", "Tryb `\"w\"` kasuje stary plik! Testuj: typowy, brzegowy, błędny (`assert`)."]
+        ]
+      },
+      warn: "**Struktura egzaminu państwowego INF.04:** Część pisemna: **40 pytań (60 min), próg zdawalności 50%** | Część praktyczna: **180 min przy komputerze, próg zdawalności 75%**.",
+      task: "Gratulacje, 1TPa i 1TPb! Zróbcie pamiątkowe zdjęcie ściągawki lub zapiszcie ten plik HTML na własnym pendrive do powtórek."
+    }
+  ];
+
+  let currentIndex = 0;
+  let fontScale = 1.0;
+
+  const slideContainer = document.getElementById("slideContainer");
+  const slideStage = document.getElementById("slideStage");
+  const slideSelect = document.getElementById("slideSelect");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const counterEl = document.getElementById("counter");
+  const progressFill = document.getElementById("progressFill");
+  const fontUpBtn = document.getElementById("fontUpBtn");
+  const fontDownBtn = document.getElementById("fontDownBtn");
+
+  // Populate select dropdown
+  SLIDES.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = s.navTitle;
+    slideSelect.appendChild(opt);
+  });
+
+  function renderTable(tbl) {
+    let html = '<div class="card"><table><thead><tr>';
+    tbl.headers.forEach(h => {
+      html += "<th>" + formatInline(h) + "</th>";
+    });
+    html += "</tr></thead><tbody>";
+    tbl.rows.forEach(row => {
+      html += "<tr>";
+      row.forEach(cell => {
+        html += "<td>" + formatInline(cell) + "</td>";
+      });
+      html += "</tr>";
+    });
+    html += "</tbody></table></div>";
+    return html;
+  }
+
+  function renderCode(c, idx) {
+    const highlighted = highlightCode(c.code, c.lang);
+    return ('<div class="code-card">' +
+        '<div class="code-head">' +
+          '<span><span class="lang-pill">' + escapeHtml(c.lang) + '</span> • ' + escapeHtml(c.title) + '</span>' +
+          '<button type="button" class="copy-btn" data-code-idx="' + idx + '">Kopiuj kod</button>' +
+        '</div>' +
+        '<pre><code>' + highlighted + '</code></pre>' +
+      '</div>');
+  }
+
+  function renderSlide(idx) {
+    currentIndex = Math.max(0, Math.min(SLIDES.length - 1, idx));
+    const s = SLIDES[currentIndex];
+
+    let html =
+      '<div class="slide-header">' +
+        '<div class="badge-row">' +
+          '<span class="badge">' + escapeHtml(s.badge) + '</span>' +
+          '<span class="room-badge">1TPa (czw. 08:00) • 1TPb (czw. 15:50)</span>' +
+        '</div>' +
+        '<h1>' + formatInline(s.title) + '</h1>' +
+        '<p class="subtitle">' + formatInline(s.subtitle) + '</p>' +
+      '</div>';
+
+    if (s.isTitle) {
+      html +=
+        '<div class="hero-grid">' +
+          '<div class="hero-stat"><div class="k">Plan zajęć</div><div class="v">15 tygodni × 45 min</div></div>' +
+          '<div class="hero-stat"><div class="k">Język główny</div><div class="v">Python 3 (+ wstęp C++)</div></div>' +
+          '<div class="hero-stat"><div class="k">Cel zawodowy</div><div class="v">Kwalifikacja INF.04</div></div>' +
+        '</div>' +
+        '<div class="card"><h2>Mapa całego Semestru 1 (kliknij lekcję, aby przejść):</h2>' +
+        '<div class="roadmap-grid">';
+      for (let i = 1; i <= 15; i++) {
+        html += '<div class="roadmap-item" data-jump="' + i + '"><b>L' + i + ':</b> ' + escapeHtml(SLIDES[i].navTitle.replace(/^Lekcja \d+:\s*/, "")) + '</div>';
+      }
+      html += '</div></div>' +
+        '<div class="task-box"><div class="task-title">Nawigacja po prezentacji:</div>' +
+        'Użyj strzałek <kbd>←</kbd> <kbd>→</kbd> lub listy rozwijanej u góry, aby przejść do wybranej lekcji. Zadania na lekcję i prace domowe znajdziesz na stronie <a href="../kursy/pp_1tp.html" style="color:#60a5fa;font-weight:700;">Podstawy programowania (1TP)</a>.</div>';
+    } else {
+      const hasRight = Array.isArray(s.codes) && s.codes.length > 0 && !s.singleCol;
+      html += '<div class="grid' + (hasRight ? "" : " single") + '">';
+      html += '<div class="col">';
+      if (s.bullets && s.bullets.length) {
+        html += '<div class="card"><h2>Kluczowe pojęcia i zasady</h2><ul>';
+        s.bullets.forEach(b => {
+          html += '<li>' + formatInline(b) + '</li>';
+        });
+        html += '</ul></div>';
+      }
+      if (s.table) {
+        html += renderTable(s.table);
+      }
+      if (s.warn) {
+        html += '<div class="warn-box"><strong>Uwaga na pułapkę:</strong> ' + formatInline(s.warn) + '</div>';
+      }
+      if (!hasRight && s.codes) {
+        s.codes.forEach((c, cIdx) => { html += renderCode(c, cIdx); });
+      }
+      html += '</div>';
+
+      if (hasRight) {
+        html += '<div class="col">';
+        s.codes.forEach((c, cIdx) => { html += renderCode(c, cIdx); });
+        if (s.task) {
+          html += '<div class="task-box"><div class="task-title">Zadanie dla klasy na lekcji:</div>' + formatInline(s.task) + '</div>';
+        }
+        html += '</div>';
+      } else if (s.task) {
+        html += '<div class="task-box"><div class="task-title">Zadanie dla klasy / Podsumowanie:</div>' + formatInline(s.task) + '</div>';
+      }
+      html += '</div>';
+    }
+
+    slideContainer.innerHTML = html;
+    slideStage.scrollTop = 0;
+
+    // Bind jump cards on title slide
+    slideContainer.querySelectorAll("[data-jump]").forEach(el => {
+      el.addEventListener("click", function () {
+        renderSlide(Number(this.getAttribute("data-jump")));
+      });
+    });
+
+    // Bind copy buttons
+    slideContainer.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const cIdx = Number(this.getAttribute("data-code-idx"));
+        const raw = s.codes[cIdx].code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(raw).then(() => {
+            btn.textContent = "Skopiowano!";
+            setTimeout(() => { btn.textContent = "Kopiuj kod"; }, 1400);
+          }).catch(() => fallbackCopy(raw, btn));
+        } else {
+          fallbackCopy(raw, btn);
+        }
+        btn.blur();
+      });
+    });
+
+    // Update UI controls
+    slideSelect.value = String(currentIndex);
+    counterEl.textContent = (currentIndex + 1) + " / " + SLIDES.length;
+    progressFill.style.width = (((currentIndex + 1) / SLIDES.length) * 100).toFixed(1) + "%";
+    prevBtn.disabled = (currentIndex === 0);
+    nextBtn.disabled = (currentIndex === SLIDES.length - 1);
+
+    try {
+      history.replaceState(null, "", "#slajd-" + (currentIndex + 1));
+    } catch (_) {}
+  }
+
+  function fallbackCopy(text, btn) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      btn.textContent = "Skopiowano!";
+      setTimeout(() => { btn.textContent = "Kopiuj kod"; }, 1400);
+    } catch (_) {
+      btn.textContent = "Zaznacz ręcznie";
+    }
+    document.body.removeChild(ta);
+  }
+
+  function changeFont(delta) {
+    fontScale = Math.max(0.8, Math.min(1.45, +(fontScale + delta).toFixed(2)));
+    document.documentElement.style.setProperty("--font-scale", String(fontScale));
+  }
+
+  prevBtn.addEventListener("click", () => { renderSlide(currentIndex - 1); prevBtn.blur(); });
+  nextBtn.addEventListener("click", () => { renderSlide(currentIndex + 1); nextBtn.blur(); });
+  slideSelect.addEventListener("change", () => {
+    renderSlide(Number(slideSelect.value));
+    slideSelect.blur();
+  });
+  fontUpBtn.addEventListener("click", () => { changeFont(0.08); fontUpBtn.blur(); });
+  fontDownBtn.addEventListener("click", () => { changeFont(-0.08); fontDownBtn.blur(); });
+
+  document.addEventListener("keydown", (e) => {
+    const activeTag = document.activeElement ? document.activeElement.tagName : "";
+    if (activeTag === "SELECT" || activeTag === "INPUT" || activeTag === "TEXTAREA") {
+      if (e.key === "Escape") { document.activeElement.blur(); }
+      return;
+    }
+
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      renderSlide(currentIndex + 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      renderSlide(currentIndex - 1);
+    } else if (e.code === "Space" || e.key === " ") {
+      e.preventDefault();
+      renderSlide(currentIndex + 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      renderSlide(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      renderSlide(SLIDES.length - 1);
+    }
+  });
+
+  // Restore from URL hash if present
+  let startIdx = 0;
+  const hashMatch = window.location.hash.match(/^#slajd-(\d+)$/);
+  if (hashMatch) {
+    const parsed = parseInt(hashMatch[1], 10) - 1;
+    if (parsed >= 0 && parsed < SLIDES.length) {
+      startIdx = parsed;
+    }
+  }
+  renderSlide(startIdx);
+})();
+</script>
+</body>
+</html>

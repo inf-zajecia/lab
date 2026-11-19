@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ściąga JS DOM + PHP 8 + mysqli — Klasa 4TIa (INF.03) — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../../kursy/wiai_4tia.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Wróć do zadań 4TIa</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Ściąga JS DOM + PHP 8 + mysqli — Klasa 4TIa (INF.03)</h1>
+      <p>Najważniejsze konstrukcje na egzamin zawodowy INF.03</p>
+    </section>
+    <article class="week-card">
+      <div class="week-body"><h4>1. JavaScript DOM (po stronie przeglądarki)</h4>
+<div class="code-wrap"><div class="code-bar"><span>javascript</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>const pole = document.getElementById(&quot;ilosc&quot;);
+const wartosc = Number(pole.value);
+const wynik = document.querySelector(&quot;#wynik&quot;);
+wynik.innerHTML = &quot;Koszt całkowity: &quot; + (wartosc * 25) + &quot; zł&quot;;</code></pre></div>
+<h4>2. PHP 8 + MySQL (<code>mysqli</code> proceduralne — klasyczny wzorzec CKE)</h4>
+<div class="code-wrap"><div class="code-bar"><span>php</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;?php
+$conn = mysqli_connect(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;nazwa_bazy&quot;);
+if (!$conn) {
+    die(&quot;Błąd połączenia&quot;);
+}
+mysqli_set_charset($conn, &quot;utf8mb4&quot;);
+
+$wynik = mysqli_query($conn, &quot;SELECT id, nazwa FROM tabela ORDER BY nazwa&quot;);
+while ($row = mysqli_fetch_assoc($wynik)) {
+    echo &quot;&lt;li&gt;&quot; . htmlspecialchars($row[&quot;nazwa&quot;]) . &quot;&lt;/li&gt;&quot;;
+}
+mysqli_close($conn);
+?&gt;</code></pre></div>
+<h4>3. Obsługa formularza <code>POST</code> + <code>mysqli_prepare</code></h4>
+<div class="code-wrap"><div class="code-bar"><span>php</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;?php
+if ($_SERVER[&quot;REQUEST_METHOD&quot;] === &quot;POST&quot; &amp;&amp; !empty($_POST[&quot;nazwa&quot;])) {
+    $stmt = mysqli_prepare($conn, &quot;INSERT INTO tabela (nazwa) VALUES (?)&quot;);
+    mysqli_stmt_bind_param($stmt, &quot;s&quot;, $_POST[&quot;nazwa&quot;]);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+    header(&quot;Location: index.php&quot;);
+    exit;
+}
+?&gt;</code></pre></div></div>
+    </article>
+  </main>
+  <footer class="site-footer">przedmiotyzawodowecos · Technikum Cosinus Gdańsk</footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

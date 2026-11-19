@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Gdańsk — Żuraw nad Motławą">
+  <rect width="280" height="180" fill="#bae6fd"/>
+  <rect x="0" y="132" width="280" height="48" fill="#0284c7"/>
+  <path d="M0 148 Q70 140 140 148 T280 148" fill="none" stroke="#e0f2fe" stroke-width="2"/>
+  <!-- Kamienice i Żuraw -->
+  <rect x="28" y="84" width="36" height="48" fill="#ea580c"/>
+  <polygon points="28,84 46,64 64,84" fill="#9a3412"/>
+  <rect x="68" y="76" width="38" height="56" fill="#f59e0b"/>
+  <polygon points="68,76 87,56 106,76" fill="#b45309"/>
+  <rect x="115" y="48" width="28" height="84" fill="#b91c1c"/>
+  <rect x="143" y="42" width="34" height="52" fill="#78350f"/>
+  <rect x="177" y="48" width="28" height="84" fill="#b91c1c"/>
+  <text x="140" y="164" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">GDAŃSK — MOTŁAWA</text>
+</svg>

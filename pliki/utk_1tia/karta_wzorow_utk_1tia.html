@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karta wzorów i tablic — UTK 1TIa (INF.02) — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../../kursy/utk_1tia.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Wróć do zadań 1TIa</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Karta wzorów i tablic — UTK 1TIa (INF.02)</h1>
+      <p>Systemy liczbowe · Elektrotechnika · Bramki · RAM · RAID</p>
+    </section>
+    <article class="week-card">
+      <div class="week-body"><h4>1. Potęgi dwójki i przedrostki SI vs IEC</h4>
+<ul><li>Potęgi dwójki (8 bitów): <code>128 | 64 | 32 | 16 | 8 | 4 | 2 | 1</code></li><li><code>1 B = 8 b</code> (bitów)</li><li><strong>SI (producenci dysków, sieć):</strong> <code>1 kB = 1000 B</code>, <code>1 MB = 1000^2 B</code>, <code>1 GB = 1000^3 B</code>, <code>1 TB = 1000^4 B</code></li><li><strong>IEC (systemy operacyjne, RAM):</strong> <code>1 KiB = 1024 B</code>, <code>1 MiB = 1024^2 B</code>, <code>1 GiB = 1024^3 B</code>, <code>1 TiB = 1024^4 B</code></li></ul>
+<h4>2. Elektrotechnika i zasilacz ATX</h4>
+<ul><li>Prawo Ohma: <code>U = I * R</code>  (<code>I = U / R</code>, <code>R = U / I</code>)</li><li>Moc elektryczna: <code>P = U * I</code> <code>[W]</code></li><li>Sprawność zasilacza: <code>P_gniazdko = P_wyjsciowa / sprawnosc</code> (np. <code>360 W / 0.90 = 400 W</code>)</li><li>Dopuszczalna tolerancja napięć ATX: <strong>±5%</strong> dla linii <code>+12 V</code> (<code>11.40–12.60 V</code>), <code>+5 V</code> (<code>4.75–5.25 V</code>), <code>+3.3 V</code> (<code>3.14–3.47 V</code>).</li></ul>
+<h4>3. Bramki logiczne</h4>
+<div class="table-wrap"><table><thead><tr><th>Bramka</th><th>Wyjście = 1, gdy...</th></tr></thead><tbody><tr><td><code>NOT</code></td><td>Wejście jest równe <code>0</code></td></tr><tr><td><code>AND</code></td><td>Oba wejścia są równe <code>1</code></td></tr><tr><td><code>OR</code></td><td>Przynajmniej jedno wejście jest równe <code>1</code></td></tr><tr><td><code>NAND</code></td><td>Przeciwieństwo <code>AND</code> (<code>0</code> tylko dla <code>1, 1</code>)</td></tr><tr><td><code>NOR</code></td><td>Przeciwieństwo <code>OR</code> (<code>1</code> tylko dla <code>0, 0</code>)</td></tr><tr><td><code>XOR</code></td><td>Wejścia są <strong>różne</strong> (<code>0,1</code> lub <code>1,0</code>)</td></tr></tbody></table></div>
+<h4>4. Macierze RAID (N dysków o pojemności C najmniejszego)</h4>
+<ul><li><strong>RAID 0:</strong> pojemność <code>N * C</code> (brak odporności na awarię!)</li><li><strong>RAID 1:</strong> pojemność <code>C</code> (lustro, odporność <code>N - 1</code> dysków)</li><li><strong>RAID 5:</strong> pojemność <code>(N - 1) * C</code> (odporność na awarię <strong>1 dysku</strong>, min. 3 dyski)</li><li><strong>RAID 10:</strong> pojemność <code>(N / 2) * C</code> (min. 4 dyski)</li></ul></div>
+    </article>
+  </main>
+  <footer class="site-footer">przedmiotyzawodowecos · Technikum Cosinus Gdańsk</footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

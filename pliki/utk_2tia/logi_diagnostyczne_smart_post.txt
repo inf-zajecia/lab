@@ -1,0 +1,24 @@
+ZESTAW DANYCH DIAGNOSTYCZNYCH DO ĆWICZEŃ — UTK 2TIa
+=====================================================
+
+[DYSK 1 — HDD 2 TB, dane firmowe]
+05 Reallocated Sectors Count       | RAW (HEX): 00000000002B
+C5 Current Pending Sector Count    | RAW (HEX): 00000000000C
+C6 Uncorrectable Sector Count      | RAW (HEX): 000000000005
+Temperatura                        | 38 C
+
+[DYSK 2 — SSD NVMe 512 GB, systemowy]
+05 / Blad krytyczny                | 0
+Percentage Used (Zuzycie)          | 6% (Stan zdrowia: Dobry 94%)
+Total Host Writes                  | 18 TB (gwarancja TBW: 300 TB)
+Temperatura                        | 41 C
+
+[DYSK 3 — HDD 1 TB, magazyn]
+05 Reallocated Sectors Count       | RAW (HEX): 000000000000
+C5 Current Pending Sector Count    | RAW (HEX): 000000000000
+C7 UltraDMA CRC Error Count        | RAW (HEX): 0000000000FF
+
+[PRZYPADKI SYGNAŁÓW POST]
+1. Award BIOS: 1 dlugi + 2 krotkie sygnaly dzwiekowe, brak obrazu.
+2. AMI BIOS: 1 krotki sygnal dzwiekowy, wentylatory pracuja, dysk mruga, ekran: No Signal.
+3. Nowa plyta po montazu: swieci stale czerwona dioda EZ Debug LED CPU, brak obrazu.

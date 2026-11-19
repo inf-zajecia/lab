@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Mazury — Szlak Wielkich Jezior">
+  <rect width="280" height="180" fill="#e0f2fe"/>
+  <rect x="0" y="112" width="280" height="68" fill="#0ea5e9"/>
+  <path d="M0 106 Q70 96 140 108 T280 106 L280 118 L0 118 Z" fill="#15803d"/>
+  <!-- Żaglówka -->
+  <polygon points="140,42 140,108 188,108" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="135,54 135,108 106,108" fill="#fef08a" stroke="#0f172a" stroke-width="1.5"/>
+  <polygon points="96,112 196,112 182,126 110,126" fill="#7c2d12"/>
+  <text x="140" y="160" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">MAZURY — JEZIORA</text>
+</svg>

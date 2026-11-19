@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pracownia TSiAI 4TIa — Kompendium Egzaminacyjne CKE INF.03 (75h)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #fbbf24;
+      --danger: #fb7185;
+      --code-bg: #090e1a;
+      --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --font-mono: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 58px 1fr 48px;
+      height: 100vh;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(17, 24, 39, 0.96);
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .badge {
+      background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+
+    select#slideSelect {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.88rem;
+      max-width: 420px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    button.btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    button.btn:hover {
+      background: #273549;
+      border-color: var(--accent);
+    }
+
+    button.btn-notes.active {
+      background: #0369a1;
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Main workspace */
+    .stage-wrap {
+      display: grid;
+      grid-template-columns: 1fr 0px;
+      transition: grid-template-columns 0.22s ease;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .stage-wrap.notes-open {
+      grid-template-columns: 1fr 370px;
+    }
+
+    .stage {
+      overflow-y: auto;
+      padding: 26px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(56, 189, 248, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 85%, rgba(52, 211, 153, 0.07), transparent 40%),
+        var(--bg);
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      min-height: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 34px 40px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.18;
+      color: #fff;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    p, li {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .card.ok { border-left: 4px solid var(--accent-2); }
+    .card.warn { border-left: 4px solid var(--warn); }
+    .card.danger { border-left: 4px solid var(--danger); }
+    .card.info { border-left: 4px solid var(--accent); }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      background: rgba(15, 23, 42, 0.85);
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #1e293b;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pill-green { background: rgba(52, 211, 153, 0.16); color: var(--accent-2); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .pill-red { background: rgba(251, 113, 133, 0.16); color: var(--danger); border: 1px solid rgba(251, 113, 133, 0.4); }
+    .pill-amber { background: rgba(251, 191, 36, 0.16); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.4); }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Timeline bar for 150 min */
+    .timeline-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .tb-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b1120;
+      padding: 0 6px;
+      text-align: center;
+    }
+
+    /* Teacher Notes Drawer */
+    .notes-panel {
+      background: #0f172a;
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notes-panel h3 {
+      color: var(--warn);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .notes-body {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+
+    /* Footer / Progress */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: #111827;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #1e293b;
+      border-radius: 999px;
+      margin: 0 18px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      width: 5%;
+      transition: width 0.2s ease;
+    }
+
+    .svg-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .hero-meta { grid-template-columns: 1fr; }
+      .stage { padding: 14px; }
+      .slide { padding: 20px; }
+      .stage-wrap.notes-open { grid-template-columns: 1fr 280px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:700;margin-right:8px;">← Portal</a>
+      <span class="badge">INF.03</span>
+      <span>TSiAI 4TIa — Technikum Cosinus Gdańsk</span>
+    </div>
+    <div class="controls">
+      <button class="btn" id="prevBtn" title="Poprzedni slajd (Strzałka w lewo)">&#8592; Poprzedni</button>
+      <select id="slideSelect" aria-label="Wybierz slajd"></select>
+      <button class="btn" id="nextBtn" title="Następny slajd (Strzałka w prawo)">Następny &#8594;</button>
+    </div>
+  </header>
+
+  <div class="stage-wrap" id="stageWrap">
+    <main class="stage">
+
+      <!-- SLAJD 1 -->
+      <section class="slide active" data-title="01. Strona tytułowa: Pracownia TSiAI 4TIa">
+        <span class="slide-kicker">Kwalifikacja INF.03 • Technik informatyk (351203) • MEiN 2019</span>
+        <h1>Tworzenie stron i aplikacji internetowych (TSiAI)<br>Warsztat Egzaminacyjny CKE — Klasa 4TIa</h1>
+        <p><strong>Technikum Cosinus w Gdańsku, ul. Jana Heweliusza 11</strong> — kompletny program praktyczny 15 tygodni przygotowujący w 100% do państwowego egzaminu praktycznego INF.03.</p>
+        <div class="hero-meta">
+          <div class="stat-box"><span class="stat-val">75 h</span><span class="stat-lbl">pracowni w semestrze</span></div>
+          <div class="stat-box"><span class="stat-val">150 min</span><span class="stat-lbl">reżim egzaminu CKE</span></div>
+          <div class="stat-box"><span class="stat-val">75%</span><span class="stat-lbl">próg zdania praktyki</span></div>
+          <div class="stat-box"><span class="stat-val">3 + 1</span><span class="stat-lbl">pełne symulacje + finał</span></div>
+        </div>
+        <div class="card info">
+          <h3>Zasada pracowni TSiAI</h3>
+          <p>Na <strong>WiAI</strong> poznajecie teorię i konstrukcje językowe (JS DOM, PHP 8, MySQL, WordPress). Na <strong>TSiAI</strong> zamieniamy tę wiedzę na automatyzm egzaminacyjny: foldery PESEL, GIMP, phpMyAdmin, <code>kwerendy.txt</code>, zrzuty ekranu, układ CSS oraz skrypty PHP/JS.</p>
+        </div>
+      </section>
+
+      <!-- SLAJD 2 -->
+      <section class="slide" data-title="02. Plan tygodnia i synchronizacja z WiAI">
+        <span class="slide-kicker">Organizacja nauki klasy 4TIa</span>
+        <h2>Tygodniowy rytm 5 godzin i synchronizacja WiAI &#8596; TSiAI</h2>
+        <table>
+          <thead>
+            <tr><th>Dzień</th><th>Godziny</th><th>Wymiar</th><th>Sala</th><th>Rola w cyklu tygodniowym</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Środa</strong></td><td>12:30 – 14:05</td><td>2h (90 min)</td><td>Pracownia</td><td>Wprowadzenie warsztatowe / Faza A symulacji CKE (0–90 min)</td></tr>
+            <tr><td><strong>Czwartek</strong></td><td>10:35 – 12:15</td><td>2h (90 min)</td><td>Pracownia</td><td><strong>Bezpośrednio po 2h WiAI (08:50–10:25)!</strong> Praktyka kodu / Faza B (91–150 min) + ocena</td></tr>
+            <tr><td><strong>Piątek</strong></td><td>11:30 – 12:15</td><td>1h (45 min)</td><td>Pracownia</td><td><strong>Bezpośrednio po 2h WiAI (09:40–11:20)!</strong> Audyt błędów, debugowanie i testy szybkościowe</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Metoda pracy nauczyciela</h3>
+            <p>Nie piszemy kodu za ucznia. Pytamy o zakładkę <strong>Console</strong>, <strong>Network</strong>, <code>Ctrl+U</code>, właściwości obrazu w GIMP i komunikat <code>mysqli_error</code>.</p>
+          </div>
+          <div class="card warn">
+            <h3>Zasada ciągłości</h3>
+            <p>Wszystko, czego dotknęliście na WiAI o 08:50 w czwartek i 09:40 w piątek, natychmiast kodujecie pod zegarem CKE na TSiAI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 3 -->
+      <section class="slide" data-title="03. Strategia 150 minut na egzaminie INF.03">
+        <span class="slide-kicker">Zarządzanie czasem egzaminacyjnym</span>
+        <h2>Anatomia 150 minut na egzaminie praktycznym INF.03</h2>
+        <p>Prawidłowy podział czasu chroni przed najczęstszą katastrofą: brakiem czasu na skrypt PHP/JS na końcu.</p>
+        <div class="timeline-bar">
+          <div class="tb-seg" style="width:7%; background:#38bdf8;">0–10<br>Start</div>
+          <div class="tb-seg" style="width:20%; background:#34d399;">10–40<br>Baza + SQL</div>
+          <div class="tb-seg" style="width:13%; background:#a78bfa;">40–60<br>GIMP</div>
+          <div class="tb-seg" style="width:27%; background:#fbbf24;">60–100<br>HTML + CSS</div>
+          <div class="tb-seg" style="width:23%; background:#fb923c;">100–135<br>JS / PHP</div>
+          <div class="tb-seg" style="width:10%; background:#f43f5e; color:#fff;">135–150<br>Audyt</div>
+        </div>
+        <div class="grid-3">
+          <div class="card info">
+            <h3>Faza 1 (0–40 min)</h3>
+            <ul>
+              <li>Rozpakowanie paczki do <code>PESEL/</code> (bez podwójnego folderu!).</li>
+              <li>Start XAMPP, utworzenie bazy UTF-8, import <code>.sql</code>, zrzut <code>import</code>.</li>
+              <li><code>kwerendy.txt</code> + 4 zrzuty z widocznym wynikiem.</li>
+            </ul>
+          </div>
+          <div class="card ok">
+            <h3>Faza 2 (40–100 min)</h3>
+            <ul>
+              <li>Obróbka wszystkich grafik w GIMP i eksport JPG/PNG.</li>
+              <li>Szkielet semantyczny HTML5 (<code>lang="pl"</code>, <code>utf-8</code>, <code>alt</code>).</li>
+              <li>Arkusz <code>styl.css</code> z <code>border-box</code> i dokładnymi kolorami.</li>
+            </ul>
+          </div>
+          <div class="card danger">
+            <h3>Faza 3 (100–150 min)</h3>
+            <ul>
+              <li>Skrypt JS DOM lub PHP <code>mysqli</code> z obsługą błędów i zamknięciem połączenia.</li>
+              <li><strong>Ostatnie 15 min:</strong> zakaz dopisywania nowych bajerów! Tylko testy, <code>Ctrl+F5</code> i kontrola nazw plików.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 4 -->
+      <section class="slide" data-title="04. Struktura folderu PESEL i nazewnictwo CKE">
+        <span class="slide-kicker">Organizacja plików</span>
+        <h2>Folder <code>PESEL</code> — porządek wart nawet 10% punktów</h2>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Poprawna struktura katalogu</h3>
+            <pre>C:\xampp\htdocs\06210100000\
+├── index.php (lub index.html)
+├── uslugi.html
+├── styl.css
+├── skrypt.js
+├── kwerendy.txt
+├── import.png
+├── kw1.png ... kw4.png
+├── baner.jpg
+└── logo.png</pre>
+          </div>
+          <div class="card danger">
+            <h3>Błędy powodujące masową utratę punktów</h3>
+            <ul>
+              <li><span class="pill pill-red">BŁĄD</span> Podwójne zagnieżdżenie: <code>PESEL/PESEL/index.php</code>.</li>
+              <li><span class="pill pill-red">BŁĄD</span> Ścieżki absolutne z dysku: <code>C:\Users\Uczen\Desktop\foto.jpg</code>.</li>
+              <li><span class="pill pill-red">BŁĄD</span> Wielkie litery i polskie znaki w nazwach plików (<code>Styl.CSS</code>, <code>zdjęcie.jpg</code>).</li>
+              <li><span class="pill pill-red">BŁĄD</span> Pozostawienie źródeł <code>.xcf</code> zamiast eksportu <code>.jpg/.png</code>.</li>
+              <li><span class="pill pill-red">BŁĄD</span> Otwieranie plików <code>.php</code> przez dwuklik (<code>file:///</code>) zamiast <code>http://localhost/PESEL/</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 5 -->
+      <section class="slide" data-title="05. Checklista GIMP pod wymagania CKE">
+        <span class="slide-kicker">Grafika na egzaminie • INF.03.3(3)</span>
+        <h2>Checklista GIMP — bez utraty jakości i pikseli</h2>
+        <div class="grid-2">
+          <div class="card info">
+            <h3>Kluczowe operacje egzaminacyjne</h3>
+            <ol>
+              <li><strong>Skaluj obraz</strong> vs <strong>Rozmiar płótna</strong>: skalowanie zmniejsza całe zdjęcie; płótno przycina lub dodaje margines.</li>
+              <li><strong>Łańcuszek proporcji</strong>: przy podanym tylko jednym wymiarze (np. szerokość <code>300 px</code>) łańcuszek musi być ZŁĄCZONY!</li>
+              <li><strong>Kadrowanie bez zniekształceń</strong>: jeśli baner ma mieć np. <code>1000 × 200 px</code>, użyj narzędzia Kadrowanie ze stałym współczynnikiem <code>5:1</code> przed skalowaniem.</li>
+              <li><strong>Przezroczystość PNG</strong>: Prawy klik na warstwę &#8594; <em>Dodaj kanał alfa</em> &#8594; Różdżka &#8594; Delete &#8594; <em>Wyeksportuj jako .png</em>.</li>
+            </ol>
+          </div>
+          <div class="card warn">
+            <h3>Weryfikacja przed zamknięciem GIMP</h3>
+            <ul>
+              <li>Czy użyłeś <strong>Plik &#8594; Wyeksportuj jako...</strong> zamiast <em>Zapisz jako</em> (<code>.xcf</code>)?</li>
+              <li>Czy sprawdziłeś we właściwościach pliku w Eksploratorze Windows dokładną kolumnę <strong>Wymiary</strong>?</li>
+              <li>Czy nazwa pliku ma dokładnie wymagane rozszerzenie (<code>.jpg</code> vs <code>.png</code>)?</li>
+              <li>Czy obraz zachował właściwe odbicie/obrót i nie jest rozciągnięty w pionie/poziomie?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 6 -->
+      <section class="slide" data-title="06. Szkielet semantyczny HTML5">
+        <span class="slide-kicker">Struktura dokumentu • INF.03.3(1)</span>
+        <h2>Szkielet semantyczny HTML5 zgodny ze standardem CKE</h2>
+        <div class="grid-2">
+          <div>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="pl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Tytuł dokładnie z arkusza&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styl.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;...&lt;/header&gt;
+    &lt;main&gt;
+        &lt;section id="lewy"&gt;...&lt;/section&gt;
+        &lt;section id="prawy"&gt;...&lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;...&lt;/footer&gt;
+    &lt;script src="skrypt.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+          <div class="card ok">
+            <h3>Lista kontrolna HTML5</h3>
+            <ul>
+              <li><code>&lt;!DOCTYPE html&gt;</code> i <code>lang="pl"</code>.</li>
+              <li><code>&lt;meta charset="UTF-8"&gt;</code> (z myślnikiem!).</li>
+              <li>Każdy obrazek <code>&lt;img src="..." alt="opis"&gt;</code> ma niepusty atrybut <code>alt</code>.</li>
+              <li>Tabele używają <code>&lt;th&gt;</code> dla nagłówków i <code>&lt;td&gt;</code> dla komórek.</li>
+              <li>Formularze dla PHP posiadają <code>method="POST"</code> i atrybuty <code>name="..."</code> przy każdym polu!</li>
+              <li>Po zapisie: otwórz źródło strony (<code>Ctrl+U</code>) — brak czerwonych tagów błędu w Firefox.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 7 -->
+      <section class="slide" data-title="07. Schematy blokowe CSS3 (Flexbox/Grid i border-box)">
+        <span class="slide-kicker">Układ strony • INF.03.3(2)</span>
+        <h2>Odwzorowywanie schematów blokowych CKE w CSS3</h2>
+        <div class="grid-2">
+          <div class="svg-box">
+            <svg viewBox="0 0 420 260" width="100%" height="230" aria-label="Schemat blokowy strony CKE">
+              <rect x="10" y="10" width="400" height="44" rx="4" fill="#0284c7" stroke="#7dd3fc"/>
+              <text x="210" y="37" fill="#fff" text-anchor="middle" font-size="14" font-weight="bold">HEADER (baner) — 100%</text>
+              <rect x="10" y="64" width="125" height="135" rx="4" fill="#0f766e" stroke="#5eead4"/>
+              <text x="72" y="136" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">LEWY (30%)</text>
+              <rect x="145" y="64" width="265" height="135" rx="4" fill="#1e3a8a" stroke="#93c5fd"/>
+              <text x="277" y="136" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">PRAWY (70%)</text>
+              <rect x="10" y="209" width="400" height="40" rx="4" fill="#334155" stroke="#94a3b8"/>
+              <text x="210" y="234" fill="#fff" text-anchor="middle" font-size="14" font-weight="bold">FOOTER (stopka) — 100%</text>
+            </svg>
+          </div>
+          <div class="card info">
+            <h3>Złote reguły niezawodnego układu</h3>
+<pre>* {
+    box-sizing: border-box;
+}
+main {
+    display: flex;
+}
+#lewy { width: 30%; padding: 20px; }
+#prawy { width: 70%; padding: 20px; }</pre>
+            <ul>
+              <li>Bez <code>box-sizing: border-box</code> blok <code>30% + 20px padding</code> + <code>70% + 20px</code> przekracza 100% i spada w dół!</li>
+              <li>Alternatywa wielokolumnowa: <code>display: flex; flex-wrap: wrap;</code> dla galerii kafelków.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 8 -->
+      <section class="slide" data-title="08. Tabele, kolory RGB/HEX i pułapki CSS">
+        <span class="slide-kicker">Detale punktowane w CSS • INF.03.3(2)</span>
+        <h2>Tabele, kolory RGB/HEX, pseudoklasy <code>:hover</code> i pułapki CSS</h2>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Wzorowe stylowanie tabeli i linków</h3>
+<pre>table {
+    border-collapse: collapse;
+    width: 85%;
+    margin: 15px auto;
+}
+th, td {
+    border: 1px solid #4A607A;
+    padding: 8px;
+}
+tr:hover { background-color: #E0F2FE; }
+nav a { color: #FFFFFF; text-decoration: none; }
+nav a:hover { color: #FBBF24; }</pre>
+          </div>
+          <div class="card danger">
+            <h3>Czego NIE robić w <code>styl.css</code></h3>
+            <ul>
+              <li><span class="pill pill-red">PUŁAPKA 1</span> Komentarz <code>// to jest nagłówek</code> w pliku CSS — unieważnia kolejną regułę! W CSS wyłącznie <code>/* komentarz */</code>.</li>
+              <li><span class="pill pill-red">PUŁAPKA 2</span> Spacja przed jednostką: <code>width: 200 px;</code> zamiast <code>200px</code> (przeglądarka ignoruje linię!).</li>
+              <li><span class="pill pill-red">PUŁAPKA 3</span> Kolory na oko (<code>blue</code> zamiast dokładnego <code>#1E3A8A</code> lub <code>rgb(30, 58, 138)</code> z treści arkusza).</li>
+              <li><span class="pill pill-red">PUŁAPKA 4</span> Zapomniane <code>border-collapse: collapse</code> przy obramowaniu komórek tabeli.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 9 -->
+      <section class="slide" data-title="09. Pułapki JS DOM cz. 1 (wartości, typy, form)">
+        <span class="slide-kicker">JavaScript po stronie klienta • INF.03.5(1)</span>
+        <h2>Pułapki JavaScript DOM cz. 1 — kalkulatory i typy</h2>
+        <div class="grid-2">
+          <div class="card danger">
+            <h3>Tak NIE pisz! (klasyczne zera z próbnych)</h3>
+<pre>// BŁĄD 1: Odczyt poza funkcją (zawsze puste!)
+let metry = document.getElementById("m").value;
+
+function oblicz() {
+    // BŁĄD 2: Dodawanie stringów -> "20" + "5" = "205"
+    let suma = metry + 5;
+}
+// BŁĄD 3: &lt;button&gt; wewnątrz &lt;form&gt; przeładowuje stronę!</pre>
+          </div>
+          <div class="card ok">
+            <h3>Poprawny wzorzec CKE</h3>
+<pre>document.getElementById("btn").addEventListener("click", (e) =&gt; {
+    e.preventDefault(); // albo type="button"
+    const m = parseFloat(document.getElementById("m").value);
+    if (isNaN(m) || m &lt;= 0) {
+        document.getElementById("wynik").textContent = "Podaj dodatnią liczbę!";
+        return;
+    }
+    const puszki = Math.ceil(m / 4);
+    document.getElementById("wynik").textContent =
+        `Potrzebujesz ${puszki} szt. Koszt: ${(puszki * 49.9).toFixed(2)} zł`;
+});</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 10 -->
+      <section class="slide" data-title="10. Pułapki JS DOM cz. 2 (checkbox, radio, select, galerie)">
+        <span class="slide-kicker">JavaScript po stronie klienta • INF.03.5(1)</span>
+        <h2>Pułapki JS DOM cz. 2 — checkboxy, listy <code>&lt;select&gt;</code> i galerie</h2>
+        <div class="grid-2">
+          <div class="card info">
+            <h3>Checkbox, Radio i <code>&lt;select&gt;</code></h3>
+<pre>// Sumowanie zaznaczonych checkboxów:
+const zaznaczone = document.querySelectorAll(".usluga:checked");
+let suma = 0;
+zaznaczone.forEach(cb =&gt; { suma += Number(cb.value); });
+
+// Lista rozwijana &lt;select&gt;:
+const wybor = document.getElementById("rodzaj").value;
+
+// Zmiana klasy lub stylu:
+akapit.style.fontSize = rozmiar + "%";
+akapit.classList.toggle("wyrozniony");</pre>
+          </div>
+          <div class="card warn">
+            <h3>Ochrona przed <code>null</code> na podstronach</h3>
+            <ul>
+              <li>Gdy podpinasz ten sam <code>skrypt.js</code> na <code>index.html</code> i <code>uslugi.html</code>, użyj strażnika:
+                <code>const btn = document.getElementById("oblicz"); if (btn) { btn.addEventListener(...); }</code>
+              </li>
+              <li>W galerii zdjęć po kliknięciu miniatury aktualizuj zarówno <code>glowne.src</code>, jak i <code>glowne.alt</code>.</li>
+              <li>Sprawdź zawsze w Konsoli <code>F12</code> brak czerwonych błędów <code>TypeError</code>!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 11 -->
+      <section class="slide" data-title="11. Bazy danych w phpMyAdmin i zrzut import">
+        <span class="slide-kicker">Bazy danych • INF.03.4(1–2)</span>
+        <h2>phpMyAdmin — tworzenie bazy, import <code>.sql</code> i zrzut <code>import</code></h2>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Bezpieczna procedura 4 kroków</h3>
+            <ol>
+              <li>Otwórz plik <code>baza.sql</code> w VS Code i sprawdź, czy ma w środku <code>CREATE DATABASE</code>, czy tylko <code>CREATE TABLE</code>.</li>
+              <li>W phpMyAdmin utwórz bazę o dokładnej nazwie z arkusza i wybierz kodowanie <strong><code>utf8_polish_ci</code></strong> lub <strong><code>utf8mb4_polish_ci</code></strong>.</li>
+              <li><strong>KLIKNIJ w nazwę tej bazy na lewym panelu</strong> przed przejściem do zakładki <em>Import</em> (unikniesz błędu <code>#1046 No database selected</code>).</li>
+              <li>Po zielonym komunikacie kliknij ponownie nazwę bazy i zrób zrzut ekranu pokazujący <strong>pasek nazwy bazy + listę wszystkich tabel</strong>.</li>
+            </ol>
+          </div>
+          <div class="card info">
+            <h3>Jak wygląda dobry zrzut <code>import.png</code>?</h3>
+            <div class="svg-box">
+              <svg viewBox="0 0 360 190" width="100%" height="175">
+                <rect x="4" y="4" width="352" height="182" rx="6" fill="#1e293b" stroke="#38bdf8"/>
+                <rect x="4" y="4" width="82" height="182" fill="#0f172a"/>
+                <text x="14" y="28" fill="#38bdf8" font-size="11" font-weight="bold">phpMyAdmin</text>
+                <text x="14" y="52" fill="#34d399" font-size="11">&#9656; wedkowanie</text>
+                <text x="24" y="72" fill="#cbd5e1" font-size="10">- lowisko</text>
+                <text x="24" y="88" fill="#cbd5e1" font-size="10">- okres_ochr.</text>
+                <text x="24" y="104" fill="#cbd5e1" font-size="10">- ryby</text>
+                <rect x="96" y="14" width="248" height="24" rx="4" fill="#064e3b"/>
+                <text x="106" y="30" fill="#34d399" font-size="10">Serwer: localhost &#187; Baza: wedkowanie</text>
+                <rect x="96" y="48" width="248" height="120" rx="4" fill="#0f172a" stroke="#334155"/>
+                <text x="108" y="70" fill="#f1f5f9" font-size="11" font-weight="bold">Struktura bazy (widoczne wszystkie tabele):</text>
+                <text x="108" y="92" fill="#cbd5e1" font-size="10">1. lowisko       [Przeglądaj | Struktura]  6 wierszy</text>
+                <text x="108" y="112" fill="#cbd5e1" font-size="10">2. okres_ochronny [Przeglądaj | Struktura] 8 wierszy</text>
+                <text x="108" y="132" fill="#cbd5e1" font-size="10">3. ryby          [Przeglądaj | Struktura]  8 wierszy</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 12 -->
+      <section class="slide" data-title="12. Sztuka pisania kwerendy.txt i zrzuty kw1–kw4">
+        <span class="slide-kicker">SQL na egzaminie • INF.03.4(3–4)</span>
+        <h2>Plik <code>kwerendy.txt</code> — 4 typowe schematy SQL i zrzuty <code>kw1</code>–<code>kw4</code></h2>
+        <div class="grid-2">
+          <div>
+<pre>-- Zapytanie 1: SELECT + WHERE + ORDER BY
+SELECT id, nazwa, wystepowanie
+FROM ryby
+WHERE styl_zycia = 1
+ORDER BY nazwa ASC;
+
+-- Zapytanie 2: INNER JOIN dwóch tabel
+SELECT r.nazwa, l.akwen, l.wojewodztwo
+FROM ryby AS r
+INNER JOIN lowisko AS l ON r.id = l.ryby_id
+WHERE l.rodzaj = 3;
+
+-- Zapytanie 3: Agregacja z GROUP BY
+SELECT wojewodztwo, COUNT(*) AS liczba
+FROM lowisko
+GROUP BY wojewodztwo;
+
+-- Zapytanie 4: INSERT / UPDATE / ALTER / USER
+UPDATE ryby SET styl_zycia = 1 WHERE id = 8;</pre>
+          </div>
+          <div class="card warn">
+            <h3>Kryteria CKE dla <code>kwerendy.txt</code> i screenów</h3>
+            <ul>
+              <li>Komentarz SQL zaczynaj od <code>-- Zapytanie 1</code> (<strong>ze spacją po dwóch myślnikach</strong> — inaczej MySQL odrzuci!).</li>
+              <li>Na zrzucie <code>kw1.png</code>–<code>kw4.png</code> musi być widać <strong>zapytanie ORAZ tabelę wyników</strong> (nie obcinaj wierszy!).</li>
+              <li>Nie myl <code>WHERE</code> (filtruje wiersze przed grupowaniem) z <code>HAVING</code> (filtruje grupy po <code>GROUP BY</code>).</li>
+              <li>Przy <code>JOIN</code> sprawdź warunek <code>ON tabela1.klucz = tabela2.klucz</code> — brak <code>ON</code> tworzy iloczyn kartezjański!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 13 -->
+      <section class="slide" data-title="13. PHP 8 + mysqli cz. 1 (złoty szablon połączenia)">
+        <span class="slide-kicker">Backend PHP 8 • INF.03.5(2–3)</span>
+        <h2>PHP 8 + <code>mysqli</code> cz. 1 — złoty szablon odczytu danych</h2>
+        <div class="grid-2">
+          <div>
+<pre>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "wedkowanie");
+if (!$conn) {
+    die("Błąd połączenia z bazą danych.");
+}
+mysqli_set_charset($conn, "utf8mb4");
+
+$sql = "SELECT id, nazwa, wystepowanie FROM ryby WHERE styl_zycia = 1";
+$wynik = mysqli_query($conn, $sql);
+
+while ($wiersz = mysqli_fetch_assoc($wynik)) {
+    echo "&lt;li&gt;" . htmlspecialchars($wiersz['nazwa']) .
+         " — " . htmlspecialchars($wiersz['wystepowanie']) . "&lt;/li&gt;";
+}
+
+mysqli_close($conn);
+?&gt;</pre>
+          </div>
+          <div class="card info">
+            <h3>Obowiązkowe punkty w karcie CKE</h3>
+            <ul>
+              <li>Poprawne 4 argumenty <code>mysqli_connect("localhost", "root", "", "baza")</code>.</li>
+              <li>Ustawienie kodowania <code>mysqli_set_charset($conn, "utf8mb4")</code> przed pierwszym zapytaniem!</li>
+              <li>Pętla <code>while ($w = mysqli_fetch_assoc($wynik))</code> z dokładną wielkością liter nazw kolumn z SQL.</li>
+              <li><strong>Zawsze wywołane <code>mysqli_close($conn);</code></strong> na końcu połączenia!</li>
+              <li>W PHP 8 błędy SQL rzucają <code>mysqli_sql_exception</code> — czytaj numer linii w komunikacie!</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 14 -->
+      <section class="slide" data-title="14. PHP 8 + mysqli cz. 2 (POST/GET, INSERT, PRG)">
+        <span class="slide-kicker">Backend PHP 8 • INF.03.5(2–3)</span>
+        <h2>PHP 8 + <code>mysqli</code> cz. 2 — formularze <code>POST</code>, <code>INSERT</code> i kolejność kodu</h2>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Prawidłowa kolejność w pliku <code>.php</code></h3>
+<pre>&lt;?php
+$conn = mysqli_connect("localhost", "root", "", "baza");
+mysqli_set_charset($conn, "utf8mb4");
+
+// 1. NAJPIERW obsługa POST (INSERT / UPDATE) na samej górze!
+if ($_SERVER['REQUEST_METHOD'] === 'POST' &amp;&amp; !empty($_POST['nazwa'])) {
+    $stmt = mysqli_prepare($conn, "INSERT INTO ryby (nazwa, styl_zycia) VALUES (?, ?)");
+    $styl = (int)$_POST['styl'];
+    mysqli_stmt_bind_param($stmt, "si", $_POST['nazwa'], $styl);
+    mysqli_stmt_execute($stmt);
+    mysqli_stmt_close($stmt);
+}
+// 2. POTEM SELECT rysujący aktualną tabelę!
+?&gt;</pre>
+          </div>
+          <div class="card danger">
+            <h3>4 grzechy główne formularzy PHP</h3>
+            <ul>
+              <li><span class="pill pill-red">BŁĄD 1</span> Brak <code>name="..."</code> w polach HTML (<code>id</code> nie trafia do <code>$_POST</code>!).</li>
+              <li><span class="pill pill-red">BŁĄD 2</span> Brak <code>isset($_POST[...])</code> &#8594; <code>Warning: Undefined array key</code> przy wejściu na stronę.</li>
+              <li><span class="pill pill-red">BŁĄD 3</span> Umieszczenie <code>INSERT</code> POD zapytaniem <code>SELECT</code> (nowy rekord widać dopiero po drugim F5).</li>
+              <li><span class="pill pill-red">BŁĄD 4</span> Brak wzorca PRG (<code>header("Location: ...")</code>) przy testach F5 powodujący duplikaty w bazie.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 15 -->
+      <section class="slide" data-title="15. Sesje, ciasteczka i debugowanie XAMPP">
+        <span class="slide-kicker">Stan aplikacji i serwis XAMPP • INF.03.5(4), INF.03.2</span>
+        <h2>Sesje (<code>$_SESSION</code>), ciasteczka (<code>$_COOKIE</code>) i naprawa XAMPP</h2>
+        <div class="grid-2">
+          <div class="card info">
+            <h3>Sesje i ciasteczka — 2 żelazne reguły</h3>
+            <ul>
+              <li><code>session_start();</code> oraz <code>setcookie(...);</code> muszą stać <strong>przed jakimkolwiek HTML-em</strong> (nawet przed spacją lub BOM!).</li>
+              <li><strong>Paradoks <code>setcookie()</code>:</strong> wywołanie <code>setcookie("a", "1")</code> wysyła nagłówek do przeglądarki — w tym samym wywołaniu skryptu klucz <code>$_COOKIE['a']</code> jeszcze NIE istnieje (pojawi się od kolejnego żądania!).</li>
+              <li>Wylogowanie wymaga kolejności: <code>session_start(); session_unset(); session_destroy();</code>.</li>
+            </ul>
+          </div>
+          <div class="card warn">
+            <h3>Szybka diagnoza awarii XAMPP</h3>
+            <ul>
+              <li><strong>Apache nie wstaje (czerwony):</strong> sprawdź w <em>Netstat</em> zajęty port <code>80</code> lub <code>443</code>.</li>
+              <li><strong>MySQL pada przy starcie:</strong> zajrzyj w przycisk <em>Logs &#8594; mysql_error.log</em>.</li>
+              <li><strong><code>Headers already sent</code>:</strong> sprawdź w dolnym pasku VS Code kodowanie pliku — zmień <code>UTF-8 with BOM</code> na czyste <code>UTF-8</code> i usuń białe znaki przed <code>&lt;?php</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 16 -->
+      <section class="slide" data-title="16. Warsztat CMS WordPress w XAMPP">
+        <span class="slide-kicker">Systemy zarządzania treścią • INF.03.3(4)</span>
+        <h2>Warsztat CMS — WordPress w środowisku lokalnym XAMPP</h2>
+        <div class="grid-2">
+          <div class="card ok">
+            <h3>Instalacja i konfiguracja offline</h3>
+            <ul>
+              <li>Utwórz dedykowaną bazę (<code>utf8mb4_unicode_ci</code>) przed wejściem na <code>localhost/cms_PESEL</code>.</li>
+              <li>W <code>wp-config.php</code> kluczowe stałe: <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, <code>DB_HOST</code> oraz prefiks tabel (<code>$table_prefix</code>).</li>
+              <li><strong>Strony</strong> (statyczne, hierarchiczne: <em>Kontakt, Oferta</em>) vs <strong>Wpisy</strong> (chronologiczne, kategorie i tagi: <em>Aktualności</em>).</li>
+              <li>Bez internetu: motywy i wtyczki (np. formularz kontaktowy) instalujesz z lokalnych paczek <code>.zip</code> i pamiętasz o kliknięciu <strong>Włącz</strong>!</li>
+            </ul>
+          </div>
+          <div class="card info">
+            <h3>Role użytkowników (pewniak teoretyczny INF.03)</h3>
+            <table>
+              <thead><tr><th>Rola</th><th>Zakres uprawnień</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Administrator</strong></td><td>Pełna władza: motywy, wtyczki, użytkownicy, ustawienia.</td></tr>
+                <tr><td><strong>Redaktor</strong></td><td>Publikuje i edytuje wpisy swoje oraz innych autorów.</td></tr>
+                <tr><td><strong>Autor</strong></td><td>Tworzy, publikuje i edytuje wyłącznie własne wpisy.</td></tr>
+                <tr><td><strong>Współpracownik</strong></td><td>Pisze szkice, ale nie może sam ich opublikować.</td></tr>
+                <tr><td><strong>Subskrybent</strong></td><td>Zarządza tylko własnym profilem / czytaniem.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 17 -->
+      <section class="slide" data-title="17. Karta oceny CKE i próg 75% — punkty krytyczne">
+        <span class="slide-kicker">Egzaminator CKE ostrzega</span>
+        <h2>Próg 75% CKE — „Punkty krytyczne, które zabijają wynik”</h2>
+        <p>Egzamin praktyczny ocenia rezultaty binarnie (0 lub 1 pkt za spełnienie pełnego kryterium). Nie można zdać „na pół gwizdka”.</p>
+        <div class="grid-3">
+          <div class="card danger">
+            <h3>1. Baza &amp; <code>kwerendy.txt</code></h3>
+            <ul>
+              <li>Brak zrzutu <code>import</code> lub ucięta nazwa bazy &#8594; <code>0 pkt</code>.</li>
+              <li>Zrzut <code>kw</code> bez widocznej tabeli wyników &#8594; <code>0 pkt</code>.</li>
+              <li>Literówka w <code>kwerendy.txt</code> przy braku jednego warunku <code>WHERE</code> &#8594; <code>0 pkt</code>.</li>
+            </ul>
+          </div>
+          <div class="card danger">
+            <h3>2. Grafika &amp; CSS</h3>
+            <ul>
+              <li>Grafika <code>.xcf</code> zamiast <code>.jpg/.png</code> lub błąd choćby o 2 px &#8594; <code>0 pkt</code>.</li>
+              <li>Prawy blok spadł pod lewy (brak <code>border-box</code>) &#8594; utrata punktów za układ całej strony.</li>
+              <li>Brak dokładnego HEX/RGB lub <code>:hover</code> &#8594; <code>0 pkt</code>.</li>
+            </ul>
+          </div>
+          <div class="card danger">
+            <h3>3. Skrypty JS &amp; PHP</h3>
+            <ul>
+              <li>Skrypt JS wyrzuca <code>NaN</code> albo przeładowuje formularz &#8594; <code>0 pkt</code> za działanie!</li>
+              <li>Brak polskich znaków z MySQL (pominięte <code>mysqli_set_charset</code>) &#8594; <code>0 pkt</code>.</li>
+              <li>Brak zamknięcia <code>mysqli_close($conn)</code> &#8594; automatyczna strata 1–2 pkt.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLAJD 18 -->
+      <section class="slide" data-title="18. Przegląd semestru: T1–T5 (Frontend i JS)">
+        <span class="slide-kicker">Mapa pracowni TSiAI • Tygodnie 1–5</span>
+        <h2>Moduł I (T1–T5): Środowisko, GIMP, CSS3 i JavaScript DOM</h2>
+        <table>
+          <thead><tr><th>Tydzień</th><th>Godz.</th><th>Zakres pracowni TSiAI</th><th>Kluczowy rezultat na stanowisku</th></tr></thead>
+          <tbody>
+            <tr><td><strong>T1</strong></td><td>1–5h</td><td>BHP, XAMPP, VS Code, GIMP, paczka startowa i folder <code>PESEL</code></td><td>Działające <code>localhost/PESEL</code>, diagnostyka portów 80/3306</td></tr>
+            <tr><td><strong>T2</strong></td><td>6–10h</td><td>GIMP (skalowanie, kadrowanie, alfa PNG) + szkielet HTML5</td><td>Zoptymalizowane banery o dokładnych px + czysty <code>index.html</code></td></tr>
+            <tr><td><strong>T3</strong></td><td>11–15h</td><td>Układy blokowe CKE (Flexbox/Grid, <code>border-box</code>, tabele, <code>:hover</code>)</td><td>Wierne odwzorowanie schematu blokowego bez błędów w <code>F12</code></td></tr>
+            <tr><td><strong>T4</strong></td><td>16–20h</td><td>JS DOM cz. 1: kalkulatory kosztów, <code>radio</code>, <code>checkbox</code>, klasy</td><td>Interaktywny skrypt bez <code>NaN</code> i przeładowań formularza</td></tr>
+            <tr><td><strong>T5</strong></td><td>21–25h</td><td>JS DOM cz. 2 (galerie, <code>&lt;select&gt;</code>, walidacja) + <strong>Mini-egzamin 90 min</strong></td><td>Samodzielna praca w 90 min oceniona wg klucza (próg 75%)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLAJD 19 -->
+      <section class="slide" data-title="19. Przegląd semestru: T6–T10 (Bazy, PHP i CMS)">
+        <span class="slide-kicker">Mapa pracowni TSiAI • Tygodnie 6–10</span>
+        <h2>Moduł II (T6–T10): SQL, phpMyAdmin, PHP 8 <code>mysqli</code> i WordPress</h2>
+        <table>
+          <thead><tr><th>Tydzień</th><th>Godz.</th><th>Zakres pracowni TSiAI</th><th>Kluczowy rezultat na stanowisku</th></tr></thead>
+          <tbody>
+            <tr><td><strong>T6</strong></td><td>26–30h</td><td>phpMyAdmin, import <code>.sql</code>, <code>kwerendy.txt</code>, zrzuty <code>import</code> / <code>kw1–4</code></td><td>Bezbłędne zapytania <code>JOIN</code>/<code>GROUP BY</code> + czytelne zrzuty CKE</td></tr>
+            <tr><td><strong>T7</strong></td><td>31–35h</td><td>PHP 8 + <code>mysqli</code> cz. 1: odczyt danych, UTF-8, tabele i <code>&lt;select&gt;</code></td><td>Czysty szablon z <code>mysqli_set_charset</code> i <code>mysqli_close</code></td></tr>
+            <tr><td><strong>T8</strong></td><td>36–40h</td><td>PHP 8 + <code>mysqli</code> cz. 2: <code>POST</code>/<code>GET</code>, <code>INSERT</code>, <code>UPDATE</code>, wzorzec PRG</td><td>Zapis do bazy bez ostrzeżeń i bez duplikatów przy <code>F5</code></td></tr>
+            <tr><td><strong>T9</strong></td><td>41–45h</td><td>Sesje, ciasteczka (koszyk/logowanie) + logi awaryjne XAMPP</td><td>Obsługa <code>$_SESSION</code>/<code>$_COOKIE</code> bez <code>Headers already sent</code></td></tr>
+            <tr><td><strong>T10</strong></td><td>46–50h</td><td>Warsztat CMS: WordPress w XAMPP (motyw, wtyczki offline, backup)</td><td>Konfiguracja strony firmowej z formularzem i kopią bazy</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLAJD 20 -->
+      <section class="slide" data-title="20. Przegląd semestru: T11–T15 (Symulacje CKE i Finał)">
+        <span class="slide-kicker">Mapa pracowni TSiAI • Tygodnie 11–15</span>
+        <h2>Moduł III (T11–T15): 3 Arkusze Symulacyjne, Sprint 30 min i Finał</h2>
+        <table>
+          <thead><tr><th>Tydzień</th><th>Godz.</th><th>Symulacja / Zadanie</th><th>Cel egzaminacyjny</th></tr></thead>
+          <tbody>
+            <tr><td><strong>T11</strong></td><td>51–55h</td><td><strong>Arkusz 01: Portal Wędkarski</strong> (PHP + MySQL + GIMP)</td><td>150 min reżimu + pełna analiza karty oceny CKE</td></tr>
+            <tr><td><strong>T12</strong></td><td>56–60h</td><td><strong>Arkusz 02: Salon Kosmetyczny</strong> (HTML + CSS + JS DOM)</td><td>150 min reżimu + wzajemna ocena uczniowska (peer review)</td></tr>
+            <tr><td><strong>T13</strong></td><td>61–65h</td><td><strong>Arkusz 03: Biuro Podróży</strong> (PHP + <code>POST</code> + Galeria MySQL)</td><td>150 min reżimu + katalog „TOP 10 błędów zabójców” &lt;75%</td></tr>
+            <tr><td><strong>T14</strong></td><td>66–70h</td><td>Sprint 30-min (SQL + zrzuty + CSS) + poprawa luk + projekty</td><td>Zbicie czasu fazy wstępnej do 30 min + obrona projektu</td></tr>
+            <tr><td><strong>T15</strong></td><td>71–75h</td><td><strong>Egzamin wewnętrzny podsumowujący semestr</strong> + feedback 1-na-1</td><td>Ocena gotowości do państwowego INF.03 i ocena semestralna</td></tr>
+          </tbody>
+        </table>
+        <div class="card ok">
+          <h3>Gotowi do startu w pracowni!</h3>
+          <p>Pamiętajcie: na INF.03 wygrywa nie ten, kto zna najwięcej modnych frameworków, lecz ten, kto przez 150 minut utrzymuje dyscyplinę plików, kodowania UTF-8, dokładnych wymiarów i bezbłędnych zapytań.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="bottombar">
+    <span id="slideCounter">Slajd 01 / 20</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span>Skróty: <code>&#8592;</code> <code>&#8594;</code> nawigacja • <code>Home</code>/<code>End</code></span>
+  </footer>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const selectEl = document.getElementById('slideSelect');
+  const counterEl = document.getElementById('slideCounter');
+  const progressFill = document.getElementById('progressFill');
+  let currentIndex = 0;
+
+  slides.forEach((slide, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = slide.dataset.title || `Slajd ${idx + 1}`;
+    selectEl.appendChild(opt);
+  });
+
+  function renderSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    currentIndex = index;
+
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+    selectEl.value = currentIndex;
+
+    const num = String(currentIndex + 1).padStart(2, '0');
+    const total = String(slides.length).padStart(2, '0');
+    counterEl.textContent = `Slajd ${num} / ${total}`;
+    progressFill.style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+    document.querySelector('.stage').scrollTop = 0;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => renderSlide(currentIndex - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => renderSlide(currentIndex + 1));
+  selectEl.addEventListener('change', (e) => renderSlide(Number(e.target.value)));
+
+  document.addEventListener('keydown', (e) => {
+    if (document.activeElement === selectEl && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      renderSlide(currentIndex + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      renderSlide(currentIndex - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      renderSlide(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      renderSlide(slides.length - 1);
+    }
+  });
+
+  renderSlide(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Zmienne i typy danych
+Instrukcje warunkowe if/elif/else
+Petle for i while
+Funkcje i testy assert

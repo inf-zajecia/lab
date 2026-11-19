@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tworzenie stron i aplikacji internetowych (TSiAI) — Pracownia 4TIa — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Strona główna</span>
+      </a>
+      <nav class="nav-links" aria-label="Przedmioty">
+        <a class="nav-pill" href="pp_1tp.html">PP (1TP)</a><a class="nav-pill" href="utk_1tia.html">UTK (1TIa)</a><a class="nav-pill" href="utk_2tia.html">UTK (2TIa)</a><a class="nav-pill" href="wiai_1tpb.html">WiAI (1TPb)</a><a class="nav-pill" href="wiai_4tia.html">WiAI (4TIa)</a><a class="nav-pill active" href="tsiai_4tia.html">TSiAI (4TIa)</a>
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="meta-row" style="margin-top:0;margin-bottom:10px;">
+        <span class="meta-chip">Klasa 4TIa · Kwalifikacja INF.03 · 5h/tydz. pracownia</span>
+      </div>
+      <h1>Tworzenie stron i aplikacji internetowych (TSiAI) — Pracownia 4TIa</h1>
+      <p>Harmonogram pracowni T1–T15 (45 sesji warsztatowych), 3 kompletne arkusze symulacyjne CKE INF.03 z bazami SQL i grafikami startowymi oraz 5 mini-arkuszy domowych + Projekt Zaliczeniowy.</p>
+      <div class="action-row">
+        <a class="btn-primary" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html">🎞️ Otwórz prezentację z lekcji (HTML5)</a>
+        <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe na ocenę</a>
+        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki i materiały pomocnicze</a>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="toolbar-top">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj zadania po temacie lub słowie kluczowym..." aria-label="Szukaj zadań">
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="expandAllBtn" class="btn-secondary">Rozwiń wszystkie</button>
+          <button type="button" id="collapseAllBtn" class="btn-secondary">Zwiń wszystkie</button>
+        </div>
+      </div>
+      <div class="week-pills">
+        <a class="week-pill" href="#t1">T1</a>
+<a class="week-pill" href="#t2">T2</a>
+<a class="week-pill" href="#t3">T3</a>
+<a class="week-pill" href="#t4">T4</a>
+<a class="week-pill" href="#t5">T5</a>
+<a class="week-pill" href="#t6">T6</a>
+<a class="week-pill" href="#t7">T7</a>
+<a class="week-pill" href="#t8">T8</a>
+<a class="week-pill" href="#t9">T9</a>
+<a class="week-pill" href="#t10">T10</a>
+<a class="week-pill" href="#t11">T11</a>
+<a class="week-pill" href="#t12">T12</a>
+<a class="week-pill" href="#t13">T13</a>
+<a class="week-pill" href="#t14">T14</a>
+<a class="week-pill" href="#t15">T15</a>
+<a class="week-pill" href="#arkusze-cke">Arkusze 01–03</a>
+        <a class="week-pill" href="#prace-domowe">Prace domowe</a>
+        <a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="zadania-lekcyjne">Zadania na lekcje (Semestr 1 · 15 tygodni)</h2>
+    <article class="week-card" id="t1"><div class="week-header"><h3>Tydzień 1: Środowisko egzaminacyjne CKE, XAMPP, GIMP, VS Code i struktura folderu PESEL</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><h4>Sesja 1.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> BHP w pracowni komputerowej, konfiguracja stanowiska egzaminacyjnego (XAMPP, VS Code, GIMP) i pierwszy test usług lokalnych.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Stanowisko sprawdzone pod kątem BHP (brak usterek sprzętu, ergonomiczne ułożenie).</li><li>[ ] Apache oraz MySQL uruchomione bez błędów w XAMPP Control Panel (zielony status, aktywne PID i porty).</li><li>[ ] VS Code ma włączone <code>Auto Save</code> oraz zweryfikowano działanie skrótu Emmet (<code>!</code> + Tab).</li><li>[ ] GIMP uruchamia się poprawnie i nie zawiesza przy ładowaniu wtyczek.</li><li>[ ] Plik testowy <code>http://localhost/&lt;katalog&gt;/test.php</code> wykonuje się przez serwer Apache (nie przez <code>file:///</code>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 1.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja pierwszych 10 minut egzaminu INF.03 — wypakowanie chronionego archiwum, budowa katalogu <code>PESEL</code> i ścieżki względne.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Archiwum wypakowane poprawnie bezpośrednio do katalogu <code>htdocs/&lt;PESEL&gt;</code> (brak zbędnego zagnieżdżenia folderów).</li><li>[ ] Plik <code>index.html</code> poprawnie ładuje zewnętrzny <code>styl.css</code> oraz grafikę przez ścieżkę względną.</li><li>[ ] W kodzie źródłowym brak odwołań bezwzględnych (<code>C:\...</code>, <code>file:///...</code>).</li><li>[ ] Uczeń potrafi samodzielnie zdiagnozować błąd <code>404</code> w zakładce Network w DevTools.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 1.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Diagnostyka konfliktów portów XAMPP (80/443/3306) i test otwierania phpMyAdmin.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń potrafi otworzyć panel Netstat w XAMPP i wskazać porty <code>80</code> (<code>httpd.exe</code>) oraz <code>3306</code> (<code>mysqld.exe</code>).</li><li>[ ] Panel <code>http://localhost/phpmyadmin</code> działa poprawnie i uczeń umie wybrać porównywanie znaków <code>utf8mb4_polish_ci</code> / <code>utf8_polish_ci</code>.</li><li>[ ] Czas od uruchomienia XAMPP do wyświetlenia działającej strony i phpMyAdmin mieści się poniżej 2 minut.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t2"><div class="week-header"><h3>Tydzień 2: Obróbka grafiki w GIMP pod wymagania CKE + szkielet semantyczny HTML5</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 2.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> GIMP w zadaniach INF.03 — skalowanie, kadrowanie, zmiana formatu, kanał alfa (przezroczystość) i optymalizacja banerów.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] <code>baner.jpg</code> ma dokładne wymiary <code>1000 × 200 px</code> bez zniekształconych proporcji (kadrowanie + skalowanie).</li><li>[ ] Miniatura ma dokładną szerokość <code>300 px</code> i proporcjonalną wysokość (złączony łańcuszek proporcji w GIMP).</li><li>[ ] Logo/ikona <code>.png</code> posiada działający kanał alfa (prawdziwa przezroczystość zamiast białego prostokąta).</li><li>[ ] Uczeń użył opcji <em>Wyeksportuj jako</em>, a nie <em>Zapisz jako</em>, i zweryfikował wymiary we właściwościach pliku.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 2.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Szkielet semantyczny HTML5 pod podział blokowy CKE + poprawne osadzanie grafik i hiperłączy.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Poprawny nagłówek HTML5 (<code>lang=&quot;pl&quot;</code>, <code>meta charset=&quot;utf-8&quot;</code>, <code>title</code>, <code>link rel=&quot;stylesheet&quot;</code>).</li><li>[ ] Struktura semantyczna (<code>header</code>, <code>main</code>/<code>section</code>, <code>footer</code>) wiernie odzwierciedla rysunek podziału strony.</li><li>[ ] Każdy obraz osadzony poprawnym <code>&lt;img&gt;</code> ze ścieżką względną i niepustym atrybutem <code>alt</code>.</li><li>[ ] Brak niezamkniętych tagów i błędów zagnieżdżenia (np. <code>&lt;li&gt;</code> poza <code>&lt;ul&gt;</code>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 2.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Walidacja HTML5, audyt wagi i rozdzielczości grafik oraz porządek w katalogu projektu.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Polskie znaki wyświetlane poprawnie bez krzaków kodowania.</li><li>[ ] Nazwy wszystkich plików i rozszerzenia w katalogu są w 100% zgodne ze specyfikacją (brak zbędnych spacji i dużych liter).</li><li>[ ] Wszystkie usterki wykryte podczas audytu w parach zostały poprawione przed końcem lekcji.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t3"><div class="week-header"><h3>Tydzień 3: Odwzorowywanie układów blokowych CKE w CSS3</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 3.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Przekład schematu blokowego CKE na Flexbox i CSS Grid — <code>box-sizing</code>, wymiary <code>%</code>/<code>px</code>, kolory RGB/HEX.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Zastosowano <code>box-sizing: border-box</code> zapobiegające rozpychaniu bloków przez <code>padding</code> i <code>border</code>.</li><li>[ ] Wszystkie trzy warianty układów blokowych (A, B, C) wyświetlają bloki w prawidłowych rzędach i proporcjach.</li><li>[ ] Kolory tła i czcionek przepisane dokładnie z wytycznych HEX / RGB (bez przybliżonych nazw typu <code>blue</code>).</li><li>[ ] Brak poziomego paska przewijania przy <code>1366 px</code> i <code>1920 px</code>.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 3.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Stylowanie tabel, nawigacji, obramowań, marginesów i pseudoklas <code>:hover</code> zgodnie z wymogami pikselowymi CKE.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Tabela posiada <code>border-collapse: collapse</code> (pojedyncze linie obramowania, nie podwójne ramki).</li><li>[ ] Działają pseudoklasy <code>:hover</code> zarówno dla linków/przycisków, jak i dla wierszy tabeli (lub obrazów).</li><li>[ ] Marginesy zewnętrzne (<code>margin</code>) i wewnętrzne (<code>padding</code>) odpowiadają dokładnie podanym wartościom w <code>px</code>.</li><li>[ ] Uczeń rozumie i umie wskazać w DevTools problem specyficzności selektorów (przekreślone reguły).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 3.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Debugowanie „zepsutego CSS” w DevTools (<code>F12</code>) — naprawianie cudzego arkusza stylów na czas.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń wykrył i poprawił co najmniej 6 z 7 celowych błędów CSS (w tym <code>10 px</code>, komentarz <code>//</code>, <code>box-sizing</code>).</li><li>[ ] Układ po naprawie jest spójny i nie wykazuje nakładania się stopki ani wychodzenia obrazów poza kontener.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t4"><div class="week-header"><h3>Tydzień 4: Warsztat JS DOM cz. 1 — skrypty interaktywne z typowych arkuszy CKE</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 4.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Kalkulatory kosztów i wyceny usług (typ CKE: malowanie, kafelki, paliwo) — <code>value</code>, <code>Number()</code> i zdarzenie <code>click</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Skrypt podpięty zewnętrznie (<code>&lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;</code> lub na końcu <code>&lt;body&gt;</code>).</li><li>[ ] Pobieranie danych z <code>&lt;input&gt;</code> z jawnym rzutowaniem liczbowym (<code>Number()</code> / <code>parseFloat()</code>), brak <code>NaN</code> i konkatenacji stringów.</li><li>[ ] Wykorzystano <code>Math.ceil()</code> i <code>toFixed(2)</code> zgodnie z logiką zadania.</li><li>[ ] Kliknięcie przycisku nie przeładowuje strony i waliduje puste/ujemne dane.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 4.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Manipulacja treścią i klasami DOM (<code>textContent</code>, <code>innerHTML</code>, <code>classList</code>) oraz obsługa pól <code>radio</code> i <code>checkbox</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Poprawne sprawdzanie właściwości <code>.checked</code> dla wielu pól <code>checkbox</code> i zliczanie sumy zaznaczonych pozycji.</li><li>[ ] Prawidłowy odczyt wybranej opcji z grupy <code>radio</code> (wspólny atrybut <code>name</code>).</li><li>[ ] Działająca manipulacja stylami (<code>element.style.fontSize</code>, <code>color</code>) oraz klasami (<code>classList.toggle</code> / <code>classList.add</code>).</li><li>[ ] Brak błędów w Konsoli przeglądarki (<code>F12</code>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 4.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Pułapki JS w arkuszach egzaminacyjnych: <code>NaN</code>, konkatenacja, <code>submit</code> w <code>&lt;form&gt;</code>, zasięg zmiennych i Konsola <code>F12</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń przeniósł odczyt <code>.value</code> do wnętrza funkcji obsługującej zdarzenie.</li><li>[ ] Wyeliminowano konkatenację stringów i niechciane przeładowanie formularza.</li><li>[ ] Wszystkie 4 funkcje wykonują się poprawnie, zero czerwonych wyjątków w zakładce Console.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t5"><div class="week-header"><h3>Tydzień 5: Warsztat JS DOM cz. 2 + Pierwszy Mini-Egzamin 90-minutowy (Frontend + GIMP + JS)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 5.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Dynamiczne galerie zdjęć (<code>src</code>, <code>alt</code>), walidacja formularzy po stronie klienta oraz obsługa list rozwijanych <code>&lt;select&gt;</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Kliknięcie każdej z 4 miniatur poprawnie podmienia główne zdjęcie w galerii (bez duplikowania kodu).</li><li>[ ] Przyciski <em>Poprzedni / Następny</em> bezpiecznie zawijają indeksy na końcach tablicy (brak <code>undefined</code>).</li><li>[ ] Lista <code>&lt;select&gt;</code> poprawnie przekazuje wybraną wartość do kalkulatora JS.</li><li>[ ] Walidacja formularza blokuje obliczenia i wyświetla zrozumiały komunikat przy braku regulaminu / błędnym polu.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 5.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> PIERWSZY MINI-EGZAMIN PRAKTYCZNY (90 min) — Frontend + GIMP + JS DOM w warunkach egzaminacyjnych.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń sprawnie rozpakował paczkę i utworzył poprawny katalog bez zagnieżdżenia.</li><li>[ ] W ciągu pierwszych 30–35 minut zakończył obróbkę grafik w GIMP i przeszedł do kodu.</li><li>[ ] Pracuje samodzielnie, korzysta z DevTools (<code>F12</code>) zamiast pytać o podpowiedzi.</li><li>[ ] Złożył gotowy folder <code>PESEL_mini1</code> przed upływem 90. minuty.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 5.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Sprawdzenie i omówienie wyników mini-egzaminu nr 1 według klucza punktowego CKE (próg 75%).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Każdy uczeń wypełnił kartę samooceny punktowej dla swojego katalogu <code>PESEL_mini1</code>.</li><li>[ ] Nauczyciel zweryfikował wyrywkowo min. 50% stanowisk i zapisał wyniki (w tym wyraźną adnotację o spełnieniu progu 75%).</li><li>[ ] Uczniowie poniżej 75% zanotowali konkretne kryteria do poprawy przed symulacją Arkusza 02.</li></ul></div></article>
+<article class="week-card collapsed" id="t6"><div class="week-header"><h3>Tydzień 6: Warsztat Bazy Danych (phpMyAdmin + SQL + `kwerendy.txt` + zrzuty CKE)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 6.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Tworzenie baz danych w phpMyAdmin z właściwym kodowaniem, import <code>.sql</code> oraz wykonywanie wzorowego zrzutu <code>import.jpg</code>/<code>import.png</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Utworzono bazy danych z prawidłowym kodowaniem (<code>utf8mb4_polish_ci</code> / <code>utf8_polish_ci</code>).</li><li>[ ] Import <code>.sql</code> zakończony zielonym statusem bez ostrzeżeń i z pełną liczbą rekordów.</li><li>[ ] Plik <code>import.jpg</code> / <code>import.png</code> zapisany bezpośrednio w katalogu roboczym, wyraźnie prezentuje nazwę bazy i wszystkie tabele.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 6.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Pisanie i testowanie <code>kwerendy.txt</code> (<code>SELECT</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>INNER JOIN</code>, <code>GROUP BY</code>, <code>INSERT</code>, <code>UPDATE</code>) oraz zrzuty <code>kw1</code>–<code>kw4</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Plik <code>kwerendy.txt</code> zawiera wszystkie wymagane zapytania oznaczone przejrzystymi komentarzami (<code>-- Zapytanie 1</code> / <code>Zapytanie 1:</code>).</li><li>[ ] Poprawne użycie <code>WHERE</code>, <code>ORDER BY</code>, <code>INNER JOIN ... ON</code>, <code>GROUP BY</code> z funkcją agregującą oraz <code>INSERT</code>/<code>UPDATE</code>.</li><li>[ ] Zrzuty <code>kw1.png</code>–<code>kw4.png</code> pokazują jednocześnie wykonywane zapytanie i wygenerowane wiersze wyniku.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 6.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Audyt poprawności zrzutów ekranu, formatowania <code>kwerendy.txt</code> i przygotowanie zapytań pod kod PHP.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Wszystkie komentarze w <code>kwerendy.txt</code> mają poprawny format (<code>-- Komentarz</code> ze spacją po <code>--</code>).</li><li>[ ] Każde zapytanie z <code>kwerendy.txt</code> po skopiowaniu do phpMyAdmin wykonuje się bez błędów składniowych.</li><li>[ ] Komplet zrzutów ekranu zweryfikowany pod kątem czytelności i dokładnych nazw plików.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t7"><div class="week-header"><h3>Tydzień 7: Integracja PHP 8 z MySQL cz. 1 (`mysqli_connect`, UTF-8, dynamiczne listy i tabele)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 7.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Czysty szablon <code>mysqli_connect</code>, wymuszanie kodowania UTF-8 (<code>mysqli_set_charset</code>), zamykanie połączenia <code>mysqli_close</code> i obsługa zapytań <code>SELECT</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Poprawne połączenie <code>mysqli_connect</code> z ustawionym <code>mysqli_set_charset($conn, &quot;utf8mb4&quot;)</code> / <code>&quot;utf8&quot;</code>.</li><li>[ ] Użyto pętli <code>while ($row = mysqli_fetch_assoc($res))</code> bez błędów indeksów tablicy.</li><li>[ ] Polskie znaki diakrytyczne z bazy wyświetlają się w 100% poprawnie.</li><li>[ ] Na końcu skryptu znajduje się <code>mysqli_close($conn)</code>.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 7.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Generowanie dynamicznych opcji <code>&lt;select&gt;</code>, kart produktów oraz obsługa pustych wyników zapytania (<code>mysqli_num_rows</code>).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Lista <code>&lt;select&gt;</code> generuje poprawne znaczniki <code>&lt;option value=&quot;ID&quot;&gt;Nazwa&lt;/option&gt;</code> na podstawie bazy danych.</li><li>[ ] Warunek <code>mysqli_num_rows($wynik) &gt; 0</code> zabezpiecza sekcję przed pustym zbiorem danych.</li><li>[ ] Wygenerowany kod HTML (<code>Ctrl+U</code>) nie zawiera błędów zagnieżdżenia ani brakujących cudzysłowów.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 7.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Diagnostyka wyjątków PHP 8 (<code>mysqli_sql_exception</code>, <code>Undefined array key</code>) oraz testy zachowania strony przy błędach zapytań.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń potrafi wskazać wielkość liter klucza w <code>$row[...]</code> jako przyczynę <code>Undefined array key</code>.</li><li>[ ] Potrafi rozpoznać i zlokalizować po komunikacie <code>mysqli_sql_exception</code> błąd połączenia, nazwy tabeli i nazwy kolumny.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t8"><div class="week-header"><h3>Tydzień 8: Integracja PHP 8 z MySQL cz. 2 (`POST`/`GET`, `INSERT`, `UPDATE`)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 8.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Obsługa formularzy <code>method=&quot;POST&quot;</code> i <code>method=&quot;GET&quot;</code> w PHP 8, weryfikacja <code>isset</code> / <code>!empty</code> oraz bezpieczeństwo danych (<code>htmlspecialchars</code>, <code>mysqli_prepare</code>).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Wszystkie pola formularza posiadają poprawne atrybuty <code>name=&quot;...&quot;</code> zgodne z kluczami w <code>$_POST</code> / <code>$_GET</code>.</li><li>[ ] Zastosowano <code>isset(...)</code> / <code>$_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;</code> eliminujące ostrzeżenia przy pierwszym wejściu na stronę.</li><li>[ ] Filtrowanie <code>GET</code> poprawnie zawęża wyniki tabeli z bazy MySQL.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 8.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Zapis nowych rekordów <code>INSERT INTO</code> i aktualizacja <code>UPDATE</code> z poziomu strony PHP + natychmiastowe odświeżenie widoku.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Logika obsługi <code>POST</code> (<code>INSERT</code> / <code>UPDATE</code>) umieszczona przed zapytaniem <code>SELECT</code> odświeżającym widok.</li><li>[ ] Nowy rekord z formularza zapisuje się w bazie MySQL z polskimi znakami i jest od razu widoczny na stronie.</li><li>[ ] Formularz <code>UPDATE</code> poprawnie zmienia wybrane pole wyłącznie dla wskazanego <code>id</code> (obecność klauzuli <code>WHERE</code>!).</li><li>[ ] Uczeń użył <code>mysqli_prepare</code> lub <code>mysqli_real_escape_string</code> i jawnego rzutowania typów liczbowych.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 8.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Pułapka duplikowania rekordów przy <code>F5</code> (wzorzec Post-Redirect-Get) i weryfikacja zmian w phpMyAdmin.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Przetwarzanie <code>POST</code> umieszczone przed wysyłką jakiegokolwiek HTML (<code>&lt;!DOCTYPE html&gt;</code>).</li><li>[ ] Przekierowanie <code>header(&quot;Location: ...&quot;)</code> z <code>exit;</code> działa bez błędu <code>Headers already sent</code>.</li><li>[ ] Odświeżenie <code>F5</code> po dodaniu rekordu nie powoduje tworzenia duplikatów w bazie danych.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t9"><div class="week-header"><h3>Tydzień 9: Sesje, ciasteczka, koszyk/logowanie i poligon debugowania XAMPP</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 9.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Mechanizm <code>session_start()</code>, koszyk zakupowy lub prosty panel logowania w <code>$_SESSION</code> oraz bezpieczne wylogowanie.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] <code>session_start();</code> umieszczone na samym początku wszystkich skryptów korzystających z sesji.</li><li>[ ] Niezalogowany dostęp bezpośredni do podstrony chronionej (<code>panel.php</code>) jest blokowany i przekierowywany.</li><li>[ ] Wylogowanie poprawnie niszczy dane sesyjne (<code>session_unset()</code> + <code>session_destroy()</code>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 9.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Ciasteczka <code>$_COOKIE</code> i funkcja <code>setcookie()</code> — zadanie egzaminacyjne CKE „Witamy po raz pierwszy / ponownie” oraz licznik odwiedzin.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] <code>setcookie()</code> wywoływane przed wysłaniem HTML (brak ostrzeżenia <code>Cannot modify header information</code>).</li><li>[ ] Poprawne rozróżnienie pierwszego wejścia i kolejnych wizyt bez wymuszania ręcznego przeładowania dla komunikatu startowego.</li><li>[ ] Działa usuwanie ciasteczka poprzez ustawienie czasu wygaśnięcia w przeszłości (<code>time() - 3600</code>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 9.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Poligon debugowania XAMPP: <code>error.log</code>, <code>mysql_error.log</code>, naprawianie błędów <code>Headers already sent</code> i białej strony błędu 500.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń potrafi otworzyć logi Apache, PHP i MySQL z poziomu panelu XAMPP.</li><li>[ ] Zna i umie usunąć przyczynę <code>Headers already sent</code> (spacja/HTML/BOM przed <code>&lt;?php</code>).</li><li>[ ] Wie, jak sprawdzić kodowanie <code>UTF-8</code> (bez BOM) w dolnym pasku stanu VS Code.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t10"><div class="week-header"><h3>Tydzień 10: Warsztat CMS (WordPress w XAMPP)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 10.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Przygotowanie bazy danych dla WordPressa, instalacja w <code>htdocs/cms_PESEL</code>, konfiguracja <code>wp-config.php</code> i podstawy kokpitu.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Utworzona dedykowana baza danych <code>wp_4tia</code> (<code>utf8mb4_unicode_ci</code>) ze zmienionym prefiksem tabel.</li><li>[ ] Pliki WordPress rozpakowane bezpośrednio do <code>htdocs/cms_PESEL</code>, działający plik <code>wp-config.php</code>.</li><li>[ ] Poprawny dostęp zarówno do części frontowej witryny, jak i panelu <code>/wp-admin</code>.</li><li>[ ] Ustawione przyjazne odnośniki (<em>Nazwa wpisu</em>).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 10.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Motywy, menu nawigacyjne, wpisy a strony statyczne, kategorie oraz wtyczka formularza kontaktowego i galerii (praca w środowisku offline).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Aktywowany motyw z lokalnego pliku <code>.zip</code> oraz skonfigurowane logo/tytuł.</li><li>[ ] Ustawiona statyczna strona główna i oddzielna podstrona wpisów; utworzono min. 2 wpisy z kategoriami.</li><li>[ ] Działające menu główne przypisane do lokalizacji motywu.</li><li>[ ] Włączona wtyczka formularza kontaktowego poprawnie renderująca formularz na stronie <em>Kontakt</em>.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 10.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Kopia zapasowa witryny WordPress (baza <code>.sql</code> + katalog <code>wp-content</code>), test odtworzenia oraz omówienie przejścia do pełnych symulacji CKE.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Wykonano poprawny eksport bazy WordPress do pliku <code>.sql</code> w phpMyAdmin.</li><li>[ ] Zabezpieczono archiwum backupu (<code>wp-content</code> + <code>wp-config.php</code> + <code>.sql</code>).</li><li>[ ] Uczeń potrafi wskazać różnicę ról użytkowników w WordPress oraz cel pliku <code>wp-config.php</code>.</li></ul></div></article>
+<article class="week-card collapsed" id="t11"><div class="week-header"><h3>Tydzień 11: Pełna symulacja egzaminu INF.03 nr 1 — „Portal Wędkarski” (PHP + MySQL + GIMP)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 11.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 01 — Faza A (0–90 min z 150 min): Folder PESEL, baza <code>wedkowanie</code>, <code>kwerendy.txt</code>, zrzuty i GIMP.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Baza <code>wedkowanie</code> utworzona z polskim kodowaniem, <code>baza.sql</code> zaimportowana bez błędów.</li><li>[ ] Plik <code>kwerendy.txt</code> i zrzuty ekranu zapisane przed upływem 40. minuty.</li><li>[ ] Obrazy wyeksportowane w docelowych formatach i wymiarach.</li><li>[ ] Szkielet <code>index.php</code> i podstawowe bloki <code>styl.css</code> gotowe przed końcem 90. minuty.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 11.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 01 — Faza B (91–150 min egzaminu: skrypty PHP <code>mysqli</code> + formularz POST) oraz pierwsze 30 min omówienia karty oceny CKE.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Uczeń zakończył pracę punktualnie po 60 minutach (łącznie 150 min reżimu).</li><li>[ ] Weryfikacja działania <code>index.php</code> pod XAMPP (brak <code>Fatal error</code>, poprawne wyświetlanie rekordów i zapis z formularza).</li><li>[ ] Przeprowadzono omówienie wszystkich 5 rezultatów z karty oceny Arkusza 01.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 11.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Indywidualne punktowanie Arkusza 01 według karty oceny CKE i analiza kryteriów blokujących przekroczenie progu 75%.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Każdy uczeń ma wyliczoną punktację procentową z Arkusza 01 z jasnym zaznaczeniem względem progu 75%.</li><li>[ ] Zidentyfikowano i zapisano konkretne przyczyny utraty punktów (np. kolejność <code>INSERT</code>/<code>SELECT</code>, brak <code>mysqli_close</code>, zrzuty ekranu).</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t12"><div class="week-header"><h3>Tydzień 12: Pełna symulacja egzaminu INF.03 nr 2 — „Salon Kosmetyczny” (HTML + CSS + JS DOM)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 12.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 02 — Faza A (0–90 min z 150 min): Grafika w GIMP, dwie powiązane podstrony (<code>index.html</code>, <code>uslugi.html</code>) i odwzorowanie układu blokowego <code>styl.css</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Folder <code>PESEL_ark2</code> utworzony bez błędów zagnieżdżenia.</li><li>[ ] Grafiki w docelowych wymiarach i formatach zapisane w folderze głównym arkusza.</li><li>[ ] Obie podstrony (<code>index.html</code>, <code>uslugi.html</code>) posiadają spójne menu nawigacyjne i poprawną semantykę HTML5.</li><li>[ ] Układ blokowy w <code>styl.css</code> gotowy lub na ukończeniu przed wejściem w JS.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 12.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 02 — Faza B (91–150 min egzaminu: <code>skrypt.js</code> kalkulatora checkboxów + testy) oraz 30 min wzajemnej oceny uczniowskiej (peer review).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Wszyscy uczniowie zakończyli symulację w limicie 60 minut (łącznie 150 min).</li><li>[ ] Przeprowadzono pełne peer review w parach z użyciem oficjalnego klucza z <code>INSTRUKCJA_DLA_NAUCZYCIELA.md</code>.</li><li>[ ] Każdy uczeń otrzymał wypełnioną kartę punktową od oceniającego rówieśnika.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 12.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Rozstrzyganie rozbieżności z peer review, poprawa detali stylowania (<code>:hover</code>, proporcje) oraz brzegowych błędów w <code>skrypt.js</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Rozstrzygnięto sporne przypadki oceniania koleżeńskiego na korzyść ścisłego trzymania się klucza CKE.</li><li>[ ] Usunięto błędy <code>null</code> w <code>skrypt.js</code> na podstronach bez kalkulatora oraz dopracowano selektory linków/<code>hover</code> w <code>styl.css</code>.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t13"><div class="week-header"><h3>Tydzień 13: Pełna symulacja egzaminu INF.03 nr 3 — „Biuro Podróży” (PHP + Formularz POST + Galeria MySQL)</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 13.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 03 — Faza A (0–90 min z 150 min): Import bazy biura podróży, 4 kwerendy z <code>JOIN</code>, zrzuty ekranu, GIMP i układ strony <code>wycieczki.php</code>.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Baza biura podróży zaimportowana bez błędów relacji.</li><li>[ ] Zrzuty ekranu oraz <code>kwerendy.txt</code> kompletne przed przejściem do CSS/PHP.</li><li>[ ] Struktura HTML5 w <code>wycieczki.php</code> wraz z formularzem <code>method=&quot;POST&quot;</code> i <code>styl.css</code> gotowa do podpięcia PHP.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 13.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Symulacja Arkusza 03 — Faza B (91–150 min egzaminu: PHP <code>mysqli</code> galeria zdjęć + obsługa <code>POST</code>) oraz 30 min analizy błędów poniżej progu 75%.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Galeria obrazów w <code>wycieczki.php</code> generuje się dynamicznie z bazy danych bez błędów <code>404</code>.</li><li>[ ] Formularz <code>POST</code> poprawnie zapisuje nową rezerwację w tabeli MySQL bez warningów PHP przy pustym <code>$_POST</code>.</li><li>[ ] Każdy uczeń skonfrontował swój kod z listą 5 błędów obniżających wynik poniżej 75%.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 13.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Katalog „TOP 10 błędów zabójców” klasy 4TIa z trzech symulacji oraz wyznaczenie indywidualnego planu naprawczego na T14.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Każdy uczeń posiada własną listę 3 priorytetowych błędów do wyeliminowania przed egzaminem semestralnym.</li><li>[ ] Nauczyciel zatwierdził indywidualny plan zadań naprawczych dla uczniów zagrożonych wynikiem poniżej 75%.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t14"><div class="week-header"><h3>Tydzień 14: Indywidualne poprawy luk, trening szybkościowy (30 min) i odbiór projektów</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 14.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Trening szybkościowy „Kwerendy SQL, zrzuty ekranu i szkielet HTML/CSS w 30 minut” (dwie rundy ze stoperem).</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] W Rundzie 2 uczeń skrócił czas przygotowania bazy, kwerend, zrzutów i szkieletu CSS względem Rundy 1.</li><li>[ ] Poprawne wykorzystanie skrótów Emmet i narzędzi systemowych skracających pracę rutynową.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 14.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Indywidualne poprawy luk egzaminacyjnych przy stanowiskach oraz pierwsza tura odbiorów i obrony projektu zaliczeniowego.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Każdy uczeń ze zidentyfikowaną luką z T11–T13 przepracował i zaliczył mikro-zadanie wyrównawcze.</li><li>[ ] Pierwsza tura uczniów przedstawiła i obroniła projekt zaliczeniowy semestru (odpowiedzi na 2 pytania weryfikacyjne).</li></ul>
+<hr>
+<hr>
+<h4>Sesja 14.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Ostateczne oddawanie i obrona kodu semestralnych projektów zaliczeniowych + odprawa przed egzaminem semestralnym w T15.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Odebrano i oceniono 100% projektów zaliczeniowych (lub wpisano brak zadania do dziennika).</li><li>[ ] Zweryfikowano samodzielność autorstwa każdego oddanego projektu poprzez pytania obrony kodu.</li></ul>
+<hr></div></article>
+<article class="week-card collapsed" id="t15"><div class="week-header"><h3>Tydzień 15: Egzamin wewnętrzny podsumowujący semestr + indywidualna informacja zwrotna i oceny</h3><button type="button" class="week-toggle">Rozwiń ▼</button></div><div class="week-body"><h4>Sesja 15.1 — Środa (90 min | 12:30–14:05)</h4>
+<p><strong>Cel warsztatu:</strong> Egzamin wewnętrzny podsumowujący semestr — Część 1 (0–90 min ze 150 min): Baza danych, <code>kwerendy.txt</code>, zrzuty, GIMP oraz układ blokowy HTML5/CSS3.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Zachowana pełna samodzielność pracy na stanowiskach egzaminacyjnych.</li><li>[ ] Katalogi robocze nazwane zgodnie z wymogiem, brak materiałów pomocniczych na biurkach.</li><li>[ ] Prace zapisane i zabezpieczone po 90. minucie do dokończenia w czwartek.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 15.2 — Czwartek (90 min | 10:35–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Egzamin wewnętrzny — Część 2 (91–150 min egzaminu: skrypty JS/PHP + testy końcowe) oraz 30 min weryfikacji uruchomienia i archiwizacji prac.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Zakończono pracę równo po 150 minutach łącznych (90 + 60).</li><li>[ ] Każde archiwum <code>PESEL</code> zgrane na zasób nauczyciela zawiera komplet plików (kod, grafiki, <code>kwerendy.txt</code>, zrzuty ekranu).</li><li>[ ] Nauczyciel sprawdził kompletność przesłanych paczek przed wyjściem klasy z pracowni.</li></ul>
+<hr>
+<hr>
+<h4>Sesja 15.3 — Piątek (45 min | 11:30–12:15)</h4>
+<p><strong>Cel warsztatu:</strong> Indywidualna informacja zwrotna 1-na-1 o gotowości do państwowego egzaminu INF.03, analiza punktacji i wystawienie ocen semestralnych.</p>
+<p><strong>Kryteria zaliczenia stanowiska (checklista ucznia):</strong></p>
+<ul><li>[ ] Oceniono 100% egzaminów semestralnych według punktowej karty CKE.</li><li>[ ] Każdy uczeń odbył rozmowę 1-na-1 i otrzymał jasną informację o wyniku procentowym względem progu <strong>75% INF.03</strong>.</li><li>[ ] Wystawiono i wpisano oceny końcowe semestru (skala 1–6) oraz uporządkowano stanowiska w pracowni.</li></ul></div></article>
+<article class="week-card" id="arkusze-cke"><div class="week-header"><h3>Pełne arkusze symulacyjne CKE INF.03 (150 minut) — Paczki startowe</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p>Poniżej znajdują się 3 pełne zadania w formule egzaminu praktycznego <strong>INF.03</strong> wraz z plikami baz danych <code>.sql</code> oraz grafikami startowymi (bez gotowych rozwiązań):</p><div class="files-grid"><div class="file-box"><div><strong>Arkusz 01: Portal Wędkarski (PHP + MySQL)</strong><br><small>Treść zadania do otwarcia w przeglądarce</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/arkusz_01_tresc.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 01: baza.sql</strong><br><small>Baza wedkowanie do importu w phpMyAdmin</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/baza.sql" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 01: ryba1.svg &amp; baner_ryby.svg</strong><br><small>Grafiki startowe: ryba1.svg</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/ryba1.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 01: baner_ryby.svg</strong><br><small>Grafika banera do Arkusza 01</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/baner_ryby.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 02: Salon Kosmetyczny (JS DOM)</strong><br><small>Treść zadania (HTML + CSS + kalkulator JS)</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/arkusz_02_tresc.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 02: salon_logo.svg</strong><br><small>Logo do Arkusza 02</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/salon_logo.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 02: salon_obraz1.svg</strong><br><small>Zdjęcie zabiegu 1 do Arkusza 02</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/salon_obraz1.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 02: salon_obraz2.svg</strong><br><small>Zdjęcie zabiegu 2 do Arkusza 02</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/salon_obraz2.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: Biuro Podróży Horyzont (PHP)</strong><br><small>Treść zadania (POST + galeria z MySQL)</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/arkusz_03_tresc.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 03: baza.sql</strong><br><small>Baza podroze do importu w phpMyAdmin</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/baza.sql" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: gdansk.svg</strong><br><small>Grafika Gdańsk do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/gdansk.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: tatry.svg</strong><br><small>Grafika Tatry do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/tatry.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: mazury.svg</strong><br><small>Grafika Mazury do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/mazury.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: krakow.svg</strong><br><small>Grafika Kraków do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/krakow.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: wroclaw.svg</strong><br><small>Grafika Wrocław do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/wroclaw.svg" download>Pobierz plik</a></div><div class="file-box"><div><strong>Arkusz 03: bieszczady.svg</strong><br><small>Grafika Bieszczady do galerii</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/bieszczady.svg" download>Pobierz plik</a></div></div></div></article>
+
+    <h2 class="section-title" id="prace-domowe">Prace domowe na ocenę i kryteria ocen (2–6)</h2>
+    <article class="week-card" id="skala-ocen"><div class="week-header"><h3>Zasada przeliczania punktów na oceny (skala CKE 75%)</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><h4>Zasada przeliczania punktów na oceny szkolne (skala CKE 75%)</h4>
+<div class="table-wrap"><table><thead><tr><th>Procent punktów</th><th>Zadania 1–5 (max 20 pkt)</th><th>Projekt Zaliczeniowy (max 40 pkt)</th><th>Ocena szkolna</th><th>Status gotowości INF.03</th></tr></thead><tbody><tr><td>0% – 49%</td><td>0 – 9 pkt</td><td>0 – 19 pkt</td><td><strong>1 (ndst)</strong></td><td>Brak zaliczenia — wymagana poprawa</td></tr><tr><td>50% – 64%</td><td>10 – 12 pkt</td><td>20 – 25 pkt</td><td><strong>2 (dop)</strong></td><td>Poniżej wymogu egzaminacyjnego</td></tr><tr><td>65% – 74%</td><td>13 – 14 pkt</td><td>26 – 29 pkt</td><td><strong>3 (dst)</strong></td><td>Strefa ryzyka (tuż poniżej progu CKE!)</td></tr><tr><td><strong>75% – 85%</strong></td><td><strong>15 – 17 pkt</strong></td><td><strong>30 – 34 pkt</strong></td><td><strong>4 (db)</strong></td><td><strong>PRÓG CKE 75% OSIĄGNIĘTY BEZPIECZNIE</strong></td></tr><tr><td>86% – 95%</td><td>18 – 19 pkt</td><td>35 – 38 pkt</td><td><strong>5 (bdb)</strong></td><td>Wysoki poziom biegłości</td></tr><tr><td>96% – 100%</td><td>20 pkt</td><td>39 – 40 pkt</td><td><strong>6 (cel)</strong></td><td>Wzorcowe wykonanie bez uchybień</td></tr></tbody></table></div>
+<hr></div></article>
+<article class="week-card" id="pd1"><div class="week-header"><h3>ZADANIE DOMOWE 1 (po Tygodniu 2): „Pracownia Fotograficzna Obiektyw”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres:</strong> Obróbka grafiki w GIMP + Semantyczny szkielet HTML5 + Układ Flexbox CSS3</p>
+<h4>1. Treść zadania dla ucznia</h4>
+<p>Utwórz w folderze <code>zd1_PESEL</code> dwukolumnową wizytówkę pracowni fotograficznej:</p>
+<ol><li><strong>Grafika (GIMP):</strong> Otwórz dowolne zdjęcie krajobrazowe <code>.jpg</code>, wykadruj je do proporcji <code>16:9</code> i przeskaluj do wymiaru dokładnie <strong><code>800 × 450 px</code></strong>, zapisując jako <code>baner.jpg</code> (eksport, jakość 85%). Przygotuj również kwadratową miniaturę <code>studio.png</code> o wymiarze <strong><code>240 × 240 px</code></strong> z przezroczystym tłem (dodany kanał alfa, usunięte narożniki/tło lub zaokrąglona maska). <em>(Do testów lokalnych bez plików binarnych możesz zamiennie wykorzystać własny plik SVG o identycznych proporcjach <code>viewBox</code>.)</em></li><li><strong>Strona <code>index.html</code>:</strong> Standard HTML5 (<code>lang=&quot;pl&quot;</code>, <code>UTF-8</code>, tytuł <code>Pracownia Fotograficzna Obiektyw</code>), zewnętrzny plik <code>styl.css</code>. Sekcje: <code>&lt;header&gt;</code> (tytuł <code>&lt;h1&gt;Pracownia Fotograficzna „Obiektyw”&lt;/h1&gt;</code> i grafika banera), <code>&lt;main&gt;</code> z dwiema sekcjami obok siebie (<code>#lewy</code> 35% z listą usług w <code>&lt;ul&gt;</code> oraz miniaturą z <code>alt</code>; <code>#prawy</code> 65% z opisem oferty i tabelą cennika sesji), oraz <code>&lt;footer&gt;</code> z Twoim numerem PESEL.</li><li><strong>Styl <code>styl.css</code>:</strong> Reset <code>box-sizing: border-box</code>, czcionka <code>Verdana, sans-serif</code>. Baner i stopka tło <code>#1F2937</code>, tekst <code>#F9FAFB</code>, wyśrodkowanie, padding <code>16px</code>. <code>#lewy</code> tło <code>#E5E7EB</code>, padding <code>20px</code>; <code>#prawy</code> tło <code>#FFFFFF</code>, padding <code>20px</code>. Tabela cennika: <code>border-collapse: collapse</code>, ramki <code>1px solid #374151</code>, nagłówek <code>#374151</code> z białym tekstem, efekt <code>:hover</code> na wierszach <code>#F3F4F6</code>.</li></ol>
+<h4>2. Karta punktowa (20 pkt | próg CKE 75% = 15 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td>1. Prawidłowa struktura folderu <code>zd1_PESEL</code> i dokładne wymiary grafik (<code>800×450 px</code>, <code>240×240 px</code> PNG z kanałem alfa)</td><td>5</td></tr><tr><td>2. Poprawny nagłówek HTML5 (<code>lang=&quot;pl&quot;</code>, <code>UTF-8</code>, <code>&lt;title&gt;</code>, podpięty <code>styl.css</code>) i semantyczne sekcje (<code>header</code>, <code>main</code>, <code>footer</code>)</td><td>4</td></tr><tr><td>3. Komplet treści (lista <code>&lt;ul&gt;</code>, grafiki z niepustym <code>alt</code>, tabela cennika z <code>&lt;th&gt;</code> i <code>&lt;td&gt;</code>)</td><td>4</td></tr><tr><td>4. CSS: <code>box-sizing: border-box</code>, kolumny obok siebie (<code>35%</code> + <code>65%</code>) w Flexboxie bez spadania pod siebie</td><td>4</td></tr><tr><td>5. Dokładne kolory HEX (<code>#1F2937</code>, <code>#E5E7EB</code>, <code>#374151</code>), <code>border-collapse: collapse</code> oraz efekt <code>:hover</code></td><td>3</td></tr><tr><td><strong>RAZEM (próg 75% = 15 pkt -&gt; ocena min. 4)</strong></td><td><strong>20 pkt</strong></td></tr></tbody></table></div></div></article>
+<article class="week-card" id="pd2"><div class="week-header"><h3>ZADANIE DOMOWE 2 (po Tygodniu 4): „Konfigurator Remontu Malarskiego”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres:</strong> JavaScript DOM, konwersja typów, <code>Math.ceil()</code>, pola <code>radio</code> i walidacja</p>
+<h4>1. Treść zadania dla ucznia</h4>
+<p>Utwórz w folderze <code>zd2_PESEL</code> stronę <code>malowanie.html</code>, <code>styl.css</code> oraz <code>skrypt.js</code>:</p>
+<ol><li><strong>Założenia wyceny:</strong> 1 puszka farby wystarcza na pomalowanie <strong>4 m²</strong> powierzchni (kupujemy pełne puszki — zaokrąglenie w górę!). Dostępne są dwa rodzaje farby wybierane polami <code>radio</code> (wspólne <code>name=&quot;farba&quot;</code>): <code>Akrylowa (45 zł / puszka)</code> oraz <code>Lateksowa zmywalna (68 zł / puszka)</code>.</li><li><strong>HTML (<code>malowanie.html</code>):</strong> Pole liczbowe <code>Powierzchnia ścian (m²)</code> (<code>id=&quot;powierzchnia&quot;</code>), pole <code>Liczba warstw</code> (<code>id=&quot;warstwy&quot;</code>, domyślnie <code>2</code>), dwa pola <code>radio</code> z ceną puszki w <code>value</code>, przycisk <code>Oblicz zapotrzebowanie</code> (<code>type=&quot;button&quot;</code>, <code>id=&quot;btnLiczenie&quot;</code>) oraz <code>&lt;p id=&quot;wynik&quot;&gt;&lt;/p&gt;</code>.</li><li><strong>Skrypt (<code>skrypt.js</code>):</strong> Po kliknięciu pobiera wartości, sprawdza czy <code>powierzchnia &gt; 0</code> oraz <code>warstwy &gt;= 1</code> (w przeciwnym razie wyświetla komunikat błędu na czerwono), oblicza łączną powierzchnię malowania (<code>powierzchnia * warstwy</code>), liczbę puszek <code>Math.ceil(lacznaPowierzchnia / 4)</code> oraz koszt całkowity (<code>toFixed(2)</code> zł). Brak przeładowania strony i brak błędów w Konsoli.</li></ol>
+<h4>2. Karta punktowa (20 pkt | próg CKE 75% = 15 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td>1. Poprawna struktura HTML5 i formularza (wspólne <code>name</code> w <code>radio</code>, <code>type=&quot;button&quot;</code>, zewnętrzny <code>skrypt.js</code>)</td><td>4</td></tr><tr><td>2. Estetyczne stylowanie w <code>styl.css</code> (czytelny kontener kalkulatora, wyśrodkowanie, stylowany przycisk <code>:hover</code>)</td><td>3</td></tr><tr><td>3. Poprawne pobieranie danych wewnątrz funkcji zdarzenia i jawne rzutowanie (<code>parseFloat</code>/<code>Number</code>)</td><td>4</td></tr><tr><td>4. Walidacja danych pustych, zera oraz liczb ujemnych z czytelnym komunikatem</td><td>3</td></tr><tr><td>5. Prawidłowe obliczenia (<code>powierzchnia * warstwy</code>, <code>Math.ceil(... / 4)</code>, odczyt wybranego <code>radio</code>, <code>toFixed(2)</code>)</td><td>6</td></tr><tr><td><strong>RAZEM (próg 75% = 15 pkt -&gt; ocena min. 4)</strong></td><td><strong>20 pkt</strong></td></tr></tbody></table></div></div></article>
+<article class="week-card" id="pd3"><div class="week-header"><h3>ZADANIE DOMOWE 3 (po Tygodniu 6): „Klinika Weterynaryjna Pupil”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres:</strong> phpMyAdmin, projekt/import bazy danych, <code>kwerendy.txt</code> (JOIN, GROUP BY, UPDATE) oraz zrzuty CKE</p>
+<h4>1. Treść zadania dla ucznia</h4>
+<p>W folderze <code>zd3_PESEL</code>:</p>
+<ol><li>Uruchom phpMyAdmin i utwórz bazę danych <strong><code>weterynarz</code></strong> (<code>utf8mb4_polish_ci</code>).</li><li>Zaimportuj przygotowany kod SQL tworzący dwie powiązane tabele: <code>wlasciciele(id, imie_nazwisko, telefon)</code> oraz <code>zwierzeta(id, wlasciciele_id, imie, gatunek, wiek, szczepienie)</code> wraz z rekordami startowymi i wykonaj zrzut <strong><code>import.png</code></strong>.</li><li>Napisz i wykonaj 4 kwerendy SQL (zapisz w <strong><code>kwerendy.txt</code></strong> z komentarzami <code>-- Zapytanie 1</code> ... <code>-- Zapytanie 4</code> oraz wykonaj zrzuty <strong><code>kw1.png</code>–<code>kw4.png</code></strong> z widocznym wynikiem):</li><li><strong>Zapytanie 1:</strong> Wszystkie psy (<code>gatunek = &#x27;pies&#x27;</code>), których <code>wiek &gt;= 5</code>, posortowane malejąco według wieku.</li><li><strong>Zapytanie 2:</strong> Złączenie <code>INNER JOIN</code> wypisujące imię zwierzęcia, gatunek oraz imię, nazwisko i telefon jego właściciela.</li><li><strong>Zapytanie 3:</strong> Liczba pacjentów w podziale na gatunki (<code>gatunek</code>, <code>COUNT(*) AS liczba_pacjentow</code>) z <code>GROUP BY</code>.</li><li><strong>Zapytanie 4:</strong> Aktualizacja (<code>UPDATE</code>) ustawiająca <code>szczepienie = 1</code> dla zwierzęcia o <code>id = 3</code>.</li></ol>
+<h4>2. Karta punktowa (20 pkt | próg CKE 75% = 15 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td>1. Baza <code>weterynarz</code> z poprawnym kodowaniem, relacją klucza obcego i zrzutem <code>import.png</code></td><td>5</td></tr><tr><td>2. Zapytanie 1 (<code>WHERE gatunek = &#x27;pies&#x27; AND wiek &gt;= 5 ORDER BY wiek DESC</code>) + zrzut <code>kw1.png</code></td><td>3</td></tr><tr><td>3. Zapytanie 2 (<code>INNER JOIN</code> łączący poprawnie klucz obcy <code>wlasciciele_id</code> z <code>wlasciciele.id</code>) + <code>kw2.png</code></td><td>4</td></tr><tr><td>4. Zapytanie 3 (<code>COUNT(*)</code> + <code>GROUP BY gatunek</code>) + <code>kw3.png</code></td><td>4</td></tr><tr><td>5. Zapytanie 4 (<code>UPDATE</code> z klauzulą <code>WHERE id = 3</code>) + <code>kw4.png</code> oraz poprawne formatowanie <code>kwerendy.txt</code></td><td>4</td></tr><tr><td><strong>RAZEM (próg 75% = 15 pkt -&gt; ocena min. 4)</strong></td><td><strong>20 pkt</strong></td></tr></tbody></table></div></div></article>
+<article class="week-card" id="pd4"><div class="week-header"><h3>ZADANIE DOMOWE 4 (po Tygodniu 8): „Biblioteka Szkolna Cosinus”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres:</strong> PHP 8 + <code>mysqli</code> + Formularz <code>POST</code> (<code>INSERT</code>) + PRG + tabela z bazy</p>
+<h4>1. Treść zadania dla ucznia</h4>
+<p>W folderze <code>C:\xampp\htdocs\zd4_PESEL</code> przygotuj działającą aplikację <code>biblioteka.php</code> ze stylem <code>styl.css</code> współpracującą z bazą <code>biblioteka_szkolna</code>:</p>
+<ol><li>Tabela <code>ksiazki(id, tytul, autor, rok_wydania, stan)</code> (<code>stan</code>: <code>&#x27;dostępna&#x27;</code> / <code>&#x27;wypożyczona&#x27;</code>).</li><li>Na górze strony formularz <code>method=&quot;POST&quot;</code> dodający nową książkę do bazy (<code>tytul</code>, <code>autor</code>, <code>rok_wydania</code>, domyślnie <code>stan = &#x27;dostępna&#x27;</code>). Po udanym <code>INSERT</code> z zastosowaniem <code>mysqli_prepare</code> następuje przekierowanie PRG (<code>header(&quot;Location: biblioteka.php?ok=1&quot;)</code>), które eliminuje duplikaty po <code>F5</code>.</li><li>Poniżej w tabeli HTML wyświetlana jest pełna lista książek posortowana alfabetycznie po tytule z zachowaniem polskich znaków (<code>utf8mb4</code>). Brak ostrzeżeń PHP 8 przy wejściu bez <code>POST</code>, obowiązkowe <code>mysqli_close($conn)</code>.</li></ol>
+<h4>2. Karta punktowa (20 pkt | próg CKE 75% = 15 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td>1. Baza <code>biblioteka_szkolna</code> (<code>utf8mb4_polish_ci</code>) z tabelą <code>ksiazki</code> i min. 3 rekordami startowymi</td><td>3</td></tr><tr><td>2. Czyste połączenie <code>mysqli_connect</code> + <code>mysqli_set_charset($conn, &quot;utf8mb4&quot;)</code> + <code>mysqli_close($conn)</code></td><td>4</td></tr><tr><td>3. Obsługa <code>POST</code> przed wysłaniem HTML, walidacja pól, <code>mysqli_prepare</code> (<code>INSERT</code>) i przekierowanie PRG</td><td>6</td></tr><tr><td>4. Wyświetlenie tabeli książek w pętli <code>while (mysqli_fetch_assoc)</code> z <code>htmlspecialchars()</code> i polskimi znakami</td><td>4</td></tr><tr><td>5. Brak jakichkolwiek ostrzeżeń <code>Undefined array key</code> oraz czytelny wygląd z <code>styl.css</code></td><td>3</td></tr><tr><td><strong>RAZEM (próg 75% = 15 pkt -&gt; ocena min. 4)</strong></td><td><strong>20 pkt</strong></td></tr></tbody></table></div></div></article>
+<article class="week-card" id="pd5"><div class="week-header"><h3>ZADANIE DOMOWE 5 (po Tygodniu 9): „Strefa Klienta Sklepu Komputerowego”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres:</strong> Sesje PHP (<code>$_SESSION</code>), ciasteczka (<code>$_COOKIE</code>), koszyk i bezpieczne wylogowanie</p>
+<h4>1. Treść zadania dla ucznia</h4>
+<p>W folderze <code>C:\xampp\htdocs\zd5_PESEL</code> utwórz dwuplikowy system sesyjny (<code>logowanie.php</code> + <code>strefa.php</code>):</p>
+<ol><li><strong><code>logowanie.php</code>:</strong> Obsługuje ciasteczko <code>odwiedziny_sklepu</code> (ważne 1 dzień): jeśli go brak — tworzy je i wyświetla <code>Dzień dobry! Jesteś w naszym sklepie po raz pierwszy.</code>, jeśli istnieje — wyświetla <code>Witamy ponownie w Strefie Klienta!</code>. Formularz logowania przyjmuje login (<code>uczen</code> lub dowolny niepusty podpis) i hasło <code>cosinus</code> (weryfikowane po stronie serwera), po poprawnym zalogowaniu zapisuje <code>$_SESSION[&#x27;klient&#x27;]</code> i inicjalizuje pustą tablicę <code>$_SESSION[&#x27;koszyk&#x27;] = []</code>, a następnie przekierowuje do <code>strefa.php</code>.</li><li><strong><code>strefa.php</code>:</strong> Chroniona na samej górze przez <code>if (!isset($_SESSION[&#x27;klient&#x27;]))</code> (przekierowanie do <code>logowanie.php</code>). Umożliwia dodawanie wybranego podzespołu (<code>Dysk SSD 1TB — 280 zł</code>, <code>Pamięć RAM 16GB — 190 zł</code>, <code>Karta sieciowa Wi-Fi 6 — 110 zł</code>) do koszyka w <code>$_SESSION[&#x27;koszyk&#x27;]</code>, wyświetla aktualną zawartość koszyka z łączną kwotą do zapłaty oraz przycisk <code>Wyloguj</code> niszczący sesję.</li></ol>
+<h4>2. Karta punktowa (20 pkt | próg CKE 75% = 15 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td>1. Wywołanie <code>session_start()</code> i <code>setcookie()</code> przed wysłaniem jakiegokolwiek HTML (zero błędów <code>Headers already sent</code>)</td><td>4</td></tr><tr><td>2. Poprawne rozróżnienie pierwszej wizyty i powrotu w <code>$_COOKIE[&#x27;odwiedziny_sklepu&#x27;]</code></td><td>4</td></tr><tr><td>3. Weryfikacja logowania, zapis w <code>$_SESSION</code> i blokada wejścia na <code>strefa.php</code> bez aktywnej sesji</td><td>4</td></tr><tr><td>4. Działający koszyk sesyjny (dodawanie kolejnych produktów i sumowanie kwoty)</td><td>5</td></tr><tr><td>5. Działające wylogowanie (<code>session_unset()</code>, <code>session_destroy()</code>) i powrót do ekranu logowania</td><td>3</td></tr><tr><td><strong>RAZEM (próg 75% = 15 pkt -&gt; ocena min. 4)</strong></td><td><strong>20 pkt</strong></td></tr></tbody></table></div></div></article>
+<article class="week-card" id="pd6"><div class="week-header"><h3>PROJEKT ZALICZENIOWY SEMESTRU (oddawany i broniony w Tygodniu 14): „System Obsługi Serwisu Komputerowego ByteFix Gdańsk”</h3><button type="button" class="week-toggle">Zwiń ▲</button></div><div class="week-body"><p><strong>Zakres pełny INF.03:</strong> Baza danych (<code>baza.sql</code>), <code>kwerendy.txt</code> + zrzuty, GIMP/SVG, HTML5 + CSS3 Flexbox, PHP 8 + <code>mysqli</code> (<code>POST</code>/<code>INSERT</code>/PRG) + kalkulator wyceny JS DOM</p>
+<h4>1. Treść zadania zaliczeniowego dla ucznia</h4>
+<p>Zaprojektuj i uruchom w środowisku XAMPP (<code>C:\xampp\htdocs\projekt_PESEL</code>) kompletny system przyjmowania zleceń dla serwisu komputerowego <strong>„ByteFix Gdańsk”</strong>:</p>
+<ol><li><strong>Baza danych (<code>serwis_bytefix</code>, <code>utf8mb4_polish_ci</code>):</strong></li><li>Tabele: <code>kategorie_uslug(id, nazwa, cena_diagnozy)</code> oraz <code>zgloszenia(id, kategoria_id, klient, sprzet, opis_usterki, status, data_przyjecia)</code>.</li><li>Wykonaj import (<code>import.png</code>), plik <strong><code>kwerendy.txt</code></strong> z 4 zapytaniami (<code>SELECT</code>, <code>INNER JOIN</code>, <code>GROUP BY</code>, <code>UPDATE</code>) oraz zrzuty <strong><code>kw1.png</code>–<code>kw4.png</code></strong>.</li><li><strong>Grafika i układ (<code>serwis.php</code> + <code>styl.css</code>):</strong></li><li>Baner górny (<code>#0F172A</code>, tekst biały), logo/grafika serwisu (<code>serwis_logo.svg</code> lub przygotowane w GIMP <code>220×140 px</code>), część główna podzielona Flexboxem na lewy panel rejestracji + kalkulator JS (<code>40%</code>, tło <code>#F1F5F9</code>) i prawy panel bieżących zleceń z bazy (<code>60%</code>, tło <code>#FFFFFF</code>), stopka (<code>#0F172A</code>).</li><li>Tabela zleceń ze stylizacją <code>border-collapse: collapse</code>, nagłówkami <code>#1E40AF</code>, <code>:hover</code> <code>#DBEAFE</code> oraz kolorystycznym wyróżnieniem statusu.</li><li><strong>Skrypt PHP 8 (<code>mysqli</code>) w <code>serwis.php</code>:</strong></li><li>Wypełnienie listy <code>&lt;select name=&quot;kategoria_id&quot;&gt;</code> z tabeli <code>kategorie_uslug</code>.</li><li>Obsługa formularza <code>method=&quot;POST&quot;</code> zapisującego nowe zgłoszenie (<code>status = &#x27;Przyjęte&#x27;</code>) z użyciem <code>mysqli_prepare</code> i wzorca PRG (<code>?zapisano=1</code>).</li><li>Wyświetlanie w prawej kolumnie tabeli zgłoszeń złączonej z nazwą kategorii (<code>INNER JOIN</code>), poprawnym UTF-8 (<code>mysqli_set_charset</code>) i zamknięciem <code>mysqli_close($conn)</code>.</li><li><strong>Skrypt JS DOM (<code>skrypt.js</code>):</strong></li><li>Przycisk <code>Oszacuj koszt wstępny</code> (<code>type=&quot;button&quot;</code>) w lewym panelu oblicza bez przeładowania strony szacowany koszt diagnozy wybranej kategorii (z atrybutu <code>data-cena</code> opcji <code>&lt;select&gt;</code>) powiększony opcjonalnie o <code>60 zł</code> w przypadku zaznaczenia checkboxa <code>Ekspresowa diagnoza w 2h</code>.</li></ol>
+<h4>2. Karta punktowa Projektu Zaliczeniowego (40 pkt | próg CKE 75% = 30 pkt)</h4>
+<div class="table-wrap"><table><thead><tr><th>Kryterium</th><th>Maks. pkt</th></tr></thead><tbody><tr><td><strong>1. Baza <code>serwis_bytefix</code>, <code>kwerendy.txt</code> i zrzuty</strong> (import, <code>import.png</code>, 4 poprawne kwerendy w tym <code>JOIN</code> i <code>GROUP BY</code>, <code>kw1</code>–<code>kw4</code>)</td><td><strong>10 pkt</strong></td></tr><tr><td><strong>2. Grafika i HTML5</strong> (poprawne wymiary grafiki, <code>lang=&quot;pl&quot;</code>, <code>UTF-8</code>, znaczniki semantyczne, atrybuty <code>name</code> w formularzu)</td><td><strong>6 pkt</strong></td></tr><tr><td><strong>3. Arkusz CSS3 (<code>styl.css</code>)</strong> (<code>box-sizing: border-box</code>, kolumny <code>40%</code>/<code>60%</code> obok siebie, dokładne kolory <code>#0F172A</code>, <code>#F1F5F9</code>, <code>#1E40AF</code>, tabela <code>:hover</code>)</td><td><strong>8 pkt</strong></td></tr><tr><td><strong>4. Skrypt PHP 8 + <code>mysqli</code></strong> (<code>utf8mb4</code>, dynamiczny <code>&lt;select&gt;</code>, zapis <code>POST</code> przez <code>mysqli_prepare</code> + PRG, tabela z <code>INNER JOIN</code>, zero warningów, <code>mysqli_close</code>)</td><td><strong>10 pkt</strong></td></tr><tr><td><strong>5. Skrypt JS DOM (<code>skrypt.js</code>)</strong> (odczyt ceny z wybranej opcji <code>&lt;select&gt;</code>, obsługa checkboxa trybu ekspresowego, aktualizacja DOM bez przeładowania)</td><td><strong>6 pkt</strong></td></tr><tr><td><strong>RAZEM (próg zaliczenia CKE 75% = 30 pkt -&gt; ocena min. 4)</strong></td><td><strong>40 pkt</strong></td></tr></tbody></table></div></div></article>
+
+    <h2 class="section-title" id="pliki-do-pobrania">Pliki do pobrania i ściągawki</h2>
+    <section class="info-panel">
+      <div class="files-grid">
+        <div class="file-box"><div><strong>Ściąga JS DOM + PHP 8 + mysqli</strong><br><small>Zestawienie najważniejszych funkcji egzaminacyjnych</small></div><a class="btn-secondary" href="../pliki/wiai_4tia/sciaga_js_dom_php_mysqli.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 01 — Treść + baza.sql</strong><br><small>Portal Wędkarski (PHP + MySQL)</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/arkusz_01_tresc.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 02 — Treść (JS DOM)</strong><br><small>Salon Kosmetyczny (HTML + CSS + JS)</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/arkusz_02_tresc.html">Otwórz</a></div><div class="file-box"><div><strong>Arkusz 03 — Treść + baza.sql</strong><br><small>Biuro Podróży Horyzont (PHP + POST)</small></div><a class="btn-secondary" href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/arkusz_03_tresc.html">Otwórz</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    przedmiotyzawodowecos · Technikum Cosinus Gdańsk (ul. Jana Heweliusza 11) · Wersja wyłącznie dla uczniów (bez kluczy nauczyciela)
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

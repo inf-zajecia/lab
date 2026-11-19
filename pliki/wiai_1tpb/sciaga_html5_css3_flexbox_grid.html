@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ściąga HTML5 + CSS3 (Box Model, Flexbox, Grid, RWD) — 1TPb — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="../../kursy/wiai_1tpb.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Wróć do zadań 1TPb</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <h1>Ściąga HTML5 + CSS3 (Box Model, Flexbox, Grid, RWD) — 1TPb</h1>
+      <p>Witryny i aplikacje internetowe · Kwalifikacja INF.03</p>
+    </section>
+    <article class="week-card">
+      <div class="week-body"><h4>1. Semantyka HTML5</h4>
+<p><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></p>
+<h4>2. Box Model i reset (obowiązkowe w arkuszach CKE!)</h4>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>* {
+  box-sizing: border-box;
+}</code></pre></div>
+<h4>3. Flexbox (układ wierszowy / kolumnowy)</h4>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>.kontener {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}</code></pre></div>
+<h4>4. CSS Grid i RWD (<code>@media</code>)</h4>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>.siatka {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 768px) {
+  .siatka {
+    grid-template-columns: 1fr;
+  }
+}</code></pre></div></div>
+    </article>
+  </main>
+  <footer class="site-footer">przedmiotyzawodowecos · Technikum Cosinus Gdańsk</footer>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

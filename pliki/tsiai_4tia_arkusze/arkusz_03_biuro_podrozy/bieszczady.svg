@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Bieszczady — Połonina Wetlińska">
+  <rect width="280" height="180" fill="#fef3c7"/>
+  <path d="M0 120 Q75 68 150 105 T280 92 L280 180 L0 180 Z" fill="#65a30d"/>
+  <path d="M0 135 Q95 92 180 128 T280 118 L280 180 L0 180 Z" fill="#15803d"/>
+  <rect x="0" y="138" width="280" height="42" fill="#166534"/>
+  <circle cx="54" cy="46" r="18" fill="#f59e0b"/>
+  <text x="140" y="164" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">BIESZCZADY — POŁONINY</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Strefa relaksu i masażu">
+  <defs>
+    <linearGradient id="relaxBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#831843"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+  </defs>
+  <rect width="460" height="220" rx="10" fill="url(#relaxBg)"/>
+  <circle cx="88" cy="110" r="56" fill="#fdf2f8" opacity="0.16"/>
+  <circle cx="372" cy="110" r="68" fill="#fdf2f8" opacity="0.12"/>
+  <!-- Świece aromaterapeutyczne -->
+  <rect x="65" y="102" width="26" height="58" rx="4" fill="#fff1f2"/>
+  <path d="M78 82 Q85 93 78 99 Q71 93 78 82 Z" fill="#fde047"/>
+  <rect x="102" y="120" width="24" height="40" rx="4" fill="#fbcfe8"/>
+  <path d="M114 102 Q120 112 114 117 Q108 112 114 102 Z" fill="#fde047"/>
+  <!-- Kamienie spa -->
+  <ellipse cx="360" cy="155" rx="42" ry="15" fill="#4a1d3d"/>
+  <ellipse cx="360" cy="134" rx="32" ry="12" fill="#9d174d"/>
+  <ellipse cx="360" cy="116" rx="22" ry="9" fill="#f472b6"/>
+  <text x="230" y="96" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="22" font-weight="bold" fill="#ffffff">Strefa Relaksu SPA</text>
+  <text x="230" y="126" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="14" fill="#fce7f3">Manicure • Masaż • Aromaterapia</text>
+</svg>

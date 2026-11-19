@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Zabieg pielęgnacyjny twarzy">
+  <defs>
+    <linearGradient id="spaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf2f8"/>
+      <stop offset="100%" stop-color="#fbcfe8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#spaBg)"/>
+  <!-- Butelki serum i kamienie spa -->
+  <rect x="70" y="95" width="46" height="85" rx="8" fill="#be185d"/>
+  <rect x="82" y="75" width="22" height="20" rx="3" fill="#831843"/>
+  <rect x="78" y="122" width="30" height="32" rx="4" fill="#fff1f2"/>
+  <rect x="135" y="115" width="54" height="65" rx="10" fill="#db2777"/>
+  <rect x="148" y="100" width="28" height="15" rx="3" fill="#9d174d"/>
+  <!-- Miska z ręcznikiem i kwiatem -->
+  <ellipse cx="230" cy="175" rx="45" ry="16" fill="#9d174d"/>
+  <circle cx="222" cy="145" r="18" fill="#f472b6"/>
+  <circle cx="222" cy="145" r="7" fill="#fef08a"/>
+  <text x="160" y="42" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="16" font-weight="bold" fill="#831843">Pielęgnacja i Serum</text>
+  <text x="160" y="218" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="12" fill="#9d174d">Peeling • Maska • Masaż</text>
+</svg>

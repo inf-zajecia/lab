@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 180" width="280" height="180" role="img" aria-label="Kraków — Sukiennice i Rynek Główny">
+  <rect width="280" height="180" fill="#fed7aa"/>
+  <rect x="0" y="135" width="280" height="45" fill="#78350f"/>
+  <!-- Wieża Mariacka i Sukiennice -->
+  <rect x="52" y="84" width="160" height="51" fill="#fde68a" stroke="#9a3412" stroke-width="2"/>
+  <rect x="200" y="34" width="32" height="101" fill="#b91c1c"/>
+  <polygon points="200,34 216,10 232,34" fill="#7c2d12"/>
+  <circle cx="80" cy="115" r="10" fill="#9a3412"/>
+  <circle cx="115" cy="115" r="10" fill="#9a3412"/>
+  <circle cx="150" cy="115" r="10" fill="#9a3412"/>
+  <text x="140" y="162" text-anchor="middle" font-family="Tahoma, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">KRAKÓW — RYNEK</text>
+</svg>

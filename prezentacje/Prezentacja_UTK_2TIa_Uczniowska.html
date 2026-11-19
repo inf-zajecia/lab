@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UTK 2TIa — Prezentacja Interaktywna (INF.02) | Technikum Cosinus Gdańsk</title>
+<style>
+  :root {
+    --bg: #0d1321;
+    --surface: #151e31;
+    --surface-2: #1d2842;
+    --border: #2c3b5e;
+    --text: #eef3fc;
+    --muted: #9eb0d0;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --danger: #fb7185;
+    --code-bg: #090e1a;
+    --shadow: 0 12px 32px rgba(0,0,0,0.45);
+  }
+  body.light {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-2: #e9eff8;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-2: #4f46e5;
+    --ok: #059669;
+    --warn: #d97706;
+    --danger: #e11d48;
+    --code-bg: #f1f5f9;
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 1.48;
+  }
+  header.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; }
+  .badge {
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem; letter-spacing: 0.04em;
+  }
+  .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button, select {
+    background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; font-size: 0.88rem; cursor: pointer;
+    transition: border-color 0.15s, background 0.15s; font-family: inherit;
+  }
+  button:hover, select:hover { border-color: var(--accent); }
+  button.active-toggle { background: var(--accent); color: #09101d; font-weight: 700; border-color: var(--accent); }
+  select#slideSelect { max-width: 340px; font-weight: 600; }
+  .counter { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--accent); min-width: 72px; text-align: center; font-size: 0.9rem; }
+  .progress-wrap { height: 4px; background: var(--surface-2); width: 100%; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--ok)); width: 0%; transition: width 0.25s ease; }
+
+  main.workspace { flex: 1; display: flex; min-height: 0; position: relative; }
+  .stage { flex: 1; overflow-y: auto; padding: 22px 32px 28px; display: flex; justify-content: center; align-items: flex-start; }
+  .slide {
+    display: none; width: 100%; max-width: 1200px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 16px; padding: 28px 34px;
+    box-shadow: var(--shadow); animation: fadeIn 0.2s ease-out;
+  }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 10px; font-size: 0.82rem; color: var(--accent);
+    text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  }
+  .tag-inf { background: var(--surface-2); border: 1px solid var(--border); color: var(--ok); padding: 2px 8px; border-radius: 99px; font-size: 0.76rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 14px; }
+  h2 { font-size: 1.52rem; line-height: 1.25; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+  h3 { font-size: 1.06rem; color: var(--accent); margin-bottom: 8px; }
+  p { margin-bottom: 10px; }
+  ul, ol { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+  code {
+    background: var(--code-bg); border: 1px solid var(--border); padding: 1px 6px;
+    border-radius: 5px; font-family: Consolas, monospace; font-size: 0.9em; color: var(--warn);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+  .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .card.accent-left { border-left: 4px solid var(--accent); }
+  .card.ok-left { border-left: 4px solid var(--ok); }
+  .card.warn-left { border-left: 4px solid var(--warn); }
+  .card.danger-left { border-left: 4px solid var(--danger); }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.89rem; }
+  th, td { border: 1px solid var(--border); padding: 6px 9px; text-align: left; }
+  th { background: var(--surface-2); color: var(--accent); font-weight: 700; }
+  td.mono, th.mono { font-family: Consolas, monospace; text-align: center; }
+
+  .formula {
+    background: var(--code-bg); border-left: 4px solid var(--ok); padding: 10px 14px;
+    border-radius: 8px; font-family: Consolas, monospace; font-size: 0.96rem; margin: 8px 0;
+  }
+  .hero-box {
+    background: linear-gradient(135deg, rgba(129,140,248,0.16), rgba(56,189,248,0.12));
+    border: 1px solid var(--accent); border-radius: 14px; padding: 24px; margin: 14px 0;
+  }
+  .interactive-box {
+    background: var(--code-bg); border: 1px dashed var(--accent); border-radius: 12px;
+    padding: 14px 16px; margin-top: 12px;
+  }
+  .interactive-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  input[type="number"] {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 8px; border-radius: 8px; font-family: Consolas, monospace; width: 85px;
+  }
+  .timer-display {
+    font-family: Consolas, monospace; font-size: 3rem; font-weight: 800; color: var(--ok);
+    letter-spacing: 0.06em; margin: 10px 0;
+  }
+  .svg-wrap { background: #090e1a; color: #eef3fc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 6px 0; }
+  svg { max-width: 100%; height: auto; display: block; }
+
+  aside#notesPanel {
+    width: 390px; max-width: 44vw; background: var(--surface);
+    border-left: 2px solid var(--accent); padding: 18px 20px; overflow-y: auto;
+    display: none; flex-direction: column; gap: 12px;
+  }
+  aside#notesPanel.open { display: flex; }
+  .notes-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .notes-block { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.9rem; }
+  .notes-block h4 { font-size: 0.82rem; text-transform: uppercase; color: var(--warn); margin-bottom: 6px; letter-spacing: 0.04em; }
+
+  footer.hintbar {
+    background: var(--surface); border-top: 1px solid var(--border); padding: 5px 16px;
+    font-size: 0.78rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  @media (max-width: 960px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    aside#notesPanel { position: fixed; right: 0; top: 54px; bottom: 28px; width: 92vw; max-width: 420px; z-index: 30; }
+    .stage { padding: 12px; } .slide { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:700;margin-right:8px;">← Portal</a>
+    <span class="badge">INF.02 · UTK</span>
+    <span>Klasa 2TIa · Środa 15:50–16:35</span>
+  </div>
+  <div class="controls">
+    <button id="btnPrev" title="Poprzedni slajd (←)">← Poprzedni</button>
+    <select id="slideSelect" aria-label="Wybierz slajd"></select>
+    <span class="counter" id="slideCounter">1 / 17</span>
+    <button id="btnNext" title="Następny slajd (→ / Spacja)">Następny →</button>
+    <button id="btnTheme" title="Kontrast rzutnika (T)">☀️/🌙 Motyw (T)</button>
+  </div>
+</header>
+<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="workspace">
+  <div class="stage">
+
+    <!-- SLAJD 1: TYTUŁ -->
+    <section class="slide active" data-title="1. Strona tytułowa — UTK 2TIa">
+      <div class="slide-meta"><span>Technikum Cosinus w Gdańsku · ul. Jana Heweliusza 11</span><span class="tag-inf">Technik informatyk 351203</span></div>
+      <h1>Urządzenia Techniki Komputerowej (UTK) — Klasa 2TIa</h1>
+      <div class="hero-box">
+        <h3 style="font-size:1.22rem;">Kontynuacja po klasie 1 · Peryferia, Diagnostyka, UPS i Kosztorysy CKE INF.02</h3>
+        <p style="font-size:1.03rem;">Środa 15:50–16:35 (15 lekcji po 45 min = 15 godzin lekcyjnych) · Pracownia informatyczna wg planu zajęć</p>
+        <div class="grid-3" style="margin-top:14px;">
+          <div class="card"><strong>L1–L6: Peryferia i mobilne</strong><br><span style="color:var(--muted); font-size:0.86rem;">Monitory, projektory, drukarki, skanery, USB/TB4, laptopy</span></div>
+          <div class="card"><strong>L7–L11: Diagnostyka i zasilanie</strong><br><span style="color:var(--muted); font-size:0.86rem;">POST, S.M.A.R.T., Sprawdzian L9, UPS (VA/W), normy WEEE</span></div>
+          <div class="card"><strong>L12–L15: Egzamin CKE INF.02</strong><br><span style="color:var(--muted); font-size:0.86rem;">Upgrade PC, kosztorys CKE, pułapki pisemne, obrona PD5</span></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Wagi ocen w klasie 2TIa (PSO)</h3>
+          <ul>
+            <li><strong>30%</strong> — Sprawdzian śródsemestralny (Lekcja 9)</li>
+            <li><strong>30%</strong> — Zaliczeniowy kosztorys CKE (<code>PD5</code>) wraz z obroną (L15)</li>
+            <li><strong>25%</strong> — Pozostałe prace domowe na ocenę (<code>PD1–PD4</code>)</li>
+            <li><strong>15%</strong> — Karty pracy lekcyjne i aktywność</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Cele egzaminacyjne INF.02</h3>
+          <ul>
+            <li>Część pisemna (40 pytań / 60 min): wymagane <strong>min. 50%</strong> (20 pkt).</li>
+            <li>Część praktyczna (150 min): wymagane <strong>min. 75%</strong>.</li>
+            <li>Klucz sukcesu w 2TIa: bezbłędny kosztorys stanowiska i trafna diagnostyka usterek!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 2: LEKCJA 1 -->
+    <section class="slide" data-title="2. L1: Organizacja 2TIa i powtórka PC">
+      <div class="slide-meta"><span>Lekcja 1 · Godz. 1</span><span class="tag-inf">INF.02.2 · INF.02.3</span></div>
+      <h2>Organizacja zajęć i szybka powtórka architektury PC</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Szybki bilans z klasy 1</h3>
+          <ul>
+            <li><strong>Kontroler RAM i główne PCIe:</strong> znajdują się wewnątrz <strong>CPU</strong> (dawny mostek północny); chipset <strong>PCH</strong> obsługuje SATA/USB/LAN.</li>
+            <li><strong>Dual Channel:</strong> przy 4 slotach używamy pary <strong>A2 + B2</strong>; DDR4 = 1,2 V, DDR5 = 1,1 V (PMIC na kości).</li>
+            <li><strong>Tablica partycji + Firmware:</strong> <code>Legacy BIOS ↔ MBR</code> (max 2 TiB) · <code>UEFI ↔ GPT</code> (Win 11 wymaga TPM 2.0 + Secure Boot + brak CSM).</li>
+            <li><strong>RAID ≠ Backup:</strong> R0 (brak ochrony), R1 (lustro 50%), R5 (<code>(N-1)·C</code>, min. 3 dyski, 1 awaria), R10 (<code>(N/2)·C</code>).</li>
+          </ul>
+        </div>
+        <div class="card warn-left">
+          <h3>Harmonogram prac domowych 2TIa</h3>
+          <table>
+            <thead><tr><th>Praca</th><th>Temat</th><th>Zadana → Oddanie</th></tr></thead>
+            <tbody>
+              <tr><td class="mono"><strong>PD1</strong></td><td>Peryferia i TCO druku do biura</td><td class="mono">L4 → L5</td></tr>
+              <tr><td class="mono"><strong>PD2</strong></td><td>Analiza S.M.A.R.T. i kody POST</td><td class="mono">L8 → L10</td></tr>
+              <tr><td class="mono"><strong>PD3</strong></td><td>Dobór UPS i czas podtrzymania</td><td class="mono">L10 → L11</td></tr>
+              <tr><td class="mono"><strong>PD4</strong></td><td>Audyt modernizacji PC / laptopa</td><td class="mono">L12 → L13</td></tr>
+              <tr><td class="mono"><strong>PD5</strong></td><td><strong>Kosztorys CKE INF.02 + obrona</strong></td><td class="mono"><strong>L13 → L15</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 3: LEKCJA 2 -->
+    <section class="slide" data-title="3. L2: Monitory, projektory i złącza wideo">
+      <div class="slide-meta"><span>Lekcja 2 · Godz. 2</span><span class="tag-inf">INF.02.4</span></div>
+      <h2>Monitory (TN/IPS/VA/OLED), projektory i złącza wideo</h2>
+      <table>
+        <thead><tr><th>Matryca</th><th>Kąty widzenia</th><th>Kontrast i czerń</th><th>Czas reakcji</th><th>Najlepsze zastosowanie</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TN</strong></td><td>Słabe (blaknie pod kątem)</td><td>Niski (~700:1)</td><td>Bardzo szybki</td><td>Budżetowy e-sport FPS, kasy/biuro podstawowe</td></tr>
+          <tr><td><strong>IPS</strong></td><td><strong>Szerokie (178°/178°)</strong></td><td>Średni (~1000:1, IPS glow)</td><td>Szybki / średni</td><td><strong>Grafik DTP (wierne kolory sRGB/AdobeRGB)</strong>, biuro, gry</td></tr>
+          <tr><td><strong>VA</strong></td><td>Średnie</td><td><strong>Wysoki (3000:1+)</strong></td><td>Wolniejszy w czerniach</td><td>Filmy w ciemnym pokoju, praca mieszana</td></tr>
+          <tr><td><strong>OLED</strong></td><td><strong>Idealne</strong></td><td><strong>Nieskończony (pixel off)</strong></td><td>Błyskawiczny (~0,03 ms)</td><td>Grafika HDR, multimedia premium (ryzyko wypaleń statycznych)</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Złącza wideo (cyfrowe)</h3>
+          <ul>
+            <li><strong>HDMI:</strong> standard RTV/konsol (HDMI 2.0: 4K 60 Hz; <strong>HDMI 2.1</strong>: 4K 120–144 Hz / 8K).</li>
+            <li><strong>DisplayPort (DP):</strong> standard PC (DP 1.4/2.1). Obsługuje <strong>MST / Daisy Chain</strong> (łączenie monitorów szeregowo!), zatrzask mechaniczny (naciśnij przed wyjęciem!).</li>
+            <li><strong>USB-C DP Alt Mode + PD:</strong> obraz 4K + dane + ładowanie jednym kablem.</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Projektory multimedialne</h3>
+          <ul>
+            <li><strong>DLP:</strong> układ mikroluster DMD + koło barw (kompaktowe, możliwy efekt tęczy).</li>
+            <li><strong>3LCD:</strong> 3 osobne panele RGB (brak efektu tęczy, żywe kolory).</li>
+            <li><strong>Kluczowy parametr jasności:</strong> <strong>lumeny ANSI</strong> (jasna sala z oknami wymaga min. <strong>3500–4500 ANSI lm</strong>!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 4: LEKCJA 3 -->
+    <section class="slide" data-title="4. L3: Drukarki i materiały eksploatacyjne">
+      <div class="slide-meta"><span>Lekcja 3 · Godz. 3</span><span class="tag-inf">INF.02.4</span></div>
+      <h2>Drukarki atramentowe, laserowe, termiczne i igłowe</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Typ drukarki</th><th>Materiał / mechanizm</th><th>Główna zaleta / wada</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Atramentowa</strong></td><td>Ciekły <strong>tusz</strong> (dysze termiczne/piezo)</td><td>Najlepsza do <strong>zdjęć</strong>; tusz zasycha przy rzadkim druku (system CISS obniża TCO).</td></tr>
+              <tr><td><strong>Laserowa</strong></td><td>Proszek <strong>toner</strong> + bęben <strong>OPC</strong> + <strong>fuser</strong></td><td>B. niski koszt strony tekstu, szybka (ppm), toner nie zasycha; wysoki pobór mocy grzałki (nie pod mały UPS!).</td></tr>
+              <tr><td><strong>Termiczna</strong></td><td>Papier termoczuły / termotransfer</td><td>Brak tuszu/tonera (paragony, etykiety kurierskie); wydruk termiczny blaknie na słońcu.</td></tr>
+              <tr><td><strong>Igłowa</strong></td><td>Igły + <strong>taśma barwiąca</strong></td><td><strong>Jedyna do papieru samokopiującego (wiele kopii naraz)</strong>; głośna.</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.86rem;"><strong>Diagnostyka:</strong> ścierający się palcem toner = uszkodzony <strong>fuser (grzałka)</strong> · powtarzające się kropki w stałym odstępie = brudny/uszkodzony <strong>bęben OPC</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Proces elektrofotograficzny (Drukarka laserowa)</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 380 185">
+              <circle cx="120" cy="85" r="44" fill="#1d2842" stroke="#38bdf8" stroke-width="3"/>
+              <text x="120" y="81" text-anchor="middle" fill="#eef3fc" font-size="11" font-weight="bold">Bęben OPC</text>
+              <text x="120" y="96" text-anchor="middle" fill="#9eb0d0" font-size="9">(światłoczuły)</text>
+              <rect x="20" y="18" width="70" height="26" rx="4" fill="#2c3b5e" stroke="#fbbf24"/>
+              <text x="55" y="35" text-anchor="middle" fill="#fbbf24" font-size="10">Laser</text>
+              <line x1="78" y1="44" x2="102" y2="54" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 2"/>
+              <rect x="18" y="82" width="52" height="30" rx="4" fill="#2c3b5e" stroke="#9eb0d0"/>
+              <text x="44" y="100" text-anchor="middle" fill="#eef3fc" font-size="10">Toner</text>
+              <line x1="20" y1="150" x2="360" y2="150" stroke="#34d399" stroke-width="4"/>
+              <text x="55" y="168" fill="#34d399" font-size="10">Papier (przesuw →)</text>
+              <circle cx="275" cy="133" r="16" fill="#7f1d1d" stroke="#fb7185" stroke-width="2"/>
+              <circle cx="275" cy="166" r="14" fill="#7f1d1d" stroke="#fb7185" stroke-width="2"/>
+              <text x="325" y="128" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="bold">FUSER</text>
+              <text x="325" y="142" text-anchor="middle" fill="#fb7185" font-size="9">(~190 °C wtapia</text>
+              <text x="325" y="154" text-anchor="middle" fill="#fb7185" font-size="9">proszek w papier)</text>
+            </svg>
+          </div>
+          <p style="font-size:0.84rem;"><strong>Biuro:</strong> zawsze licz <strong>TCO</strong> (zakup + cena tonerów/tuszy na 10 000 stron) oraz wymagaj <strong>dupleksu</strong> i karty <strong>LAN RJ-45</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 5: LEKCJA 4 -->
+    <section class="slide" data-title="5. L4: Skanery (CIS/CCD), plotery i MFP w sieci">
+      <div class="slide-meta"><span>Lekcja 4 · Godz. 4</span><span class="tag-inf">INF.02.4</span></div>
+      <h2>Skanery, plotery i udostępnianie urządzeń wielofunkcyjnych</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Skanery: CIS vs CCD oraz parametry DPI</h3>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 380 120">
+              <rect x="10" y="10" width="170" height="100" rx="8" fill="#151e31" stroke="#38bdf8"/>
+              <text x="95" y="30" text-anchor="middle" fill="#38bdf8" font-weight="bold" font-size="12">CIS (stykowa)</text>
+              <text x="95" y="52" text-anchor="middle" fill="#eef3fc" font-size="10">Cienka, tania, diody LED</text>
+              <text x="95" y="72" text-anchor="middle" fill="#fb7185" font-size="10">Mała głębia ostrości!</text>
+              <text x="95" y="92" text-anchor="middle" fill="#9eb0d0" font-size="9">Grzbiet grubej książki rozmazany</text>
+              <rect x="195" y="10" width="175" height="100" rx="8" fill="#151e31" stroke="#34d399"/>
+              <text x="282" y="30" text-anchor="middle" fill="#34d399" font-weight="bold" font-size="12">CCD (lustra + soczewka)</text>
+              <text x="282" y="52" text-anchor="middle" fill="#eef3fc" font-size="10">Grubsza obudowa, droższa</text>
+              <text x="282" y="72" text-anchor="middle" fill="#34d399" font-size="10">Duża głębia ostrości!</text>
+              <text x="282" y="92" text-anchor="middle" fill="#9eb0d0" font-size="9">Idealna do książek, 3D i slajdów</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Rozdzielczość optyczna</strong> (prawdziwa gęstość sensora w <strong>DPI</strong>) vs <strong>interpolowana</strong> (programowa).</li>
+            <li><strong>ADF / DADF:</strong> automatyczny podajnik dokumentów (jednoprzebiegowy dwustronny). <strong>OCR:</strong> zamiana skanu na edytowalny tekst.</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Plotery i sieciowe MFP w firmie</h3>
+          <ul>
+            <li><strong>Plotery:</strong> wielkoformatowe atramentowe do planów <strong>CAD/GIS (A1/A0)</strong> na roli papieru oraz plotery tnące (folie, reklama).</li>
+            <li><strong>Udostępnianie w biurze:</strong>
+              <ul>
+                <li><em>Słabsze (USB przez 1 PC):</em> wyłączenie hosta blokuje druk wszystkim w biurze!</li>
+                <li><strong>Profesjonalne (LAN RJ-45):</strong> MFP wpięte do switcha ze <strong>stałym adresem IP</strong> (lub rezerwacją DHCP), obsługa przez <strong>TCP/IP / IPP</strong> oraz skanowanie do folderu sieciowego <strong>SMB</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="formula">Rozmiar skanu [B] = (szer [cal] · DPI) × (wys [cal] · DPI) × (głębia_bit / 8)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 6: LEKCJA 5 -->
+    <section class="slide" data-title="6. L5: Interfejsy zewnętrzne (USB, Thunderbolt, Audio)">
+      <div class="slide-meta"><span>Lekcja 5 · Godz. 5</span><span class="tag-inf">INF.02.4 · INF.02.2</span></div>
+      <h2>Interfejsy zewnętrzne (USB, Thunderbolt, BT/NFC, Audio)</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Standard</th><th>Przepustowość</th><th>Kolor / Wtyk</th></tr></thead>
+            <tbody>
+              <tr><td><strong>USB 2.0</strong></td><td class="mono"><strong>480 Mb/s</strong> (~40 MB/s)</td><td>Czarny / Biały (Type-A/B/Micro)</td></tr>
+              <tr><td><strong>USB 3.2 Gen 1</strong> *(3.0)*</td><td class="mono"><strong>5 Gb/s</strong></td><td><strong>Niebieski</strong> (Type-A/B/C)</td></tr>
+              <tr><td><strong>USB 3.2 Gen 2</strong> *(3.1)*</td><td class="mono"><strong>10 Gb/s</strong></td><td>Turkusowy / Czerwony (Type-A/C)</td></tr>
+              <tr><td><strong>USB 3.2 Gen 2×2</strong></td><td class="mono"><strong>20 Gb/s</strong></td><td>Wyłącznie <strong>USB Type-C</strong></td></tr>
+              <tr><td><strong>USB4 / Thunderbolt 4</strong></td><td class="mono"><strong>40 Gb/s</strong></td><td>Wyłącznie <strong>USB-C</strong> (TB5: 80/120 Gb/s)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.86rem;"><strong>Uwaga:</strong> <code>USB-B</code> to kwadratowa wtyczka do drukarek! Kształt <code>USB-C</code> nie gwarantuje prędkości 40 Gb/s ani wideo (tanie kable bywają USB 2.0!). <strong>USB-PD</strong> = ładowanie do 100–240 W.</p>
+        </div>
+        <div>
+          <div class="card accent-left">
+            <h3>Bezprzewodowe i Audio (TRS vs TRRS)</h3>
+            <ul>
+              <li><strong>Bluetooth:</strong> zasięg ~10 m, energooszczędny BLE (myszy, słuchawki).</li>
+              <li><strong>NFC:</strong> zasięg ~4 cm (szybkie parowanie, płatności).</li>
+              <li><strong>S/PDIF TOSLINK:</strong> cyfrowy kabel optyczny (brak pętli masy i zakłóceń).</li>
+            </ul>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 360 105">
+                <text x="12" y="25" fill="#38bdf8" font-size="11" font-weight="bold">Jack 3,5mm TRS (3 styki: L + R + GND)</text>
+                <rect x="20" y="34" width="60" height="12" fill="#475569"/>
+                <rect x="80" y="36" width="90" height="8" fill="#cbd5e1"/>
+                <rect x="110" y="36" width="4" height="8" fill="#000"/>
+                <rect x="142" y="36" width="4" height="8" fill="#000"/>
+                <text x="12" y="68" fill="#34d399" font-size="11" font-weight="bold">Jack 3,5mm TRRS (4 styki: Stereo + MIC)</text>
+                <rect x="20" y="77" width="60" height="12" fill="#475569"/>
+                <rect x="80" y="79" width="90" height="8" fill="#cbd5e1"/>
+                <rect x="100" y="79" width="4" height="8" fill="#000"/>
+                <rect x="124" y="79" width="4" height="8" fill="#000"/>
+                <rect x="148" y="79" width="4" height="8" fill="#000"/>
+                <text x="185" y="86" fill="#9eb0d0" font-size="10">Combo audio laptopa</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 7: LEKCJA 6 -->
+    <section class="slide" data-title="7. L6: Laptopy, baterie Li-Ion i konserwacja">
+      <div class="slide-meta"><span>Lekcja 6 · Godz. 6</span><span class="tag-inf">INF.02.4 · INF.02.3 · INF.02.1</span></div>
+      <h2>Urządzenia mobilne i laptopy — serwis, baterie i zasilacze</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Budowa laptopa i dobór zasilacza</h3>
+          <ul>
+            <li><strong>Komponenty:</strong> CPU i GPU zazwyczaj lutowane na stałe (<strong>BGA</strong>); wymienne bywają moduły RAM <strong>SO-DIMM</strong> (uwaga na lutowany LPDDR!), dysk <strong>M.2 NVMe</strong> i karta WLAN <code>M.2 E-key</code>.</li>
+            <li><strong>Zamiennik zasilacza sieciowego (3 warunki):</strong>
+              <ol>
+                <li><strong>Napięcie [V] musi być IDENTYCZNE</strong> (np. 19,5 V = 19,5 V).</li>
+                <li><strong>Natężenie [A] / Moc [W] musi być RÓWNE LUB WIĘKSZE</strong>.</li>
+                <li>Identyczny wtyk i <strong>polaryzacja</strong> (zwykle <code>+</code> w środku).</li>
+              </ol>
+            </li>
+            <li><strong>Baterie Li-Ion / Li-Po:</strong> zużywają się cyklicznie; <strong>spuchnięta bateria</strong> wypychająca obudowę = natychmiast wyłączyć i bezpiecznie usunąć bez przebijania (ryzyko pożaru litu!).</li>
+          </ul>
+        </div>
+        <div class="card danger-left">
+          <h3>Procedura rozbudowy i czyszczenia chłodzenia</h3>
+          <ol>
+            <li>Wyłącz całkowicie laptopa (nie „Uśpij”), odłącz zasilacz sieciowy, załóż <strong>opaskę ESD</strong>.</li>
+            <li>Odkręć dolną pokrywę serwisową (segreguj długości śrubek!).</li>
+            <li><strong>KROK KRYTYCZNY:</strong> <strong>Odłącz taśmę/wtyczkę baterii wewnętrznej od płyty głównej</strong> zanim dotkniesz czegokolwiek innego!</li>
+            <li>Przedmuchaj radiator turbiny blokując łopatki; usuń „dywan” kurzu między wentylatorem a wylotem (przyczyna <strong>Thermal Throttlingu</strong>!).</li>
+            <li>Zmyj starą pastę <strong>IPA 99%</strong>, nałóż świeżą, zamontuj SO-DIMM / M.2.</li>
+            <li>Podepnij baterię z powrotem, zamknij klapę, uruchom testowo.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 8: LEKCJA 7 -->
+    <section class="slide" data-title="8. L7: Diagnostyka sprzętowa — POST, Beep i LED">
+      <div class="slide-meta"><span>Lekcja 7 · Godz. 7</span><span class="tag-inf">INF.02.3 · INF.02.4</span></div>
+      <h2>Diagnostyka sprzętowa — procedura POST i kody błędów</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Kody dźwiękowe (Beep Codes — głośniczek <code>SPEAKER</code>)</h3>
+          <table>
+            <thead><tr><th>Sygnał dźwiękowy</th><th>AMI BIOS / UEFI</th><th>Award BIOS</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1 krótki</strong></td><td><strong>POST OK</strong> (start prawidłowy)</td><td><strong>POST OK</strong> (start prawidłowy)</td></tr>
+              <tr><td><strong>1 długi + 2/3 krótkie</strong></td><td><strong>Błąd karty graficznej (VGA)</strong></td><td><code>1 długi + 2 krótkie</code> = <strong>VGA</strong></td></tr>
+              <tr><td><strong>3 krótkie / ciągłe długie</strong></td><td><code>3 krótkie</code> = <strong>Błąd RAM</strong></td><td><code>Ciągłe długie</code> = <strong>Błąd RAM</strong></td></tr>
+              <tr><td><strong>5 krótkich / wysoki-niski</strong></td><td><code>5 krótkich</code> = <strong>Błąd CPU</strong></td><td><code>Wysoki-niski</code> = <strong>CPU / przegrzanie</strong></td></tr>
+              <tr><td><strong>Brak dźwięków</strong></td><td colspan="2">Brak wpiętego buzzera <code>SPEAKER</code> lub brak zasilania (np. odpięty kabel <code>EPS 4+4 pin CPU</code> / uszkodzone PSU)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card accent-left">
+          <h3>Diody EZ Debug LED, kody HEX i metoda eliminacji</h3>
+          <ul>
+            <li><strong>Sekwencja EZ Debug LED na płycie:</strong><br><code>CPU</code> → <code>DRAM</code> → <code>VGA</code> → <code>BOOT</code> (dioda świecąca na stałe wskazuje etap zatrzymania POST!).</li>
+            <li><strong>Wyświetlacz 2-znakowy HEX:</strong> szczegółowy kod w instrukcji płyty (np. <code>55</code> = brak RAM, <code>A0</code> = przekazanie startu do dysku).</li>
+            <li><strong>Metoda minimalnej konfiguracji:</strong> odłącz wszystkie dyski, napędy, USB, karty PCIe i zbędne kości RAM. Zostaw wyłącznie: PSU + Płyta + CPU z chłodzeniem + 1 sprawdzona kość RAM + zintegrowane/pewne GPU. Jeśli wstanie — dokładaj podzespoły pojedynczo!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 9: LEKCJA 8 -->
+    <section class="slide" data-title="9. L8: Diagnostyka programowa i S.M.A.R.T.">
+      <div class="slide-meta"><span>Lekcja 8 · Godz. 8</span><span class="tag-inf">INF.02.4 · INF.02.3</span></div>
+      <h2>Diagnostyka programowa i analiza S.M.A.R.T. (CrystalDiskInfo)</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Zestaw 5 narzędzi diagnostycznych</h3>
+          <ul>
+            <li><strong>CPU-Z:</strong> szybka identyfikacja CPU, płyty, wersji BIOS, sprawdzenie <strong>Dual Channel</strong> i profilu <strong>XMP/EXPO</strong>.</li>
+            <li><strong>HWiNFO64:</strong> pełne sensory (temperatury rdzeni, VRM, GPU, napięcia, wykrywanie flagi <code>Thermal Throttling</code>).</li>
+            <li><strong>MemTest86:</strong> bootowalny test pamięci RAM z USB (poza systemem Windows!).</li>
+            <li><strong>OCCT:</strong> testy obciążeniowe (<em>Stress Test</em>) CPU, GPU, VRAM oraz test <strong>Power</strong> dla zasilacza.</li>
+            <li><strong>CrystalDiskInfo:</strong> odczyt atrybutów <strong>S.M.A.R.T.</strong> dysków HDD i SSD.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Symulowany odczyt CrystalDiskInfo (wartość RAW w HEX!)</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Atrybut S.M.A.R.T.</th><th>Znaczenie dla serwisanta</th></tr></thead>
+            <tbody>
+              <tr><td class="mono" style="color:var(--danger);"><strong>05</strong></td><td>Reallocated Sectors Count</td><td>Uszkodzone sektory przeniesione do puli zapasowej (RAW &gt; 0 → uwaga/backup!)</td></tr>
+              <tr><td class="mono" style="color:var(--warn);"><strong>C5</strong></td><td>Current Pending Sector Count</td><td>Sektory niestabilne oczekujące na realokację</td></tr>
+              <tr><td class="mono" style="color:var(--danger);"><strong>C6</strong></td><td>Uncorrectable Sector Count</td><td>Nienaprawialne błędy odczytu/zapisu sektorów</td></tr>
+              <tr><td class="mono" style="color:var(--accent);"><strong>C7</strong></td><td>UltraDMA CRC Error Count</td><td><strong>Błędy transmisji na kablu SATA!</strong> (Gdy 05=0 i C5=0, wymień kabelek SATA!)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.85rem;">Uwaga: wartości RAW często wyświetlane są w <strong>HEX</strong>! Np. <code>00000000001A</code> = <code>1·16 + 10 = 26</code> sektorów. W SSD sprawdzaj też <strong>% zdrowia</strong> i zapisane TB względem <strong>TBW</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 10: LEKCJA 9 (SPRAWDZIAN + TIMER) -->
+    <section class="slide" data-title="10. L9: Sprawdzian śródsemestralny (Timer 35 min)">
+      <div class="slide-meta"><span>Lekcja 9 · Godz. 9</span><span class="tag-inf">INF.02.4 · INF.02.3</span></div>
+      <h2>Sprawdzian śródsemestralny 2TIa — Zasady i odliczanie</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Warunki sprawdzianu (<code>2TIa-L9</code>)</h3>
+          <ul>
+            <li><strong>Zakres materiału:</strong> Lekcje 1–8 (monitory, projektory, drukarki, skanery/MFP, USB/Audio, laptopy, POST, S.M.A.R.T.).</li>
+            <li><strong>Struktura arkusza:</strong> 10 zadań zamkniętych A/B/C/D (10 pkt) + 3 zadania otwarte/obliczeniowe (10 pkt) = <strong>20 pkt</strong>.</li>
+            <li><strong>Czas pracy:</strong> <strong>35 minut</strong>.</li>
+            <li><strong>Dozwolone na ławce:</strong> długopis i prosty kalkulator (bez telefonów i notatek).</li>
+          </ul>
+        </div>
+        <div class="card ok-left" style="text-align:center;">
+          <h3>⏱️ Zegar sprawdzianu (35:00)</h3>
+          <div class="timer-display" id="examTimer">35:00</div>
+          <div class="interactive-row" style="justify-content:center;">
+            <button id="tStart">▶ Start</button>
+            <button id="tPause">⏸ Pauza</button>
+            <button id="tReset">↺ Reset 35:00</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--muted); margin-top:10px;">Po zebraniu prac w L9 przypomnienie o oddaniu <code>PD2</code> na Lekcji 10.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 11: LEKCJA 10 (UPS + KALKULATOR) -->
+    <section class="slide" data-title="11. L10: Zasilanie awaryjne UPS i czas podtrzymania">
+      <div class="slide-meta"><span>Lekcja 10 · Godz. 10</span><span class="tag-inf">INF.02.3 · INF.02.1</span></div>
+      <h2>Zasilacze awaryjne UPS, listwy i obliczanie czasu podtrzymania</h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 600 105">
+          <rect x="8" y="8" width="188" height="88" rx="8" fill="#151e31" stroke="#9eb0d0"/>
+          <text x="102" y="27" text-anchor="middle" fill="#9eb0d0" font-weight="bold" font-size="12">1. Offline (Standby)</text>
+          <text x="102" y="48" text-anchor="middle" fill="#eef3fc" font-size="10">AC prosto do wyjścia (brak AVR)</text>
+          <text x="102" y="66" text-anchor="middle" fill="#fbbf24" font-size="10">Przełączanie: 4–10 ms</text>
+          <text x="102" y="84" text-anchor="middle" fill="#9eb0d0" font-size="9">Do prostego domowego PC</text>
+
+          <rect x="206" y="8" width="188" height="88" rx="8" fill="#151e31" stroke="#38bdf8"/>
+          <text x="300" y="27" text-anchor="middle" fill="#38bdf8" font-weight="bold" font-size="12">2. Line-Interactive</text>
+          <text x="300" y="48" text-anchor="middle" fill="#eef3fc" font-size="10">Stabilizator napięcia AVR w locie</text>
+          <text x="300" y="66" text-anchor="middle" fill="#38bdf8" font-size="10">Przełączanie: 2–6 ms</text>
+          <text x="300" y="84" text-anchor="middle" fill="#9eb0d0" font-size="9">Biuro, mały serwer NAS</text>
+
+          <rect x="404" y="8" width="188" height="88" rx="8" fill="#151e31" stroke="#34d399"/>
+          <text x="498" y="27" text-anchor="middle" fill="#34d399" font-weight="bold" font-size="12">3. Online (Double Conv.)</text>
+          <text x="498" y="48" text-anchor="middle" fill="#eef3fc" font-size="10">Ciągle AC → DC (aku) → AC</text>
+          <text x="498" y="66" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">Przełączanie: 0 ms!</text>
+          <text x="498" y="84" text-anchor="middle" fill="#9eb0d0" font-size="9">Serwerownie, szpitale, czysta sinus.</text>
+        </svg>
+      </div>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Wzory UPS i listwy przeciwprzepięciowe</h3>
+          <div class="formula">Moc czynna: P [W] = S [VA] × PF (cos φ)</div>
+          <div class="formula">Czas podtrzymania: t [h] ≈ (N_aku · 12 V · Q [Ah] · η) / P_obc [W]</div>
+          <p style="font-size:0.85rem;"><strong>Listwa przepięciowa:</strong> warystory <strong>MOV</strong>, ocena w <strong>dżulach [J]</strong>. Nigdy nie podpinaj <strong>drukarki laserowej</strong> pod wyjście bateryjne zwykłego UPS!</p>
+        </div>
+        <div class="interactive-box" style="margin-top:0;">
+          <strong>⚡ Live Kalkulator UPS na tablicę:</strong>
+          <div class="interactive-row">
+            <label>VA: <input type="number" id="uVa" value="1200"></label>
+            <label>PF: <input type="number" id="uPf" value="0.65" step="0.05"></label>
+            <label>N aku: <input type="number" id="uN" value="2"></label>
+            <label>Ah: <input type="number" id="uAh" value="7"></label>
+            <label>Obc [W]: <input type="number" id="uLoad" value="250"></label>
+          </div>
+          <p style="margin-top:10px; font-size:0.95rem;">Max moc UPS: <code id="uMaxW">780 W</code> · Z zapasem 20%: <code id="uSafeW">624 W</code> · Czas podtrzymania (η=0,85): <code id="uMin">34,3 min</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 12: LEKCJA 11 -->
+    <section class="slide" data-title="12. L11: Normy, certyfikaty i elektroodpady WEEE">
+      <div class="slide-meta"><span>Lekcja 11 · Godz. 11</span><span class="tag-inf">INF.02.1 · INF.02.4</span></div>
+      <h2>Normy, certyfikaty zgodności i gospodarka elektroodpadami (WEEE)</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Najważniejsze oznaczenia na sprzęcie IT</h3>
+          <ul>
+            <li><strong>CE (Conformité Européenne):</strong> deklaracja spełnienia norm bezpieczeństwa i dyrektyw UE (uwaga na fałszywy znak <em>China Export</em> o zbyt ciasnym rozstawie liter!).</li>
+            <li><strong>RoHS:</strong> ograniczenie substancji niebezpiecznych w elektronice (<strong>ołów Pb, rtęć Hg, kadm Cd</strong>, chrom Cr6+).</li>
+            <li><strong>Energy Star:</strong> certyfikat energooszczędności urządzeń IT.</li>
+            <li><strong>TCO Certified:</strong> surowy certyfikat ergonomii, emisji i ekologii monitorów biurowych.</li>
+            <li><strong>ISO:</strong> <strong>9001</strong> (jakość), <strong>14001</strong> (środowisko), <strong>27001</strong> (bezpieczeństwo informacji).</li>
+          </ul>
+        </div>
+        <div class="card danger-left">
+          <h3>Utylizacja WEEE/ZSEE, baterii i BHP tonera</h3>
+          <ul>
+            <li><strong>Symbol przekreślonego kosza (WEEE / ZSEE):</strong> zakaz wyrzucania płyt, zasilaczy, monitorów, baterii i tonerów do odpadów komunalnych!</li>
+            <li><strong>Gdzie oddać:</strong> <strong>PSZOK</strong>, punkt „1 za 1” przy zakupie w sklepie, lub uprawniony odbiorca odpadów z ewidencją w <strong>BDO</strong>.</li>
+            <li><strong>UWAGA BHP — rozsypany toner laserowy:</strong> nigdy nie wciągaj zwykłym domowym odkurzaczem (pył przejdzie przez filtr do szczotek silnika → ryzyko wybuchu pyłu i skażenia powietrza!). Używaj odkurzacza serwisowego z filtrem <strong>HEPA/ESD</strong> lub wilgotnej ściereczki w maseczce.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 13: LEKCJA 12 -->
+    <section class="slide" data-title="13. L12: Dobór i modernizacja (upgrade) PC">
+      <div class="slide-meta"><span>Lekcja 12 · Godz. 12</span><span class="tag-inf">INF.02.3 · INF.02.4</span></div>
+      <h2>Dobór i modernizacja (upgrade) pod wymagania klienta</h2>
+      <div class="grid-2">
+        <div class="card warn-left">
+          <h3>Kiedy modernizować, a kiedy wymienić platformę?</h3>
+          <ul>
+            <li><strong>Zasada wąskiego gardła (Bottleneck):</strong>
+              <ul>
+                <li>Stary PC z HDD i 4 GB RAM → dołożenie <strong>SSD + RAM Dual Channel</strong> daje gigantyczny skok za 300 zł!</li>
+                <li>Wymiana samego GPU przy 2-rdzeniowym CPU z 2013 r. → <strong>CPU bottleneck</strong>, strata pieniędzy!</li>
+              </ul>
+            </li>
+            <li><strong>Zasada „Trójcy” przy zmianie generacji:</strong> przejście np. z LGA1151/DDR4 na AM5/DDR5 wymaga wymiany <strong>CPU + Płyty + RAM naraz</strong>.</li>
+            <li><strong>Bariera Windows 11:</strong> brak TPM 2.0 i starsze generacje CPU eliminują sens drogiej modernizacji starych PC do firm.</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Priorytety budżetu dla 4 profili klientów</h3>
+          <table>
+            <thead><tr><th>Profil klienta</th><th>Priorytet nr 1 i nr 2</th><th>Czego unikać?</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Biuro / Księgowość</strong></td><td>Szybki SSD NVMe, 16 GB RAM, cisza, iGPU, IPS</td><td>Drogiej dedykowanej karty GPU</td></tr>
+              <tr><td><strong>Gracz</strong></td><td>GPU (~40% budżetu), CPU o silnym rdzeniu, przewiewna buda Mesh</td><td>Słabego PSU i zamkniętej budy</td></tr>
+              <tr><td><strong>Grafik 3D / Wideo</strong></td><td>32–64 GB RAM, szybkie SSD z DRAM, CPU wielowątkowe, IPS 100% sRGB</td><td>Dysk QLC bez DRAM, matrycy TN</td></tr>
+              <tr><td><strong>Serwer firmy / NAS</strong></td><td>Dyski <strong>CMR</strong> w RAID 1/5/10, zasilacz + <strong>UPS</strong>, opcja <strong>ECC</strong></td><td>Dysków SMR, tanich PSU</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 14: LEKCJA 13 -->
+    <section class="slide" data-title="14. L13: Kosztorys stanowiska w standardzie CKE">
+      <div class="slide-meta"><span>Lekcja 13 · Godz. 13</span><span class="tag-inf">INF.02.3</span></div>
+      <h2>Tworzenie kosztorysu stanowiska — standard CKE INF.02</h2>
+      <p>Na egzaminie praktycznym CKE otrzymujesz <strong>wymagania klienta, maksymalny budżet oraz cennik</strong> (często z ukrytymi pułapkami niekompatybilności!). Zobacz wzór prawidłowej tabeli kosztorysowej:</p>
+      <table>
+        <thead><tr><th>Lp.</th><th>Nazwa i kod pozycji</th><th>Specyfikacja techniczna (parametry kluczowe)</th><th>Ilość</th><th>Cena netto [zł]</th><th>VAT</th><th>Wartość brutto [zł]</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>Procesor (<code>CPU-1</code>)</td><td>AMD Ryzen 5 7600, AM5, 6R/12W, iGPU, box</td><td class="mono">1</td><td class="mono">700,00</td><td class="mono">23%</td><td class="mono">861,00</td></tr>
+          <tr><td class="mono">2</td><td>Płyta główna (<code>MB-1</code>)</td><td>B650M mATX, AM5, obsługa DDR5, 2×M.2</td><td class="mono">1</td><td class="mono">450,00</td><td class="mono">23%</td><td class="mono">553,50</td></tr>
+          <tr><td class="mono">3</td><td>Monitor + Kabel</td><td>27" IPS QHD + osobny kabel DisplayPort 1.4!</td><td class="mono">1+1</td><td class="mono">750 + 30</td><td class="mono">23%</td><td class="mono">959,40</td></tr>
+          <tr><td class="mono">4</td><td>System + Usługi</td><td>Windows 11 Pro PL + Montaż/testy + Instalacja OS</td><td class="mono">1+1+1</td><td class="mono">500 + 100 + 100</td><td class="mono">23%</td><td class="mono">861,00</td></tr>
+        </tbody>
+      </table>
+      <div class="grid-2">
+        <div class="card danger-left">
+          <h3>Najczęstsze powody utraty punktów na CKE</h3>
+          <ul>
+            <li>Przekroczenie budżetu choćby o 1 grosz!</li>
+            <li>Pominięcie <strong>kosztu systemu OS</strong> lub <strong>usług montażu/instalacji</strong> z cennika!</li>
+            <li>Brak wymaganego <strong>kabla sygnałowego</strong> (np. monitor ma w pudełku tylko kabel zasilający!).</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Złote wzory VAT (Polska IT = 23%)</h3>
+          <div class="formula">Brutto = Netto × 1,23 &nbsp;|&nbsp; Netto = Brutto / 1,23</div>
+          <p style="font-size:0.86rem;">Pamiętaj też, by w arkuszu zadań na Lekcję 15 (projekt <strong><code>PD5</code></strong>) dołączyć krótkie uzasadnienie odrzucenia pułapek z cennika!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 15: LEKCJA 14 -->
+    <section class="slide" data-title="15. L14: Analiza pułapek testowych CKE INF.02">
+      <div class="slide-meta"><span>Lekcja 14 · Godz. 14</span><span class="tag-inf">INF.02.1 – INF.02.4</span></div>
+      <h2>Rozwiązywanie pytań CKE INF.02 — 5 najczęstszych pułapek</h2>
+      <div class="grid-2">
+        <div class="card danger-left">
+          <h3>Pułapki językowe i techniczne w arkuszach CKE</h3>
+          <ol>
+            <li><strong>Przeczenie ukryte w pytaniu:</strong> <em>„Która czynność <u>NIE</u> jest zalecana / <u>NIE</u> należy do...”</em> — podkreślaj słowo <strong>NIE</strong> w brudnopisie!</li>
+            <li><strong>Bit (b) vs Bajt (B) oraz SI (1000) vs IEC (1024):</strong> uważaj na limit FAT32 (<code>4 GiB</code>) oraz prędkość sieci (<code>Mb/s ÷ 8 = MB/s</code>).</li>
+            <li><strong>Dystraktor „pół-prawdziwy”:</strong> pierwsza połowa zdania brzmi fachowo, a w drugiej siedzi jeden błąd (np. <em>„UEFI obsługuje dyski &gt; 2 TB w tablicy MBR”</em> — FAŁSZ!).</li>
+            <li><strong>Mylenie podobnych pojęć:</strong> <code>M.2 SATA</code> vs <code>M.2 NVMe</code> · <code>fuser</code> vs <code>bęben OPC</code> · <code>C7 (kabel)</code> vs <code>05 (sektory)</code> · <code>TDP</code> vs pobór z gniazdka.</li>
+          </ol>
+        </div>
+        <div class="card ok-left">
+          <h3>Algorytm zdającego część pisemną (40 pytań / 60 min)</h3>
+          <ul>
+            <li><strong>Przebieg 1 (30 min):</strong> rozwiąż najpierw wszystkie pewne pytania, trudne oznacz delikatną kropką i wróć do nich później.</li>
+            <li><strong>Przebieg 2 (20 min):</strong> w trudnych zadaniach zastosuj <strong>eliminację dwóch jawnie błędnych</strong> odpowiedzi — szansa trafienia rośnie z 25% do 50%!</li>
+            <li><strong>Ostatnie 10 min:</strong> sprawdź obliczenia na prostym kalkulatorze i przenieś krzyżyki na kartę odpowiedzi (nigdy nie zostawiaj pustych pól — za błędną odpowiedź NIE ma punktów ujemnych!).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 16: LEKCJA 15 -->
+    <section class="slide" data-title="16. L15: Obrona kosztorysów PD5 i podsumowanie">
+      <div class="slide-meta"><span>Lekcja 15 · Godz. 15</span><span class="tag-inf">INF.02.3 · INF.02.4 · INF.02.1</span></div>
+      <h2>Obrona kosztorysów zaliczeniowych (PD5) i podsumowanie semestru</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>Kryteria obrony kosztorysu <code>PD5</code> (16 pkt)</h3>
+          <ul>
+            <li><strong>0–4 pkt:</strong> Zgodność z wymaganiami klienta i kompletność (CPU, płyta, RAM, SSD, PSU, obudowa, monitor, kabel DP, peryferia, listwa, OS, usługi).</li>
+            <li><strong>0–4 pkt:</strong> Zgodność techniczna (brak pułapek typu i5-F bez GPU czy DDR4 na płycie B650!).</li>
+            <li><strong>0–4 pkt:</strong> Poprawność rachunków netto/VAT 23%/brutto i zmieszczenie się w limicie <strong>≤ 4800,00 zł brutto</strong> (wzór = <code>4797,00 zł</code>!).</li>
+            <li><strong>0–4 pkt:</strong> <strong>Obrona ustna przy biurku</strong> (odpowiedź na 2 pytania kontrolne weryfikujące samodzielność).</li>
+          </ul>
+        </div>
+        <div class="card ok-left">
+          <h3>Gratulacje! Ścieżka do egzaminu INF.02</h3>
+          <ul>
+            <li>Po klasie 1 i 2 opanowałeś komplet sprzętu PC, peryferia, diagnostykę POST/S.M.A.R.T., UPS, WEEE oraz kosztorysowanie CKE.</li>
+            <li>Przed sobą masz jeszcze sieci komputerowe LAN/WLAN, zarabianie skrętki RJ-45, konfigurację routerów/switchy oraz administrację Windows Server i Linux Server.</li>
+            <li><strong>Zobacz na Slajdzie 17</strong> ostateczną checklistę pisania kosztorysu INF.02 bez straty ani jednego punktu!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAJD 17: JAK PISAĆ KOSZTORYS CKE INF.02 -->
+    <section class="slide" data-title="17. Jak pisać kosztorys CKE INF.02 bez utraty punktów">
+      <div class="slide-meta"><span>Ściąga egzaminacyjna 2TIa</span><span class="tag-inf">Arkusz praktyczny CKE INF.02</span></div>
+      <h2>Jak pisać kosztorys CKE INF.02 bez utraty ani jednego punktu?</h2>
+      <div class="grid-2">
+        <div class="card accent-left">
+          <h3>7-punktowa checklista CKE przed oddaniem kosztorysu</h3>
+          <ol>
+            <li><strong>Sprawdź budżet i walutę:</strong> czy limit w zadaniu to kwota <strong>brutto</strong> czy <strong>netto</strong>? Nigdy nie przekrocz limitu nawet o <code>0,01 zł</code>!</li>
+            <li><strong>Weryfikuj kompletność zlecenia:</strong> czy klient prosił o monitor, klawiaturę/mysz, kable (HDMI/DP/RJ-45), listwę lub UPS?</li>
+            <li><strong>Sprawdź zasilanie i obraz:</strong> czy CPU bez iGPU ma osobną kartę graficzną? Czy zasilacz ma zapas mocy i certyfikat?</li>
+            <li><strong>Sprawdź zgodność fizyczną:</strong> socket CPU = socket płyty, typ RAM (DDR4/DDR5), format płyty ≤ obudowa, długość GPU i wysokość coolera ≤ limit obudowy.</li>
+            <li><strong>Dodaj system OS i oprogramowanie:</strong> jeśli w cenniku jest wymagany system lub pakiet biurowy, musisz go policzyć!</li>
+            <li><strong>Dodaj pozycje usługowe z cennika:</strong> montaż, instalacja OS, konfiguracja sieci lub testy!</li>
+            <li><strong>Przelicz ręcznie dwukrotnie:</strong> każda pozycja <code>Ilość × Cena = Wartość</code> oraz suma końcowa <code>RAZEM</code>!</li>
+          </ol>
+        </div>
+        <div class="card warn-left">
+          <h3>Wzór bezpiecznej tabeli i przeliczeń VAT</h3>
+          <pre style="background:var(--code-bg); border:1px solid var(--border); padding:10px; border-radius:8px; font-family:Consolas, monospace; font-size:0.84rem; overflow-x:auto;">Kolumny wzorowe:
+Lp. | Nazwa/Model | Specyfikacja | Ilość | Netto | VAT | Brutto
+
+Przeliczenia VAT 23%:
+• Wartość netto  = Ilość × Cena jedn. netto
+• Kwota VAT 23%  = Wartość netto × 0,23
+• Wartość brutto = Wartość netto × 1,23
+• Zaokrąglenie do pełnych groszy (0,01 zł)!</pre>
+          <p style="margin-top:10px;"><strong>Złota zasada obrony na egzaminie:</strong> przy każdym wybranym podzespole potrafisz w 10 sekund wskazać, z którym elementem współpracuje (np. <em>„DDR5-6000 pasuje do B650M AM5, a monitor ma osobny kabel DP, bo producent dał tylko zasilający”</em>).</p>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.stage -->
+</main>
+
+<footer class="hintbar">
+  <span>Nawigacja: <code>←</code> / <code>→</code> zmiana slajdu· <code>T</code> motyw jasny/ciemny · <code>Home</code>/<code>End</code></span>
+  <span>Technikum Cosinus Gdańsk · Klasa 2TIa · Środa 15:50–16:35</span>
+</footer>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const select = document.getElementById("slideSelect");
+  const counter = document.getElementById("slideCounter");
+  const progressFill = document.getElementById("progressFill");
+  const btnTheme = document.getElementById("btnTheme");
+  let current = 0;
+
+  slides.forEach((s, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = s.getAttribute("data-title") || `Slajd ${idx + 1}`;
+    select.appendChild(opt);
+  });
+
+  function showSlide(idx) {
+    if (idx < 0) idx = 0;
+    if (idx >= slides.length) idx = slides.length - 1;
+    slides[current].classList.remove("active");
+    current = idx;
+    slides[current].classList.add("active");
+    select.value = current;
+    counter.textContent = `${current + 1} / ${slides.length}`;
+    progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+    document.querySelector(".stage").scrollTop = 0;
+  }
+
+  document.getElementById("btnPrev").addEventListener("click", () => showSlide(current - 1));
+  document.getElementById("btnNext").addEventListener("click", () => showSlide(current + 1));
+  select.addEventListener("change", (e) => showSlide(parseInt(e.target.value, 10)));
+  btnTheme.addEventListener("click", () => document.body.classList.toggle("light"));
+
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    if (tag === "input" || tag === "select" || tag === "textarea") return;
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); showSlide(current + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); showSlide(current - 1); }
+    else if (e.key === "Home") { e.preventDefault(); showSlide(0); }
+    else if (e.key === "End") { e.preventDefault(); showSlide(slides.length - 1); }
+    else if (e.key.toLowerCase() === "t") document.body.classList.toggle("light");
+  });
+
+  // Exam Timer on Slide 10 (35 min)
+  let totalSec = 35 * 60;
+  let timerId = null;
+  const timerEl = document.getElementById("examTimer");
+  function drawTimer() {
+    const m = Math.floor(totalSec / 60).toString().padStart(2, "0");
+    const s = (totalSec % 60).toString().padStart(2, "0");
+    timerEl.textContent = `${m}:${s}`;
+    timerEl.style.color = totalSec <= 300 ? "var(--danger)" : "var(--ok)";
+  }
+  document.getElementById("tStart").addEventListener("click", () => {
+    if (timerId) return;
+    timerId = setInterval(() => {
+      if (totalSec > 0) { totalSec--; drawTimer(); }
+      else { clearInterval(timerId); timerId = null; }
+    }, 1000);
+  });
+  document.getElementById("tPause").addEventListener("click", () => { clearInterval(timerId); timerId = null; });
+  document.getElementById("tReset").addEventListener("click", () => { clearInterval(timerId); timerId = null; totalSec = 35 * 60; drawTimer(); });
+
+  // Live UPS Calculator on Slide 11
+  const upsIds = ["uVa", "uPf", "uN", "uAh", "uLoad"];
+  function calcUps() {
+    const va = parseFloat(document.getElementById("uVa").value) || 0;
+    const pf = parseFloat(document.getElementById("uPf").value) || 0;
+    const n  = parseFloat(document.getElementById("uN").value) || 0;
+    const ah = parseFloat(document.getElementById("uAh").value) || 0;
+    const load = parseFloat(document.getElementById("uLoad").value) || 1;
+    const maxW = va * pf;
+    const safeW = maxW * 0.8;
+    const min = ((n * 12 * ah * 0.85) / load) * 60;
+    document.getElementById("uMaxW").textContent = `${maxW.toFixed(0)} W`;
+    document.getElementById("uSafeW").textContent = `${safeW.toFixed(0)} W`;
+    document.getElementById("uMin").textContent = `${min.toFixed(1)} min`;
+  }
+  upsIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", calcUps);
+  });
+  calcUps();
+
+  showSlide(0);
+})();
+</script>
+</body>
+</html>
