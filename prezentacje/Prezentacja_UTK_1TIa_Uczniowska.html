@@ -1,1139 +1,404 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UTK 1TIa — Prezentacja Interaktywna (INF.02) | Technikum Cosinus Gdańsk</title>
-<style>
-  :root {
-    --bg: #0d1321;
-    --surface: #151e31;
-    --surface-2: #1d2842;
-    --border: #2c3b5e;
-    --text: #eef3fc;
-    --muted: #9eb0d0;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --ok: #34d399;
-    --warn: #fbbf24;
-    --danger: #fb7185;
-    --code-bg: #090e1a;
-    --shadow: 0 12px 32px rgba(0,0,0,0.45);
-  }
-  body.light {
-    --bg: #f3f6fb;
-    --surface: #ffffff;
-    --surface-2: #e9eff8;
-    --border: #cbd5e1;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #0284c7;
-    --accent-2: #4f46e5;
-    --ok: #059669;
-    --warn: #d97706;
-    --danger: #e11d48;
-    --code-bg: #f1f5f9;
-    --shadow: 0 8px 24px rgba(15,23,42,0.08);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    line-height: 1.48;
-  }
-  /* Top Navigation Bar */
-  header.topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    z-index: 20;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 0.95rem;
-  }
-  .badge {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-  }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  button, select {
-    background: var(--surface-2);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 0.88rem;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, transform 0.1s;
-    font-family: inherit;
-  }
-  button:hover, select:hover { border-color: var(--accent); }
-  button:active { transform: translateY(1px); }
-  button.active-toggle {
-    background: var(--accent);
-    color: #09101d;
-    font-weight: 700;
-    border-color: var(--accent);
-  }
-  select#slideSelect { max-width: 340px; font-weight: 600; }
-  .counter {
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
-    color: var(--accent);
-    min-width: 72px;
-    text-align: center;
-    font-size: 0.9rem;
-  }
-  /* Progress Bar */
-  .progress-wrap { height: 4px; background: var(--surface-2); width: 100%; }
-  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; transition: width 0.25s ease; }
-
-  /* Main Stage + Notes Drawer */
-  main.workspace {
-    flex: 1;
-    display: flex;
-    min-height: 0;
-    position: relative;
-  }
-  .stage {
-    flex: 1;
-    overflow-y: auto;
-    padding: 22px 32px 28px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-  }
-  .slide {
-    display: none;
-    width: 100%;
-    max-width: 1200px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 28px 34px;
-    box-shadow: var(--shadow);
-    animation: fadeIn 0.2s ease-out;
-  }
-  .slide.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-  /* Slide Typography & Grids */
-  .slide-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-size: 0.82rem;
-    color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 700;
-  }
-  .tag-inf {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--ok);
-    padding: 2px 8px;
-    border-radius: 99px;
-    font-size: 0.76rem;
-  }
-  h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 14px; }
-  h2 { font-size: 1.55rem; line-height: 1.25; margin-bottom: 16px; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
-  h3 { font-size: 1.08rem; color: var(--accent); margin-bottom: 8px; }
-  p { margin-bottom: 10px; }
-  ul, ol { padding-left: 20px; margin-bottom: 10px; }
-  li { margin-bottom: 5px; }
-  code {
-    background: var(--code-bg);
-    border: 1px solid var(--border);
-    padding: 1px 6px;
-    border-radius: 5px;
-    font-family: Consolas, "Cascadia Code", monospace;
-    font-size: 0.9em;
-    color: var(--warn);
-  }
-  pre {
-    background: var(--code-bg);
-    border: 1px solid var(--border);
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-family: Consolas, "Cascadia Code", monospace;
-    font-size: 0.86rem;
-    overflow-x: auto;
-    margin-bottom: 12px;
-    color: #e2e8f0;
-  }
-  body.light pre { color: #0f172a; }
-  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
-  .card {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-  }
-  .card.accent-left { border-left: 4px solid var(--accent); }
-  .card.ok-left { border-left: 4px solid var(--ok); }
-  .card.warn-left { border-left: 4px solid var(--warn); }
-  .card.danger-left { border-left: 4px solid var(--danger); }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 8px 0 12px;
-    font-size: 0.9rem;
-  }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 6px 9px;
-    text-align: left;
-  }
-  th { background: var(--surface-2); color: var(--accent); font-weight: 700; }
-  td.mono, th.mono { font-family: Consolas, monospace; text-align: center; }
-
-  .formula {
-    background: var(--code-bg);
-    border-left: 4px solid var(--ok);
-    padding: 10px 14px;
-    border-radius: 8px;
-    font-family: Consolas, monospace;
-    font-size: 0.98rem;
-    margin: 8px 0;
-  }
-  .hero-box {
-    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(129,140,248,0.14));
-    border: 1px solid var(--accent);
-    border-radius: 14px;
-    padding: 24px;
-    margin: 14px 0;
-  }
-
-  /* Interactive Widgets inside Slides */
-  .interactive-box {
-    background: var(--code-bg);
-    border: 1px dashed var(--accent);
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-top: 12px;
-  }
-  .interactive-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-top: 8px;
-  }
-  input[type="text"], input[type="number"] {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-family: Consolas, monospace;
-    font-size: 0.95rem;
-  }
-  .bit-btn {
-    width: 42px; height: 42px; font-weight: 800; font-size: 1.05rem;
-    border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
-  }
-  .bit-btn.on { background: var(--ok); color: #052e16; border-color: var(--ok); }
-
-  /* Presenter Notes Panel */
-  aside#notesPanel {
-    width: 390px;
-    max-width: 44vw;
-    background: var(--surface);
-    border-left: 2px solid var(--accent);
-    padding: 18px 20px;
-    overflow-y: auto;
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-  }
-  aside#notesPanel.open { display: flex; }
-  .notes-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-  }
-  .notes-block {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 0.9rem;
-  }
-  .notes-block h4 { font-size: 0.82rem; text-transform: uppercase; color: var(--warn); margin-bottom: 6px; letter-spacing: 0.04em; }
-
-  svg { max-width: 100%; height: auto; display: block; }
-  .svg-wrap { background: #090e1a; color: #eef3fc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 6px 0; }
-
-  footer.hintbar {
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 5px 16px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  @media (max-width: 960px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    aside#notesPanel {
-      position: fixed; right: 0; top: 54px; bottom: 28px; width: 92vw; max-width: 420px; z-index: 30;
-      box-shadow: -8px 0 28px rgba(0,0,0,0.6);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urządzenia techniki komputerowej (UTK) — Klasa 1TIa — Prezentacja dla uczniów</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-code: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --font-scale: 1;
     }
-    .stage { padding: 12px; }
-    .slide { padding: 18px; }
-  }
-</style>
+    body.light {
+      --bg: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #0f172a;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-green: #059669;
+      --accent-amber: #b45309;
+      --accent-rose: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 18px; background: var(--bg-panel);
+      border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+    }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    select, button {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 13.5px; font-family: inherit;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    select { max-width: 340px; font-weight: 600; }
+    button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.active-notes { background: #0369a1; border-color: var(--accent); color: #fff; font-weight: 700; }
+    .counter { font-size: 13.5px; font-weight: 700; color: var(--accent); padding: 0 6px; white-space: nowrap; }
+    .progress-track { height: 4px; background: var(--border); width: 100%; flex-shrink: 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-green)); width: 0%; transition: width 0.2s; }
+    .workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .slide-stage {
+      flex: 1; overflow-y: auto; padding: 26px 40px 32px;
+      font-size: calc(18px * var(--font-scale)); line-height: 1.55;
+    }
+    .slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .slide-header { border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .badge-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badges-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .badge.star { background: rgba(251, 191, 36, 0.16); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.45); }
+    .badge.kind { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.35); }
+    .slide-title { margin: 0; font-size: 1.55em; line-height: 1.25; }
+    .slide-subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 0.92em; }
+    .lesson-dots { display: flex; gap: 6px; align-items: center; }
+    .dot-btn {
+      width: 26px; height: 8px; padding: 0; border-radius: 999px;
+      background: var(--border); border: none;
+    }
+    .dot-btn.active { background: var(--accent); width: 38px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 22px;
+    }
+    ul.bullets { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    ul.bullets li { line-height: 1.5; }
+    code.inline {
+      background: rgba(56, 189, 248, 0.13); color: var(--accent);
+      padding: 1px 6px; border-radius: 5px; font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.9em;
+    }
+    .codes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .code-box {
+      background: var(--bg-code); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .code-cap {
+      padding: 7px 14px; background: #1e293b; color: #94a3b8;
+      font-size: 12.5px; font-weight: 700; border-bottom: 1px solid #334155;
+      display: flex; justify-content: space-between;
+    }
+    .code-box pre {
+      margin: 0; padding: 14px 16px; overflow-x: auto;
+      font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.86em; line-height: 1.48;
+    }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-string { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-builtin { color: #38bdf8; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: var(--bg-card); }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: rgba(56, 189, 248, 0.1); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      border-radius: 10px; padding: 14px 18px; border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .callout.warn { border-left-color: var(--accent-rose); background: rgba(251, 113, 133, 0.1); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(52, 211, 153, 0.1); }
+    .callout-title { font-weight: 700; margin-bottom: 4px; font-size: 0.95em; }
+    .notes-drawer {
+      width: 380px; max-width: 42vw; background: var(--bg-panel);
+      border-left: 2px solid var(--accent); display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      font-weight: 700; color: var(--accent-amber);
+    }
+    .notes-body { padding: 16px; overflow-y: auto; font-size: 14.5px; line-height: 1.55; }
+    .footer-hint {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 6px 18px; background: var(--bg-panel); border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; flex-shrink: 0;
+    }
+    kbd {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-family: Consolas, monospace; font-size: 11px;
+    }
+    @media (max-width: 900px) {
+      .slide-stage { padding: 16px; }
+      .codes-grid { grid-template-columns: 1fr; }
+      .notes-drawer { position: fixed; right: 0; top: 54px; bottom: 28px; width: 92vw; z-index: 50; }
+    }
+  </style>
 </head>
 <body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>UTK (1TIa) · 1TIa</span>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" title="Poprzedni slajd (←)">← Poprzedni</button>
+      <select id="lessonSelect" aria-label="Wybierz lekcję"></select>
+      <span class="counter" id="counter">1 / 1</span>
+      <button id="nextBtn" title="Następny slajd (→ lub Spacja)">Następny →</button>
+      <button id="fontDownBtn" title="Zmniejsz czcionkę">A-</button>
+      <button id="fontUpBtn" title="Powiększ czcionkę">A+</button>
+      <button id="themeBtn" title="Zmień motyw">☀️</button>
+      
+    </div>
+  </header>
 
-<header class="topbar">
-  <div class="brand"><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:700;margin-right:8px;">← Portal</a>
-    <span class="badge">INF.02 · UTK</span>
-    <span>Klasa 1TIa (4h/tydz.)</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="workspace">
+    <main class="slide-stage" id="slideStage">
+      <div class="slide-inner" id="slideContainer"></div>
+    </main>
+    
   </div>
-  <div class="controls">
-    <button id="btnPrev" title="Poprzedni slajd (Strzałka w lewo)">← Poprzedni</button>
-    <select id="slideSelect" aria-label="Wybierz slajd"></select>
-    <span class="counter" id="slideCounter">1 / 17</span>
-    <button id="btnNext" title="Następny slajd (Strzałka w prawo / Spacja)">Następny →</button>
-    <button id="btnTheme" title="Przełącz motyw ciemny/jasny (Klawisz T)">☀️/🌙 Motyw (T)</button>
-  </div>
-</header>
-<div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
 
-<main class="workspace">
-  <div class="stage">
-
-    <!-- SLAJD 1: TYTUŁ -->
-    <section class="slide active" data-title="1. Strona tytułowa — UTK 1TIa">
-      <div class="slide-meta"><span>Technikum Cosinus w Gdańsku · ul. Jana Heweliusza 11</span><span class="tag-inf">Technik informatyk 351203</span></div>
-      <h1>Urządzenia Techniki Komputerowej (UTK)</h1>
-      <div class="hero-box">
-        <h3 style="font-size:1.25rem; margin-bottom:10px;">Klasa 1TIa — Pełny kurs semestralny (15 tygodni · 60 godzin)</h3>
-        <p style="font-size:1.05rem;">Kwalifikacja: <strong>INF.02</strong> — <em>Administracja i eksploatacja systemów komputerowych, urządzeń peryferyjnych i lokalnych sieci komputerowych</em></p>
-        <div class="grid-3" style="margin-top:16px;">
-          <div class="card"><strong>Blok A (Czwartek)</strong><br>12:30–14:05<br><span style="color:var(--muted); font-size:0.86rem;">Teoria, pokazy i obliczenia (2h)</span></div>
-          <div class="card"><strong>Blok B (Piątek)</strong><br>08:00–09:35<br><span style="color:var(--muted); font-size:0.86rem;">Warsztaty i laboratoria sprzętowe (2h)</span></div>
-          <div class="card"><strong>Cel końcowy (T15)</strong><br>40-pytaniowy test INF.02<br><span style="color:var(--muted); font-size:0.86rem;">Próg zdawalności CKE: 50% (pis.) / 75% (pr.)</span></div>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card ok-left">
-          <h3>Zakres materiału (T1–T15)</h3>
-          <ul>
-            <li><strong>T1–T4:</strong> BHP/ESD, systemy BIN/HEX/OCT, prawo Ohma i multimetr, algebra Boole'a i bramki logiczne.</li>
-            <li><strong>T5–T9:</strong> Architektura von Neumanna, płyta główna, CPU i chłodzenie, RAM, HDD/SSD/RAID, GPU i PSU 80 PLUS.</li>
-            <li><strong>T10–T15:</strong> Fizyczny montaż PC, UEFI/BIOS, MBR/GPT, instalacja Windows (<code>diskpart</code>) i Linux (Bash) + egzamin próbny.</li>
-          </ul>
-        </div>
-        <div class="card accent-left">
-          <h3>Wagi ocen (PSO)</h3>
-          <ul>
-            <li><strong>30%</strong> — Laboratoria praktyczne i montaż (Bloki B)</li>
-            <li><strong>30%</strong> — Test semestralny INF.02 (T15) + kartkówki</li>
-            <li><strong>25%</strong> — 6 ocenianych prac domowych (<code>PD1–PD6</code>) z obroną ustną</li>
-            <li><strong>15%</strong> — Karty pracy i aktywność na Blokach A</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 2: TYDZIEŃ 1 -->
-    <section class="slide" data-title="2. T1: BHP, ergonomia, ESD i narzędzia">
-      <div class="slide-meta"><span>Tydzień 1 · Godz. 1–4</span><span class="tag-inf">INF.02.1</span></div>
-      <h2>BHP, ergonomia, ochrona ESD i narzędzia serwisowe</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Ergonomia i BHP w pracowni</h3>
-          <ul>
-            <li><strong>Monitor:</strong> górna krawędź na wysokości oczu lub 10–20° poniżej; odległość <strong>40–75 cm</strong>.</li>
-            <li><strong>Postawa:</strong> kąt ~90° w łokciach i kolanach, stopy oparte płasko; 5 min przerwy co 1 h pracy przy ekranie.</li>
-            <li><strong>Prąd (230 V AC):</strong> już <strong>30–50 mA</strong> grozi zatrzymaniem serca! Przed otwarciem obudowy: <code>Wyłącz OS → PSU na 0 → Wyjmij wtyczkę z gniazdka → Rozładuj (POWER 3 s)</code>.</li>
-            <li><strong>Pożar sprzętu pod napięciem:</strong> wyłącznie gaśnica <strong>CO₂ (śniegowa)</strong> lub proszkowa ABC (do 1000 V, dystans ≥ 1 m). <strong>ZAKAZ wody i piany!</strong></li>
-          </ul>
-        </div>
-        <div class="card danger-left">
-          <h3>Wyładowania elektrostatyczne (ESD)</h3>
-          <ul>
-            <li>Człowiek wyczuwa iskrę dopiero przy ok. <strong>3000 V</strong>.</li>
-            <li>Układy CMOS / MOSFET potrafi zniszczyć ładunek już <strong>30–100 V</strong> (także jako <em>uszkodzenie utajone</em>)!</li>
-            <li><strong>Opaska ESD:</strong> blaszka styka się bezpośrednio ze skórą, krokodylek przypięty do uziemionej niemalowanej obudowy lub maty ESD.</li>
-            <li><strong>Rezystor 1 MΩ w przewodzie opaski:</strong> odprowadza ładunek bezpiecznie, a w razie dotknięcia 230 V ratuje życie ograniczając prąd poniżej progu śmiertelnego!</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card warn-left" style="margin-top:14px;">
-        <h3>Niezbędnik serwisanta i kwalifikacja INF.02</h3>
-        <p><strong>Narzędzia:</strong> wkrętaki PH1/PH2 (lekki magnes przy śrubkach płyty), chwytak pazurowy, pęseta, plastikowy otwierak (spudger), <strong>IPA 99%</strong> (alkohol izopropylowy), sprężone powietrze (<strong>zawsze blokuj łopatki wentylatora!</strong>), multimetr, tester ATX. | <strong>Egzamin:</strong> Technik informatyk = <strong>INF.02</strong> (sprzęt, OS, LAN) + <strong>INF.03</strong> (WWW, bazy danych).</p>
-      </div>
-    </section>
-
-    <!-- SLAJD 3: TYDZIEŃ 2 -->
-    <section class="slide" data-title="3. T2: Systemy liczbowe BIN/DEC/HEX/OCT i jednostki">
-      <div class="slide-meta"><span>Tydzień 2 · Godz. 5–8</span><span class="tag-inf">INF.02.2</span></div>
-      <h2>Systemy liczbowe (BIN, DEC, HEX, OCT) i jednostki pamięci</h2>
-      <div class="grid-2">
-        <div>
-          <h3>Tabela konwersji podstawowej (0–15)</h3>
-          <table>
-            <thead><tr><th class="mono">DEC</th><th class="mono">BIN (4-bit)</th><th class="mono">HEX</th><th class="mono">OCT</th><th class="mono">|</th><th class="mono">DEC</th><th class="mono">BIN (4-bit)</th><th class="mono">HEX</th><th class="mono">OCT</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">0</td><td class="mono">0000</td><td class="mono">0</td><td class="mono">0</td><td class="mono"></td><td class="mono">8</td><td class="mono">1000</td><td class="mono">8</td><td class="mono">10</td></tr>
-              <tr><td class="mono">1</td><td class="mono">0001</td><td class="mono">1</td><td class="mono">1</td><td class="mono"></td><td class="mono">9</td><td class="mono">1001</td><td class="mono">9</td><td class="mono">11</td></tr>
-              <tr><td class="mono">2</td><td class="mono">0010</td><td class="mono">2</td><td class="mono">2</td><td class="mono"></td><td class="mono">10</td><td class="mono">1010</td><td class="mono"><strong>A</strong></td><td class="mono">12</td></tr>
-              <tr><td class="mono">3</td><td class="mono">0011</td><td class="mono">3</td><td class="mono">3</td><td class="mono"></td><td class="mono">11</td><td class="mono">1011</td><td class="mono"><strong>B</strong></td><td class="mono">13</td></tr>
-              <tr><td class="mono">4</td><td class="mono">0100</td><td class="mono">4</td><td class="mono">4</td><td class="mono"></td><td class="mono">12</td><td class="mono">1100</td><td class="mono"><strong>C</strong></td><td class="mono">14</td></tr>
-              <tr><td class="mono">5</td><td class="mono">0101</td><td class="mono">5</td><td class="mono">5</td><td class="mono"></td><td class="mono">13</td><td class="mono">1101</td><td class="mono"><strong>D</strong></td><td class="mono">15</td></tr>
-              <tr><td class="mono">6</td><td class="mono">0110</td><td class="mono">6</td><td class="mono">6</td><td class="mono"></td><td class="mono">14</td><td class="mono">1110</td><td class="mono"><strong>E</strong></td><td class="mono">16</td></tr>
-              <tr><td class="mono">7</td><td class="mono">0111</td><td class="mono">7</td><td class="mono">7</td><td class="mono"></td><td class="mono">15</td><td class="mono">1111</td><td class="mono"><strong>F</strong></td><td class="mono">17</td></tr>
-            </tbody>
-          </table>
-          <p style="font-size:0.86rem;"><strong>Grupowanie od prawej:</strong> BIN ↔ HEX = <strong>czwórki (4 bity)</strong> | BIN ↔ OCT = <strong>trójki (3 bity)</strong>.</p>
-        </div>
-        <div>
-          <div class="card ok-left">
-            <h3>SI (1000) vs IEC (1024) oraz bit vs bajt</h3>
-            <ul>
-              <li><strong>1 B (bajt) = 8 b (bitów)</strong>. Łącze <code>400 Mb/s</code> = max <code>50 MB/s</code>!</li>
-              <li><strong>SI (producenci dysków, sieci):</strong> 1 kB = 10³, 1 MB = 10⁶, 1 GB = 10⁹, 1 TB = 10¹² B.</li>
-              <li><strong>IEC (Windows / RAM / partycje):</strong> 1 KiB = 1024 B, 1 MiB = 1024², 1 GiB = 1024³ B.</li>
-              <li><strong>Zagadka dysku 1 TB:</strong> 10<sup>12</sup> / 1024<sup>3</sup> ≈ <strong>931,32 GiB</strong>.</li>
-            </ul>
-            <div class="formula">t [s] = Rozmiar pliku [b] / Przepustowość [b/s]</div>
-          </div>
-          <div class="interactive-box">
-            <strong>⚡ Live Konwerter na rzutnik (0–65535 DEC):</strong>
-            <div class="interactive-row">
-              <label>DEC: <input type="number" id="convDec" value="192" min="0" max="65535" style="width:95px;"></label>
-              <span>BIN: <code id="outBin">11000000</code></span>
-              <span>HEX: <code id="outHex">C0</code></span>
-              <span>OCT: <code id="outOct">300</code></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 4: TYDZIEŃ 3 -->
-    <section class="slide" data-title="4. T3: Elektrotechnika, prawo Ohma, multimetr i ATX">
-      <div class="slide-meta"><span>Tydzień 3 · Godz. 9–12</span><span class="tag-inf">INF.02.2 · INF.02.1 · INF.02.3</span></div>
-      <h2>Podstawy elektrotechniki, multimetr i pomiary zasilacza ATX</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Wielkości elektryczne i wzory</h3>
-          <ul>
-            <li><strong>AC vs DC:</strong> sieć w Polsce to prąd przemienny <strong>230 V AC / 50 Hz</strong>; wnętrze PC pracuje na stabilizowanym prądzie stałym <strong>DC</strong> (+12 V, +5 V, +3,3 V).</li>
-            <li><strong>Analogia wodna:</strong> Napięcie <code>U [V]</code> = ciśnienie · Natężenie <code>I [A]</code> = przepływ · Rezystancja <code>R [Ω]</code> = zwężenie rury.</li>
-          </ul>
-          <div class="formula">Prawo Ohma: U = I · R &nbsp;|&nbsp; I = U / R &nbsp;|&nbsp; R = U / I</div>
-          <div class="formula">Moc: P [W] = U · I &nbsp;|&nbsp; Energia: E [kWh] = P [kW] · t [h]</div>
-          <p style="font-size:0.88rem; margin-top:6px;"><strong>Przykład:</strong> GPU bierze <code>240 W</code> z linii <code>+12 V</code> → prąd w wiązce <code>I = 240 / 12 = 20 A</code>!</p>
-        </div>
-        <div class="card warn-left">
-          <h3>Multimetr i norma napięć ATX (±5%)</h3>
-          <table>
-            <thead><tr><th>Linia ATX</th><th>Kolor tradycyjny / Pin</th><th>Dopuszczalna norma (±5%)</th></tr></thead>
-            <tbody>
-              <tr><td><strong>+12 V</strong></td><td>Żółty (Molex / EPS / PCIe)</td><td class="mono"><strong>11,40 V – 12,60 V</strong></td></tr>
-              <tr><td><strong>+5 V</strong></td><td>Czerwony (Molex / SATA / 24-pin)</td><td class="mono"><strong>4,75 V – 5,25 V</strong></td></tr>
-              <tr><td><strong>+3,3 V</strong></td><td>Pomarańczowy (24-pin / SATA)</td><td class="mono"><strong>3,14 V – 3,47 V</strong></td></tr>
-              <tr><td><strong>+5 VSB</strong></td><td>Fioletowy (pin 9 czuwania)</td><td class="mono"><strong>4,75 V – 5,25 V</strong></td></tr>
-            </tbody>
-          </table>
-          <ul>
-            <li><strong>Sondy:</strong> Czarna → <code>COM</code>, Czerwona → <code>VΩmA</code>, pokrętło <code>20 V DC (V=)</code>.</li>
-            <li><strong>Start PSU „na sucho”:</strong> zewrzyj <code>PS_ON</code> (pin 16, zielony) z <code>GND</code> (czarny) na 24-pin. <strong>Bateria CMOS CR2032:</strong> sprawna ≥ <code>2,8 V</code>.</li>
-            <li><strong>ZAKAZ otwierania obudowy zasilacza</strong> (kondensatory 300–400 V!).</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 5: TYDZIEŃ 4 -->
-    <section class="slide" data-title="5. T4: Algebra Boole'a i bramki logiczne (SVG)">
-      <div class="slide-meta"><span>Tydzień 4 · Godz. 13–16</span><span class="tag-inf">INF.02.2</span></div>
-      <h2>Algebra Boole'a, bramki logiczne i układy kombinacyjne</h2>
-      <div class="grid-3">
-        <!-- NOT -->
-        <div class="card">
-          <h3>NOT (<span style="color:var(--text);">Y = A&#772;</span>)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="35" x2="50" y2="35" stroke="#38bdf8" stroke-width="3"/>
-              <polygon points="50,12 50,58 105,35" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <circle cx="113" cy="35" r="7" fill="none" stroke="#fbbf24" stroke-width="3"/>
-              <line x1="120" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-              <text x="8" y="25" fill="#9eb0d0" font-size="13">A</text><text x="155" y="25" fill="#34d399" font-size="13">Y</text>
-              <text x="62" y="39" fill="#9eb0d0" font-size="11">1 (IEC)</text>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;">0→<strong>1</strong>, 1→<strong>0</strong> (inwerter).</p>
-        </div>
-        <!-- AND -->
-        <div class="card">
-          <h3>AND (<span style="color:var(--text);">Y = A · B</span>)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="22" x2="52" y2="22" stroke="#38bdf8" stroke-width="3"/>
-              <line x1="10" y1="48" x2="52" y2="48" stroke="#38bdf8" stroke-width="3"/>
-              <path d="M52,12 L88,12 A23,23 0 0,1 88,58 L52,58 Z" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <line x1="111" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-              <text x="8" y="18" fill="#9eb0d0" font-size="12">A</text><text x="8" y="62" fill="#9eb0d0" font-size="12">B</text>
-              <text x="72" y="39" fill="#9eb0d0" font-size="12">&amp;</text>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;"><strong>1</strong> tylko gdy A=1 <strong>i</strong> B=1.</p>
-        </div>
-        <!-- OR -->
-        <div class="card">
-          <h3>OR (<span style="color:var(--text);">Y = A + B</span>)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="22" x2="56" y2="22" stroke="#38bdf8" stroke-width="3"/>
-              <line x1="10" y1="48" x2="56" y2="48" stroke="#38bdf8" stroke-width="3"/>
-              <path d="M46,12 Q64,35 46,58 L78,58 Q108,58 118,35 Q108,12 78,12 Z" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <line x1="118" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-              <text x="74" y="39" fill="#9eb0d0" font-size="12">≥1</text>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;"><strong>0</strong> tylko gdy A=0 i B=0.</p>
-        </div>
-        <!-- NAND -->
-        <div class="card">
-          <h3>NAND (Uniwersalna)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="22" x2="50" y2="22" stroke="#38bdf8" stroke-width="3"/>
-              <line x1="10" y1="48" x2="50" y2="48" stroke="#38bdf8" stroke-width="3"/>
-              <path d="M50,12 L84,12 A23,23 0 0,1 84,58 L50,58 Z" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <circle cx="114" cy="35" r="7" fill="none" stroke="#fbbf24" stroke-width="3"/>
-              <line x1="121" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;"><strong>0</strong> tylko dla (1,1); reszta 1.</p>
-        </div>
-        <!-- NOR -->
-        <div class="card">
-          <h3>NOR (Uniwersalna)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="22" x2="54" y2="22" stroke="#38bdf8" stroke-width="3"/>
-              <line x1="10" y1="48" x2="54" y2="48" stroke="#38bdf8" stroke-width="3"/>
-              <path d="M44,12 Q62,35 44,58 L76,58 Q104,58 112,35 Q104,12 76,12 Z" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <circle cx="119" cy="35" r="7" fill="none" stroke="#fbbf24" stroke-width="3"/>
-              <line x1="126" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;"><strong>1</strong> tylko dla (0,0); reszta 0.</p>
-        </div>
-        <!-- XOR -->
-        <div class="card">
-          <h3>XOR (<span style="color:var(--text);">Y = A ⊕ B</span>)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 180 70">
-              <line x1="10" y1="22" x2="48" y2="22" stroke="#38bdf8" stroke-width="3"/>
-              <line x1="10" y1="48" x2="48" y2="48" stroke="#38bdf8" stroke-width="3"/>
-              <path d="M40,12 Q58,35 40,58" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <path d="M52,12 Q70,35 52,58 L82,58 Q112,58 122,35 Q112,12 82,12 Z" fill="none" stroke="#eef3fc" stroke-width="3"/>
-              <line x1="122" y1="35" x2="170" y2="35" stroke="#34d399" stroke-width="3"/>
-              <text x="76" y="39" fill="#9eb0d0" font-size="11">=1</text>
-            </svg>
-          </div>
-          <p style="font-size:0.84rem;"><strong>1</strong> gdy wejścia są RÓŻNE. Półsumator: S=XOR, C=AND.</p>
-        </div>
-      </div>
-      <div class="interactive-box">
-        <strong>⚡ Symulator bramek na żywo (kliknij A i B, aby zmienić 0 ↔ 1):</strong>
-        <div class="interactive-row">
-          <span>Wejście A:</span><button class="bit-btn" id="gateA">0</button>
-          <span>Wejście B:</span><button class="bit-btn" id="gateB">1</button>
-          <span>→ NOT A: <code id="gNot">1</code></span>
-          <span>AND: <code id="gAnd">0</code></span>
-          <span>OR: <code id="gOr">1</code></span>
-          <span>NAND: <code id="gNand">1</code></span>
-          <span>NOR: <code id="gNor">0</code></span>
-          <span>XOR: <code id="gXor">1</code></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 6: TYDZIEŃ 5 -->
-    <section class="slide" data-title="6. T5: Architektura von Neumanna i płyta główna">
-      <div class="slide-meta"><span>Tydzień 5 · Godz. 17–20</span><span class="tag-inf">INF.02.2 · INF.02.3</span></div>
-      <h2>Architektura von Neumanna i budowa płyty głównej</h2>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Model von Neumanna (5 bloków + 3 szyny)</h3>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 420 210">
-              <rect x="20" y="15" width="160" height="80" rx="10" fill="#1d2842" stroke="#38bdf8" stroke-width="2"/>
-              <text x="100" y="36" text-anchor="middle" fill="#38bdf8" font-weight="bold" font-size="13">Procesor (CPU)</text>
-              <rect x="32" y="46" width="64" height="36" rx="6" fill="#151e31" stroke="#9eb0d0"/>
-              <text x="64" y="68" text-anchor="middle" fill="#eef3fc" font-size="12">ALU</text>
-              <rect x="104" y="46" width="64" height="36" rx="6" fill="#151e31" stroke="#9eb0d0"/>
-              <text x="136" y="68" text-anchor="middle" fill="#eef3fc" font-size="12">CU + Reg</text>
-              <rect x="240" y="15" width="160" height="80" rx="10" fill="#1d2842" stroke="#34d399" stroke-width="2"/>
-              <text x="320" y="48" text-anchor="middle" fill="#34d399" font-weight="bold" font-size="13">Pamięć operacyjna</text>
-              <text x="320" y="68" text-anchor="middle" fill="#eef3fc" font-size="11">(Wspólna: Kod + Dane)</text>
-              <rect x="20" y="145" width="380" height="50" rx="10" fill="#1d2842" stroke="#fbbf24" stroke-width="2"/>
-              <text x="210" y="175" text-anchor="middle" fill="#fbbf24" font-weight="bold" font-size="13">Urządzenia Wejścia / Wyjścia (I/O) i Pamięć masowa</text>
-              <line x1="100" y1="95" x2="100" y2="145" stroke="#818cf8" stroke-width="4"/>
-              <line x1="320" y1="95" x2="320" y2="145" stroke="#818cf8" stroke-width="4"/>
-              <line x1="180" y1="55" x2="240" y2="55" stroke="#34d399" stroke-width="4"/>
-              <text x="210" y="122" text-anchor="middle" fill="#818cf8" font-size="11">Magistrale: Danych · Adresowa · Sterująca</text>
-            </svg>
-          </div>
-          <p style="font-size:0.86rem;"><strong>Formaty płyt:</strong> ATX (305×244 mm), microATX (244×244 mm), Mini-ITX (170×170 mm). Chipset <strong>PCH</strong> obsługuje SATA/USB/LAN.</p>
-        </div>
-        <div class="card accent-left">
-          <h3>Gniazda, magistrale i pułapki montażowe</h3>
-          <ul>
-            <li><strong>Sockety:</strong> <strong>LGA</strong> (piny na płycie głównej — Intel, AMD AM5) vs <strong>PGA</strong> (nóżki na CPU — starsze AMD AM4).</li>
-            <li><strong>PCIe:</strong> x16 (GPU), x1/x4 (NIC, audio). Krótka karta x1 działa także w slocie x16!</li>
-            <li><strong>Klucze M.2:</strong> <code>M-key</code> (NVMe x4 / SATA), <code>B-key</code> (SATA/modemy), <code>E-key</code> (Wi-Fi/Bluetooth).</li>
-            <li><strong>Zasilanie płyty:</strong> <code>ATX 24-pin</code> + <code>EPS 4+4 pin CPU</code> (NIE mylić z <code>PCIe 6+2 pin GPU</code>!).</li>
-            <li><strong>Front Panel (<code>JFP1</code>):</strong> <code>PWR_SW</code>, <code>RESET_SW</code> (bez polaryzacji) oraz <code>HDD_LED +/-</code>, <code>PWR_LED +/-</code> (ważny plus i minus!).</li>
-            <li><strong>9-pinowy róg:</strong> w <code>USB 2.0</code> brakuje pinu <strong>9 (narożnego)</strong>, w <code>HD_AUDIO</code> brakuje pinu <strong>8 (przedostatniego)</strong>!</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 7: TYDZIEŃ 6 -->
-    <section class="slide" data-title="7. T6: Procesory (CPU) i układy chłodzenia">
-      <div class="slide-meta"><span>Tydzień 6 · Godz. 21–24</span><span class="tag-inf">INF.02.2 · INF.02.3</span></div>
-      <h2>Procesory (CPU), pamięć Cache oraz układy chłodzenia</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Budowa CPU i parametry porównawcze</h3>
-          <ul>
-            <li><strong>IHS</strong> (metalowy rozpraszacz) chroni kryształ krzemu i odbiera ciepło.</li>
-            <li><strong>Hierarchia Cache (SRAM):</strong> <code>L1</code> (najszybsza ~1 ns, per rdzeń) → <code>L2</code> (per rdzeń) → <code>L3</code> (wspólna, duża 16–96 MB) → potem <code>RAM</code> (~70 ns).</li>
-            <li><strong>Rdzenie vs Wątki (SMT/HT):</strong> 1 rdzeń z SMT = 2 wątki logiczne (+20–35% wydajności wielowątkowej). Architektury hybrydowe: <code>P-cores</code> + <code>E-cores</code>.</li>
-            <li><strong>Oznaczenia Intel / AMD:</strong> <code>K</code> = odblokowany mnożnik, <code>F</code> = <strong>BRAK iGPU</strong>, <code>G</code> = mocne iGPU, <code>X3D</code> = powiększone L3.</li>
-            <li><strong>TDP vs MTP:</strong> moc cieplna pod obciążeniem (przy Turbo realny pobór bywa znacznie wyższy niż bazowe TDP).</li>
-          </ul>
-        </div>
-        <div class="card warn-left">
-          <h3>Chłodzenie i aplikacja pasty termoprzewodzącej</h3>
-          <ul>
-            <li><strong>Rola pasty:</strong> wypycha izolujące <strong>powietrze</strong> z mikroszczelin między IHS a stopą radiatora (warstwa jak najcieńsza!).</li>
-            <li><strong>Typy chłodzeń:</strong> Box (do 65 W) · Wieżowe <strong>Heatpipe</strong> (parowanie cieczy w miedzianych rurkach) · Niskoprofilowe (ITX) · Wodne <strong>AiO</strong> (pompa + chłodnica 240/360 mm).</li>
-            <li><strong>Procedura serwisowa:</strong>
-              <ol>
-                <li>Na PGA (AM4) lekko rozgrzej/skręć na boki przed podniesieniem!</li>
-                <li>Oczyść starą pastę alkoholem <strong>IPA 99%</strong>.</li>
-                <li>Nałóż porcję wielkości ziarnka grochu / małego X (sprawdź czy z radiatora zdjęto folię!).</li>
-                <li>Dokręcaj śruby <strong>NA KRZYŻ</strong> i wpinaj wentylator w <strong><code>CPU_FAN</code></strong> (4-pin PWM).</li>
-              </ol>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 8: TYDZIEŃ 7 -->
-    <section class="slide" data-title="8. T7: Pamięć RAM (DDR4/DDR5, CL, Dual Channel, ECC)">
-      <div class="slide-meta"><span>Tydzień 7 · Godz. 25–28</span><span class="tag-inf">INF.02.2 · INF.02.3</span></div>
-      <h2>Pamięć operacyjna RAM (DDR4/DDR5) i pamięci nieulotne</h2>
-      <div class="grid-2">
-        <div>
-          <table>
-            <thead><tr><th>Cecha</th><th>DDR4</th><th>DDR5</th></tr></thead>
-            <tbody>
-              <tr><td>Napięcie robocze</td><td class="mono">1,20 V</td><td class="mono">1,10 V (+ PMIC na kości)</td></tr>
-              <tr><td>Kanały na 1 moduł DIMM</td><td class="mono">1 × 64-bit</td><td class="mono">2 × 32-bit podkanały</td></tr>
-              <tr><td>Popularne prędkości</td><td class="mono">2400–3600 MT/s</td><td class="mono">4800–7200+ MT/s</td></tr>
-              <tr><td>Korekcja wewnątrz kości</td><td class="mono">Brak (opcja ECC osobno)</td><td class="mono">Wbudowane On-Die ECC</td></tr>
-            </tbody>
-          </table>
-          <div class="card ok-left">
-            <h3>Zasady praktyczne RAM i ROM</h3>
-            <ul>
-              <li><strong>DDR (Double Data Rate):</strong> <code>DDR4-3200</code> ma zegar rzeczywisty = <strong>1600 MHz</strong>!</li>
-              <li><strong>Dual Channel:</strong> przy 4 slotach obsadzamy pary <strong>A2 i B2</strong> (2. i 4. od CPU). Mieszanie zwalnia do wolniejszego modułu.</li>
-              <li><strong>JEDEC vs XMP/EXPO:</strong> profil w UEFI podnosi RAM z bazowych 2133/4800 MT/s na nominalne wartości; zgodność sprawdzaj na liście <strong>QVL</strong> płyty.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="card accent-left">
-          <h3>Wzory egzaminacyjne i pamięć serwerowa / ROM</h3>
-          <div class="formula">Przepustowość (64 bit = 8 B/kanał):<br>BW = MT/s × 8 B × Liczba kanałów</div>
-          <p style="font-size:0.86rem;">Przykład: <code>DDR5-6000</code> w Dual Channel = <code>6000 × 8 × 2 = 96 000 MB/s = 96,0 GB/s</code>.</p>
-          <div class="formula">Czas opóźnienia CAS Latency:<br>t_CAS [ns] = (CL × 2000) / MT/s</div>
-          <p style="font-size:0.86rem;"><code>DDR4-3200 CL16</code> = <code>(16 · 2000)/3200 = 10,0 ns</code> · <code>DDR5-6000 CL30</code> = <code>(30 · 2000)/6000 = 10,0 ns</code>!</p>
-          <ul>
-            <li><strong>ECC (serwerowe):</strong> wykrywa i koryguje 1-bitowe błędy na magistrali. <code>UDIMM ECC</code> (stacje robocze) vs <code>RDIMM</code> (Registered — duże serwery).</li>
-            <li><strong>Pamięci nieulotne:</strong> <code>ROM / EEPROM / SPI NOR Flash</code> przechowuje kod firmware UEFI/BIOS.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 9: TYDZIEŃ 8 -->
-    <section class="slide" data-title="9. T8: Pamięci masowe HDD/SSD i macierze RAID (SVG)">
-      <div class="slide-meta"><span>Tydzień 8 · Godz. 29–32</span><span class="tag-inf">INF.02.3 · INF.02.2</span></div>
-      <h2>Pamięci masowe (HDD vs SSD NVMe) i macierze RAID</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>HDD vs SSD SATA vs M.2 NVMe</h3>
-          <ul>
-            <li><strong>HDD (5400/7200 RPM):</strong> ruchome talerze i głowica (czas dostępu ~12 ms). Zapis <strong>CMR</strong> (równoległe ścieżki — do NAS/RAID!) vs <strong>SMR</strong> (gontowy — spowalnia zapis losowy i odbudowę RAID!). Monitorowanie: <strong>S.M.A.R.T.</strong></li>
-            <li><strong>SSD NAND Flash:</strong> komórki <strong>SLC (1b) &gt; MLC (2b) &gt; TLC (3b) &gt; QLC (4b)</strong>. Trwałość określa <strong>TBW</strong>; bufor <strong>DRAM</strong> vs <strong>HMB</strong>.</li>
-            <li><strong>Interfejsy:</strong> <code>SATA III</code> (limit 6 Gb/s ≈ <strong>550 MB/s</strong>) vs <code>M.2 NVMe</code> (PCIe 3.0 x4 ≈ 3500 MB/s, PCIe 4.0 x4 ≈ <strong>7000 MB/s</strong>, PCIe 5.0 ≈ 14 000 MB/s).</li>
-            <li><strong>Rozmiar <code>2280</code>:</strong> 22 mm szerokości × 80 mm długości.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 440 165">
-              <!-- RAID 0 -->
-              <rect x="8" y="8" width="98" height="148" rx="8" fill="#151e31" stroke="#fb7185"/>
-              <text x="57" y="25" text-anchor="middle" fill="#fb7185" font-weight="bold" font-size="12">RAID 0 (Stripe)</text>
-              <rect x="18" y="36" width="35" height="22" fill="#2c3b5e"/><text x="35" y="51" text-anchor="middle" fill="#fff" font-size="11">A1</text>
-              <rect x="61" y="36" width="35" height="22" fill="#2c3b5e"/><text x="78" y="51" text-anchor="middle" fill="#fff" font-size="11">A2</text>
-              <rect x="18" y="64" width="35" height="22" fill="#2c3b5e"/><text x="35" y="79" text-anchor="middle" fill="#fff" font-size="11">A3</text>
-              <rect x="61" y="64" width="35" height="22" fill="#2c3b5e"/><text x="78" y="79" text-anchor="middle" fill="#fff" font-size="11">A4</text>
-              <text x="57" y="112" text-anchor="middle" fill="#eef3fc" font-size="11">Poj: N · C</text>
-              <text x="57" y="132" text-anchor="middle" fill="#fb7185" font-size="11">Awaria: 0 dysków!</text>
-              <!-- RAID 1 -->
-              <rect x="115" y="8" width="98" height="148" rx="8" fill="#151e31" stroke="#34d399"/>
-              <text x="164" y="25" text-anchor="middle" fill="#34d399" font-weight="bold" font-size="12">RAID 1 (Mirror)</text>
-              <rect x="125" y="36" width="35" height="22" fill="#2c3b5e"/><text x="142" y="51" text-anchor="middle" fill="#fff" font-size="11">A1</text>
-              <rect x="168" y="36" width="35" height="22" fill="#065f46"/><text x="185" y="51" text-anchor="middle" fill="#fff" font-size="11">A1</text>
-              <rect x="125" y="64" width="35" height="22" fill="#2c3b5e"/><text x="142" y="79" text-anchor="middle" fill="#fff" font-size="11">A2</text>
-              <rect x="168" y="64" width="35" height="22" fill="#065f46"/><text x="185" y="79" text-anchor="middle" fill="#fff" font-size="11">A2</text>
-              <text x="164" y="112" text-anchor="middle" fill="#eef3fc" font-size="11">Poj: 1 · C</text>
-              <text x="164" y="132" text-anchor="middle" fill="#34d399" font-size="11">Awaria: N - 1</text>
-              <!-- RAID 5 -->
-              <rect x="222" y="8" width="102" height="148" rx="8" fill="#151e31" stroke="#38bdf8"/>
-              <text x="273" y="25" text-anchor="middle" fill="#38bdf8" font-weight="bold" font-size="12">RAID 5 (N≥3)</text>
-              <rect x="229" y="36" width="26" height="22" fill="#2c3b5e"/><text x="242" y="51" text-anchor="middle" fill="#fff" font-size="10">A1</text>
-              <rect x="260" y="36" width="26" height="22" fill="#2c3b5e"/><text x="273" y="51" text-anchor="middle" fill="#fff" font-size="10">A2</text>
-              <rect x="291" y="36" width="26" height="22" fill="#b45309"/><text x="304" y="51" text-anchor="middle" fill="#fff" font-size="10">P1</text>
-              <rect x="229" y="64" width="26" height="22" fill="#2c3b5e"/><text x="242" y="79" text-anchor="middle" fill="#fff" font-size="10">B1</text>
-              <rect x="260" y="64" width="26" height="22" fill="#b45309"/><text x="273" y="79" text-anchor="middle" fill="#fff" font-size="10">P2</text>
-              <rect x="291" y="64" width="26" height="22" fill="#2c3b5e"/><text x="304" y="79" text-anchor="middle" fill="#fff" font-size="10">B2</text>
-              <text x="273" y="112" text-anchor="middle" fill="#eef3fc" font-size="11">Poj: (N-1)·C</text>
-              <text x="273" y="132" text-anchor="middle" fill="#38bdf8" font-size="11">Awaria: 1 dysk</text>
-              <!-- RAID 10 -->
-              <rect x="333" y="8" width="100" height="148" rx="8" fill="#151e31" stroke="#818cf8"/>
-              <text x="383" y="25" text-anchor="middle" fill="#818cf8" font-weight="bold" font-size="12">RAID 10 (N≥4)</text>
-              <text x="383" y="55" text-anchor="middle" fill="#eef3fc" font-size="10">[D1=D2] + [D3=D4]</text>
-              <text x="383" y="78" text-anchor="middle" fill="#9eb0d0" font-size="10">Szybkość + Bezpiecz.</text>
-              <text x="383" y="112" text-anchor="middle" fill="#eef3fc" font-size="11">Poj: (N/2)·C</text>
-              <text x="383" y="132" text-anchor="middle" fill="#818cf8" font-size="11">Awaria: min. 1</text>
-            </svg>
-          </div>
-          <p style="font-size:0.86rem; color:var(--warn);"><strong>Złota reguła:</strong> <code>RAID ≠ BACKUP!</code> Dyski mieszane równają się zawsze do <strong>najmniejszego</strong> dysku!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 10: TYDZIEŃ 9 -->
-    <section class="slide" data-title="10. T9: Karty rozszerzeń, zasilacz 80 PLUS i obudowa">
-      <div class="slide-meta"><span>Tydzień 9 · Godz. 33–36</span><span class="tag-inf">INF.02.3</span></div>
-      <h2>Karty rozszerzeń (GPU/NIC), dobór PSU (80 PLUS) i obudowa</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Zasilacz (PSU) i sprawność 80 PLUS</h3>
-          <ul>
-            <li><strong>Tabliczka znamionowa:</strong> najważniejsza jest moc na <strong>linii +12 V</strong> (<code>P = 12 V · I</code>). Markowe PSU oddają niemal 100% na +12 V; „czarna lista” często tylko ~50%!</li>
-            <li><strong>Zabezpieczenia:</strong> <code>OVP/UVP</code> (napięcie), <code>OCP</code> (prąd), <code>OPP</code> (moc), <code>SCP</code> (zwarcie), <code>OTP</code> (temperatura) + <code>APFC</code>.</li>
-            <li><strong>80 PLUS:</strong> Standard (80%) → Bronze (82/85%) → Gold (87/90%) → Platinum → Titanium.</li>
-          </ul>
-          <div class="formula">Dobór PSU = P_max_PC × 1,30 (25–35% zapasu)<br>Moc z gniazdka: P_AC = P_PC / sprawność η</div>
-          <p style="font-size:0.85rem;">Przykład: PC bierze <code>340 W</code> przy <code>η = 0,85</code> → z gniazdka <code>340 / 0,85 = 400 W</code> (<code>60 W</code> w ciepło).</p>
-        </div>
-        <div class="card ok-left">
-          <h3>GPU, inne karty i przepływ powietrza w obudowie</h3>
-          <ul>
-            <li><strong>Karta graficzna (GPU):</strong> tysiące równoległych rdzeni + VRAM (GDDR6/6X). Slot PCIe x16 daje max <strong>75 W</strong>; resztę dają kable 6-pin (+75 W), 8-pin (+150 W) lub 12V-2x6 (do 600 W).</li>
-            <li><strong>Wymiary krytyczne obudowy:</strong> format płyty + max długość GPU [mm] + max wysokość chłodzenia CPU [mm].</li>
-          </ul>
-          <div class="svg-wrap">
-            <svg viewBox="0 0 360 120">
-              <defs>
-                <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,1 L7,4 L0,7 Z" fill="#38bdf8"/>
-                </marker>
-                <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0,1 L7,4 L0,7 Z" fill="#fb7185"/>
-                </marker>
-              </defs>
-              <rect x="40" y="10" width="280" height="100" rx="8" fill="#151e31" stroke="#9eb0d0" stroke-width="2"/>
-              <text x="180" y="30" text-anchor="middle" fill="#9eb0d0" font-size="11">Cyrkulacja powietrza w obudowie (Mesh)</text>
-              <path d="M12,62 L58,62" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
-              <path d="M12,86 L58,86" stroke="#38bdf8" stroke-width="3" marker-end="url(#arrowBlue)"/>
-              <text x="8" y="48" fill="#38bdf8" font-size="11">INTAKE (chłodne)</text>
-              <path d="M300,52 L346,52" stroke="#fb7185" stroke-width="3" marker-end="url(#arrowRed)"/>
-              <path d="M220,25 L220,5" stroke="#fb7185" stroke-width="3" marker-end="url(#arrowRed)"/>
-              <text x="275" y="25" fill="#fb7185" font-size="11">EXHAUST (gorące)</text>
-              <rect x="65" y="78" width="75" height="24" rx="4" fill="#1d2842" stroke="#fbbf24"/>
-              <text x="102" y="94" text-anchor="middle" fill="#fbbf24" font-size="10">PSU (własny obieg)</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 11: TYDZIEŃ 10 -->
-    <section class="slide" data-title="11. T10: Praktyczny montaż jednostki PC krok po kroku">
-      <div class="slide-meta"><span>Tydzień 10 · Godz. 37–40</span><span class="tag-inf">INF.02.3 · INF.02.1</span></div>
-      <h2>Praktyczny montaż i demontaż jednostki PC krok po kroku</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Etap 1: Montaż „na stole” (poza obudową!)</h3>
-          <ol>
-            <li><strong>BHP/ESD:</strong> kabel 230 V odłożony na bok, opaska ESD na skórze, płyta leży na macie/kartonie (NIE na metalizowanej stronie folii!).</li>
-            <li><strong>Procesor (CPU):</strong> dopasuj złote trójkąciki narożne, połóż CPU pionowo bez siły, zamknij dźwignię (plastikowa zaślepka LGA sama odpadnie).</li>
-            <li><strong>RAM:</strong> wciśnij w sloty <code>A2</code> i <code>B2</code> do wyraźnego kliknięcia zatrzasków.</li>
-            <li><strong>Dysk M.2:</strong> wsuń pod kątem ~25°, dociśnij i przykręć śrubką do dystansu.</li>
-            <li><strong>Chłodzenie CPU:</strong> pasta termoprzewodząca → dokręcanie na krzyż → wtyczka <code>CPU_FAN</code>.</li>
-          </ol>
-        </div>
-        <div class="card ok-left">
-          <h3>Etap 2: Obudowa, kable i rozruch POST</h3>
-          <ol start="6">
-            <li><strong>Blaszka I/O i dystanse:</strong> wciśnij maskownicę portów; usuń zbędne kołki dystansowe pod płytą (grożą <strong>zwarciem</strong>!).</li>
-            <li><strong>Płyta w obudowie:</strong> śruby z drobnym gwintem <strong>M3</strong> (zasilacz i obudowa biorą grubsze <strong>6-32</strong>).</li>
-            <li><strong>Zasilacz i kable:</strong> <code>ATX 24-pin</code> + <code>EPS 4+4 pin CPU</code> + <code>SATA</code> + <code>Front Panel</code> + <code>HD_AUDIO</code> + <code>USB</code>.</li>
-            <li><strong>Karta GPU:</strong> slot PCIe x16 do zatrzaśnięcia klipsa + zasilanie <code>PCIe 6+2 pin</code>; spięcie kabli z dala od wentylatorów!</li>
-            <li><strong>Kontrola nauczyciela → 230 V → Monitor do GPU → POST OK!</strong></li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 12: TYDZIEŃ 11 -->
-    <section class="slide" data-title="12. T11: Konfiguracja firmware BIOS/UEFI">
-      <div class="slide-meta"><span>Tydzień 11 · Godz. 41–44</span><span class="tag-inf">INF.02.3</span></div>
-      <h2>Oprogramowanie układowe BIOS/UEFI — kluczowe opcje</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Legacy BIOS vs UEFI &amp; Wejście do menu</h3>
-          <ul>
-            <li><strong>Legacy BIOS:</strong> 16-bit, obsługa klawiaturą, ograniczony do MBR i dysków max <strong>2 TiB</strong>.</li>
-            <li><strong>UEFI:</strong> 32/64-bit, GUI z myszką, obsługa <strong>GPT (&gt; 2 TiB)</strong>, szybki start, weryfikacja kryptograficzna rozruchu.</li>
-            <li><strong>Klawisze wejścia:</strong> <code>Del</code> (płyty desktop), <code>F2</code> (ASUS/Dell/Acer), <code>F10</code> (HP), <code>F1/Enter</code> (Lenovo). Z Windowsa: <code>shutdown /r /fw /t 0</code>.</li>
-            <li><strong>Boot Menu jednorazowe:</strong> <code>F12</code>, <code>F11</code>, <code>F8</code>, <code>Esc</code>.</li>
-          </ul>
-        </div>
-        <div class="card warn-left">
-          <h3>Opcje egzaminacyjne INF.02 i bezpieczeństwo</h3>
-          <ul>
-            <li><strong>CSM (Compatibility Support Module):</strong> <code>Disabled</code> dla czystego UEFI i Windows 11.</li>
-            <li><strong>Secure Boot:</strong> <code>Enabled</code> — blokuje niepodpisane bootloadery/rootkity przed startem OS.</li>
-            <li><strong>TPM 2.0 (Intel PTT / AMD fTPM):</strong> wymagany przez Windows 11 i BitLocker.</li>
-            <li><strong>Wirtualizacja (Intel VT-x / AMD SVM):</strong> wymagana dla VirtualBox/VMware/WSL2.</li>
-            <li><strong>XMP / EXPO:</strong> wczytuje pełne taktowanie RAM.</li>
-            <li><strong>Hasła:</strong> <code>Supervisor/Admin</code> (chroni ustawienia UEFI) vs <code>User/Power-On</code> (chroni start PC).</li>
-            <li><strong>Reset błędnych ustawień:</strong> zworka <code>JBAT1 / CLR_CMOS</code> lub wyjęcie baterii CR2032 przy odłączonym 230 V.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 13: TYDZIEŃ 12 -->
-    <section class="slide" data-title="13. T12: Partycjonowanie MBR/GPT, systemy plików i USB">
-      <div class="slide-meta"><span>Tydzień 12 · Godz. 45–48</span><span class="tag-inf">INF.02.3 · INF.02.2</span></div>
-      <h2>Partycje MBR vs GPT, systemy plików i tworzenie USB</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>MBR vs GPT (Święte pary rozruchu!)</h3>
-          <table>
-            <thead><tr><th>Cecha</th><th>MBR</th><th>GPT</th></tr></thead>
-            <tbody>
-              <tr><td>Tryb firmware rozruchu</td><td class="mono"><strong>Legacy BIOS</strong></td><td class="mono"><strong>UEFI</strong></td></tr>
-              <tr><td>Max pojemność dysku (512B)</td><td class="mono"><strong>2 TiB</strong></td><td class="mono"><strong>9,4 ZB</strong> (praktycznie bez limitu)</td></tr>
-              <tr><td>Max partycji podstawowych</td><td class="mono"><strong>4</strong> (lub 3 + rozszerzona)</td><td class="mono"><strong>128</strong> (w Windows)</td></tr>
-              <tr><td>Bezpieczeństwo nagłówka</td><td class="mono">Brak kopii zapasowej</td><td class="mono">Kopia na końcu dysku + CRC32</td></tr>
-            </tbody>
-          </table>
-          <p style="font-size:0.88rem;"><strong>Nośniki USB:</strong> <code>Get-FileHash nazwa.iso -Algorithm SHA256</code> → <strong>Rufus</strong> (GPT + UEFI bez CSM; dla <code>install.wim &gt; 4 GB</code> stosuje partycję UEFI:NTFS) lub <strong>Ventoy</strong> (wiele plików ISO na 1 pendrive).</p>
-        </div>
-        <div class="card ok-left">
-          <h3>Porównanie systemów plików</h3>
-          <table>
-            <thead><tr><th>System plików</th><th>Max pojedynczy plik</th><th>Zastosowanie i cechy</th></tr></thead>
-            <tbody>
-              <tr><td class="mono"><strong>FAT32</strong></td><td class="mono" style="color:var(--danger);"><strong>4 GiB - 1 B</strong></td><td>Partycja EFI (ESP), uniwersalny, brak uprawnień i księgowania.</td></tr>
-              <tr><td class="mono"><strong>exFAT</strong></td><td class="mono">16 EiB (praktycznie brak)</td><td>Duże pendrive'y i karty SD — pełny odczyt/zapis Windows + macOS.</td></tr>
-              <tr><td class="mono"><strong>NTFS</strong></td><td class="mono">16 TiB+ (systemowo)</td><td>Domyślny Windows: <strong>księgowanie</strong>, uprawnienia <strong>ACL</strong>, kompresja, szyfrowanie EFS.</td></tr>
-              <tr><td class="mono"><strong>ext4</strong></td><td class="mono">16 TiB</td><td>Domyślny Linux: <strong>księgowanie</strong>, i-węzły (inodes), uprawnienia POSIX (<code>rwx</code>).</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 14: TYDZIEŃ 13 -->
-    <section class="slide" data-title="14. T13: Instalacja Windows 10/11 i polecenia diskpart">
-      <div class="slide-meta"><span>Tydzień 13 · Godz. 49–52</span><span class="tag-inf">INF.02.3</span></div>
-      <h2>Instalacja Windows 10/11, sterowniki i narzędzie <code>diskpart</code></h2>
-      <div class="grid-2">
-        <div>
-          <h3>4 partycje automatyczne Windows UEFI/GPT</h3>
-          <table>
-            <thead><tr><th>Partycja</th><th>Typowy rozmiar</th><th>System plików</th><th>Rola</th></tr></thead>
-            <tbody>
-              <tr><td><strong>ESP (EFI)</strong></td><td class="mono">100 MB</td><td class="mono"><strong>FAT32</strong></td><td>Bootloader (Windows Boot Manager)</td></tr>
-              <tr><td><strong>MSR</strong></td><td class="mono">16 MB</td><td class="mono">brak (surowa)</td><td>Ukryta partycja rezerwowa GPT</td></tr>
-              <tr><td><strong>System (C:)</strong></td><td class="mono">np. 60–300 GB</td><td class="mono"><strong>NTFS</strong></td><td>System Windows, programy, konta</td></tr>
-              <tr><td><strong>WinRE (Recovery)</strong></td><td class="mono">500–800 MB</td><td class="mono"><strong>NTFS</strong></td><td>Środowisko odzyskiwania i naprawy</td></tr>
-            </tbody>
-          </table>
-          <div class="card ok-left">
-            <h3>Po instalacji (kolejność sterowników!)</h3>
-            <p>1. <strong>Chipset płyty głównej</strong> → 2. <strong>Karta graficzna (GPU)</strong> → 3. <strong>Sieć (LAN/Wi-Fi) + Audio</strong> → 4. Windows Update. Skróty konsol: <code>devmgmt.msc</code>, <code>diskmgmt.msc</code>, <code>lusrmgr.msc</code>, <code>net user Nazwa Haslo /add</code>.</p>
-          </div>
-        </div>
-        <div class="card warn-left">
-          <h3>Ratunek w instalatorze: <code>Shift + F10</code> → <code>diskpart</code></h3>
-          <pre>diskpart
-list disk                  # ZAWSZE sprawdź numer dysku!
-select disk 0              # Wybierz właściwy dysk
-clean                      # Czyści tablice MBR/GPT i dane
-convert gpt                # Nadaje styl GPT pod UEFI
-create partition primary size=61440   # 60 GB (w MiB!)
-format fs=ntfs quick label="System"
-assign letter=C
-create partition primary              # Pozostałe miejsce
-format fs=ntfs quick label="Dane"
-assign letter=D
-exit</pre>
-          <p style="font-size:0.84rem;">Uwaga: na czystym dysku po komendzie <code>convert gpt</code> możesz też wyjść z diskpart i pozwolić kreatorowi Windows samemu utworzyć ESP/MSR podczas kliknięcia „Nowy”!</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 15: TYDZIEŃ 14 -->
-    <section class="slide" data-title="15. T14: Instalacja Linux (Ubuntu/Debian) i Bash">
-      <div class="slide-meta"><span>Tydzień 14 · Godz. 53–56</span><span class="tag-inf">INF.02.3 · INF.02.2</span></div>
-      <h2>System Linux (Ubuntu/Debian) — katalogi FHS, partycje i terminal</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Struktura FHS i planowanie partycji</h3>
-          <ul>
-            <li>Jedno drzewo od korzenia <strong><code>/</code></strong> (brak liter <code>C:</code>, <code>D:</code>; dyski to pliki np. <code>/dev/sda</code>, <code>/dev/nvme0n1</code>).</li>
-            <li><strong>Kluczowe katalogi:</strong> <code>/etc</code> (konfiguracja), <code>/home</code> (pliki użytkowników), <code>/var/log</code> (logi), <code>/dev</code> (urządzenia), <code>/boot/efi</code> (rozruch).</li>
-            <li><strong>Ręczny podział partycji w instalatorze:</strong>
-              <ul>
-                <li><code>/boot/efi</code> → ~512 MB, <strong>FAT32</strong></li>
-                <li><code>/</code> (root) → min. 20–40 GB, <strong>ext4</strong></li>
-                <li><code>swap</code> → np. 2–8 GB, <strong>linux-swap</strong></li>
-                <li><code>/home</code> → reszta miejsca, <strong>ext4</strong></li>
-              </ul>
-            </li>
-            <li><strong>Dual Boot:</strong> zawsze <strong>1. Windows → 2. Linux</strong> (<code>GRUB2</code> wykryje Windowsa!).</li>
-          </ul>
-        </div>
-        <div class="card ok-left">
-          <h3>Niezbędnik terminala Bash i diagnostyka sprzętu</h3>
-          <pre>pwd                        # Pokaż bieżący katalog
-ls -la                     # Lista wszystkich plików i praw
-cd /etc &amp;&amp; cat os-release  # Wersja dystrybucji
-lsblk -f                   # Drzewo dysków, partycji i UUID
-df -h                      # Zajętość zamontowanych partycji
-free -h                    # Zużycie pamięci RAM i swap
-lscpu                      # Szczegóły procesora
-lspci                      # Urządzenia na magistrali PCIe
-uname -a                   # Wersja jądra Linux
-sudo apt update &amp;&amp; sudo apt install -y htop tree
-sudo adduser student_test  # Dodanie konta użytkownika</pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 16: TYDZIEŃ 15 -->
-    <section class="slide" data-title="16. T15: Podsumowanie semestru i test INF.02">
-      <div class="slide-meta"><span>Tydzień 15 · Godz. 57–60</span><span class="tag-inf">INF.02.1 · INF.02.2 · INF.02.3</span></div>
-      <h2>Podsumowanie semestru 1TIa i próbny egzamin INF.02</h2>
-      <div class="grid-2">
-        <div class="card accent-left">
-          <h3>Zasady testu próbnego 1TIa-T15</h3>
-          <ul>
-            <li><strong>Liczba pytań:</strong> <strong>40 zadań</strong> jednokrotnego wyboru (A, B, C, D).</li>
-            <li><strong>Czas trwania:</strong> dokładnie <strong>60 minut</strong> (standard CKE).</li>
-            <li><strong>Próg zdawalności części pisemnej INF.02:</strong> <strong>50% (20 / 40 pkt)</strong>.</li>
-            <li><strong>Dozwolone pomoce:</strong> czarny/niebieski długopis + <strong>prosty kalkulator</strong> (telefony i smartwatche w plecaku).</li>
-            <li><strong>Piątek (Blok B):</strong> omówienie wyników, odbiór i 2-minutowa ustna weryfikacja prac zaliczeniowych <strong><code>PD6</code></strong> oraz wystawienie ocen semestralnych!</li>
-          </ul>
-        </div>
-        <div class="card ok-left">
-          <h3>Co już umiesz po 60 godzinach w pracowni?</h3>
-          <ul>
-            <li>Bezpiecznie pracować w środowisku <strong>ESD</strong> i diagnozować zasilacze <strong>multimetrem</strong>.</li>
-            <li>Konwertować <code>BIN / DEC / HEX / OCT</code>, liczyć przepustowości, prawo Ohma i bramki logiczne.</li>
-            <li>Dobierać i oceniać kompatybilność: płyta + CPU + chłodzenie + RAM (<code>CL/Dual</code>) + SSD/RAID + GPU + PSU.</li>
-            <li>Samodzielnie <strong>złożyć komputer od podstaw</strong>, skonfigurować <strong>UEFI</strong> (VT-x, TPM, Secure Boot), podzielić dysk <strong>GPT</strong> oraz zainstalować <strong>Windows</strong> i <strong>Linuxa</strong>!</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- SLAJD 17: ŚCIĄGA INF.02 -->
-    <section class="slide" data-title="17. Ściąga egzaminacyjna INF.02 (1TIa)">
-      <div class="slide-meta"><span>Kompendium do wydruku i powtórki</span><span class="tag-inf">Ściąga CKE INF.02</span></div>
-      <h2>Wielka ściąga egzaminacyjna INF.02 — Klasa 1TIa</h2>
-      <div class="grid-3">
-        <div class="card accent-left">
-          <h3>Wzory i liczby</h3>
-          <ul>
-            <li><code>1 B = 8 b</code> | <code>1 GiB = 1024<sup>3</sup> B</code> | <code>1 GB = 1000<sup>3</sup> B</code></li>
-            <li><code>U = I · R</code> | <code>P = U · I</code> | <code>P<sub>AC</sub> = P<sub>PC</sub> / η</code></li>
-            <li><strong>Norma ATX (±5%):</strong><br>+12V: <code>11,40–12,60 V</code><br>+5V: <code>4,75–5,25 V</code><br>+3,3V: <code>3,14–3,47 V</code></li>
-            <li><strong>RAM:</strong> <code>BW = MT/s · 8 B · kan.</code><br><code>t<sub>CAS</sub> = (CL · 2000) / MT/s</code></li>
-          </ul>
-        </div>
-        <div class="card ok-left">
-          <h3>Sprzęt, RAID i UEFI</h3>
-          <ul>
-            <li><strong>ESD:</strong> opaska ma rezystor <code>1 MΩ</code>; układ uszkadza <code>30–100 V</code>; IPA 99% do pasty.</li>
-            <li><strong>RAID:</strong> R0 (<code>N·C</code>, 0 awarii), R1 (<code>C</code>, <code>N-1</code>), R5 (<code>(N-1)·C</code>, 1 awaria), R10 (<code>(N/2)·C</code>, min. 1).</li>
-            <li><strong>Złącza:</strong> PCIe x16 = max 75 W; 9-pin brak rogu = <code>USB 2.0</code>, brak przedostatniego = <code>HD_AUDIO</code>.</li>
-            <li><strong>UEFI + GPT:</strong> bez CSM, Secure Boot + TPM 2.0 (Win 11), VT-x/SVM.</li>
-          </ul>
-        </div>
-        <div class="card warn-left">
-          <h3>Partycje, <code>diskpart</code> i Linux</h3>
-          <ul>
-            <li><strong>MBR:</strong> Legacy, max 2 TiB, max 4 part. podst.</li>
-            <li><strong>GPT:</strong> UEFI, 128 part. (Win), kopia CRC32.</li>
-            <li><strong>FAT32:</strong> limit pliku <code>4 GiB</code>; <strong>exFAT:</strong> brak limitu (Win+macOS); <strong>NTFS / ext4:</strong> księgowanie + uprawnienia.</li>
-            <li><strong><code>diskpart</code>:</strong> <code>list disk → select disk X → clean → convert gpt</code>.</li>
-            <li><strong>Linux:</strong> <code>/boot/efi</code> (FAT32), <code>/</code> (ext4), <code>swap</code>, <code>/home</code>; komendy: <code>lsblk, df -h, free -h, lscpu, lspci</code>.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-  </div><!-- /.stage -->
-</main>
-
-<footer class="hintbar">
-  <span>Nawigacja: <code>←</code> / <code>→</code> zmiana slajdu· <code>T</code> motyw jasny/ciemny (rzutnik) · <code>Home</code>/<code>End</code> początek/koniec</span>
-  <span>Technikum Cosinus Gdańsk · ul. Jana Heweliusza 11</span>
-</footer>
+  <footer class="footer-hint">
+    <span>Technikum Cosinus Gdańsk · Kwalifikacja INF.02 · Semestr 10-tygodniowy</span>
+    <span>Nawigacja: <kbd>←</kbd> <kbd>→</kbd> <kbd>Spacja</kbd> | <kbd>Home</kbd> <kbd>End</kbd></span>
+  </footer>
+</div>
 
 <script>
-(function(){
-  const slides = Array.from(document.querySelectorAll(".slide"));
-  const select = document.getElementById("slideSelect");
-  const counter = document.getElementById("slideCounter");
-  const progressFill = document.getElementById("progressFill");
-  const btnTheme = document.getElementById("btnTheme");
-  let current = 0;
+(function () {
+  "use strict";
+  const IS_TEACHER = false;
+  const DECK = {"course_id": "utk_1tia", "title": "Urządzenia techniki komputerowej (UTK) — Klasa 1TIa", "qualification": "INF.02", "lessons": [{"id": "L1", "week": "T1", "hours": 1, "key_cke": true, "topic": "BHP, ergonomia stanowiska komputerowego, ppoż. i pierwsza pomoc", "cke_codes": "INF.02.1", "slides": [{"kind": "bullets", "title": "Kwalifikacja INF.02 — cele i wymagania egzaminu", "subtitle": "Technik informatyk (351203) · Klasa 1TIa", "bullets": ["Część pisemna CKE: 40 pytań w 60 minut — próg zdawalności 50% (20 pkt).", "Część praktyczna CKE: 150 minut na stanowisku — próg zdawalności 75%.", "Zakres UTK w 1TIa (40h): BHP/ESD, systemy liczbowe, elektrotechnika, bramki, architektura i montaż PC, UEFI, dyski, Windows i Linux."]}, {"kind": "table", "title": "Ergonomia stanowiska komputerowego (BHP)", "subtitle": "Twarde normy z rozporządzenia i pytań CKE", "table": {"headers": ["Kryterium", "Wymagana norma", "Cel / Skutek"], "rows": [["Odległość oczu od ekranu", "40–75 cm", "Ochrona akomodacji oka"], ["Górna krawędź monitora", "Na linii oczu lub poniżej (10°–20° w dół)", "Ochrona szyi i wzroku"], ["Kąt w łokciach i kolanach", "90°–100°", "Brak ucisku nadgarstków i kręgosłupa"], ["Oświetlenie i okno", "Bokiem do okna, min. 500 lx", "Brak odbić i olśnienia"], ["Przerwa i wentylacja PC", "Min. 5 min / 1 h; 10–15 cm za obudową", "Ochrona wzroku i chłodzenie PSU"]]}}, {"kind": "callout", "title": "4 kroki bezpiecznego odłączenia PC od sieci 230 V", "subtitle": "Prąd 50 Hz powyżej 30–50 mA zagraża życiu!", "callout": {"tone": "danger", "title": "Złota procedura przed otwarciem obudowy", "text": "1) Zamknij system OS → 2) Ustaw przełącznik PSU na 0 → 3) Wyjmij wtyczkę z gniazdka 230 V (listwa bywa jednobiegunowa!) → 4) Przytrzymaj POWER przez 3 s."}}, {"kind": "bullets", "title": "Ppoż. i pierwsza pomoc przy porażeniu prądem", "subtitle": "Właściwa reakcja ratuje życie i sprzęt", "bullets": ["Gaśnica CO₂ (śniegowa): najlepsza do elektroniki (brak osadu, uwaga na dyszę -78 °C).", "Gaśnica proszkowa ABC (do 1000 V): dozwolona z min. 1 m, ale proszek niszczy układy.", "ZAKAZ wody i gaśnic pianowych przy urządzeniach pod napięciem!", "Porażenie: 1) NIE dotykać gołymi rękami → 2) Odciąć zasilanie / użyć suchego izolatora → 3) Oddech + 112 + RKO (30:2)."]}]}, {"id": "L2", "week": "T1", "hours": 1, "key_cke": true, "topic": "Ochrona przed wyładowaniami ESD oraz narzędzia serwisowe technika IT", "cke_codes": "INF.02.1", "slides": [{"kind": "table", "title": "Niewidzialny wróg: progi napięć ESD", "subtitle": "Dlaczego brak iskry na palcu nie oznacza bezpieczeństwa", "table": {"headers": ["Zjawisko / Układ", "Napięcie", "Skutek"], "rows": [["Zdejmowanie polaru / suchy dywan", "10 000 – 35 000 V", "Silna widoczna i bolesna iskra"], ["Próg widoczności iskry w ciemności", "~5 000 V", "Błysk przy dotknięciu uziemionego metalu"], ["Próg odczuwalności człowieka", "~3 000 V", "Poniżej 3000 V człowiek niczego nie czuje!"], ["Uszkodzenie CMOS / CPU / RAM", "30 – 100 V", "Śmierć układu lub uszkodzenie utajone (BSOD)"]]}}, {"kind": "callout", "title": "Opaska ESD i rezystor 1 MΩ", "subtitle": "Jak prawidłowo ją zakładać i dlaczego chroni życie", "callout": {"tone": "info", "title": "Dwa warunki skutecznej opaski ESD", "text": "1) Metalowa blaszka dotyka gołej skóry nadgarstka (nie rękawa). 2) Wbudowany rezystor 1 MΩ przy przypadkowym dotknięciu 230 V ogranicza prąd do 230 V / 1 000 000 Ω = 0,23 mA (bezpiecznie!)."}}, {"kind": "bullets", "title": "Podstawowy zestaw narzędzi serwisanta IT", "subtitle": "Narzędzia mechaniczne i diagnostyczne", "bullets": ["Wkrętaki PH2 (obudowa, PSU, płyta), PH1/PH0 (dyski M.2, laptopy), Torx T5/T8.", "Chwytak pazurowy: wyławianie zgubionych śrubek spod płyty głównej.", "Plastikowy spudger: otwieranie zatrzasków laptopa bez rys i zwarć.", "Pęseta ESD: zworki Clear CMOS, taśmy FPC, drobne śruby M.2.", "Tester zasilaczy ATX i multimetr cyfrowy: wstępna kontrola napięć."]}, {"kind": "bullets", "title": "Chemia serwisowa i czyszczenie z kurzu", "subtitle": "Najczęstsze błędy początkujących serwisantów", "bullets": ["Alkohol izopropylowy IPA 99%: jedyny właściwy środek do zmywania pasty z CPU (odparowuje bez śladów; ZAKAZ wody i acetonu).", "Sprężone powietrze: puszkę trzymaj pionowo (inaczej leci ciekły gaz) i ZAWSZE zablokuj łopatki wentylatora.", "Podzespoły kładź na macie ESD lub kartonie — nigdy na zewnętrznej stronie srebrnego worka antystatycznego."]}]}, {"id": "L3", "week": "T1", "hours": 2, "key_cke": true, "topic": "Pozycyjne systemy liczbowe (BIN, DEC, HEX, OCT) oraz jednostki pamięci i przepustowości (SI vs IEC)", "cke_codes": "INF.02.2", "slides": [{"kind": "table", "title": "Pozycyjne systemy liczbowe w informatyce", "subtitle": "Wagi 8 bitów: 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1", "table": {"headers": ["System", "Podstawa", "Cyfry", "Bitów na cyfrę", "Zastosowanie IT"], "rows": [["BIN (dwójkowy)", "2", "0, 1", "1 bit", "Stany logiczne CPU i RAM"], ["OCT (ósemkowy)", "8", "0–7", "3 bity (4-2-1)", "Uprawnienia Linux chmod (np. 755)"], ["DEC (dziesiętny)", "10", "0–9", "—", "Zapis codzienny, SI"], ["HEX (szesnastkowy)", "16", "0–9, A–F (10–15)", "4 bity (8-4-2-1)", "Adresy MAC, kolory RGB, kody błędów"]]}}, {"kind": "bullets", "title": "Szybkie konwersje bez kalkulatora programisty", "subtitle": "Metody wymagane na części pisemnej INF.02", "bullets": ["BIN → DEC: sumujesz wagi tam, gdzie stoi 1 (np. 11001010₂ = 128+64+8+2 = 202₁₀).", "BIN ↔ HEX: tnij bity od PRAWEJ po 4 bity (wagi 8-4-2-1), dopisz zera z lewej (101110₂ → 0010 1110 → 2E₁₆).", "BIN ↔ OCT: tnij bity od PRAWEJ po 3 bity (wagi 4-2-1), np. 110110₂ → 66₈.", "HEX ↔ OCT: użyj mostka binarnego (np. 4A₁₆ → 01001010₂ → 001 001 010 → 112₈)."]}, {"kind": "table", "title": "Jednostki pamięci: SI (1000ⁿ) vs IEC (1024ⁿ)", "subtitle": "Dlaczego nowy dysk 1 TB w Windows pokazuje ok. 931 GiB?", "table": {"headers": ["Poziom", "SI (dyski, sieć)", "Wartość SI", "IEC (RAM, Windows)", "Wartość IEC"], "rows": [["n=1", "1 kB", "1000 B", "1 KiB", "1024 B (2¹⁰)"], ["n=2", "1 MB", "1 000 000 B", "1 MiB", "1 048 576 B (2²⁰)"], ["n=3", "1 GB", "10⁹ B", "1 GiB", "1 073 741 824 B (2³⁰)"], ["n=4", "1 TB", "10¹² B", "1 TiB", "1 099 511 627 776 B (2⁴⁰)"]]}}, {"kind": "callout", "title": "Przepustowość i czas transmisji (b vs B)", "subtitle": "Wielkie B = bajt, małe b = bit", "callout": {"tone": "warn", "title": "Najczęstsza pułapka egzaminacyjna CKE", "text": "1 B = 8 b! Łącze 400 Mb/s pobiera z prędkością max 400 / 8 = 50 MB/s. Zanim podzielisz rozmiar pliku [MB] przez prędkość [Mb/s], sprowadź obie wielkości do bitów lub obie do bajtów!"}}]}, {"id": "L4", "week": "T2", "hours": 1, "key_cke": true, "topic": "Podstawy elektrotechniki w PC: prąd AC/DC, prawo Ohma i moc elektryczna", "cke_codes": "INF.02.2, INF.02.1", "slides": [{"kind": "bullets", "title": "Sieć 230 V AC vs wnętrze komputera (DC)", "subtitle": "Czym różni się prąd z gniazdka od prądu na płycie głównej", "bullets": ["Gniazdko w Polsce (typ E): prąd przemienny 230 V AC, częstotliwość 50 Hz (50 pełnych okresów zmian kierunku na sekundę).", "Przewody sieciowe: L (faza — brązowy/czarny), N (neutralny — niebieski), PE (ochronny — żółto-zielony podpięty do bolca i obudowy PC).", "Zasilacz ATX: przetwarza 230 V AC na stabilny prąd stały DC: +12 V, +5 V, +3,3 V."]}, {"kind": "table", "title": "Prawo Ohma i wzory na moc i energię", "subtitle": "Wzory obowiązkowe do przeliczania w UTK", "table": {"headers": ["Wzór", "Co wyliczasz", "Jednostka i uwaga"], "rows": [["I = U / R", "Natężenie prądu", "[A] (1 A = 1000 mA)"], ["U = I × R", "Napięcie elektryczne", "[V]"], ["P = U × I", "Moc elektryczna", "[W] (stąd I = P / U)"], ["E = P [kW] × t [h]", "Zużycie energii", "[kWh] (zamień W na kW dzieląc przez 1000!)"]]}}, {"kind": "callout", "title": "Przeciążenie, zwarcie i dobór bezpiecznika", "subtitle": "Jak nie spalić listwy zasilającej w pracowni", "callout": {"tone": "warn", "title": "Oblicz zanim podłączysz", "text": "Listwa 10 A przy 230 V przeniesie max P = 230 V × 10 A = 2300 W. Jeśli urządzenie bierze 1840 W (1840 / 230 = 8 A), bezpiecznik 6 A jest za mały — potrzebujesz min. 10 A."}}, {"kind": "bullets", "title": "Przygotowanie do laboratorium z multimetrem", "subtitle": "Zanim dotkniesz miernika na następnej lekcji", "bullets": ["Czarna sonda ZAWSZE w gnieździe COM, czerwona w VΩmA (NIGDY w 10 A przy pomiarze napięcia!).", "Do pomiarów zasilacza ATX i baterii CR2032 używamy zakresu 20 V DC (V=).", "Wszystkie linie zasilacza ATX (+12 V, +5 V, +3,3 V) mają tolerancję ±5%."]}]}, {"id": "L5", "week": "T2", "hours": 1, "key_cke": false, "topic": "Obsługa multimetru cyfrowego i pomiar napięć zasilacza ATX (±5%)", "cke_codes": "INF.02.2, INF.02.1, INF.02.3", "slides": [{"kind": "callout", "title": "Zasady bezpieczeństwa przed włączeniem zasilacza", "subtitle": "Laboratorium z multimetrem i PSU ATX", "callout": {"tone": "danger", "title": "3 bezwzględne zakazy pracowni", "text": "1) NIE otwieraj obudowy PSU (kondensatory 300–400 V!). 2) NIE wkładaj czerwonej sondy w gniazdo 10 A przy pomiarze napięcia! 3) NIE włączaj 230 V przed sprawdzeniem zworki PS_ON–GND przez nauczyciela!"}}, {"kind": "bullets", "title": "Ustawienie multimetru krok po kroku", "subtitle": "Prawidłowa konfiguracja gniazd i pokrętła", "bullets": ["Czarna sonda → COM · Czerwona sonda → VΩmA.", "Test ciągłości bezpiecznika/kabla: zakres brzęczyk / 200 Ω (pisk = sprawny, OL = przerwa).", "Pomiar napięć ATX i baterii CR2032: zakres 20 V DC (V=).", "Bateria CMOS CR2032: sprawna ≥ 2,80 V (poniżej 2,75 V → do wymiany).", "Po zakończeniu pracy ZAWSZE przestaw pokrętło na OFF!"]}, {"kind": "bullets", "title": "Start zasilacza ATX „na sucho” (wtyk 24-pin)", "subtitle": "Gdy wszystkie kable w zasilaczu są czarne", "bullets": ["Trzymaj wtyk 24-pin zatrzaskiem DO GÓRY (patrząc od strony przewodów).", "Policz 4. pin od lewej w rzędzie przy zatrzasku: to pin 16 PS_ON (zielony).", "Zewrzyj pin 16 z sąsiednim GND (pin 15 lub 17, czarny) za pomocą izolowanej zworki.", "Pin 9 (fioletowy) daje +5 VSB od razu po przełączeniu PSU na 1 (bez zworki)."]}, {"kind": "table", "title": "Norma napięć zasilacza ATX (±5%)", "subtitle": "Granice zaliczeniowe dla sprawnego zasilacza", "table": {"headers": ["Linia", "Kolor tradycyjny", "Dopuszczalna norma (±5%)"], "rows": [["+12 V", "Żółty (Molex / EPS / PCIe)", "11,40 V – 12,60 V"], ["+5 V", "Czerwony (Molex / SATA / 24-pin)", "4,75 V – 5,25 V"], ["+3,3 V", "Pomarańczowy (24-pin / SATA)", "3,14 V – 3,47 V"], ["+5 VSB", "Fioletowy (pin 9, czuwanie)", "4,75 V – 5,25 V"]]}}]}, {"id": "L6", "week": "T2", "hours": 2, "key_cke": true, "topic": "Algebra Boole'a, bramki logiczne (NOT, AND, OR, NAND, NOR, XOR) i tabele prawdy", "cke_codes": "INF.02.2", "slides": [{"kind": "table", "title": "6 podstawowych bramek logicznych", "subtitle": "Tabele prawdy dla wejść A, B", "table": {"headers": ["Bramka", "Wyrażenie", "0,0", "0,1", "1,0", "1,1", "Zapamiętaj!"], "rows": [["AND", "A · B", "0", "0", "0", "1", "1 tylko gdy oba = 1"], ["OR", "A + B", "0", "1", "1", "1", "0 tylko gdy oba = 0"], ["NAND", "NOT(A · B)", "1", "1", "1", "0", "0 tylko dla 1,1 (UNIWERSALNA)"], ["NOR", "NOT(A + B)", "1", "0", "0", "0", "1 tylko dla 0,0 (UNIWERSALNA)"], ["XOR", "A ⊕ B", "0", "1", "1", "0", "1 gdy wejścia są RÓŻNE"]]}}, {"kind": "table", "title": "Symbole graficzne ANSI/IEEE vs IEC", "subtitle": "Oba standardy pojawiają się na arkuszach CKE INF.02", "table": {"headers": ["Bramka", "ANSI/IEEE (kształty)", "IEC (prostokąty)"], "rows": [["NOT", "Trójkąt + kółko negacji", "Prostokąt [ 1 ] + kółko"], ["AND / NAND", "Płaski tył, zaokrąglony przód (+ kółko)", "[ & ] / [ & ] + kółko"], ["OR / NOR", "Wklęsły tył, ostrołuk (+ kółko)", "[ >=1 ] / [ >=1 ] + kółko"], ["XOR", "Podwójny łuk z tyłu OR", "Prostokąt [ =1 ]"]]}}, {"kind": "callout", "title": "Kolejność działań i uniwersalność NAND / NOR", "subtitle": "Najczęstsza pułapka przy złożonych wyrażeniach", "callout": {"tone": "info", "title": "Hierarchia: Nawiasy → NOT → AND (·) → OR (+)", "text": "Długa kreska negacji działa jak nawias: NOT(A + B) to NOR, natomiast NOT(A) + NOT(B) to dwa inwertery przed OR. Z samej bramki NAND zrobisz NOT zwierając oba jej wejścia do A!"}}, {"kind": "code", "title": "Półsumator binarny (Half Adder) — blok ALU", "subtitle": "Dodawanie dwóch bitów A + B", "code": {"lang": "text", "text": "A ──┬──────────────► [ XOR (=1) ] ──► S (Suma = A ⊕ B)\n    │           ┌──►\nB ──┼──┬────────┘\n    │  └───────────► [ AND (&)  ] ──► C_out (Przeniesienie = A · B)\n    └──────────────►\nDla A=1, B=1: S = 0, C_out = 1 (binarnie 10₂ = dziesiętnie 2₁₀)"}}]}, {"id": "L7", "week": "T3", "hours": 2, "key_cke": true, "topic": "Architektura von Neumanna, budowa płyty głównej, chipset i magistrale (PCIe, SATA, M.2)", "cke_codes": "INF.02.2, INF.02.3", "slides": [{"kind": "bullets", "title": "Architektura von Neumanna (1945)", "subtitle": "5 głównych bloków i 3 magistrale komunikacyjne", "bullets": ["CPU = ALU (obliczenia i logika) + CU (jednostka sterująca) + rejestry.", "Pamięć operacyjna: WSPÓLNA dla rozkazów programu i danych (w przeciwieństwie do harwardzkiej!).", "Urządzenia Wejścia/Wyjścia (I/O) oraz pamięć masowa.", "3 magistrale: danych (dwukierunkowa), adresowa (z CPU) i sterująca (czytaj/zapisz/zegar)."]}, {"kind": "table", "title": "Formaty płyt głównych i gniazda CPU", "subtitle": "Wymiary, chipset PCH, VRM oraz LGA vs PGA", "table": {"headers": ["Format / Cecha", "Parametr", "Zastosowanie"], "rows": [["ATX", "305 × 244 mm (do 9 śrub)", "Pełna rozbudowa, 4× RAM, do 7 slotów PCIe"], ["microATX (mATX)", "244 × 244 mm (6–8 śrub)", "Najpopularniejszy w biurze i domu"], ["Mini-ITX", "170 × 170 mm (4 śruby)", "Kompaktowe obudowy SFF/HTPC, 1× PCIe x16"], ["LGA vs PGA", "LGA: piny w gnieździe płyty · PGA: nóżki na CPU", "LGA: Intel, AMD AM5 · PGA: AMD AM4"]]}}, {"kind": "table", "title": "Magistrale PCIe i klucze złączy M.2", "subtitle": "Kompatybilność slotów i wycięć kluczujących", "table": {"headers": ["Interfejs / Klucz", "Położenie / Linie", "Przeznaczenie"], "rows": [["PCIe x16 (3.0/4.0/5.0)", "~15,8 / 31,5 / 63,0 GB/s", "Karty graficzne GPU (działa też karta x1!)"], ["M.2 M-key", "Wycięcie po prawej (PCIe x4)", "Szybkie dyski SSD NVMe (np. 2280)"], ["M.2 B-key / B+M", "Wycięcie po lewej / oba", "Dyski M.2 SATA (~550 MB/s), modemy LTE/5G"], ["M.2 E-key", "Wycięcie pośrodku/lewej", "Karty bezprzewodowe Wi-Fi / Bluetooth"]]}}, {"kind": "code", "title": "Pułapki nagłówków: Front Panel, USB 2.0 i HD_AUDIO", "subtitle": "Częste pytania praktyczne i testowe CKE INF.02", "code": {"lang": "text", "text": "USB 2.0 (brak NAROŻNIKOWEGO pinu 9):     HD_AUDIO (brak PRZEDOSTATNIEGO pinu 8):\n[1][3][5][7][9]                         [1][3][5][7][9]\n[2][4][6][8][X]  <- X pusty róg         [2][4][6][X][10] <- X pusty 2. od końca\n\nFront Panel (JFP1): PWR_SW, RESET_SW (polaryzacja obojętna) | PWR_LED, HDD_LED (ważny +/-!)"}}]}, {"id": "L8", "week": "T3", "hours": 1, "key_cke": true, "topic": "Procesory (CPU) – architektura x86-64/ARM, rdzenie, pamięć cache i parametry", "cke_codes": "INF.02.2, INF.02.3", "slides": [{"kind": "table", "title": "Hierarchia pamięci Cache w CPU (SRAM vs DRAM)", "subtitle": "Od rejestrów do RAM-u: im bliżej rdzenia, tym szybciej", "table": {"headers": ["Poziom", "Typ", "Rozmiar", "Czas dostępu", "Współdzielenie"], "rows": [["L1 Cache", "SRAM", "64–96 KB / rdzeń", "~1 ns", "Prywatna dla rdzenia (L1i + L1d)"], ["L2 Cache", "SRAM", "512 KB – 2 MB / rdzeń", "~3–4 ns", "Prywatna dla rdzenia"], ["L3 Cache", "SRAM", "16–96+ MB", "~10–15 ns", "Współdzielona między rdzeniami"], ["RAM", "DRAM", "16–128 GB", "~60–80 ns", "Główna pamięć operacyjna"]]}}, {"kind": "bullets", "title": "Rdzenie, wątki (SMT), hybrydy i x86-64 vs ARM", "subtitle": "Jak czytać wielowątkowość w specyfikacjach", "bullets": ["SMT / Hyper-Threading: 1 rdzeń fizyczny = 2 wątki logiczne (realny zysk +20% do +35%, nie +100%!).", "Architektura hybrydowa: wydajne P-cores (z SMT) + energooszczędne E-cores (bez SMT).", "x86-64 (CISC): PC i większość serwerów · ARM (RISC): smartfony, tablety, Apple M1–M4 (energooszczędność)."]}, {"kind": "table", "title": "Kluczowe oznaczenia literowe procesorów", "subtitle": "Pułapki przy kompletacji zestawu PC", "table": {"headers": ["Oznaczenie", "Znaczenie", "Konsekwencja w serwisie"], "rows": [["K (Intel)", "Odblokowany mnożnik", "Możliwość OC (wymaga mocnej płyty i chłodzenia)"], ["F (Intel/AMD)", "BRAK zintegrowanej grafiki (iGPU)", "Obowiązkowa dedykowana karta GPU!"], ["G (AMD)", "Mocne zintegrowane iGPU", "Działa bez osobnej karty graficznej"], ["X3D (AMD)", "Powiększony L3 (3D V-Cache)", "Wyraźny skok FPS w grach"]]}}, {"kind": "callout", "title": "Wydajność = Taktowanie × IPC oraz TDP vs MTP", "subtitle": "Dlaczego same GHz i bazowe waty nie mówią wszystkiego", "callout": {"tone": "tip", "title": "Uważaj na moc Turbo (MTP)", "text": "Procesor o TDP 65 W potrafi w trybie Turbo (MTP) pobierać 148–253 W! Dobierając chłodzenie i zasilacz, patrz zawsze na parametr MTP/PPT, a nie tylko bazowe TDP."}}]}, {"id": "L9", "week": "T3", "hours": 1, "key_cke": false, "topic": "Układy chłodzenia CPU i aplikacja pasty termoprzewodzącej", "cke_codes": "INF.02.3, INF.02.1", "slides": [{"kind": "table", "title": "Porównanie układów chłodzenia CPU", "subtitle": "Jak dopasować chłodzenie do MTP procesora i limitu obudowy", "table": {"headers": ["Typ chłodzenia", "Obsługiwane TDP/MTP", "Kluczowe zastosowanie"], "rows": [["Boxowe", "35–65 W", "Komputery biurowe, niski koszt"], ["Niskoprofilowe", "65–125 W", "Małe obudowy Mini-ITX / HTPC (< 60 mm)"], ["Wieżowe 120 mm", "120–220 W", "Złoty środek: ciche, tanie, bezawaryjne"], ["Wodne AiO 240/360", "250–350+ W", "Długi rendering, procesory 250 W+ (wymaga miejsca na chłodnicę)"]]}}, {"kind": "bullets", "title": "Pasta termoprzewodząca — po co i jak nakładać?", "subtitle": "Eliminacja mikroszczelin powietrza między IHS a radiatorem", "bullets": ["Powietrze jest izolatorem — pasta wypełnia mikroskopijne rysy (warstwa ma być jak najcieńsza!).", "Pasty silikonowe/ceramiczne/węglowe nie przewodzą prądu — są bezpieczne.", "Ciekły metal przewodzi prąd i niszczy aluminium — nie stosujemy w pracowni.", "Aplikacja: ziarnko grochu (4–5 mm) na środku lub cienki krzyżyk X."]}, {"kind": "callout", "title": "3 krytyczne błędy przy montażu i demontażu", "subtitle": "Pułapki serwisowe, które niszczą sprzęt", "callout": {"tone": "danger", "title": "Tego unikaj w serwisie!", "text": "1) Zostawienie folii ochronnej na stopie radiatora → 100 °C. 2) Szarpanie chłodzenia na zimno z gniazda PGA (wyrywa CPU!) → wykonaj ruch skrętny. 3) Dokręcanie na siłę po jednej stronie zamiast na krzyż."}}, {"kind": "bullets", "title": "Procedura praktyczna w 5 krokach", "subtitle": "Checklista do wykonania na stanowisku", "bullets": ["1. Odłącz 230 V, załóż opaskę ESD, odepnij wentylator z CPU_FAN.", "2. Odkręć radiator na krzyż (ruch skrętny przy przyklejonym PGA).", "3. Wyczyść IHS i stopę alkoholem IPA 99%, odczekaj 30 s.", "4. Nałóż ziarnko grochu pasty (kontrola nauczyciela przed montażem!).", "5. Dokręć śruby po przekątnej (na krzyż) i wepnij wtyczkę w CPU_FAN."]}]}, {"id": "L10", "week": "T4", "hours": 2, "key_cke": true, "topic": "Pamięć operacyjna RAM (DDR4/DDR5, CL, Dual Channel, ECC, QVL) i pamięci ROM/Flash", "cke_codes": "INF.02.2, INF.02.3", "slides": [{"kind": "table", "title": "SRAM vs DRAM vs ROM/Flash oraz DDR4 vs DDR5", "subtitle": "Pamięci ulotne i nieulotne w komputerze PC", "table": {"headers": ["Standard / Typ", "Napięcie", "Piny DIMM", "Kluczowe cechy"], "rows": [["SRAM (Cache L1–L3)", "CPU Vcore", "Wewnątrz CPU", "6 tranzystorów, nie wymaga odświeżania, ~1–15 ns"], ["DDR4 (DRAM)", "1,2 V", "288 (SO-DIMM: 260)", "1×64 bity na moduł, 2133–3600+ MT/s"], ["DDR5 (DRAM)", "1,1 V", "288 (SO-DIMM: 262)", "2×32 bity, PMIC na module, On-Die ECC, 4800–8000+ MT/s"], ["SPI NOR Flash (ROM)", "3,3 V / 1,8 V", "Układ na płycie", "Nieulotna — przechowuje firmware BIOS/UEFI"]]}}, {"kind": "callout", "title": "3 obowiązkowe wzory RAM na INF.02", "subtitle": "DDR = Double Data Rate (2 transfery na takt)", "callout": {"tone": "info", "title": "Zapamiętaj wzory", "text": "1) Zegar rzeczywisty = MT/s ÷ 2 (DDR4-3200 → 1600 MHz). 2) Przepustowość = MT/s × 8 B × kanały (Dual: 3200×8×2 = 51,2 GB/s). 3) Opóźnienie t_CAS [ns] = (CL × 2000) ÷ MT/s."}}, {"kind": "bullets", "title": "Dual Channel (A2/B2), QVL oraz XMP / EXPO", "subtitle": "Zasady poprawnej instalacji i konfiguracji RAM", "bullets": ["Na 4-slotowej płycie dwie kości obsadzamy w slotach A2 i B2 (2. i 4. od CPU).", "Połączenie modułów o różnym taktowaniu obniża prędkość obu do wolniejszego.", "Nowa pamięć startuje w bazowym trybie JEDEC (np. 4800 MT/s) — pełną szybkość włącza profil XMP (Intel) / EXPO (AMD) w UEFI.", "Lista QVL: oficjalna lista modeli RAM przetestowanych z daną płytą główną."]}, {"kind": "bullets", "title": "Korekcja błędów ECC w stacjach roboczych i serwerach", "subtitle": "Ochrona przed przekłamaniami bitów w pamięci", "bullets": ["Standardowy RAM ma szynę 64-bitową; serwerowy ECC ma szynę 72-bitową (+8 bitów parzystości).", "ECC wykrywa i w locie koryguje 1-bitowe błędy (oraz wykrywa 2-bitowe).", "UDIMM ECC (niebuforowane) vs RDIMM (rejestrowane — do dużych serwerów, nie działają w zwykłych PC!).", "Uwaga: On-Die ECC w konsumenckim DDR5 koryguje błędy wewnątrz kości, nie na magistrali do CPU."]}]}, {"id": "L11", "week": "T4", "hours": 1, "key_cke": true, "topic": "Pamięci masowe: dyski HDD (RPM, CMR/SMR) i nośniki SSD (SATA, M.2 NVMe, NAND)", "cke_codes": "INF.02.3, INF.02.2", "slides": [{"kind": "bullets", "title": "Dyski talerzowe HDD — mechanika i zapis CMR vs SMR", "subtitle": "Dlaczego wybór CMR lub SMR decyduje o pracy serwera NAS", "bullets": ["Prędkości obrotowe: 5400 / 7200 RPM (PC) oraz 10 000–15 000 RPM (SAS); czas dostępu ~10–15 ms.", "CMR (zapis konwencjonalny): ścieżki równoległe — szybki zapis losowy, wymagany w macierzach RAID.", "SMR (zapis gontowy): ścieżki zachodzą na siebie — tańsza pojemność, ale drastyczny spadek szybkości przy nadpisywaniu i odbudowie RAID!"]}, {"kind": "table", "title": "Komórki pamięci NAND Flash w dyskach SSD", "subtitle": "Kompromis między liczbą bitów w komórce a trwałością (P/E)", "table": {"headers": ["Typ NAND", "Bity/komórkę", "Cykle zapisu P/E", "Zastosowanie"], "rows": [["SLC", "1 bit", "~50 000 – 100 000", "Serwery Enterprise, przemysł"], ["MLC", "2 bity", "~3 000 – 10 000", "Stacje robocze (starsze pro SSD)"], ["TLC", "3 bity", "~1 000 – 3 000", "Złoty standard SSD (OS, gry, grafika)"], ["QLC", "4 bity", "~500 – 1 000", "Budżetowe magazyny (wolne po zapełnieniu bufora SLC)"]]}}, {"kind": "table", "title": "Porównanie interfejsów pamięci masowych", "subtitle": "Uwaga na pułapkę M.2 SATA vs M.2 NVMe!", "table": {"headers": ["Standard", "Magistrala / Protokół", "Prędkość maks.", "Czas dostępu"], "rows": [["HDD 3,5\" / 2,5\"", "SATA III (6 Gb/s)", "~120–260 MB/s", "~12 ms"], ["SSD 2,5\" oraz M.2 SATA", "SATA III (6 Gb/s)", "~530–560 MB/s", "~0,1 ms"], ["SSD M.2 NVMe PCIe 3.0 x4", "NVMe / PCIe 3.0 x4", "~3500 MB/s", "~0,05 ms"], ["SSD M.2 NVMe PCIe 4.0 x4", "NVMe / PCIe 4.0 x4", "~7000–7500 MB/s", "~0,03 ms"], ["SSD M.2 NVMe PCIe 5.0 x4", "NVMe / PCIe 5.0 x4", "~12 000–14 500 MB/s", "~0,02 ms"]]}}, {"kind": "callout", "title": "System S.M.A.R.T. i zasada RAID ≠ Backup", "subtitle": "Wstęp do macierzy dyskowych na kolejnej lekcji", "callout": {"tone": "warn", "title": "Kluczowe kody S.M.A.R.T.", "text": "05 (realokowane sektory), C5 (niestabilne), C6 (nienaprawialne), C7 (błędy kabla SATA). A nawet najzdrowszy dysk w macierzy RAID nie zastępuje zewnętrznej kopii zapasowej (backupu)!"}}]}, {"id": "L12", "week": "T4", "hours": 1, "key_cke": true, "topic": "Macierze dyskowe RAID (0, 1, 5, 10) – pojemność użyteczna i odporność na awarie", "cke_codes": "INF.02.3, INF.02.2", "slides": [{"kind": "table", "title": "Porównanie poziomów RAID (0, 1, 5, 6, 10)", "subtitle": "N = liczba dysków, C = pojemność najmniejszego dysku", "table": {"headers": ["RAID", "Min. dysków", "Pojemność użyteczna", "Tolerancja awarii", "Główna cecha"], "rows": [["RAID 0", "2", "N × C (100%)", "0 dysków!", "Max prędkość, brak ochrony"], ["RAID 1", "2", "1 × C (50%)", "1 dysk (N−1)", "Lustro danych, prostota"], ["RAID 5", "3", "(N − 1) × C", "1 dysk", "Paskowanie + parzystość XOR"], ["RAID 6", "4", "(N − 2) × C", "2 dowolne dyski", "Podwójna parzystość (duże HDD)"], ["RAID 10", "4 (parzyste)", "(N / 2) × C (50%)", "Pewne 1 (max 2)", "Najwyższa wydajność + niezawodność"]]}}, {"kind": "callout", "title": "Dwie pułapki egzaminacyjne CKE z RAID", "subtitle": "Nierówne dyski i mit bezpieczeństwa RAID", "callout": {"tone": "warn", "title": "Pamiętaj na sprawdzianie i egzaminie!", "text": "1) Nierówne dyski (np. 500 GB + 1 TB + 1 TB) są przycinane do NAJMNIEJSZEGO (C = 500 GB → w RAID 5 daje 1000 GB). 2) RAID ≠ BACKUP! RAID nie chroni przed skasowaniem pliku ani ransomware."}}, {"kind": "code", "title": "Jak RAID 5 odzyskuje utracony dysk dzięki XOR", "subtitle": "Połączenie algebry Boole'a z pamięcią masową", "code": {"lang": "text", "text": "Zapis: P = D₁ ⊕ D₂          Odzyskiwanie po awarii D₂: D₂ = D₁ ⊕ P\n  D₁: 1 0 1 1 0 0 1 0\n⊕ P : 0 1 1 0 1 0 1 1\n---------------------\n  D₂: 1 1 0 1 1 0 0 1"}}, {"kind": "bullets", "title": "RAID sprzętowy vs programowy vs FakeRAID", "subtitle": "Sposoby implementacji macierzy dyskowych", "bullets": ["Sprzętowy: karta kontrolera PCIe z własnym procesorem XOR, pamięcią cache i baterią BBU (zero obciążenia CPU).", "Programowy: realizowany przez OS (Linux mdadm/ZFS, Windows Storage Spaces) — łatwe przeniesienie między płytami.", "FakeRAID (UEFI płyty): wymaga sterownika OS i obciąża CPU; po spaleniu płyty trudna migracja."]}]}, {"id": "L13", "week": "T5", "hours": 1, "key_cke": true, "topic": "Karty rozszerzeń (GPU, NIC), zasilacze ATX (80 PLUS, linia +12 V) i bilans mocy", "cke_codes": "INF.02.3", "slides": [{"kind": "bullets", "title": "Karty rozszerzeń i limity zasilania GPU", "subtitle": "Ile watów daje sam slot PCIe x16, a ile wtyczki PEG?", "bullets": ["GPU ma tysiące prostych rdzeni równoległych + własną pamięć VRAM (GDDR6/6X/7).", "Sam slot PCIe x16 na płycie głównej dostarcza max 75 W!", "Wtyczka PEG 6-pin: +75 W · PEG 8-pin (6+2): +150 W · 12V-2x6 (PCIe 5.0): do 600 W.", "Inne karty (PCIe x1/x4): karty sieciowe NIC (1/2,5/10 Gb/s), audio, kontrolery RAID."]}, {"kind": "callout", "title": "Kryterium nr 1 dobrego zasilacza: linia +12 V", "subtitle": "Dlaczego zasilacz „600 W” może mieć tylko 336 W na +12 V", "callout": {"tone": "warn", "title": "Czytaj tabliczkę znamionową PSU!", "text": "CPU i GPU pobierają 85–95% mocy z linii +12 V. Policz P_+12V = 12 V × I_max [A]. Dobry zasilacz DC-DC oddaje na +12 V niemal całą moc z naklejki!"}}, {"kind": "table", "title": "Certyfikaty sprawności 80 PLUS (230 V) i zabezpieczenia", "subtitle": "Mniejsze straty ciepła i wyższe bezpieczeństwo sprzętu", "table": {"headers": ["Klasa 80 PLUS", "Sprawność przy 50%", "Zabezpieczenia PSU"], "rows": [["Standard / White", "85%", "SCP — przeciwzwarciowe (zwarcie z GND)"], ["Bronze", "88%", "OVP / UVP — za wysokie / za niskie napięcie"], ["Gold (złoty standard)", "92%", "OCP / OPP — nadprądowe / przeciążeniowe"], ["Platinum / Titanium", "94% / 96%", "OTP — przegrzanie · APFC — korekcja mocy"]]}}, {"kind": "bullets", "title": "Bilans mocy PC i pobór z gniazdka 230 V", "subtitle": "Wzory obowiązujące na sprawdzianie i CKE", "bullets": ["1. Zsumuj pobór podzespołów: P_PC = CPU (MTP) + GPU + reszta (~60 W).", "2. Dolicz 30% zapasu: P_zalecane = P_PC × 1,30 (praca w optymalnej strefie 50–60% obciążenia).", "3. Moc z gniazdka: P_gniazdko = P_wyjściowa ÷ sprawność (np. 360 W ÷ 0,90 = 400 W)."]}]}, {"id": "L14", "week": "T5", "hours": 1, "key_cke": true, "topic": "Sprawdzian 1 (L1–L13) i omówienie klucza CKE", "cke_codes": "INF.02.1, INF.02.2, INF.02.3", "slides": [{"kind": "bullets", "title": "Zasady Sprawdzianu 1 (L1–L13)", "subtitle": "Przebieg i standard punktacji CKE INF.02", "bullets": ["Czas na rozwiązanie: 27 minut w pełnej ciszy (prosty kalkulator dozwolony, smartfony wyłączone).", "Zakres: BHP/ESD, systemy liczbowe i SI/IEC, prawo Ohma i ATX ±5%, bramki logiczne, płyta, CPU, RAM, dyski, RAID, GPU i PSU.", "Próg zaliczeniowy zgodny z częścią pisemną INF.02: 50% punktów."]}, {"kind": "table", "title": "Omówienie klucza: zadania teoretyczne (1–10)", "subtitle": "Najczęstsze pułapki sprawdzianu", "table": {"headers": ["Pytanie", "Poprawna odp.", "Kluczowe uzasadnienie"], "rows": [["1–3 (BHP/ESD)", "B, C, B", "Krawędź na linii oczu; zakaz gaśnicy pianowej; rezystor 1 MΩ ogranicza prąd"], ["4–5 (Logika/Arch.)", "C, B", "NAND i NOR są uniwersalne; von Neumann = wspólna pamięć kodu i danych"], ["6–8 (Płyta/CPU)", "B, A, B", "M.2 E-key = Wi-Fi; HD_AUDIO brak pinu 8 vs USB 2.0 brak pinu 9; KF = OC + brak iGPU"], ["9–10 (Dyski/PSU)", "B, A", "SMR spowalnia RAID; SCP = zabezpieczenie przeciwzwarciowe"]]}}, {"kind": "code", "title": "Omówienie klucza: obliczenia krok po kroku", "subtitle": "Szybka weryfikacja po oddaniu prac", "code": {"lang": "text", "text": "1) 205₁₀ = 11001101₂ | 10111110₂ = BE₁₆ | 357₈ = 239₁₀\n2) 1500 MB × 8 = 12 000 Mb ÷ 100 Mb/s = 120 s\n3) U = 0,3×40 = 12 V; P = 3,6 W | 12,48 V w normie (11,40–12,60 V)\n4) DDR4-3200 Dual = 3200×8×2 = 51,2 GB/s | DDR5-6000 CL30 -> 10,0 ns\n5) RAID 5 (4×2 TB) = 6 TB | P_gniazdko = 360 W ÷ 0,90 = 400 W"}}, {"kind": "callout", "title": "Wniosek po Sprawdzianie 1 i zapowiedź kolejnej lekcji", "subtitle": "Przechodzimy z teorii do kompletacji zestawów PC", "callout": {"tone": "tip", "title": "Co dalej w T5 i T6?", "text": "Na lekcji L15 (Pt 2h) połączymy całą zdobytą wiedzę w praktyce: wykryjemy błędy w złym koszyku i skompletujemy spójny zestaw PC pod budżet. W T6 rozkręcimy i złożymy prawdziwe jednostki PC!"}}]}, {"id": "L15", "week": "T5", "hours": 2, "key_cke": true, "topic": "Dobór kompatybilnych podzespołów i kompletacja zestawu PC pod wymagania", "cke_codes": "INF.02.3", "slides": [{"kind": "bullets", "title": "7-punktowa checklista kompatybilności zestawu PC", "subtitle": "Sprawdź każdą parę podzespołów przed zakupem", "bullets": ["1. CPU ↔ Płyta: zgodny socket (AM5 / LGA1700) i wsparcie BIOS.", "2. Płyta ↔ RAM: zgodny typ (DDR4 vs DDR5) + dwie kości pod Dual Channel.", "3. CPU ↔ GPU: brak iGPU (litera F) wymusza dedykowaną kartę graficzną!", "4. Dysk ↔ Płyta: NVMe M.2 (klucz M) vs SATA.", "5. Chłodzenie ↔ CPU/Obudowa: moc ≥ MTP oraz wysokość [mm] ≤ limit obudowy.", "6. Obudowa ↔ Płyta/GPU: zgodny format oraz długość GPU [mm] ≤ limit obudowy.", "7. PSU: min. 80 PLUS Bronze, bilans P_PC × 1,30, silne +12 V i wtyczki PEG."]}, {"kind": "callout", "title": "Najczęstsze błędy w kosztorysach i koszykach CKE", "subtitle": "Na tym uczniowie tracą punkty na egzaminie", "callout": {"tone": "danger", "title": "Top 4 wpadki kompletacji", "text": "1) DDR4 wsadzone w koszyku do płyty DDR5. 2) Procesor bez iGPU (...F) bez karty graficznej. 3) Chłodzenie 160 mm do obudowy o limicie 150 mm. 4) Tani PSU bez 80 PLUS i bez wtyczki 8-pin."}}, {"kind": "table", "title": "Jak czytać wymagania klienta w zadaniu CKE", "subtitle": "Przekładanie potrzeb na twarde parametry", "table": {"headers": ["Profil klienta", "Priorytety sprzętowe", "Czego unikać"], "rows": [["Biuro / Programowanie", "CPU 6R+ (może być z iGPU G), 16–32 GB RAM, szybki NVMe, ciche chłodzenie", "Drogiego GPU i głośnego boxa przy dużym obciążeniu"], ["Gaming 1080p/1440p", "Mocne GPU (VRAM 8–12 GB), CPU z wysokim IPC/X3D, obudowa Mesh, PSU Gold/Bronze", "Słabego PSU bez zapasu na +12 V i obudowy bez wentylacji"], ["CAD / 3D / Wideo", "32–64 GB Dual Channel, szybkie NVMe TLC+DRAM, chłodzenie pod MTP", "SSD QLC bez DRAM i małego chłodzenia przy długim renderingu"]]}}, {"kind": "bullets", "title": "Praca domowa PD2 (po T5)", "subtitle": "Utrwalenie obliczeń RAM, RAID, PSU i doboru zestawu", "bullets": ["Zadanie PD2 łączy materiał T3–T5: kalkulację macierzy RAID, obliczenia DDR5 (zegar, przepustowość, t_CAS), dobór PSU i kompletację podzespołów.", "Zapisuj pełne obliczenia krok po kroku wraz z jednostkami.", "Przygotuj się na 2 krótkie pytania weryfikujące samodzielność wykonania."]}]}, {"id": "L16", "week": "T6", "hours": 2, "key_cke": true, "topic": "Praktyczny montaż i demontaż jednostki centralnej PC – procedury i bezpieczeństwo ESD", "cke_codes": "INF.02.3, INF.02.1", "slides": [{"kind": "bullets", "title": "Montaż PC w 12 krokach — część 1: „Na stole” (ESD)", "subtitle": "Najpierw składamy serce komputera na macie poza obudową", "bullets": ["1. Kabel 230 V odłożony na bok, opaska ESD na skórze, płyta na macie lub kartonie (NIGDY na srebrnym worku!).", "2. CPU w gnieździe (zgodność złotego trójkąta; w LGA nie dociskaj palcem).", "3. RAM w slotach A2 i B2 (równomierny docisk aż do kliknięcia zatrzasków).", "4. SSD M.2 pod kątem ~25° (pamiętaj o folii z termopada!) + śrubka M2×3.", "5. Pasta (ziarnko grochu) + chłodzenie dokręcone na krzyż + kabelek w CPU_FAN."]}, {"kind": "bullets", "title": "Montaż PC w 12 krokach — część 2: W obudowie i POST", "subtitle": "Od kołków dystansowych do pierwszego obrazu na monitorze", "bullets": ["6. Maskownica I/O od wewnątrz + policzenie kołków dystansowych (usuń zbędne!).", "7. Osadzenie płyty głównej na kołkach i przykręcenie drobnymi śrubami M3.", "8. Zasilacz PSU (śruby 6-32 UNC) + wpięcie ATX 24-pin i EPS 4+4 pin CPU.", "9. Podpięcie dysków SATA, Front Panel (PWR_SW, LED +/-), HD_AUDIO, USB.", "10. Karta GPU w PCIe x16 + zasilanie PCIe 6+2 pin + cable management.", "11–12. Kontrola nauczyciela → kabel monitora do GPU → kabel 230 V → test POST!"]}, {"kind": "table", "title": "Śruby montażowe i kołki w PC (M3 vs 6-32 UNC)", "subtitle": "Zanim wkręcisz — sprawdź skok gwintu", "table": {"headers": ["Element", "Gwint", "Gdzie stosujemy?"], "rows": [["Drobna śruba metryczna", "M3", "Płyta główna do kołków, dyski 2,5\" SSD/HDD"], ["Gruba śruba calowa", "6-32 UNC", "Zasilacz PSU, dyski 3,5\" HDD, śledzie GPU, panele"], ["Mikrośrubka", "M2 × 3 mm", "Dyski SSD M.2 na płycie głównej"], ["Mosiężny kołek (standoff)", "Dystans ~6,5 mm", "Pod otwory płyty — nadmiarowy kołek robi ZWARCIE!"]]}}, {"kind": "callout", "title": "Najgroźniejsza pomyłka kablowa: EPS 4+4 vs PCIe 6+2", "subtitle": "Obie wtyczki mają po 8 pinów, ale odwrotną polaryzację!", "callout": {"tone": "danger", "title": "Nigdy nie wciskaj wtyczki na siłę!", "text": "Wtyczka EPS 4+4 pin (CPU) ma zatrzask po stronie GND, a PCIe 6+2 pin (GPU) po stronie +12 V! Wciśnięcie niewłaściwej wtyczki na siłę grozi natychmiastowym zwarciem."}}]}, {"id": "L17", "week": "T6", "hours": 2, "key_cke": false, "topic": "Samodzielny montaż jednostki PC, zarządzanie okablowaniem (Front Panel) i test POST", "cke_codes": "INF.02.3, INF.02.1", "slides": [{"kind": "callout", "title": "Procedura bezpieczeństwa pracowni montażowej", "subtitle": "Zanim włączysz komputer do prądu 230 V", "callout": {"tone": "danger", "title": "Kabel 230 V leży u nauczyciela!", "text": "Żaden zespół NIE podłącza przewodu zasilającego 230 V do momentu podpisu nauczyciela pod punktem 10 listy kontrolnej! Wcześniej sprawdzamy: brak luźnych śrubek, kołki dystansowe, EPS vs PCIe, CPU_FAN i brak kabli w wentylatorach."}}, {"kind": "table", "title": "Rozpiska złącza Front Panel (JFP1 / F_PANEL)", "subtitle": "Gdzie podłączyć przyciski i diody obudowy", "table": {"headers": ["Przewód", "Polaryzacja (+/-)", "Rola"], "rows": [["PWR_SW", "Obojętna (przycisk)", "Uruchamianie / wyłączanie komputera"], ["RESET_SW", "Obojętna (przycisk)", "Twardy restart sprzętowy"], ["PWR_LED + / -", "OBOWIĄZKOWA (+/-)", "Dioda sygnalizująca włączone zasilanie"], ["HDD_LED + / -", "OBOWIĄZKOWA (+/-)", "Dioda migająca przy pracy dysku"]]}}, {"kind": "bullets", "title": "Zasady estetycznego i bezpiecznego cable management", "subtitle": "Dlaczego prowadzenie kabli ma znaczenie techniczne", "bullets": ["Główne wiązki (24-pin, EPS 4+4, PCIe) prowadzimy za tacką płyty głównej.", "Żaden kabelek nie może dotykać łopatek wentylatora CPU, GPU ani obudowy!", "Wolne przewody spinamy opaskami rzepowymi lub zaciskowymi dla swobodnego obiegu powietrza (Intake przód → Exhaust tył/góra)."]}, {"kind": "bullets", "title": "Kryteria oceny montażu (20 pkt) i szybka diagnoza POST", "subtitle": "Co sprawdzamy przy pierwszym uruchomieniu", "bullets": ["ESD i BHP (0–4 pkt) · Montaż na stole i brak zbędnych kołków (0–5 pkt).", "Zasilanie i Front Panel (0–5 pkt) · Cable management (0–3 pkt) · Udany POST (0–3 pkt).", "Brak obrazu po starcie wentylatorów? Sprawdź: kabel monitora w GPU (nie w płycie!), dociśnięcie RAM oraz wtyczkę EPS 4+4 pin CPU."]}]}, {"id": "L18", "week": "T7", "hours": 1, "key_cke": true, "topic": "Oprogramowanie układowe BIOS/UEFI – Boot Order, Secure Boot, TPM 2.0, VT-x/AMD-V, XMP", "cke_codes": "INF.02.3", "slides": [{"kind": "table", "title": "Legacy BIOS vs UEFI — najważniejsze różnice", "subtitle": "Dlaczego współczesne systemy wymagają trybu UEFI", "table": {"headers": ["Cecha", "Legacy BIOS", "UEFI"], "rows": [["Architektura i GUI", "16-bit, tryb tekstowy", "32/64-bit, GUI, obsługa myszy"], ["Tablica partycji i limit dysku", "MBR (max 2 TiB, 4 partycje)", "GPT + ESP FAT32 (powyżej 2 TiB, 128 partycji)"], ["Bezpieczeństwo", "Brak ochrony bootloadera", "Secure Boot + TPM 2.0"], ["Pamięć kodu", "ROM / EEPROM", "SPI NOR Flash (ustawienia w NVRAM, RTC na CR2032)"]]}}, {"kind": "table", "title": "Kluczowe opcje UEFI na egzaminie INF.02", "subtitle": "Co i dlaczego włączamy przed instalacją systemu", "table": {"headers": ["Opcja", "Ustawienie", "Przeznaczenie"], "rows": [["CSM", "Disabled", "Wyłącza emulację Legacy; odblokowuje Secure Boot"], ["Secure Boot", "Enabled", "Weryfikuje podpis cyfrowy bootloadera (wymóg Win 11)"], ["TPM 2.0 (PTT / fTPM)", "Enabled", "Klucze kryptograficzne (wymóg Win 11, BitLocker)"], ["Intel VT-x / AMD SVM", "Enabled", "Sprzętowa wirtualizacja (VirtualBox, VMware, WSL2)"], ["XMP / EXPO", "Enabled", "Pełna prędkość RAM zamiast bazowej JEDEC"]]}}, {"kind": "callout", "title": "Najczęstsze usterki związane z BIOS/UEFI", "subtitle": "Objawy, które musisz szybko rozpoznać w serwisie", "callout": {"tone": "warn", "title": "Diagnoza w 5 sekund", "text": "1) Reset daty/godziny po wyjęciu wtyczki = rozładowana bateria CR2032 (< 2,8 V). 2) Brak startu Win 11 mimo mocnego CPU/RAM = wyłączony TPM 2.0 lub Secure Boot (albo włączony CSM!). 3) Przestawienie AHCI na RAID po instalacji = BSOD INACCESSIBLE_BOOT_DEVICE."}}, {"kind": "bullets", "title": "Zasady bezpieczeństwa przed warsztatem UEFI (L19)", "subtitle": "Czego NIE wolno robić na stanowiskach szkolnych", "bullets": ["NIE ustawiaj hasła Supervisor/User Password na stałe — zablokujesz stanowisko kolejnym grupom!", "NIE uruchamiaj aktualizacji firmware (BIOS Flash / Q-Flash) bez wyraźnego zlecenia.", "Po sprawdzeniu rozruchu z pendrive'a ZAWSZE przywróć dysk systemowy na pozycję #1 w Boot Order."]}]}, {"id": "L19", "week": "T7", "hours": 1, "key_cke": false, "topic": "Konfiguracja UEFI na stanowisku w pracowni i procedura resetu CMOS", "cke_codes": "INF.02.3, INF.02.1", "slides": [{"kind": "bullets", "title": "Zadania warsztatowe na stanowisku w UEFI", "subtitle": "Inwentaryzacja sensorów i konfiguracja pod INF.02", "bullets": ["1. Zanotuj klawisz UEFI/Boot Menu, model płyty głównej oraz wersję firmware.", "2. Sprawdź sensory: temperaturę CPU, obroty CPU_FAN oraz napięcia +12 V, +5 V, +3,3 V (±5%).", "3. Zweryfikuj: VT-x/SVM = Enabled, TPM 2.0 = Enabled, CSM = Disabled, Secure Boot.", "4. Sprawdź obecność pendrive'a w Boot Menu, ale zostaw dysk systemowy na #1 przed zapisem (F10)!"]}, {"kind": "callout", "title": "2 żelazne zakazy w pracowni podczas konfiguracji UEFI", "subtitle": "Ochrona sprzętu i ciągłości pracy pracowni", "callout": {"tone": "danger", "title": "Tego nie robimy bez polecenia!", "text": "1) NIE ustawiaj hasła Supervisor/Administrator Password na stałe. 2) NIE uruchamiaj aktualizacji firmware (BIOS Flash / Q-Flash / M-Flash) — przerwanie grozi trwałym uszkodzeniem płyty."}}, {"kind": "code", "title": "Procedura ratunkowa Clear CMOS (krok po kroku)", "subtitle": "Gdy po złym XMP komputer nie daje obrazu", "code": {"lang": "text", "text": "1. PSU na 0 -> WYJMIJ wtyczkę 230 V -> przytrzymaj POWER 3 s -> załóż opaskę ESD.\n2. Zewrzyj piny CLR_CMOS / JBAT1 na 5–10 s (ALBO wyjmij baterię CR2032 na 2–5 min).\n3. ZDEJMIJ zworkę / włóż baterię CR2032 (+ do góry) -> podepnij 230 V -> uruchom PC!"}}, {"kind": "bullets", "title": "Protokół montażu i konfiguracji UEFI", "subtitle": "Dokumentacja prac w standardzie serwisowym", "bullets": ["Użyj szablonu pliki/utk_1tia/szablon_protokolu_montazu_i_uefi.txt do zapisu konfiguracji.", "Zwróć uwagę na spójność między trybem UEFI (bez CSM) a przyszłym stylem partycji GPT.", "W kolejnej lekcji (L20) przygotujemy dyski (MBR vs GPT) i bootowalne nośniki USB!"]}]}, {"id": "L20", "week": "T7", "hours": 2, "key_cke": true, "topic": "Partycjonowanie dysków (MBR vs GPT), systemy plików (NTFS, FAT32, exFAT, ext4) i nośniki USB", "cke_codes": "INF.02.3, INF.02.2", "slides": [{"kind": "table", "title": "Tablice partycji: MBR vs GPT", "subtitle": "Dlaczego dyski powyżej 2 TiB i Windows 11 wymagają GPT", "table": {"headers": ["Parametr", "MBR (Legacy BIOS)", "GPT (UEFI)"], "rows": [["Max pojemność dysku", "2 TiB (na 4 TB tracisz połowę!)", "9,4 ZB"], ["Max liczba partycji", "4 podstawowe (lub 3 + rozszerzona)", "Do 128 podstawowych (Windows)"], ["Niezawodność", "1 tablica na początku (LBA 0)", "Podwójna tablica (początek + koniec) + CRC32"], ["Tryb startu Windows 11", "Nieobsługiwany", "Wymagany (UEFI bez CSM)"]]}}, {"kind": "table", "title": "Systemy plików: FAT32, exFAT, NTFS, ext4", "subtitle": "Limity plików, księgowanie i obsługa w systemach OS", "table": {"headers": ["System plików", "Max 1 plik", "Księgowanie", "Zastosowanie"], "rows": [["FAT32", "4 GiB − 1 B (~4,29 GB)", "NIE", "Partycja EFI (ESP), małe nośniki USB"], ["exFAT", "16 EiB", "NIE", "Duże pendrive'y i dyski przenośne (Windows ↔ macOS)"], ["NTFS", "16 TiB / 8 PB", "TAK", "System i dane Windows (ACL, EFS)"], ["ext4", "16 TiB", "TAK", "System i dane Linux (/ i /home, POSIX, inodes)"]]}}, {"kind": "bullets", "title": "Tworzenie nośników USB: Rufus vs Ventoy", "subtitle": "Jak ominąć limit 4 GiB FAT32 dla obrazu Windows 11", "bullets": ["Plik sources\\install.wim w Windows 11 ma > 4,5 GB — nie mieści się na FAT32!", "Rufus (GPT + UEFI bez CSM + NTFS): tworzy partycję NTFS na instalator + małą partycję FAT32 ze sterownikiem UEFI:NTFS.", "Ventoy: wgrywasz bootloader raz (GPT), a obrazy .iso (Windows, Ubuntu) po prostu kopiujesz na pendrive!", "Zawsze przed zapisem sprawdź integralność pliku ISO w PowerShell: Get-FileHash plik.iso -Algorithm SHA256."]}, {"kind": "callout", "title": "Zasada bezpieczeństwa pracowni podczas testu Boot Menu", "subtitle": "Jak sprawdzić USB bez skasowania systemu na stanowisku", "callout": {"tone": "warn", "title": "Zatrzymaj się na pierwszym ekranie instalatora!", "text": "W Rufusie wybieraj wyłącznie literę i pojemność pendrive'a USB (16/32 GB). Po restarcie z Boot Menu (F12/F11/F8) sprawdź start trybu UEFI, po czym wyjmij USB — NIE klikaj „Zainstaluj” na dysk główny pracowni!"}}]}, {"id": "L21", "week": "T8", "hours": 2, "key_cke": true, "topic": "Instalacja systemu Windows 10/11 i przygotowanie dysku narzędziem diskpart", "cke_codes": "INF.02.3", "slides": [{"kind": "table", "title": "4 partycje instalatora Windows w trybie UEFI/GPT", "subtitle": "Co powstaje po kliknięciu „Nowy” na czystym dysku GPT", "table": {"headers": ["Partycja", "Rozmiar", "System plików", "Rola"], "rows": [["1. EFI (ESP)", "100–512 MB", "FAT32", "Pliki rozruchowe UEFI (bootmgfw.efi)"], ["2. MSR", "16 MB", "Brak (surowa)", "Ukryta partycja techniczna Microsoft GPT"], ["3. System (C:)", "np. 60–300 GB", "NTFS", "System Windows, programy i profile"], ["4. Recovery (WinRE)", "~500–850 MB", "NTFS", "Narzędzia naprawy i odzyskiwania"]]}}, {"kind": "code", "title": "Ściąga poleceń diskpart (Shift + F10 w instalatorze)", "subtitle": "Uwaga: size= zawsze w MiB (1 GB = 1024 MiB)!", "code": {"lang": "text", "text": "diskpart\nlist disk\nselect disk 0\nclean\nconvert gpt\ncreate partition efi size=100\nformat fs=fat32 quick\ncreate partition msr size=16\ncreate partition primary size=61440   # 60 GB = 60 * 1024 MiB\nformat fs=ntfs quick label=\"System\"\nassign letter=C\nexit"}}, {"kind": "callout", "title": "Jak naprawić błąd „Wybrany dysk ma styl MBR”?", "subtitle": "Najczęstszy problem podczas instalacji na używanym dysku", "callout": {"tone": "warn", "title": "Sekwencja ratunkowa w Shift + F10", "text": "Komenda clean usuwa starą tablicę MBR i WSZYSTKIE dane z wybranego dysku, a convert gpt nadaje nową tablicę GPT wymaganą przez UEFI. Następnie w kreatorze kliknij Odśwież!"}}, {"kind": "bullets", "title": "Praktyka w VM: instalacja i konto lokalne (OOBE)", "subtitle": "Wskazówki sprawnego wykonania laboratorium", "bullets": ["Ustaw VM w trybie EFI/UEFI, 2–4 vCPU, 4096 MB RAM i dysk ≥ 80 GB.", "Odłączony internet w VM ułatwia założenie konta lokalnego w OOBE bez logowania do chmury.", "Zostaw część dysku nieprzydzieloną (lub utwórz drugą partycję Dane w kolejnym kroku na L22)."]}]}, {"id": "L22", "week": "T8", "hours": 2, "key_cke": false, "topic": "Konfiguracja poinstalacyjna Windows: konta użytkowników, sterowniki i Menedżer urządzeń", "cke_codes": "INF.02.3", "slides": [{"kind": "table", "title": "Narzędzia administracyjne Windows po instalacji (.msc / .cpl)", "subtitle": "Szybkie uruchamianie z okna Win + R", "table": {"headers": ["Polecenie", "Narzędzie", "Zastosowanie po instalacji"], "rows": [["diskmgmt.msc", "Zarządzanie dyskami", "Tworzenie partycji D: Dane (NTFS), zmiana liter"], ["lusrmgr.msc", "Użytkownicy i grupy lokalne", "Tworzenie kont, nadawanie uprawnień (Pro/Ent)"], ["devmgmt.msc", "Menedżer urządzeń", "Kontrola sterowników, odczyt PCI\\VEN_...&DEV_..."], ["sysdm.cpl", "Właściwości systemu", "Zmiana nazwy komputera, plik stronicowania"]]}}, {"kind": "code", "title": "Zarządzanie kontami lokalnymi z CMD (jako Administrator)", "subtitle": "Działa w każdej edycji Windows (Home i Pro)", "code": {"lang": "bat", "text": "REM 1. Utworzenie konta standardowego\nnet user Praktykant Start2025! /add\n\nREM 2. Nadanie uprawnień administratora\nnet localgroup Administratorzy Praktykant /add\n\nREM 3. Podgląd kont i usunięcie konta\nnet user\nnet user Praktykant /delete"}}, {"kind": "bullets", "title": "Obowiązkowa kolejność instalacji sterowników", "subtitle": "Dlaczego zaczynamy od płyty głównej, a nie od drukarki", "bullets": ["1. Chipset płyty głównej (INF): poprawna obsługa magistral PCIe, USB, SATA/NVMe i zasilania.", "2. Karta graficzna (GPU): pełna rozdzielczość i akceleracja sprzętowa zamiast podstawowego sterownika Microsoft.", "3. Karta sieciowa (LAN / Wi-Fi) oraz Audio.", "4. Urządzenia peryferyjne (drukarka/skaner) oraz aktualizacje Windows Update."]}, {"kind": "callout", "title": "Jak rozpoznać nieznane urządzenie w devmgmt.msc?", "subtitle": "Gdy przy urządzeniu widnieje żółty wykrzyknik", "callout": {"tone": "tip", "title": "Identyfikatory sprzętu (Hardware Ids)", "text": "PPM na urządzenie → Właściwości → Szczegóły → Identyfikatory sprzętu → odczytaj PCI\\VEN_XXXX&DEV_YYYY (np. VEN_8086 = Intel, VEN_10DE = NVIDIA, VEN_10EC = Realtek)."}}]}, {"id": "L23", "week": "T9", "hours": 2, "key_cke": true, "topic": "System operacyjny Linux (Ubuntu/Debian) – hierarchia FHS, partycje (/, /home, swap) i podstawy Bash", "cke_codes": "INF.02.3, INF.02.2", "slides": [{"kind": "table", "title": "Hierarchia katalogów Linux FHS vs Windows", "subtitle": "Jedno drzewo od korzenia / (brak liter dysków C:, D:)", "table": {"headers": ["Katalog FHS", "Przeznaczenie w Linuxie", "Odpowiednik Windows"], "rows": [["/", "Korzeń całego drzewa katalogów (root)", "C:\\"], ["/boot/efi", "Jądro systemu, GRUB2 i partycja rozruchowa EFI", "Ukryta partycja ESP"], ["/etc", "Tekstowe pliki konfiguracyjne systemu i usług", "Rejestr / pliki config"], ["/home", "Katalogi domowe użytkowników (/home/jan)", "C:\\Users\\..."], ["/var/log", "Logi systemowe i zdarzenia usług", "Podgląd zdarzeń"], ["/dev", "Pliki urządzeń (np. /dev/sda1, /dev/nvme0n1p1)", "Menedżer urządzeń"]]}}, {"kind": "bullets", "title": "Plan partycji Linuxa i kolejność Dual Boot", "subtitle": "Podział ręczny na 4 partycje oraz zasada Windows → Linux", "bullets": ["/boot/efi (512 MB, FAT32) — partycja rozruchowa UEFI.", "/ (20–50 GB, ext4) — system i programy.", "swap (2–8 GB, linux-swap) — obszar wymiany na dysku.", "/home (reszta miejsca, ext4) — dane użytkowników (przetrwają reinstalację /).", "Dual Boot: NAJPIERW Windows, POTEM Ubuntu/Debian (GRUB2 wykryje Windowsa!)."]}, {"kind": "code", "title": "Niezbędnik terminala Bash (INF.02)", "subtitle": "Nawigacja, diagnostyka sprzętu, pakiety apt i przekierowania", "code": {"lang": "bash", "text": "lsblk -f                 # dyski, partycje, systemy plików, punkty montowania\ndf -h                    # wolne miejsce na zamontowanych partycjach\nfree -h                  # użycie pamięci RAM oraz swap\nlscpu && lspci           # model CPU oraz urządzenia na magistrali PCIe\nsudo apt update && sudo apt install -y tree\nlsblk -f > ~/raport.txt && uname -a >> ~/raport.txt"}}, {"kind": "callout", "title": "Uprawnienia chmod a system ósemkowy (OCT)", "subtitle": "Praktyczne użycie wiedzy z 1. tygodnia!", "callout": {"tone": "info", "title": "Bity uprawnień: r = 4, w = 2, x = 1", "text": "Każda z 3 cyfr w chmod 755 opisuje kolejno: Właściciela (7 = 4+2+1 = rwx), Grupę (5 = 4+1 = r-x) i Innych (5 = r-x). Dla pliku tekstowego używamy zwykle chmod 644 (rw-r--r--)."}}]}, {"id": "L24", "week": "T9", "hours": 2, "key_cke": false, "topic": "Praktyczna instalacja Linuxa i diagnostyka sprzętu z terminala (lsblk, lscpu, free)", "cke_codes": "INF.02.3", "slides": [{"kind": "table", "title": "Tabela ręcznego podziału dysku 40 GB pod Ubuntu / Debian", "subtitle": "Opcja „Coś innego / Ręcznie” w instalatorze", "table": {"headers": ["Punkt montowania", "Rozmiar", "System plików", "Rola"], "rows": [["/boot/efi", "512 MB", "FAT32 (esp/boot)", "Partycja startowa UEFI"], ["/", "20480 MB (20 GB)", "ext4", "Główny system i programy"], ["swap", "2048 MB (2 GB)", "linux-swap", "Obszar wymiany pamięci"], ["/home", "Pozostałe ~17,5 GB", "ext4", "Dane prywatne użytkowników"]]}}, {"kind": "callout", "title": "Punkt kontrolny w trakcie instalacji Linuxa", "subtitle": "Jak zmieścić się płynnie w czasie lekcji", "callout": {"tone": "tip", "title": "Wskazówka pracowni", "text": "Odznacz „Pobieraj aktualizacje podczas instalacji” w kreatorze — instalacja w VM potrwa ok. 10 minut i po restarcie zdążysz wykonać wszystkie zadania w terminalu Bash!"}}, {"kind": "code", "title": "Lista zadań w terminalu po instalacji (Ctrl + Alt + T)", "subtitle": "Diagnostyka sprzętu, pakiety, użytkownik i raport", "code": {"lang": "bash", "text": "lsblk -f\ndf -h\nfree -h\nlscpu\nlspci\nsudo apt update && sudo apt install -y tree\nsudo adduser student_test\nlsblk -f > ~/raport_utk.txt && uname -a >> ~/raport_utk.txt\ncat ~/raport_utk.txt"}}, {"kind": "bullets", "title": "Co warto zapamiętać na Sprawdzian 2 (T10)?", "subtitle": "Najczęstsze pytania z Linuxa na CKE INF.02", "bullets": ["lsblk wyświetla drzewo dysków i partycji (/dev/sda1, /dev/nvme0n1p1).", "df -h = zajętość dysku; free -h = RAM i swap; lscpu = procesor; lspci = urządzenia PCIe.", "/etc = pliki konfiguracyjne; /var/log = logi systemowe; /dev = urządzenia; /home = dane użytkowników.", "Dual Boot: najpierw Windows, potem Linux (GRUB2)."]}]}, {"id": "L25", "week": "T10", "hours": 2, "key_cke": true, "topic": "Powtórzenie przekrojowe INF.02 i Sprawdzian 2 (L15–L23)", "cke_codes": "INF.02.1, INF.02.2, INF.02.3", "slides": [{"kind": "bullets", "title": "Wielka powtórka INF.02 przed Sprawdzianem 2", "subtitle": "Najważniejsze punkty z lekcji L15–L23", "bullets": ["Kompatybilność PC: socket, DDR4 vs DDR5, litera F (brak iGPU!), limity mm obudowy, +12 V zasilacza.", "Montaż: kołki dystansowe bez nadmiarowych, M3 (płyta/2,5\") vs 6-32 UNC (PSU/3,5\"/GPU), EPS vs PCIe.", "UEFI: CSM Disabled, Secure Boot + TPM 2.0 (Win 11), VT-x/SVM, XMP/EXPO; Clear CMOS po odpięciu 230 V.", "Dyski i OS: GPT (> 2 TiB) vs MBR (2 TiB), FAT32 (limit 4 GiB), exFAT (Win+macOS), diskpart (MiB), Dual Boot (Win → Linux)."]}, {"kind": "callout", "title": "Zasady pisania Sprawdzianu 2 (L15–L23)", "subtitle": "Przebieg sprawdzianu w stylu CKE INF.02", "callout": {"tone": "info", "title": "Reguły pracy w sali", "text": "Czas pisania: 45 minut (10 min przed przerwą + 35 min po przerwie; w przerwie arkusze odwrócone na ławkach). Dozwolony wyłącznie długopis i prosty kalkulator. Próg zdawalności CKE: 50%."}}, {"kind": "table", "title": "Klucz szybkiej weryfikacji: Test Sprawdzianu 2 (1–10)", "subtitle": "Do wyświetlenia dopiero po zebraniu wszystkich arkuszy!", "table": {"headers": ["Pytania", "Poprawne odpowiedzi", "Najczęstsza pułapka"], "rows": [["1–2 (Montaż/Śruby)", "1-B, 2-C", "Zbędny kołek = zwarcie; PSU i 3,5\" HDD = 6-32 UNC"], ["3–4 (UEFI/GPT)", "3-B, 4-C", "Win 11: TPM 2.0 + Secure Boot; dysk 4 TB: UEFI + GPT"], ["5–7 (FS/Windows)", "5-C, 6-B, 7-B", "FAT32 limit 4 GiB; diskpart clean→convert gpt; Chipset pierwszy"], ["8–10 (Linux)", "8-B, 9-A, 10-B", "Dual Boot: Win potem Linux; lsblk = dyski; /etc i /var/log"]]}}, {"kind": "bullets", "title": "Zadania otwarte — wzorcowe elementy odpowiedzi", "subtitle": "Na co zwracamy uwagę przy sprawdzaniu", "bullets": ["Zły zestaw: wykrycie braku iGPU przy literze F oraz niezgodności DDR4 vs DDR5.", "diskpart: 100 GB = 100 × 1024 = 102400 MiB (size=102400) oraz prawidłowa kolejność clean → convert gpt.", "Linux: chmod 640 = rw-r----- ; free -h (RAM/swap) oraz df -h (partycje)."]}]}, {"id": "L26", "week": "T10", "hours": 2, "key_cke": false, "topic": "Omówienie wyników Sprawdzianu 2, poprawy i wystawienie ocen semestralnych", "cke_codes": "INF.02.1, INF.02.2, INF.02.3", "slides": [{"kind": "table", "title": "Skala ocen i progi zaliczeniowe UTK 1TIa (INF.02)", "subtitle": "Spójność z egzaminem państwowym CKE", "table": {"headers": ["Procent punktów", "Ocena", "Uwagi"], "rows": [["98%–100%", "6 (celujący)", "Pełne opanowanie materiału + zadania otwarte"], ["90%–97%", "5 (bardzo dobry)", "Bardzo wysoka precyzja obliczeń i praktyki"], ["75%–89%", "4 (dobry)", "Poziom progu części praktycznej CKE (75%!)"], ["50%–74%", "3 (dostateczny)", "Próg zdawalności części pisemnej CKE (50%!)"], ["35%–49% / 0%–34%", "2 (dop.) / 1 (ndst.)", "Wymagana poprawa i uzupełnienie braków"]]}}, {"kind": "bullets", "title": "TOP 8 pewniaków i pułapek z całego semestru 1TIa", "subtitle": "Esencja wiedzy zabierana na egzamin INF.02", "bullets": ["1. BHP/ESD: CO₂ lub ABC (zakaz wody/piany); rezystor 1 MΩ; CMOS pada przy 30–100 V.", "2. Jednostki i ATX: 1 B = 8 b; 1 TB ≈ 931,32 GiB; norma ATX ±5% (+12 V: 11,40–12,60 V).", "3. Płyta/CPU: LGA vs PGA; HD_AUDIO brak pinu 8 vs USB 2.0 brak pinu 9; litera F = brak iGPU.", "4. RAM i RAID: A2/B2; CMR do RAID (nie SMR!); RAID ≠ Backup.", "5. Montaż/UEFI/OS: usuń zbędne kołki; Windows 11 = UEFI (bez CSM) + GPT + TPM 2.0 + Secure Boot; FAT32 limit 4 GiB; Dual Boot = Windows → Linux."]}, {"kind": "callout", "title": "Zasady popraw i zaliczeń na ostatnich zajęciach", "subtitle": "Ostatnia szansa na podniesienie oceny semestralnej", "callout": {"tone": "info", "title": "Przebieg lekcji L26", "text": "Osoby poprawiające sprawdziany lub zaległe prace PD1–PD3 podchodzą do krótkiej weryfikacji przy biurku. Wszyscy uczniowie potwierdzają indywidualnie proponowane oceny semestralne przed wpisem do dziennika."}}, {"kind": "bullets", "title": "Co czeka Was dalej na UTK w klasie 2TIa?", "subtitle": "Zapowiedź kolejnego etapu przygotowań do INF.02", "bullets": ["Urządzenia peryferyjne (INF.02.4): monitory, projektory, drukarki, skanery, plotery i interfejsy USB/Thunderbolt.", "Diagnostyka sprzętowa i programowa: kody sygnałów POST, CrystalDiskInfo (S.M.A.R.T.), MemTest86, HWiNFO.", "Zasilanie awaryjne UPS, normy CE/RoHS/WEEE oraz pełne kosztorysy stanowiska komputerowego CKE!"]}]}]};
 
-  slides.forEach((s, idx) => {
-    const opt = document.createElement("option");
-    opt.value = idx;
-    opt.textContent = s.getAttribute("data-title") || `Slajd ${idx + 1}`;
-    select.appendChild(opt);
+  const KIND_LABELS = {
+    intro: "Wprowadzenie",
+    theory: "Teoria",
+    code: "Przykład kodu",
+    table: "Zestawienie",
+    compare: "Porównanie",
+    pitfalls: "Pułapki CKE",
+    exercises: "Ćwiczenia na lekcji"
+  };
+
+  // Flatten slides while keeping lesson metadata
+  const FLAT = [];
+  const LESSON_FIRST_IDX = {};
+  DECK.lessons.forEach((lesson) => {
+    LESSON_FIRST_IDX[lesson.id] = FLAT.length;
+    lesson.slides.forEach((slide, sIdx) => {
+      FLAT.push({
+        lessonId: lesson.id,
+        week: lesson.week,
+        hours: lesson.hours,
+        keyCke: lesson.key_cke,
+        topic: lesson.topic,
+        ckeCodes: lesson.cke_codes,
+        slideInLesson: sIdx,
+        lessonSlideCount: lesson.slides.length,
+        slide: slide
+      });
+    });
   });
 
-  function showSlide(idx) {
-    if (idx < 0) idx = 0;
-    if (idx >= slides.length) idx = slides.length - 1;
-    slides[current].classList.remove("active");
-    current = idx;
-    slides[current].classList.add("active");
-    select.value = current;
-    counter.textContent = `${current + 1} / ${slides.length}`;
-    progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-    document.querySelector(".stage").scrollTop = 0;
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  document.getElementById("btnPrev").addEventListener("click", () => showSlide(current - 1));
-  document.getElementById("btnNext").addEventListener("click", () => showSlide(current + 1));
-  select.addEventListener("change", (e) => showSlide(parseInt(e.target.value, 10)));
+  function formatInline(text) {
+    const tokens = [];
+    const masked = String(text).replace(/`([^`]+)`/g, (_, c) => {
+      const i = tokens.length;
+      tokens.push('<code class="inline">' + esc(c) + "</code>");
+      return "\x00C" + i + "\x00";
+    });
+    let out = esc(masked)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+    tokens.forEach((tok, i) => {
+      out = out.replace("\x00C" + i + "\x00", tok);
+    });
+    return out;
+  }
 
-  btnTheme.addEventListener("click", () => {
-    document.body.classList.toggle("light");
+  function highlightCode(raw, lang) {
+    const l = (lang || "").toLowerCase();
+    if (l === "html" || l === "css" || l === "sql" || l === "bash" || l === "text") {
+      return esc(raw);
+    }
+    const kw = new Set(["def","return","if","elif","else","for","in","while","break","continue","try","except","with","as","assert","and","or","not","True","False","None","import","function","const","let","var","switch","case","echo","foreach","new","class","int","double","bool","void","using","namespace"]);
+    const bi = new Set(["print","input","range","len","type","int","float","str","bool","list","dict","tuple","open","document","console","mysqli_connect","mysqli_query","mysqli_fetch_assoc","mysqli_close","isset","empty","htmlspecialchars","cout","cin"]);
+    const rx = /(\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+    let out = "", last = 0, m;
+    while ((m = rx.exec(raw)) !== null) {
+      out += esc(raw.slice(last, m.index));
+      const t = m[0];
+      if (t.startsWith("//") || (t.startsWith("#") && !l.includes("c++"))) out += '<span class="tok-comment">' + esc(t) + "</span>";
+      else if (t.startsWith('"') || t.startsWith("'")) out += '<span class="tok-string">' + esc(t) + "</span>";
+      else if (/^\d/.test(t)) out += '<span class="tok-num">' + esc(t) + "</span>";
+      else if (kw.has(t)) out += '<span class="tok-kw">' + esc(t) + "</span>";
+      else if (bi.has(t)) out += '<span class="tok-builtin">' + esc(t) + "</span>";
+      else out += esc(t);
+      last = rx.lastIndex;
+    }
+    return out + esc(raw.slice(last));
+  }
+
+  function renderCodeBox(c) {
+    return '<div class="code-box"><div class="code-cap"><span>' + esc(c.caption || c.lang || "Kod") + '</span><span>' + esc((c.lang || "").toUpperCase()) + '</span></div><pre><code>' + highlightCode(c.content || "", c.lang) + '</code></pre></div>';
+  }
+
+  let currentIdx = 0;
+  let fontScale = 1;
+  const stage = document.getElementById("slideStage");
+  const container = document.getElementById("slideContainer");
+  const lessonSelect = document.getElementById("lessonSelect");
+  const counterEl = document.getElementById("counter");
+  const progressFill = document.getElementById("progressFill");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  DECK.lessons.forEach((l) => {
+    const opt = document.createElement("option");
+    opt.value = l.id;
+    opt.textContent = l.id + (l.key_cke ? " ★ " : " · ") + l.week + " (" + l.hours + "h) — " + l.topic;
+    lessonSelect.appendChild(opt);
   });
+
+  function render() {
+    const item = FLAT[currentIdx];
+    const sl = item.slide;
+
+    let dotsHtml = '<div class="lesson-dots">';
+    const baseIdx = LESSON_FIRST_IDX[item.lessonId];
+    for (let i = 0; i < item.lessonSlideCount; i++) {
+      dotsHtml += '<button class="dot-btn' + (i === item.slideInLesson ? " active" : "") + '" data-jump="' + (baseIdx + i) + '" title="Slajd ' + (i + 1) + '"></button>';
+    }
+    dotsHtml += "</div>";
+
+    let bodyHtml = "";
+    if (sl.bullets && sl.bullets.length) {
+      bodyHtml += '<div class="card"><ul class="bullets">' + sl.bullets.map((b) => "<li>" + formatInline(b) + "</li>").join("") + "</ul></div>";
+    }
+    if (sl.table && sl.table.headers) {
+      const ths = sl.table.headers.map((h) => "<th>" + formatInline(h) + "</th>").join("");
+      const trs = (sl.table.rows || []).map((r) => "<tr>" + r.map((c) => "<td>" + formatInline(c) + "</td>").join("") + "</tr>").join("");
+      bodyHtml += '<div class="table-wrap"><table><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>";
+    }
+    if (sl.codes && sl.codes.length) {
+      bodyHtml += '<div class="codes-grid">' + sl.codes.map(renderCodeBox).join("") + "</div>";
+    } else if (sl.code) {
+      bodyHtml += renderCodeBox(sl.code);
+    }
+    if (sl.callout) {
+      const ct = sl.callout.type || "info";
+      bodyHtml += '<div class="callout ' + esc(ct) + '"><div class="callout-title">' + formatInline(sl.callout.title || "Wskazówka") + '</div><div>' + formatInline(sl.callout.text || "") + "</div></div>";
+    }
+
+    container.innerHTML =
+      '<div class="slide-header">' +
+        '<div class="badge-row">' +
+          '<div class="badges-left">' +
+            '<span class="badge">' + esc(item.lessonId) + " · " + esc(item.week) + " (" + item.hours + "h)</span>" +
+            (item.keyCke ? '<span class="badge star">★ Ważne na CKE</span>' : "") +
+            '<span class="badge kind">' + esc(KIND_LABELS[sl.kind] || "Materiał") + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ")</span>" +
+          "</div>" +
+          dotsHtml +
+        "</div>" +
+        '<h1 class="slide-title">' + formatInline(sl.title) + "</h1>" +
+        (sl.subtitle ? '<p class="slide-subtitle">' + formatInline(sl.subtitle) + "</p>" : "") +
+      "</div>" +
+      bodyHtml;
+
+    container.querySelectorAll(".dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-jump"))));
+    });
+
+    lessonSelect.value = item.lessonId;
+    counterEl.textContent = item.lessonId + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ") · " + (currentIdx + 1) + "/" + FLAT.length;
+    progressFill.style.width = (((currentIdx + 1) / FLAT.length) * 100).toFixed(1) + "%";
+    prevBtn.disabled = currentIdx === 0;
+    nextBtn.disabled = currentIdx === FLAT.length - 1;
+    stage.scrollTop = 0;
+
+    if (IS_TEACHER) {
+      
+    }
+  }
+
+  function goTo(idx) {
+    currentIdx = Math.max(0, Math.min(FLAT.length - 1, idx));
+    render();
+  }
+
+  function jumpHash() {
+    const h = window.location.hash.replace("#", "").toUpperCase();
+    if (h && LESSON_FIRST_IDX[h] !== undefined) {
+      goTo(LESSON_FIRST_IDX[h]);
+    }
+  }
+
+  lessonSelect.addEventListener("change", () => {
+    const idx = LESSON_FIRST_IDX[lessonSelect.value];
+    if (idx !== undefined) goTo(idx);
+  });
+  prevBtn.addEventListener("click", () => goTo(currentIdx - 1));
+  nextBtn.addEventListener("click", () => goTo(currentIdx + 1));
+
+  document.getElementById("fontUpBtn").addEventListener("click", () => {
+    fontScale = Math.min(1.45, fontScale + 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("fontDownBtn").addEventListener("click", () => {
+    fontScale = Math.max(0.75, fontScale - 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+  });
+
+  
 
   document.addEventListener("keydown", (e) => {
-    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
-    if (tag === "input" || tag === "select" || tag === "textarea") return;
-    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
-      e.preventDefault(); showSlide(current + 1);
-    } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-      e.preventDefault(); showSlide(current - 1);
-    } else if (e.key === "Home") {
-      e.preventDefault(); showSlide(0);
-    } else if (e.key === "End") {
-      e.preventDefault(); showSlide(slides.length - 1);
-    } else if (e.key.toLowerCase() === "t") {
-      document.body.classList.toggle("light");
-    }
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(currentIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIdx - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); goTo(FLAT.length - 1); }
   });
 
-  // Live Converter on Slide 3
-  const convDec = document.getElementById("convDec");
-  function updateConv() {
-    let val = parseInt(convDec.value, 10);
-    if (isNaN(val) || val < 0) val = 0;
-    if (val > 65535) val = 65535;
-    document.getElementById("outBin").textContent = val.toString(2).padStart(8, "0");
-    document.getElementById("outHex").textContent = val.toString(16).toUpperCase().padStart(2, "0");
-    document.getElementById("outOct").textContent = val.toString(8);
-  }
-  if (convDec) { convDec.addEventListener("input", updateConv); updateConv(); }
-
-  // Live Logic Gates Simulator on Slide 5
-  let valA = 0, valB = 1;
-  const btnA = document.getElementById("gateA");
-  const btnB = document.getElementById("gateB");
-  function updateGates() {
-    btnA.textContent = valA; btnA.classList.toggle("on", valA === 1);
-    btnB.textContent = valB; btnB.classList.toggle("on", valB === 1);
-    document.getElementById("gNot").textContent = valA ? 0 : 1;
-    document.getElementById("gAnd").textContent = (valA & valB);
-    document.getElementById("gOr").textContent = (valA | valB);
-    document.getElementById("gNand").textContent = (valA & valB) ? 0 : 1;
-    document.getElementById("gNor").textContent = (valA | valB) ? 0 : 1;
-    document.getElementById("gXor").textContent = (valA ^ valB);
-  }
-  if (btnA && btnB) {
-    btnA.addEventListener("click", () => { valA = valA ? 0 : 1; updateGates(); });
-    btnB.addEventListener("click", () => { valB = valB ? 0 : 1; updateGates(); });
-    updateGates();
-  }
-
-  showSlide(0);
+  window.addEventListener("hashchange", jumpHash);
+  render();
+  jumpHash();
 })();
 </script>
 </body>

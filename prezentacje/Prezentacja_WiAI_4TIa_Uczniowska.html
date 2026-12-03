@@ -1,1214 +1,405 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WiAI – Klasa 4TIa INF.03 (Prezentacja egzaminacyjna offline)</title>
-    <style>
-        :root {
-            --bg-main: #090d16;
-            --bg-slide: #131c2e;
-            --bg-card: #0b111e;
-            --bg-notes: #111827;
-            --accent: #f97316;
-            --accent-2: #38bdf8;
-            --warn: #fbbf24;
-            --ok: #34d399;
-            --danger: #fb7185;
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --border: #2c3b55;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background: #1e293b;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 5%;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-            transition: width 0.25s ease;
-        }
-
-        .topbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1.5rem;
-            background-color: #030712;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .badge-class {
-            background: var(--accent);
-            color: #030712;
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        button, select {
-            font-family: inherit;
-            font-size: 0.92rem;
-            padding: 0.45rem 0.85rem;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-slide);
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
-        button:hover:not(:disabled), select:hover {
-            border-color: var(--accent);
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .btn-notes.active {
-            background-color: var(--warn);
-            color: #030712;
-            border-color: var(--warn);
-            font-weight: 700;
-        }
-
-        .counter {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            min-width: 85px;
-            text-align: center;
-        }
-
-        .workspace {
-            flex: 1;
-            display: flex;
-            gap: 1rem;
-            padding: 1.25rem 1.5rem;
-            max-width: 1540px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .stage {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .slide {
-            display: none;
-            background-color: var(--bg-slide);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.8rem 2.2rem;
-            flex: 1;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .slide.active {
-            display: flex;
-            flex-direction: column;
-            gap: 1.05rem;
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .slide-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.7rem;
-        }
-
-        .week-pill {
-            background: rgba(249, 115, 22, 0.18);
-            color: #fdba74;
-            border: 1px solid rgba(249, 115, 22, 0.45);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .inf-pill {
-            background: rgba(56, 189, 248, 0.15);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.38);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        h1, h2, h3 {
-            margin: 0;
-            line-height: 1.25;
-        }
-
-        .slide h2 {
-            font-size: 1.7rem;
-            color: #ffffff;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.1rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.15rem;
-        }
-
-        .card h3 {
-            font-size: 1.03rem;
-            color: #fdba74;
-            margin-bottom: 0.55rem;
-        }
-
-        .card ul {
-            margin: 0;
-            padding-left: 1.2rem;
-            line-height: 1.52;
-            color: var(--text-muted);
-        }
-
-        .card li + li {
-            margin-top: 0.28rem;
-        }
-
-        pre {
-            margin: 0;
-            background-color: #020617;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
-            overflow-x: auto;
-            font-family: Consolas, "Cascadia Code", "Courier New", monospace;
-            font-size: 0.89rem;
-            line-height: 1.44;
-            color: #e2e8f0;
-        }
-
-        code {
-            font-family: Consolas, "Courier New", monospace;
-            background: rgba(148, 163, 184, 0.16);
-            padding: 0.1rem 0.35rem;
-            border-radius: 4px;
-            color: #7dd3fc;
-        }
-
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-
-        .callout {
-            border-left: 4px solid var(--warn);
-            background: rgba(251, 191, 36, 0.1);
-            padding: 0.72rem 1rem;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.94rem;
-            line-height: 1.45;
-        }
-
-        .callout strong {
-            color: var(--warn);
-        }
-
-        .callout.danger {
-            border-left-color: var(--danger);
-            background: rgba(251, 113, 133, 0.11);
-        }
-
-        .callout.danger strong {
-            color: var(--danger);
-        }
-
-        .callout.tsiai {
-            border-left-color: var(--ok);
-            background: rgba(52, 211, 153, 0.1);
-        }
-
-        .callout.tsiai strong {
-            color: var(--ok);
-        }
-
-        .notes-panel {
-            display: none;
-            width: 395px;
-            flex-shrink: 0;
-            background-color: var(--bg-notes);
-            border: 1px solid var(--warn);
-            border-radius: 14px;
-            padding: 1.2rem 1.35rem;
-            flex-direction: column;
-            gap: 0.85rem;
-            max-height: calc(100vh - 96px);
-            overflow-y: auto;
-        }
-
-        .notes-panel.open {
-            display: flex;
-        }
-
-        .notes-title {
-            color: var(--warn);
-            font-size: 1.05rem;
-            font-weight: 800;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .notes-body p {
-            margin: 0 0 0.65rem 0;
-            line-height: 1.5;
-            font-size: 0.93rem;
-            color: #e2e8f0;
-        }
-
-        .notes-body .script-quote {
-            background: rgba(251, 191, 36, 0.08);
-            border-left: 3px solid var(--warn);
-            padding: 0.6rem 0.8rem;
-            border-radius: 0 6px 6px 0;
-            font-style: italic;
-            margin-bottom: 0.75rem;
-        }
-
-        .notes-body h4 {
-            margin: 0.65rem 0 0.3rem 0;
-            color: #fdba74;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        table.mini-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.88rem;
-        }
-
-        table.mini-table th, table.mini-table td {
-            border: 1px solid var(--border);
-            padding: 0.42rem 0.6rem;
-            text-align: left;
-        }
-
-        table.mini-table th {
-            background-color: #0b111e;
-            color: #fdba74;
-        }
-
-        .hero-cover {
-            justify-content: center;
-            gap: 1.3rem;
-        }
-
-        .hero-cover h1 {
-            font-size: 2.45rem;
-            background: linear-gradient(90deg, #ffffff, #fdba74);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .kbd-hint {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        kbd {
-            background: #0b111e;
-            border: 1px solid #475569;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-family: Consolas, monospace;
-            font-size: 0.82rem;
-            color: #fff;
-        }
-
-        @media (max-width: 1050px) {
-            .workspace { flex-direction: column; }
-            .notes-panel { width: 100%; max-height: 420px; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Witryny i aplikacje internetowe (WiAI) — Klasa 4TIa — Prezentacja dla uczniów</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-code: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --font-scale: 1;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #0f172a;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-green: #059669;
+      --accent-amber: #b45309;
+      --accent-rose: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 18px; background: var(--bg-panel);
+      border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+    }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    select, button {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 13.5px; font-family: inherit;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    select { max-width: 340px; font-weight: 600; }
+    button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.active-notes { background: #0369a1; border-color: var(--accent); color: #fff; font-weight: 700; }
+    .counter { font-size: 13.5px; font-weight: 700; color: var(--accent); padding: 0 6px; white-space: nowrap; }
+    .progress-track { height: 4px; background: var(--border); width: 100%; flex-shrink: 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-green)); width: 0%; transition: width 0.2s; }
+    .workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .slide-stage {
+      flex: 1; overflow-y: auto; padding: 26px 40px 32px;
+      font-size: calc(18px * var(--font-scale)); line-height: 1.55;
+    }
+    .slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .slide-header { border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .badge-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badges-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .badge.star { background: rgba(251, 191, 36, 0.16); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.45); }
+    .badge.kind { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.35); }
+    .slide-title { margin: 0; font-size: 1.55em; line-height: 1.25; }
+    .slide-subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 0.92em; }
+    .lesson-dots { display: flex; gap: 6px; align-items: center; }
+    .dot-btn {
+      width: 26px; height: 8px; padding: 0; border-radius: 999px;
+      background: var(--border); border: none;
+    }
+    .dot-btn.active { background: var(--accent); width: 38px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 22px;
+    }
+    ul.bullets { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    ul.bullets li { line-height: 1.5; }
+    code.inline {
+      background: rgba(56, 189, 248, 0.13); color: var(--accent);
+      padding: 1px 6px; border-radius: 5px; font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.9em;
+    }
+    .codes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .code-box {
+      background: var(--bg-code); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .code-cap {
+      padding: 7px 14px; background: #1e293b; color: #94a3b8;
+      font-size: 12.5px; font-weight: 700; border-bottom: 1px solid #334155;
+      display: flex; justify-content: space-between;
+    }
+    .code-box pre {
+      margin: 0; padding: 14px 16px; overflow-x: auto;
+      font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.86em; line-height: 1.48;
+    }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-string { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-builtin { color: #38bdf8; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: var(--bg-card); }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: rgba(56, 189, 248, 0.1); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      border-radius: 10px; padding: 14px 18px; border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .callout.warn { border-left-color: var(--accent-rose); background: rgba(251, 113, 133, 0.1); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(52, 211, 153, 0.1); }
+    .callout-title { font-weight: 700; margin-bottom: 4px; font-size: 0.95em; }
+    .notes-drawer {
+      width: 380px; max-width: 42vw; background: var(--bg-panel);
+      border-left: 2px solid var(--accent); display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      font-weight: 700; color: var(--accent-amber);
+    }
+    .notes-body { padding: 16px; overflow-y: auto; font-size: 14.5px; line-height: 1.55; }
+    .footer-hint {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 6px 18px; background: var(--bg-panel); border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; flex-shrink: 0;
+    }
+    kbd {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-family: Consolas, monospace; font-size: 11px;
+    }
+    @media (max-width: 900px) {
+      .slide-stage { padding: 16px; }
+      .codes-grid { grid-template-columns: 1fr; }
+      .notes-drawer { position: fixed; right: 0; top: 54px; bottom: 28px; width: 92vw; z-index: 50; }
+    }
+  </style>
 </head>
 <body>
-    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>WiAI (4TIa) · 4TIa</span>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" title="Poprzedni slajd (←)">← Poprzedni</button>
+      <select id="lessonSelect" aria-label="Wybierz lekcję"></select>
+      <span class="counter" id="counter">1 / 1</span>
+      <button id="nextBtn" title="Następny slajd (→ lub Spacja)">Następny →</button>
+      <button id="fontDownBtn" title="Zmniejsz czcionkę">A-</button>
+      <button id="fontUpBtn" title="Powiększ czcionkę">A+</button>
+      <button id="themeBtn" title="Zmień motyw">☀️</button>
+      
+    </div>
+  </header>
 
-    <header class="topbar">
-        <div class="brand"><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:700;margin-right:8px;">← Portal</a>
-            <span class="badge-class">4TIa</span>
-            <span>Witryny i aplikacje internetowe – Kurs Egzaminacyjny INF.03 (pracownia)</span>
-        </div>
-        <div class="controls">
-            <button type="button" id="btn-prev" title="Poprzedni slajd (Strzałka w lewo)">&larr; Poprzedni</button>
-            <select id="slide-select" aria-label="Wybierz slajd"></select>
-            <span class="counter" id="slide-counter">1 / 18</span>
-            <button type="button" id="btn-next" title="Następny slajd (Strzałka w prawo)">Następny &rarr;</button>
-        </div>
-    </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-    <main class="workspace">
-        <div class="stage">
-
-            <!-- SLAJD 1: TYTUŁOWY -->
-            <section class="slide hero-cover active" data-title="Start: Przygotowanie INF.03 (4TIa)">
-                <div class="slide-meta">
-                    <span class="week-pill">SEMESTR EGZAMINACYJNY • TECHNIK INFORMATYK (351203)</span>
-                    <span class="inf-pill">Kwalifikacja INF.03 • Progi CKE: 50% / 75%</span>
-                </div>
-                <h1>Witryny i aplikacje internetowe – Sprint INF.03</h1>
-                <p style="font-size: 1.12rem; color: var(--text-muted); margin: 0;">
-                    Technikum Cosinus w Gdańsku, ul. Jana Heweliusza 11 • Klasa <strong>4TIa</strong> • 60 godzin (15 tygodni) w pracowni
-                </p>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>Plan zajęć WiAI + TSiAI</h3>
-                        <ul>
-                            <li><strong>Blok A:</strong> Czwartek 08:50–10:25 (2h) &rarr; <em>TSiAI 10:35</em></li>
-                            <li><strong>Blok B:</strong> Piątek 09:40–11:20 (2h) &rarr; <em>TSiAI 11:30</em></li>
-                            <li><strong>Środa:</strong> dodatkowo 2h <em>TSiAI</em> (12:30–14:05)</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Struktura semestru 4TIa</h3>
-                        <ul>
-                            <li><strong>T1–T4:</strong> Diagnoza, Sprint HTML/Flex, JS ES6+ &amp; DOM</li>
-                            <li><strong>T5–T8:</strong> XAMPP, PHP 8, GET/POST, Cookies/Sesje, Pliki, SQL</li>
-                            <li><strong>T9–T15:</strong> <code>mysqli</code>, CRUD, Security, WordPress, Test 40 pyt.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Wymagania egzaminu CKE</h3>
-                        <ul>
-                            <li><strong>Część pisemna:</strong> 40 pytań ABCD (60 min) &rarr; min. <strong>50%</strong> (20 pkt)</li>
-                            <li><strong>Część praktyczna:</strong> arkusz przy PC (150 min) &rarr; min. <strong>75%</strong></li>
-                            <li><strong>Zero uznaniowości:</strong> liczy się zgodność ze specyfikacją!</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kbd-hint">
-                    <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> lub <kbd>Spacja</kbd> nawigacja</span>
-                    <span><kbd>Home</kbd> / <kbd>End</kbd> początek / koniec</span>
-                </div>
-            </section>
-
-            <!-- SLAJD 2: TYDZIEŃ 1 -->
-            <section class="slide" data-title="T1: Diagnoza, progi INF.03, sprint HTML+Flexbox">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 1 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1 • INF.03.3.2 • INF.03.5</span>
-                </div>
-                <h2>Diagnoza wiedzy, wymagania CKE i 90-min sprint HTML5 + Flexbox</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Diagnoza + Grzechy główne CKE</h3>
-                        <ul>
-                            <li>Szybki test wstępny (15 pytań przekrojowych) – wykrycie luk w JS, PHP i SQL.</li>
-                            <li><strong>Błąd #1:</strong> Złe nazwy plików/folderów/zrzutów z phpMyAdmin.</li>
-                            <li><strong>Błąd #2:</strong> Odpalanie <code>.php</code> przez <code>file://</code> lub Live Server zamiast <code>localhost</code>.</li>
-                            <li><strong>Błąd #3:</strong> Rozbieżność kolorów/wymiarów ze specyfikacją arkusza.</li>
-                            <li><strong>Błąd #4:</strong> Brak <code>mysqli_close()</code> albo błąd w <code>kwerendy.txt</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Ekspresowy wzorzec CKE we Flexboxie</h3>
-                        <ul>
-                            <li>Skrót Emmet: <code>header+main.kontener&gt;(aside#lewy+section#srodek+aside#prawy)+footer</code></li>
-                            <li>Pierwsza linia CSS: <code>* { box-sizing: border-box; }</code></li>
-                            <li><code>main.kontener { display: flex; }</code> daje równe wysokości kolumn bez <code>clear: both</code>!</li>
-                            <li>Tabela: <code>border-collapse: collapse;</code> obowiązkowo na <code>table</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>* { box-sizing: border-box; font-family: Tahoma, sans-serif; }
-body { margin: 0; }
-.kontener { display: flex; }
-#lewy, #prawy { width: 25%; min-height: 450px; }
-#srodek { width: 50%; min-height: 450px; }</code></pre>
-                <div class="callout tsiai">
-                    <strong>Koordynacja z TSiAI (10:35 / 11:30):</strong> Sprawdzenie instalacji XAMPP + pełny arkusz HTML/CSS z poprzednich sesji egzaminacyjnych na czas.
-                </div>
-            </section>
-
-            <!-- SLAJD 3: TYDZIEŃ 2 -->
-            <section class="slide" data-title="T2: JS ES6+ cz. 1 – typy, pętle, funkcje, tablice">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 2 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.1 • INF.03.5.2</span>
-                </div>
-                <h2>JavaScript ES6+ dla INF.03 cz. 1 – typy, sterowanie, funkcje strzałkowe i tablice</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Pułapki typów i pętle</h3>
-                        <ul>
-                            <li><code>"5" + 3</code> &rarr; <code>"53"</code> (konkatenacja!), <code>"5" - 3</code> &rarr; <code>2</code>.</li>
-                            <li>Konwersja danych z formularzy: <code>Number(x)</code>, <code>parseFloat(x)</code>, <code>parseInt(x, 10)</code>.</li>
-                            <li><code>===</code> porównuje wartość i typ; <code>NaN === NaN</code> to <code>false</code> (użyj <code>isNaN(x)</code>!).</li>
-                            <li><code>let</code>/<code>const</code> (zasięg blokowy) vs <code>var</code> (zasięg funkcyjny).</li>
-                            <li>Pętla <code>do...while</code> wykona się zawsze minimum <strong>1 raz</strong>!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Funkcje i metody tablic ES6+</h3>
-                        <ul>
-                            <li>Funkcja tradycyjna: <code>function oblicz(a, b = 1) { return a * b; }</code></li>
-                            <li>Funkcja strzałkowa: <code>const dodaj = (a, b) =&gt; a + b;</code></li>
-                            <li>Uwaga: gdy w <code>=&gt;</code> używasz nawiasów <code>{ }</code>, musisz dać jawne <code>return</code>!</li>
-                            <li>Tablice: <code>.length</code> (bez nawiasów!), <code>.push()</code>, <code>.filter()</code>, <code>.map()</code>, <code>.reduce()</code>, <code>.join(", ")</code>.</li>
-                            <li>Losowanie [1..N]: <code>Math.floor(Math.random() * N) + 1</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>const ceny = [120, 450, 89, 1200];
-const drogieZVacem = ceny
-    .filter(c =&gt; c &gt;= 200)
-    .map(c =&gt; Number((c * 1.23).toFixed(2)));
-// Losowanie [1000..9999]
-const kod = `INF03-${Math.floor(Math.random() * 9000) + 1000}`;</code></pre>
-                <div class="callout danger">
-                    <strong>Pułapka na teście CKE:</strong> Postinkrementacja <code>let y = x++;</code> przypisuje do <code>y</code> <em>starą</em> wartość <code>x</code>, a dopiero potem zwiększa <code>x</code>! W <code>let y = ++x;</code> najpierw zwiększa <code>x</code>.
-                </div>
-            </section>
-
-            <!-- SLAJD 4: TYDZIEŃ 3 -->
-            <section class="slide" data-title="T3: JS ES6+ cz. 2 – DOM, zdarzenia, kalkulator + PD1">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 3 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.3</span>
-                </div>
-                <h2>JavaScript cz. 2 – Model DOM, obsługa zdarzeń i kalkulatory CKE</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Pobieranie i modyfikacja DOM</h3>
-                        <ul>
-                            <li><code>document.getElementById("id")</code> vs <code>document.querySelector(".klasa")</code>.</li>
-                            <li><strong><code>.value</code></strong> – dla <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;textarea&gt;</code>.</li>
-                            <li><strong><code>.innerHTML</code></strong> – wstawia tekst + znaczniki HTML; <strong><code>.textContent</code></strong> – czysty tekst.</li>
-                            <li><strong>Checkbox / Radio:</strong> sprawdzamy <strong><code>.checked</code></strong> (lub <code>querySelector('input[name="x"]:checked')</code>), nie <code>.value</code>!</li>
-                            <li>Style w camelCase + jednostka: <code>el.style.fontSize = "20px";</code></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Zdarzenia i kalkulatory</h3>
-                        <ul>
-                            <li><code>onclick="oblicz()"</code> w HTML vs <code>btn.addEventListener("click", oblicz)</code> w JS.</li>
-                            <li><strong>Blokada przeładowania formularza:</strong> <code>event.preventDefault();</code> przy <code>submit</code> albo <code>type="button"</code> na przycisku!</li>
-                            <li>Zaokrąglenia CKE: <code>Math.ceil()</code> (puszki farby/płytki), <code>.toFixed(2)</code> (kwoty).</li>
-                            <li>Zdarzenia na żywo: <code>input</code> oraz <code>change</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>form.addEventListener("submit", (e) =&gt; {
-    e.preventDefault(); // Nie przeładowuj strony!
-    const pow = parseFloat(document.querySelector("#pow").value);
-    const farba = document.querySelector('input[name="farba"]:checked');
-    if (isNaN(pow) || pow &lt;= 0 || !farba) return;
-    const puszki = Math.ceil(pow / 4);
-    wynik.innerHTML = `Koszt: &lt;strong&gt;${(puszki * Number(farba.value)).toFixed(2)} zł&lt;/strong&gt;`;
-});</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD1 (zadana w T3, termin: T4):</strong> <em>Interaktywny kalkulator JS DOM</em> (min. 3 kontrolki wejściowe, walidacja błędów, dynamiczna zmiana wyniku i stylu DOM).
-                </div>
-            </section>
-
-            <!-- SLAJD 5: TYDZIEŃ 4 -->
-            <section class="slide" data-title="T4: JS cz. 3 – walidacja RegExp, galerie, cenniki + PD2">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 4 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.3 • INF.03.5.6</span>
-                </div>
-                <h2>JavaScript cz. 3 – walidacja formularzy (<code>RegExp</code>), cenniki i galerie zdjęć</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Walidacja po stronie klienta</h3>
-                        <ul>
-                            <li>Walidacja JS poprawia UX (nie zastępuje walidacji na serwerze!).</li>
-                            <li>Czyszczenie spacji: <code>pole.value.trim()</code>; atrybut <code>&lt;form novalidate&gt;</code> przy własnych błędach.</li>
-                            <li>Wyrażenia regularne z kotwicami <code>^</code> i <code>$</code>:
-                                <br>Kod pocztowy: <code>/^\d{2}-\d{3}$/.test(kod)</code>
-                                <br>E-mail: <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)</code></li>
-                            <li>Zbieranie wszystkich błędów do tablicy <code>bledy.push(...)</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Galerie zdjęć i cenniki usług</h3>
-                        <ul>
-                            <li><strong>Galeria miniatur:</strong> kliknięcie podmienia <code>duze.src = miniatura.src</code> (lub <code>dataset.duze</code>).</li>
-                            <li><strong>Galeria ze strzałkami:</strong> tablica ścieżek + indeks <code>idx</code> z zawijaniem końca/początku.</li>
-                            <li><strong>Sumowanie checkboxów:</strong><br><code>document.querySelectorAll('input[name="usluga"]:checked')</code> + pętla <code>forEach</code>.</li>
-                            <li>Przeliczniki jednostek (np. °C &harr; K / °F) z kontrolą granic.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>// Zawijanie indeksu slajdów w galerii CKE:
-function pokazSlajd(nowyIdx) {
-    idx = nowyIdx;
-    if (idx &lt; 0) idx = slajdy.length - 1;
-    if (idx &gt;= slajdy.length) idx = 0;
-    document.querySelector("#duze").src = slajdy[idx].src;
-}</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD2 (zadana w T4, termin: T5):</strong> <em>Walidator formularza (min. 4 pola + RegExp) + dynamiczna galeria JS</em> (miniatury + strzałki z licznikiem).
-                </div>
-            </section>
-
-            <!-- SLAJD 6: TYDZIEŃ 5 -->
-            <section class="slide" data-title="T5: XAMPP, HTTP GET vs POST, składnia PHP 8">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 5 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.2 • INF.03.5.4 • INF.03.5.5</span>
-                </div>
-                <h2>Serwer lokalny XAMPP, protokół HTTP GET vs POST oraz składnia PHP 8</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: XAMPP i HTTP GET vs POST</h3>
-                        <ul>
-                            <li>Apache (port 80/443) + MySQL (port 3306) włączone na zielono!</li>
-                            <li>Pliki umieszczamy w <code>C:\xampp\htdocs\folder\</code> i otwieramy przez <strong><code>http://localhost/...</code></strong>.</li>
-                            <li><strong>GET:</strong> dane w adresie URL (<code>?a=1&amp;b=2</code>), limit długości, do wyszukiwarek/filtrów.</li>
-                            <li><strong>POST:</strong> dane ukryte w ciele żądania, bez limitu, do logowania i modyfikacji bazy!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Składnia PHP 8 (różnice z JS!)</h3>
-                        <ul>
-                            <li>Zmienne z <code>$</code>; obowiązkowy średnik <code>;</code> na końcu instrukcji!</li>
-                            <li><strong>Konkatenacja to kropka <code>.</code></strong> (NIE <code>+</code>!).</li>
-                            <li><code>"Cześć $imie"</code> (interpolacja działa) vs <code>'Cześć $imie'</code> (dosłownie <code>$imie</code>!).</li>
-                            <li>Tablice asocjacyjne: <code>["nazwa" =&gt; "Dysk", "cena" =&gt; 350]</code> + <code>foreach ($tab as $k =&gt; $w)</code>.</li>
-                            <li>Funkcje wbudowane: <code>count()</code>, <code>explode()</code>, <code>implode()</code>, <code>number_format()</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;?php
-$produkty = [
-    ["nazwa" =&gt; "Router Wi-Fi", "cena" =&gt; 320.00],
-    ["nazwa" =&gt; "Kabel kat. 6", "cena" =&gt; 28.50]
-];
-foreach ($produkty as $p) {
-    echo "&lt;p&gt;" . $p["nazwa"] . ": " . number_format($p["cena"], 2, ",", " ") . " zł&lt;/p&gt;";
-}
-?&gt;</code></pre>
-                <div class="callout danger">
-                    <strong>Błąd krytyczny:</strong> Nigdy nie otwieraj pliku <code>.php</code> przez <code>file:///</code> ani przez VS Code Live Server (<code>127.0.0.1:5500</code>) – Live Server nie ma interpretera PHP!
-                </div>
-            </section>
-
-            <!-- SLAJD 7: TYDZIEŃ 6 -->
-            <section class="slide" data-title="T6: Formularze PHP ($_POST, isset, empty, htmlspecialchars)">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 6 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.4 • INF.03.5.6</span>
-                </div>
-                <h2>Przetwarzanie formularzy w PHP i dynamiczne odpowiedzi HTML</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Odbiór <code>$_POST</code>/<code>$_GET</code>, <code>isset</code> i <code>empty</code></h3>
-                        <ul>
-                            <li>Klucz w <code>$_POST['x']</code> pochodzi z atrybutu HTML <strong><code>name="x"</code></strong>!</li>
-                            <li>Sprawdzenie wysłania: <code>if ($_SERVER["REQUEST_METHOD"] === "POST")</code>.</li>
-                            <li><code>isset($x)</code>: istnieje i nie jest <code>null</code> (dla pustego inputa <code>""</code> zwraca <code>true</code>!).</li>
-                            <li><code>empty($x)</code>: brak lub puste – <strong>pułapka:</strong> dla <code>"0"</code> zwraca <strong><code>true</code></strong>!</li>
-                            <li>Wiele checkboxów: <code>name="opcje[]"</code> &rarr; odczyt <code>$_POST["opcje"] ?? []</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Sticky form, <code>htmlspecialchars</code> i <code>filter_var</code></h3>
-                        <ul>
-                            <li><strong>Ochrona wyjścia XSS:</strong> zawsze <code>htmlspecialchars($tekst, ENT_QUOTES, 'UTF-8')</code>!</li>
-                            <li>Walidacja e-mail w PHP: <code>filter_var($email, FILTER_VALIDATE_EMAIL)</code>.</li>
-                            <li><strong>Sticky form:</strong> zachowanie wartości po błędzie: <code>value="&lt;?= htmlspecialchars($imie) ?&gt;"</code>.</li>
-                            <li>Alternatywna składnia pętli w HTML: <code>&lt;?php foreach (...): ?&gt; ... &lt;?php endforeach; ?&gt;</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;?php
-$imie = trim($_POST["imie"] ?? "");
-$dodatki = $_POST["dodatki"] ?? [];
-?&gt;
-&lt;input type="text" name="imie" value="&lt;?= htmlspecialchars($imie, ENT_QUOTES, 'UTF-8') ?&gt;"&gt;
-&lt;?php foreach ($dodatki as $d): ?&gt;
-    &lt;li&gt;&lt;?= htmlspecialchars($d, ENT_QUOTES, 'UTF-8') ?&gt;&lt;/li&gt;
-&lt;?php endforeach; ?&gt;</code></pre>
-                <div class="callout">
-                    <strong>Wskazówka PHP 8:</strong> Przy pierwszym wejściu na stronę odwołanie do nieistniejącego klucza <code>$_POST['pole']</code> bez wcześniejszego <code>isset()</code> lub <code>??</code> wywoła ostrzeżenie <code>Undefined array key</code>!
-                </div>
-            </section>
-
-            <!-- SLAJD 8: TYDZIEŃ 7 -->
-            <section class="slide" data-title="T7: Ciasteczka ($_COOKIE) i Sesje ($_SESSION) + PD3, PD4">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 7 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.4</span>
-                </div>
-                <h2>Utrzymywanie stanu w HTTP: Ciasteczka i Sesje w PHP</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Ciasteczka (<code>setcookie</code>, <code>$_COOKIE</code>)</h3>
-                        <ul>
-                            <li>Przechowywane po stronie <strong>klienta</strong> (użytkownik może je podejrzeć i zmienić!).</li>
-                            <li>Tworzenie: <code>setcookie("wizyty", "1", time() + 3600, "/");</code></li>
-                            <li>Usuwanie: czas w przeszłości (<code>time() - 3600</code>).</li>
-                            <li><strong>Pułapka 1:</strong> Wywołanie PRZED jakimkolwiek HTML (nagłówki HTTP!).</li>
-                            <li><strong>Pułapka 2:</strong> Wartość w <code>$_COOKIE</code> jest dostępna dopiero przy <em>kolejnym</em> żądaniu!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Sesje (<code>session_start</code>, <code>$_SESSION</code>)</h3>
-                        <ul>
-                            <li>Dane leżą bezpiecznie na <strong>serwerze</strong>; klient ma tylko klucz <code>PHPSESSID</code>.</li>
-                            <li>Na 1. linii każdego pliku sesyjnego: <strong><code>session_start();</code></strong></li>
-                            <li>Ochrona podstron: <code>if (!isset($_SESSION['zalogowany'])) { header("Location: login.php"); exit; }</code></li>
-                            <li>Wylogowanie: <code>session_unset(); session_destroy();</code> + przekierowanie + <code>exit;</code></li>
-                            <li>Idealne do systemów logowania oraz koszyków sklepowych.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;?php
-// Zawsze przed &lt;!DOCTYPE html&gt;!
-session_start();
-if (!isset($_SESSION["zalogowany"]) || $_SESSION["zalogowany"] !== true) {
-    header("Location: login.php");
-    exit; // Konieczne zatrzymanie dalszego wykonywania pliku!
-}
-?&gt;</code></pre>
-                <div class="callout">
-                    <strong>Prace domowe zadawane w T7:</strong> <strong>PD3</strong> (Blok A, termin T8: <em>Formularz PHP + ciasteczko odwiedzin</em>) oraz <strong>PD4</strong> (Blok B, termin T9: <em>Panel logowania z sesją PHP</em>).
-                </div>
-            </section>
-
-            <!-- SLAJD 9: TYDZIEŃ 8 -->
-            <section class="slide" data-title="T8: Pliki w PHP oraz bazy w phpMyAdmin">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 8 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.4 • INF.03.5.4 • INF.03.5.5</span>
-                </div>
-                <h2>Operacje na plikach w PHP oraz konfiguracja baz danych w phpMyAdmin</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Operacje na plikach w PHP</h3>
-                        <ul>
-                            <li>Tryby <code>fopen($plik, $tryb)</code>:
-                                <br><code>"r"</code> – tylko odczyt; <code>"w"</code> – zapis (<strong>kasuje zawartość!</strong>); <code>"a"</code> – dopisywanie na końcu!</li>
-                            <li><code>fwrite($fp, $linia)</code> oraz obowiązkowe zamknięcie <code>fclose($fp)</code>.</li>
-                            <li>Szybkie funkcje: <code>file_exists()</code>, <code>file_put_contents(..., FILE_APPEND)</code>, <code>file()</code>.</li>
-                            <li>Rozdzielanie pól linii CSV/TXT: <code>explode("|", $linia)</code> + <code>PHP_EOL</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: phpMyAdmin i relacje (CKE)</h3>
-                        <ul>
-                            <li>Tworzenie bazy z kodowaniem <strong><code>utf8mb4_polish_ci</code></strong> (lub <code>utf8_polish_ci</code>).</li>
-                            <li>Silnik tabel pod relacje: <strong><code>InnoDB</code></strong>.</li>
-                            <li>Typy kolumn: <code>INT AUTO_INCREMENT PRIMARY KEY</code>, <code>VARCHAR(n)</code>, <code>DECIMAL(10,2)</code> (do cen – NIE <code>FLOAT</code>!), <code>DATE</code>.</li>
-                            <li>Klucze obce <code>FOREIGN KEY ... REFERENCES ...</code> (identyczny typ po obu stronach!).</li>
-                            <li>Kwerendy użytkowników: <code>CREATE USER</code> + <code>GRANT SELECT, INSERT ON ...</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>$fp = fopen("zgloszenia.txt", "a");
-fwrite($fp, date("Y-m-d H:i") . "|" . $autor . "|" . $tresc . PHP_EOL);
-fclose($fp);
-
--- SQL w phpMyAdmin:
-CREATE DATABASE IF NOT EXISTS biblioteka_4tia CHARACTER SET utf8mb4 COLLATE utf8mb4_polish_ci;</code></pre>
-                <div class="callout tsiai">
-                    <strong>Koordynacja z TSiAI:</strong> Ćwiczenie procedury CKE: utworzenie bazy, import <code>.sql</code>, wykonanie 4 zapytań do <code>kwerendy.txt</code> (w tym <code>JOIN</code>, <code>GROUP BY</code>, <code>GRANT</code>) oraz eksport zrzutów ekranu. Odbiór <strong>PD3</strong>!
-                </div>
-            </section>
-
-            <!-- SLAJD 10: TYDZIEŃ 9 -->
-            <section class="slide" data-title="T9: PHP + MySQL (mysqli proceduralne i OOP)">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 9 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.4 • INF.03.5.4 • INF.03.5.6</span>
-                </div>
-                <h2>Komunikacja PHP z MySQL – <code>mysqli</code> proceduralne i obiektowe</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Styl proceduralny (wzorzec CKE)</h3>
-                        <ul>
-                            <li>1. Połączenie: <code>$c = mysqli_connect("localhost", "root", "", "baza");</code></li>
-                            <li>2. Polskie znaki: <code>mysqli_set_charset($c, "utf8mb4");</code></li>
-                            <li>3. Zapytanie: <code>$res = mysqli_query($c, $sql);</code></li>
-                            <li>4. Pętla odczytu:
-                                <br><code>mysqli_fetch_row($res)</code> &rarr; indeksy numeryczne <code>$w[0]</code>, <code>$w[1]</code>
-                                <br><code>mysqli_fetch_assoc($res)</code> &rarr; nazwy kolumn <code>$w['tytul']</code>
-                                <br><code>mysqli_fetch_array($res)</code> &rarr; oba naraz.</li>
-                            <li>5. Zamknięcie: <strong><code>mysqli_close($c);</code></strong></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Styl obiektowy <code>new mysqli</code> i <code>db.php</code></h3>
-                        <ul>
-                            <li><code>$conn = new mysqli("localhost", "root", "", "baza");</code></li>
-                            <li><code>$conn-&gt;set_charset("utf8mb4");</code></li>
-                            <li><code>$wynik = $conn-&gt;query($sql);</code></li>
-                            <li>Liczba wierszy: <strong><code>$wynik-&gt;num_rows</code></strong> (właściwość bez nawiasów!).</li>
-                            <li><code>while ($w = $wynik-&gt;fetch_assoc())</code> + <code>$conn-&gt;close();</code></li>
-                            <li><code>require_once "db.php";</code> (błąd krytyczny przy braku pliku vs ostrzeżenie w <code>include</code>!).</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>// Styl proceduralny CKE:
-$conn = mysqli_connect("localhost", "root", "", "biblioteka_4tia");
-mysqli_set_charset($conn, "utf8mb4");
-$res = mysqli_query($conn, "SELECT id, tytul FROM ksiazki");
-while ($w = mysqli_fetch_assoc($res)) {
-    echo "&lt;li&gt;" . htmlspecialchars($w["tytul"]) . "&lt;/li&gt;";
-}
-mysqli_close($conn);</code></pre>
-                <div class="callout danger">
-                    <strong>Pułapki <code>mysqli</code>:</strong> Nie mieszajcie obiektowych strzałek <code>-&gt;</code> ze stylem proceduralnym, nie wywołujcie <code>mysqli_close()</code> w środku pętli <code>while</code> i nie używajcie <code>$w['tytul']</code> na wyniku z <code>mysqli_fetch_row()</code>! Odbiór <strong>PD4</strong>!
-                </div>
-            </section>
-
-            <!-- SLAJD 11: TYDZIEŃ 10 -->
-            <section class="slide" data-title="T10: Dynamiczny katalog i filtrowanie WHERE + PD5">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 10 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.4 • INF.03.5.4</span>
-                </div>
-                <h2>Dynamiczne renderowanie kart z bazy oraz filtrowanie <code>WHERE</code> / <code>LIKE</code></h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Karty produktów i dynamiczny <code>&lt;select&gt;</code></h3>
-                        <ul>
-                            <li>Aliasowanie kolumn w <code>JOIN</code> (unikamy kolizji nazw!):<br><code>SELECT p.nazwa, k.nazwa AS kategoria_nazwa</code></li>
-                            <li>Dynamiczne zdjęcia z bazy: <code>&lt;img src="img/&lt;?= htmlspecialchars($p['zdjecie']) ?&gt;"&gt;</code></li>
-                            <li>Wypełnianie listy <code>&lt;select&gt;</code> z tabeli słownikowej <code>kategorie</code>.</li>
-                            <li>Obsługa pustego zbioru wyników: <code>if ($wynik-&gt;num_rows === 0)</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Filtry i wyszukiwarka metodą <code>GET</code></h3>
-                        <ul>
-                            <li>Wyszukiwarki i filtry robimy metodą <code>GET</code> (można zapisać link!).</li>
-                            <li>Trik bazowy <code>WHERE 1=1</code> ułatwia doklejanie kolejnych <code>AND ...</code>.</li>
-                            <li>Liczby z <code>$_GET</code> rzutujemy na <code>(int)</code> / <code>(float)</code>; teksty przez <code>real_escape_string()</code> (a od T12 przez <code>prepare</code>!).</li>
-                            <li>Sortowanie <code>ORDER BY</code> wyłącznie przez <strong>białą listę (<code>match</code>/<code>switch</code>)</strong>!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>$orderBy = match ($_GET["sort"] ?? "") {
-    "cena_asc" =&gt; "p.cena ASC",
-    "cena_desc" =&gt; "p.cena DESC",
-    default =&gt; "p.nazwa ASC"
-};
-$sql = "SELECT p.*, k.nazwa AS kat FROM produkty p JOIN kategorie k ON p.kategoria_id = k.id WHERE 1=1";
-if ($katId &gt; 0) $sql .= " AND p.kategoria_id = " . $katId;
-$sql .= " ORDER BY " . $orderBy;</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD5 (zadana w T10, termin: T11):</strong> <em>Dynamiczna wyszukiwarka / katalog PHP + MySQL</em> (2 tabele ze zrzutem <code>.sql</code>, siatka kart CSS, filtry <code>GET</code> + sortowanie).
-                </div>
-            </section>
-
-            <!-- SLAJD 12: TYDZIEŃ 11 -->
-            <section class="slide" data-title="T11: Modyfikacja bazy CRUD (INSERT, UPDATE, DELETE) + PD6">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 11 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.4 • INF.03.5.4</span>
-                </div>
-                <h2>Pełny CRUD w PHP + MySQL (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>)</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: <code>INSERT INTO</code> i wzorzec PRG</h3>
-                        <ul>
-                            <li>Kwerenda: <code>INSERT INTO tabela (kol1, kol2) VALUES ('tekst', 99.50)</code> (bez <code>id</code> AI).</li>
-                            <li>Logika <code>POST</code> musi stać na <strong>GÓRZE pliku</strong> przed zapytaniem <code>SELECT</code>!</li>
-                            <li>Konwersja polskiej ceny: <code>(float)str_replace(',', '.', $_POST['cena'])</code>.</li>
-                            <li><strong>Wzorzec PRG (Post-Redirect-Get):</strong> po udanym zapisie robimy <code>header("Location: index.php"); exit;</code> – chroni przed dublowaniem przy <code>F5</code>!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: <code>UPDATE</code> i <code>DELETE</code> z <code>WHERE</code></h3>
-                        <ul>
-                            <li><strong>Żelazna zasada:</strong> NIGDY <code>UPDATE</code> ani <code>DELETE</code> bez <strong><code>WHERE id = ...</code></strong>!</li>
-                            <li><strong>Usuwanie:</strong> mały formularz <code>POST</code> z <code>&lt;input type="hidden" name="id"&gt;</code> + <code>confirm()</code>.</li>
-                            <li><strong>Edycja dwuetapowa:</strong>
-                                <br>1) <code>GET ?id=5</code> &rarr; wczytanie rekordu i wypełnienie pól formularza;
-                                <br>2) <code>POST</code> z ukrytym <code>hidden</code> <code>id</code> &rarr; <code>UPDATE ... SET ... WHERE id = $id</code> + PRG.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>// Kolejność na górze pliku:
-if ($_SERVER["REQUEST_METHOD"] === "POST" &amp;&amp; isset($_POST["usun_id"])) {
-    $id = (int)$_POST["usun_id"];
-    $conn-&gt;query("DELETE FROM ogloszenia WHERE id = $id LIMIT 1");
-    header("Location: index.php?status=usunieto");
-    exit;
-}</code></pre>
-                <div class="callout">
-                    <strong>Finałowy Projekt Zaliczeniowy PD6 (zadany w T11, odbiór w T13–T14):</strong> <em>Mini-system ogłoszeń/rezerwacji CRUD w PHP + MySQL + CSS</em> (pełny CRUD + PRG + ochrona SQLi i XSS z T12!). Odbiór <strong>PD5</strong>!
-                </div>
-            </section>
-
-            <!-- SLAJD 13: TYDZIEŃ 12 -->
-            <section class="slide" data-title="T12: Bezpieczeństwo (SQLi, prepare, XSS, CSRF, password_hash)">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 12 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.4 • INF.03.5.6</span>
-                </div>
-                <h2>Bezpieczeństwo aplikacji WWW – SQLi, XSS, CSRF i hasła</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: SQL Injection &amp; Prepared Statements</h3>
-                        <ul>
-                            <li>Atak SQLi np. <code>' OR '1'='1' -- </code> łamie zapytania sklejane konkatenacją.</li>
-                            <li><strong>Obrona 100%:</strong> <code>$stmt = $conn-&gt;prepare("... WHERE login = ?");</code></li>
-                            <li>Wiązanie typów: <code>$stmt-&gt;bind_param("s", $login);</code> (<code>s</code>=string, <code>i</code>=int, <code>d</code>=double).</li>
-                            <li>Dla <code>LIKE</code> procenty doklejamy w PHP: <code>$f = "%$szukaj%";</code> &rarr; w SQL samo <code>LIKE ?</code>!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: XSS, CSRF i haszowanie haseł</h3>
-                        <ul>
-                            <li><strong>Hasła:</strong> NIGDY jawnie ani przez <code>md5()</code>/<code>sha1()</code>! Wyłącznie:
-                                <br><code>password_hash($haslo, PASSWORD_DEFAULT)</code> (kolumna min. <code>VARCHAR(255)</code>) oraz <code>password_verify($haslo, $hash)</code>!</li>
-                            <li><strong>XSS:</strong> <code>htmlspecialchars($txt, ENT_QUOTES, 'UTF-8')</code> przy każdym wyjściu + <code>HttpOnly</code>.</li>
-                            <li><strong>CSRF:</strong> losowy token <code>bin2hex(random_bytes(32))</code> w <code>$_SESSION</code> i w polu <code>hidden</code> sprawdzany przez <code>hash_equals()</code>!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>// Bezpieczne zapytanie SELECT z prepare:
-$stmt = $conn-&gt;prepare("SELECT id, haslo_hash FROM uzytkownicy WHERE login = ?");
-$stmt-&gt;bind_param("s", $login);
-$stmt-&gt;execute();
-$user = $stmt-&gt;get_result()-&gt;fetch_assoc();
-if ($user &amp;&amp; password_verify($haslo, $user["haslo_hash"])) {
-    session_regenerate_id(true);
-    $_SESSION["user_id"] = $user["id"];
-}</code></pre>
-                <div class="callout danger">
-                    <strong>Na egzaminie pisemnym nie myl pojęć:</strong> <code>mysqli_prepare</code> chroni przed <strong>SQL Injection</strong>, <code>htmlspecialchars()</code> przed <strong>XSS</strong>, a losowy token w sesji przed <strong>CSRF</strong>!
-                </div>
-            </section>
-
-            <!-- SLAJD 14: TYDZIEŃ 13 -->
-            <section class="slide" data-title="T13: CMS WordPress (instalacja, role, bezpieczeństwo)">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 13 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.3 • INF.03.5.5</span>
-                </div>
-                <h2>Systemy zarządzania treścią (CMS) – WordPress w praktyce INF.03</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Architektura i instalacja WordPressa</h3>
-                        <ul>
-                            <li>Przykłady CMS: <strong>WordPress</strong>, Joomla!, Drupal, PrestaShop.</li>
-                            <li>Struktura: <code>wp-config.php</code> (baza + prefiks tabel), <code>wp-content/themes</code> (motywy), <code>wp-content/plugins</code> (wtyczki), <code>uploads</code> (media).</li>
-                            <li><strong>Wpis (Post) vs Strona (Page):</strong> Wpis ma kategorie, tagi i układ czasowy bloga; Strona służy do stałych podstron (Kontakt, O nas).</li>
-                            <li>SEO w WP: <em>Ustawienia &rarr; Bezpośrednie odnośniki</em> (Nazwa wpisu).</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: 5 ról użytkowników (pewniak CKE!) i security</h3>
-                        <ul>
-                            <li><strong>Administrator:</strong> pełna kontrola (wtyczki, motywy, ustawienia, konta).</li>
-                            <li><strong>Redaktor (Editor):</strong> wszystkie Wpisy i Strony (swoje i cudze).</li>
-                            <li><strong>Autor (Author):</strong> tworzy, <strong>publikuje</strong> i wgrywa media TYLKO do swoich Wpisów.</li>
-                            <li><strong>Współpracownik (Contributor):</strong> pisze własne szkice – <strong>NIE może sam publikować</strong> ani wgrywać mediów!</li>
-                            <li><strong>Subskrybent (Subscriber):</strong> edycja własnego profilu i czytanie.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>5 zasad bezpieczeństwa WordPressa</h3>
-                    <ul>
-                        <li>Regularne aktualizacje rdzenia, motywów i wtyczek • Usuwanie nieaktywnych wtyczek/motywów • Unikanie loginu <code>admin</code> • Silne hasła + 2FA • Kopie zapasowe (pliki + baza MySQL) i <code>DISALLOW_FILE_EDIT</code>.</li>
-                    </ul>
-                </div>
-                <div class="callout tsiai">
-                    <strong>Koordynacja:</strong> Odbiór I tury zaliczeniowego projektu <strong>PD6</strong>! Na TSiAI rozbudowa witryny w edytorze Gutenberg i testowanie ról użytkowników.
-                </div>
-            </section>
-
-            <!-- SLAJD 15: TYDZIEŃ 14 -->
-            <section class="slide" data-title="T14: Publikacja (FTP/DNS/SSL) i Wielka Powtórka">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 14 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3 • INF.03.4 • INF.03.5</span>
-                </div>
-                <h2>Publikacja witryny w sieci (Hosting, DNS, FTP, SSL) i powtórzenie przekrojowe</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Wdrożenie produkcyjne i wydajność</h3>
-                        <ul>
-                            <li><strong>Hosting:</strong> współdzielony (cPanel), VPS, dedykowany, chmura.</li>
-                            <li><strong>Rekordy DNS:</strong> <code>A</code> (IPv4), <code>AAAA</code> (IPv6), <code>CNAME</code> (alias), <code>MX</code> (poczta), <code>TXT</code>.</li>
-                            <li><strong>Porty sieciowe:</strong> FTP (<code>21</code>/<code>20</code>), <strong>SFTP (<code>22</code>)</strong>, HTTP (<code>80</code>), HTTPS (<code>443</code> + TLS/SSL).</li>
-                            <li><strong>Pułapka Windows &rarr; Linux:</strong> Linux rozróżnia wielkość liter (<code>Logo.png</code> &ne; <code>logo.png</code>)!</li>
-                            <li><strong>Optymalizacja:</strong> WebP, <code>loading="lazy"</code>, minifikacja CSS/JS, cache.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Wielka Powtórka CKE (najczęstsze pułapki)</h3>
-                        <ul>
-                            <li><strong>SQL kolejność:</strong> <code>SELECT &rarr; FROM &rarr; WHERE &rarr; GROUP BY &rarr; HAVING &rarr; ORDER BY &rarr; LIMIT</code>.</li>
-                            <li><strong><code>WHERE</code> vs <code>HAVING</code>:</strong> funkcje agregujące (<code>COUNT</code>, <code>AVG</code>) filtrujemy PO grupowaniu w <code>HAVING</code>!</li>
-                            <li><strong><code>DELETE</code> vs <code>DROP</code>:</strong> <code>DELETE</code> usuwa wiersze; <code>DROP TABLE</code> usuwa całą tabelę!</li>
-                            <li><strong>Ścieżki CSS/HTML, JS typy, PHP zasięg/<code>fetch_row</code> vs <code>fetch_assoc</code>.</strong></li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>/* Szybki rachunek różnic w SQL na egzaminie: */
-SELECT kategoria_id, COUNT(*) AS ile
-FROM produkty
-WHERE dostepny = 1          /* Filtr wierszy PRZED grupowaniem */
-GROUP BY kategoria_id
-HAVING COUNT(*) &gt; 2;        /* Filtr grup PO grupowaniu! */</code></pre>
-                <div class="callout tsiai">
-                    <strong>Koordynacja:</strong> Odbiór II tury <strong>PD6</strong>! Na TSiAI ostatni próbny arkusz praktyczny przed próbnym testem pisemnym w T15.
-                </div>
-            </section>
-
-            <!-- SLAJD 16: TYDZIEŃ 15 -->
-            <section class="slide" data-title="T15: Próbny test pisemny INF.03 (40 pytań) + oceny">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 15 (Blok A + B)</span>
-                    <span class="inf-pill">SYMULACJA EGZAMINU CKE INF.03</span>
-                </div>
-                <h2>Próbny test pisemny INF.03 (40 pytań), analiza błędów i wystawienie ocen</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A (Cz 08:50): Próbny egzamin pisemny</h3>
-                        <ul>
-                            <li><strong>Liczba pytań:</strong> 40 pytań testowych ABCD z całego zakresu INF.03.</li>
-                            <li><strong>Czas pracy:</strong> równe <strong>60 minut</strong> w ciszy egzaminacyjnej.</li>
-                            <li><strong>Próg zaliczenia CKE:</strong> <strong>50%</strong> (minimum <strong>20 / 40 punktów</strong>).</li>
-                            <li><strong>Rozkład tematyczny:</strong> HTML/CSS/Grafika/CMS (~14), JS &amp; DOM (~8), PHP/HTTP/Bezpieczeństwo (~13), SQL/Bazy (~5).</li>
-                            <li>Zaraz po teście o 10:35 na TSiAI: próbny arkusz praktyczny!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B (Pt 09:40): Analiza 40 pytań i oceny</h3>
-                        <ul>
-                            <li>Zwrot kart z wynikami procentowymi i indywidualnym profilem błędów.</li>
-                            <li>Szczegółowe omówienie klucza do wszystkich 40 pytań (pyt. 1–20 przed przerwą, 21–40 po przerwie).</li>
-                            <li>Wyjaśnienie najczęstszych pułapek CKE (<code>margin</code> 3-wartościowy, <code>empty("0")</code>, <code>fetch_row</code>, <code>HAVING</code>, role WP, port SFTP).</li>
-                            <li>Podsumowanie prac PD1–PD6 i wystawienie ocen semestralnych.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="callout">
-                    <strong>Strategia na właściwy egzamin CKE:</strong> Brak punktów ujemnych za błędne odpowiedzi – w ostatnich 5 minutach sprawdź kartę odpowiedzi, czy przy każdym numerze od 1 do 40 jest zaznaczona dokładnie jedna litera!
-                </div>
-            </section>
-
-            <!-- SLAJD 17: ŚCIĄGA EGZAMINACYJNA INF.03 -->
-            <section class="slide" data-title="Ściąga INF.03: JS + PHP mysqli + SQL + Porty">
-                <div class="slide-meta">
-                    <span class="week-pill">ŚCIĄGA EGZAMINACYJNA 4TIa</span>
-                    <span class="inf-pill">INF.03.3 • INF.03.4 • INF.03.5</span>
-                </div>
-                <h2>Wielka ściąga powtórkowa przed egzaminem INF.03</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>JavaScript &amp; DOM</h3>
-                        <ul>
-                            <li>Liczba z pola: <code>parseFloat(el.value)</code></li>
-                            <li>Radio wybrane: <code>querySelector('input[name="x"]:checked')</code></li>
-                            <li>Checkbox stan: <code>el.checked</code> (boolean!)</li>
-                            <li>HTML vs Tekst: <code>.innerHTML</code> vs <code>.textContent</code></li>
-                            <li>Brak przeładowania: <code>e.preventDefault()</code></li>
-                            <li>Losowanie [1..N]: <code>Math.floor(Math.random()*N)+1</code></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>PHP 8 &amp; <code>mysqli</code></h3>
-                        <ul>
-                            <li><code>mysqli_connect(host, user, pass, db)</code></li>
-                            <li><code>mysqli_set_charset($c, "utf8mb4")</code></li>
-                            <li><code>fetch_row</code> (<code>[0]</code>) vs <code>fetch_assoc</code> (<code>['kol']</code>)</li>
-                            <li><code>mysqli_close($c)</code> na końcu!</li>
-                            <li><code>session_start()</code> i <code>setcookie()</code> przed HTML!</li>
-                            <li>Pliki: <code>"a"</code> dopisuje, <code>"w"</code> zeruje!</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>SQL, Sieć &amp; Bezpieczeństwo</h3>
-                        <ul>
-                            <li><code>WHERE</code> przed <code>GROUP BY</code>; <code>HAVING</code> po!</li>
-                            <li>Ceny: <code>DECIMAL(10,2)</code>; hasła: <code>VARCHAR(255)</code></li>
-                            <li><code>DELETE</code> = wiersze; <code>DROP TABLE</code> = tabela</li>
-                            <li>Porty: FTP <code>21</code>, SFTP <code>22</code>, HTTP <code>80</code>, HTTPS <code>443</code></li>
-                            <li>SQLi &rarr; <code>prepare</code> + <code>bind_param</code></li>
-                            <li>XSS &rarr; <code>htmlspecialchars</code>; Hasła &rarr; <code>password_hash</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>/* Złota 5-linijkowa pętla proceduralna CKE: */
-$conn = mysqli_connect("localhost", "root", "", "baza");
-mysqli_set_charset($conn, "utf8mb4");
-$wynik = mysqli_query($conn, "SELECT kol1, kol2 FROM tabela");
-while ($w = mysqli_fetch_assoc($wynik)) { echo htmlspecialchars($w["kol1"]); }
-mysqli_close($conn);</code></pre>
-            </section>
-
-            <!-- SLAJD 18: TOP 10 PUŁAPEK CKE & PD1-PD6 -->
-            <section class="slide" data-title="Podsumowanie: Top 10 pułapek CKE i PD1–PD6">
-                <div class="slide-meta">
-                    <span class="week-pill">CHECKLISTA PRZED EGZAMINEM</span>
-                    <span class="inf-pill">Prace domowe PD1–PD6 • Próg 50% / 75%</span>
-                </div>
-                <h2>Top pułapki CKE i wykaz prac zaliczeniowych 4TIa</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>6 Prac Domowych 4TIa (PD1–PD6)</h3>
-                        <table class="mini-table">
-                            <tr><th>Nr</th><th>Projekt zaliczeniowy</th><th>Zadana &rarr; Oddanie</th></tr>
-                            <tr><td><strong>PD1</strong></td><td>Interaktywny kalkulator JS DOM</td><td>T3 &rarr; T4</td></tr>
-                            <tr><td><strong>PD2</strong></td><td>Walidator RegExp + Galeria JS</td><td>T4 &rarr; T5</td></tr>
-                            <tr><td><strong>PD3</strong></td><td>Formularz PHP + Ciasteczko odwiedzin</td><td>T7 &rarr; T8</td></tr>
-                            <tr><td><strong>PD4</strong></td><td>Panel logowania z sesją PHP</td><td>T7 &rarr; T9</td></tr>
-                            <tr><td><strong>PD5</strong></td><td>Dynamiczna wyszukiwarka PHP + MySQL</td><td>T10 &rarr; T11</td></tr>
-                            <tr><td><strong>PD6</strong></td><td>System CRUD PHP + MySQL + Security</td><td>T11 &rarr; T13–14</td></tr>
-                        </table>
-                    </div>
-                    <div class="card">
-                        <h3>Szybka checklista praktyczna w dniu egzaminu</h3>
-                        <ul>
-                            <li>Czy pliki i zrzuty mają <strong>dokładne nazwy</strong> wymagane w arkuszu?</li>
-                            <li>Czy wykonałeś <code>kwerendy.txt</code> i zrzut bazy/tabel z phpMyAdmin?</li>
-                            <li>Czy otwierasz stronę PHP przez <code>http://localhost/...</code>?</li>
-                            <li>Czy sprawdziłeś <code>Ctrl+Shift+I</code> (Konsola JS bez czerwonych błędów)?</li>
-                            <li>Czy grafiki w GIMP mają dokładnie wymagane wymiary w px (<code>Ctrl+Shift+E</code>)?</li>
-                            <li>Czy skrypty PHP mają <code>mysqli_close()</code> i brak <code>Warning</code> przy pustym <code>POST</code>?</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="callout tsiai">
-                    <strong>Powodzenia na egzaminie INF.03!</strong> Połączenie solidnej teorii z WiAI i maratonu arkuszowego na TSiAI w pracowni daje Wam wszystkie narzędzia do zdania obu części z dużym zapasem!
-                </div>
-            </section>
-
-        </div>
+  <div class="workspace">
+    <main class="slide-stage" id="slideStage">
+      <div class="slide-inner" id="slideContainer"></div>
     </main>
+    
+  </div>
 
-    <script>
-        (function () {
-            const slides = Array.from(document.querySelectorAll(".slide"));
-            const select = document.getElementById("slide-select");
-            const btnPrev = document.getElementById("btn-prev");
-            const btnNext = document.getElementById("btn-next");
-            const counter = document.getElementById("slide-counter");
-            const progressFill = document.getElementById("progress-fill");
+  <footer class="footer-hint">
+    <span>Technikum Cosinus Gdańsk · Kwalifikacja INF.03 · Semestr 10-tygodniowy</span>
+    <span>Nawigacja: <kbd>←</kbd> <kbd>→</kbd> <kbd>Spacja</kbd> | <kbd>Home</kbd> <kbd>End</kbd></span>
+  </footer>
+</div>
 
-            let current = 0;
+<script>
+(function () {
+  "use strict";
+  const IS_TEACHER = false;
+  const DECK = {"course_id": "wiai_4tia", "title": "Witryny i aplikacje internetowe (WiAI) — Klasa 4TIa", "qualification": "INF.03", "lessons": [{"id": "L1", "week": "T1", "hours": 1, "key_cke": true, "topic": "Struktura egzaminu CKE INF.03 oraz powtórzenie semantyki HTML5 i układów CSS Flexbox", "cke_codes": "INF.03.3.1, INF.03.3.2, INF.03.3.6, INF.03.5", "slides": [{"title": "Egzamin CKE INF.03 — twarde progi i zasady", "subtitle": "Klasa 4TIa · Technik informatyk (351203)", "table": {"headers": ["Część", "Czas i forma", "Próg zdania", "Ocenianie"], "rows": [["Pisemna", "60 min · 40 pytań ABCD", "50% (20 / 40 pkt)", "1 pkt za dobrą odp., brak ujemnych"], ["Praktyczna", "150 min · stanowisko + XAMPP", "75%", "Zero-jedynkowe (0/1) kryteria rezultatu"]]}, "callout": {"type": "cke", "title": "Wskazówka egzaminacyjna", "text": "Na praktyce nie wygrywa 'ładniejsza' strona, tylko 100% zgodności nazw plików, kolorów #HEX i poleceń z arkusza!"}}, {"title": "Top 5 błędów zerujących punkty na INF.03", "bullets": ["Literówka w nazwie pliku, bazy danych lub koloru #HEX (np. style.css zamiast styl.css).", "Otwieranie skryptów .php przez file:/// lub Live Server zamiast http://localhost/...", "Niezgodność method='post' z $_GET albo brak atrybutu name='...' w formularzu.", "Brak kodowania utf8/utf8mb4 lub brak zamknięcia mysqli_close($conn).", "Pominięcie pliku kwerendy.txt, zrzutów z phpMyAdmin albo złe wymiary grafiki z GIMP."]}, {"title": "Semantyka HTML5 i kluczowe reguły CSS3", "bullets": ["<header>, <nav>, <main>, <section>, <article> (niezależny wpis), <aside> (pasek boczny), <footer>.", "* { box-sizing: border-box; } utrzymuje szerokość width łącznie z paddingiem i ramką.", "border-collapse: collapse; umieszczamy zawsze na <table>, a border i padding na th, td.", "Grafika wektorowa SVG jest opisana kodem XML i skaluje się bez utraty jakości."]}, {"title": "Ekspresowy układ 3-kolumnowy CKE we Flexboxie", "code": {"lang": "css", "code": "* { box-sizing: border-box; font-family: Tahoma, sans-serif; }\nbody { margin: 0; }\n.kontener { display: flex; }\n#lewy, #prawy { width: 25%; min-height: 450px; padding: 16px; }\n#srodek { width: 50%; min-height: 450px; padding: 16px; }"}, "callout": {"type": "tip", "title": "Pułapka Flexboxa", "text": "Gdy flex-direction: column, oś główna staje się pionowa – wtedy centrowanie w pionie robi justify-content: center."}}]}, {"id": "L2", "week": "T1", "hours": 1, "key_cke": true, "topic": "JavaScript dla INF.03 cz. 1 – let/const, typy, ===, konwersje, warunki i pętle", "cke_codes": "INF.03.5.1, INF.03.5.2", "slides": [{"title": "Zmienne ES6+: var vs let vs const", "table": {"headers": ["Cecha", "var", "let", "const"], "rows": [["Zasięg", "Funkcyjny (wycieka z if/for)", "Blokowy { }", "Blokowy { }"], ["Zmiana wartości", "Tak", "Tak", "Nie (stała referencja)"], ["Redeklaracja w bloku", "Tak (niebezpieczne)", "Nie", "Nie"]]}}, {"title": "Pułapki typów i porównań w JS na teście CKE", "bullets": ["\"5\" + 3 daje \"53\" (konkatenacja), ale \"5\" - 3 daje 2 (konwersja na liczbę).", "5 == \"5\" jest true, ale 5 === \"5\" jest false — używamy zawsze === i !==.", "NaN === NaN zwraca false! Sprawdzamy przez isNaN(x) lub Number.isNaN(x).", "Konwersja z formularza: Number(x), parseInt(x, 10), parseFloat(x)."]}, {"title": "Instrukcje sterujące i pętle", "bullets": ["Operator trójargumentowy: const status = pkt >= 20 ? \"Zdany\" : \"Niezdany\";", "switch (strefa) { case \"A\": ... break; default: ... } — brak break powoduje fall-through.", "Pętla do { ... } while (warunek) wykona blok zawsze co najmniej 1 raz.", "y = x++ zwraca starą wartość x; y = ++x najpierw zwiększa x, potem przypisuje."]}, {"title": "Wzorzec walidacji i obliczeń w JS", "code": {"lang": "javascript", "code": "const cena = parseFloat(cenaTekst);\nconst ilosc = parseInt(iloscTekst, 10);\nif (isNaN(cena) || isNaN(ilosc)) {\n    console.log(\"Błędne dane wejściowe!\");\n} else {\n    const rabat = ilosc >= 3 ? 0.1 : 0;\n    console.log(`Kwota: ${(cena * ilosc * (1 - rabat)).toFixed(2)} zł`);\n}"}}]}, {"id": "L3", "week": "T1", "hours": 2, "key_cke": true, "topic": "Funkcje, funkcje strzałkowe, tablice oraz obiekty Math i String w JavaScript", "cke_codes": "INF.03.5.2, INF.03.5.3", "slides": [{"title": "Funkcje tradycyjne vs funkcje strzałkowe (=>)", "table": {"headers": ["Wariant", "Przykład", "Zwrot wartości"], "rows": [["Deklaracja", "function dodaj(a, b) { return a + b; }", "Jawny return, hoisting"], ["Strzałkowa (1 linia)", "const dodaj = (a, b) => a + b;", "Niejawny return (bez { })"], ["Strzałkowa (blok)", "const dodaj = (a, b) => { return a + b; };", "return obowiązkowy w { }!"]]}, "callout": {"type": "warn", "title": "console.log() != return", "text": "console.log() tylko wypisuje w konsoli. Funkcja bez return zwraca undefined."}}, {"title": "Najważniejsze metody tablicowe ES6+", "bullets": ["tab.length (właściwość bez nawiasów!), push/pop (koniec), unshift/shift (początek).", "filter(x => warunek) — tworzy nową tablicę pasujących elementów.", "map(x => przekształcenie) — tworzy nową tablicę o tej samej długości.", "reduce((acc, x) => acc + x, 0) — sprowadza tablicę do jednej wartości.", "join(\", \") skleja tablicę w napis; napis.split(\",\") rozbija napis na tablicę."]}, {"title": "Obiekt Math i losowanie liczb całkowitych", "bullets": ["Math.round(x) — zwykłe zaokrąglenie; Math.floor(x) — w dół; Math.ceil(x) — w górę.", "Math.pow(a, b), Math.sqrt(x), Math.abs(x), Math.min(...), Math.max(...).", "Wzór CKE na losowanie całkowite [min, max]: Math.floor(Math.random() * (max - min + 1)) + min.", "Od 1 do 10 włącznie: Math.floor(Math.random() * 10) + 1 (samo * 10 daje 0..9!)."]}, {"title": "Obiekt String — przetwarzanie napisów", "bullets": [".trim() usuwa spacje na początku i końcu tekstu (kluczowe w walidacji formularzy!).", ".toUpperCase() / .toLowerCase() ujednolicają wielkość liter.", ".includes(\"tekst\"), .slice(0, 5), .replace(\"a\", \"b\"), .split(\",\")."]}, {"title": "Przykład łańcucha ES6+: filter + map + losowanie", "code": {"lang": "javascript", "code": "const ceny = [120, 450, 89, 1200, 310];\nconst drogieBrutto = ceny\n    .filter(c => c >= 200)\n    .map(c => Number((c * 1.23).toFixed(2)));\nconst kod = () => `INF03-${Math.floor(Math.random() * 9000) + 1000}`;"}}]}, {"id": "L4", "week": "T2", "hours": 2, "key_cke": true, "topic": "Model DOM w JavaScript – pobieranie elementów, textContent/innerHTML/value, .style i .classList", "cke_codes": "INF.03.5.3", "slides": [{"title": "Pobieranie elementów z drzewa DOM", "table": {"headers": ["Metoda", "Wynik", "Uwaga CKE"], "rows": [["document.getElementById(\"id\")", "1 element lub null", "Bez znaku # przed nazwą!"], ["document.querySelector(\"sel\")", "1. pasujący element", "Pełny selektor CSS (#id, .kl, input:checked)"], ["document.querySelectorAll(\"sel\")", "Lista NodeList", "Obsługuje pętlę .forEach(...)"], ["document.createElement(\"li\")", "Nowy element", "Dodajemy przez rodzic.appendChild(el)"]]}}, {"title": "Wielka trójka: .value vs .textContent vs .innerHTML", "table": {"headers": ["Właściwość", "Dla jakich elementów?", "Parsuje HTML?"], "rows": [[".value", "<input>, <select>, <textarea>", "Nie (zwraca string)"], [".checked", "checkbox, radio", "Zwraca boolean (true/false)"], [".textContent", "<p>, <h1>, <span>, <td>", "Nie (bezpieczne przed XSS)"], [".innerHTML", "<p>, <div>, <td>", "Tak (renderuje tagi HTML)"]]}}, {"title": "Zmiana stylów (.style) i klas (.classList)", "bullets": ["Właściwości CSS z myślnikiem zapisujemy w camelCase: backgroundColor, fontSize, borderStyle.", "Wymiary wymagają jednostki w stringu: el.style.fontSize = rozmiar + \"px\";", "el.classList.add(\"blad\"), .remove(\"blad\"), .toggle(\"aktywna\") — bez kropki przed nazwą!"], "callout": {"type": "cke", "title": "Pułapka checkboxa", "text": "checkbox.value zwraca domyślnie \"on\" nawet gdy pole nie jest zaznaczone. Zawsze sprawdzaj checkbox.checked!"}}, {"title": "Odczyt wybranego pola radio i listy checkboxów", "code": {"lang": "javascript", "code": "const wybraneRadio = document.querySelector('input[name=\"farba\"]:checked');\nif (wybraneRadio !== null) {\n    const cena = parseFloat(wybraneRadio.value);\n}\nconst zaznaczone = document.querySelectorAll('.dodatek:checked');"}}, {"title": "Podpięcie skryptu JS w HTML5", "bullets": ["Zalecane: <script src=\"skrypt.js\" defer><\/script> w sekcji <head>.", "Atrybut defer pobiera skrypt równolegle i uruchamia go dopiero po zbudowaniu całego drzewa DOM.", "Alternatywnie: <script src=\"skrypt.js\"><\/script> na samym końcu przed <\/body>."]}]}, {"id": "L5", "week": "T2", "hours": 2, "key_cke": true, "topic": "Obsługa zdarzeń (onclick, addEventListener, preventDefault) i kalkulatory CKE (radio/checkbox/select)", "cke_codes": "INF.03.5.3", "slides": [{"title": "Najważniejsze zdarzenia w JavaScript DOM", "table": {"headers": ["Zdarzenie", "Kiedy się odpala?", "Zastosowanie"], "rows": [["click", "Kliknięcie elementu", "Przyciski, miniatury galerii"], ["input", "Każda zmiana tekstu/suwaka na bieżąco", "Podgląd na żywo"], ["change", "Zmiana wyboru w select/radio/checkbox", "Przeliczanie opcji"], ["submit", "Wysłanie <form>", "Wymaga e.preventDefault()!"]]}}, {"title": "onclick w HTML vs addEventListener w JS", "bullets": ["W HTML (częste w CKE): <button type=\"button\" onclick=\"oblicz()\">Policz<\/button> — z nawiasami ().", "W JS (zalecane): btn.addEventListener(\"click\", oblicz); — nazwa funkcji BEZ nawiasów ().", "Gdy przycisk nie ma type=\"button\" wewnątrz <form>, kliknięcie przeładowuje stronę!", "Na zdarzeniu submit w 1. linii wywołujemy zawsze event.preventDefault()."]}, {"title": "5-krokowy schemat kalkulatora CKE", "bullets": ["1. e.preventDefault() (blokada przeładowania formularza).", "2. Odczyt i konwersja: parseFloat(pole.value), querySelector('input[name=\"x\"]:checked'), .checked.", "3. Walidacja: if (isNaN(x) || x <= 0 || !radio) { ... return; }.", "4. Obliczenia: Math.ceil() dla całych opakowań, sumowanie zaznaczonych checkboxów w pętli.", "5. Wypisanie wyniku: wynik.innerHTML = ... z kwotą .toFixed(2)."]}, {"title": "Sumowanie wielu checkboxów jedną pętlą", "code": {"lang": "javascript", "code": "const wybrane = document.querySelectorAll('.dodatek:checked');\nlet suma = 0;\nwybrane.forEach(cb => {\n    suma += Number(cb.value); // Number() zapobiega konkatenacji!\n});"}}, {"title": "Pułapka pustego wyboru radio", "callout": {"type": "warn", "title": "TypeError: Cannot read properties of null", "text": "Jeśli żaden przycisk radio nie ma atrybutu checked w HTML, querySelector('input[name=\"f\"]:checked') zwróci null. Zawsze sprawdź if (!wybrana) zanim odczytasz .value!"}}]}, {"id": "L6", "week": "T3", "hours": 2, "key_cke": true, "topic": "Walidacja formularzy w JS (RegExp) i dynamiczne galerie zdjęć", "cke_codes": "INF.03.5.3, INF.03.5.6", "slides": [{"title": "Walidacja JS: rola UX i schemat działania", "bullets": ["Walidacja po stronie klienta poprawia wygodę (UX), ale nie zastępuje walidacji na serwerze (PHP).", "Atrybut <form novalidate> wyłącza natywne dymki HTML5 na czas testów skryptu JS.", "Zawsze używaj .trim() na polach tekstowych, żeby same spacje nie przeszły walidacji.", "Zbierz wszystkie błędy do tablicy bledy[] i wyświetl naraz, zaznaczając złe pola klasą CSS."]}, {"title": "Wyrażenia regularne (RegExp) na INF.03", "table": {"headers": ["Wzorzec / Symbol", "Znaczenie", "Przykład"], "rows": [["^ ... $", "Kotwice początku i końca napisu", "Blokują śmieci przed i po wzorcu"], ["\\d  /  \\S", "Cyfra 0–9 / Znak bez spacji", "/^\\S{4,}$/ — min. 4 znaki bez spacji"], ["/^\\d{2}-\\d{3}$/", "Polski kod pocztowy XX-XXX", "\"80-890\" -> true, \"80890\" -> false"], ["/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/", "Podstawowy format e-mail", "Wywołanie: wzorzec.test(email)"]]}}, {"title": "Dynamiczna galeria zdjęć — zapętlanie indeksu", "code": {"lang": "javascript", "code": "function pokaz(nowyIdx) {\n    idx = nowyIdx;\n    if (idx < 0) idx = slajdy.length - 1;\n    if (idx >= slajdy.length) idx = 0;\n    duze.src = slajdy[idx].src;\n    miniatury.forEach((m, i) => m.classList.toggle(\"aktywna\", i === idx));\n}"}}, {"title": "Klikalne miniatury i atrybuty data-*", "bullets": ["W HTML przypisujemy indekser: <img class=\"miniatura\" data-idx=\"0\" src=\"...\">.", "W JS odczytujemy wartość przez m.dataset.idx (konwertując Number(m.dataset.idx)).", "Użytkownik może nawigować zarówno strzałkami Poprzednie/Następne, jak i klikając miniatury."]}, {"title": "Przeliczniki jednostek i kontrola zakresu", "bullets": ["Temperatura: K = C + 273.15 oraz F = C × 1.8 + 32.", "Blokada fizycznej granicy: if (isNaN(val) || val < -273.15) { ... return null; }.", "Formatowanie wyników liczbowych zawsze przez .toFixed(2)."]}]}, {"id": "L7", "week": "T3", "hours": 1, "key_cke": true, "topic": "Serwer lokalny XAMPP (Apache + MariaDB), katalog htdocs oraz HTTP GET vs POST", "cke_codes": "INF.03.5.4, INF.03.5.5", "slides": [{"title": "PHP po stronie serwera vs JS po stronie klienta", "bullets": ["JS wykonuje się w przeglądarce użytkownika — cały kod jest widoczny w DevTools.", "PHP wykonuje się wyłącznie na serwerze (Apache) i wysyła przeglądarce sam wynikowy HTML.", "W podglądzie źródła (Ctrl+U) poprawnie działającej strony PHP nie ma ani jednego tagu <?php."]}, {"title": "XAMPP i katalog htdocs — zasady na INF.03", "bullets": ["W XAMPP Control Panel uruchamiamy Apache (port 80/443) oraz MySQL (port 3306).", "Pliki zapisujemy w C:\\xampp\\htdocs\\folder\\ i otwieramy przez http://localhost/folder/plik.php.", "ZAKAZ otwierania .php dwuklikiem (file:///) oraz przez Live Server (127.0.0.1:5500)!"], "callout": {"type": "cke", "title": "Szybki test diagnostyczny", "text": "Funkcja phpinfo() potwierdza wersję PHP 8 oraz aktywny moduł mysqli potrzebny do baz danych."}}, {"title": "HTTP GET vs POST — pewniak na teście CKE", "table": {"headers": ["Kryterium", "GET", "POST"], "rows": [["Gdzie lecą dane?", "W pasku URL (?klucz=wartosc)", "W ciele żądania HTTP (niewidoczne)"], ["Limit długości", "Ograniczony długość URL", "Praktycznie bez limitu (pliki)"], ["Zastosowanie", "Wyszukiwarki, filtry, linki", "Logowanie, hasła, zapis do bazy"], ["Tablica PHP", "$_GET", "$_POST"]]}}, {"title": "Inspekcja żądań w Chrome DevTools", "bullets": ["Otwórz F12 -> Network -> wyślij formularz -> kliknij dokument test_http.php.", "W zakładce Payload zobaczysz Query String Parameters (dla GET) lub Form Data (dla POST).", "W PHP podgląd tablic do debugowania robią print_r($_GET) oraz var_dump($_POST)."]}]}, {"id": "L8", "week": "T3", "hours": 1, "key_cke": true, "topic": "Składnia PHP 8 – zmienne, typy, tablice indeksowane i asocjacyjne (foreach), funkcje", "cke_codes": "INF.03.5.2, INF.03.5.4", "slides": [{"title": "PHP 8 vs JavaScript — 5 krytycznych różnic", "table": {"headers": ["Cecha", "JavaScript", "PHP 8"], "rows": [["Zmienna", "let x = 5;", "$x = 5;"], ["Sklejanie tekstu", "+ (\"A\" + b)", ". kropka (\"A\" . $b)"], ["Cudzysłowy", "\"...\" == '...'", "\"$x\" interpoluje, '$x' drukuje dosłownie"], ["Średnik ;", "Często opcjonalny", "Obowiązkowy na końcu każdej instrukcji"], ["Zasięg w funkcji", "Widzi zmienne zewnętrzne", "Lokalny (wymaga argumentu lub global)"]]}}, {"title": "Tablice indeksowane, asocjacyjne i foreach", "code": {"lang": "php", "code": "<?php\n$uczen = [\"imie\" => \"Jan\", \"klasa\" => \"4TIa\", \"punkty\" => 36];\nforeach ($uczen as $klucz => $wartosc) {\n    echo \"$klucz: $wartosc<br>\";\n}\n?>"}, "callout": {"type": "tip", "title": "=> vs ->", "text": "Gruba strzałka => służy do par klucz => wartość w tablicach; cienka -> do metod/właściwości obiektów."}}, {"title": "Funkcje własne i wbudowane na INF.03", "bullets": ["function obliczBrutto(float $netto, int $ilosc, float $vat = 0.23): float { ... }", "count($tab) — liczba elementów tablicy (zamiast .length!).", "explode(\",\", $tekst) oraz implode(\", \", $tab) — konwersja napis <-> tablica.", "number_format($kwota, 2, \",\", \" \") oraz date(\"Y-m-d H:i\")."]}, {"title": "Diagnostyka błędów w PHP 8", "bullets": ["Parse error on line X — sprawdź brakujący średnik ; lub nawias w linii X oraz X - 1!", "print_r($tab) i var_dump($tab) wewnątrz <pre> szybko pokazują strukturę tablicy.", "mb_strlen(\"łódź\") zwraca 4 znaki UTF-8, podczas gdy strlen(\"łódź\") zwraca 6 bajtów."]}]}, {"id": "L9", "week": "T4", "hours": 2, "key_cke": true, "topic": "Obsługa formularzy w PHP 8 ($_POST, $_GET, isset, empty, htmlspecialchars)", "cke_codes": "INF.03.5.4, INF.03.5.6", "slides": [{"title": "Odbiór formularzy w PHP 8: name i REQUEST_METHOD", "bullets": ["Kluczem w $_POST / $_GET jest atrybut HTML name=\"...\", a nie id!", "Przed wysłaniem formularza nieodczytane klucze rzucają Warning: Undefined array key.", "Zawsze sprawdzaj if ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") lub używaj operatora ??.", "Wielokrotne checkboxy w HTML wymagają name=\"opcje[]\" -> w PHP: $_POST[\"opcje\"] ?? []."]}, {"title": "Pułapki isset() vs empty() (pewniak CKE!)", "table": {"headers": ["Wartość $x", "isset($x)", "empty($x)", "Uwaga"], "rows": [["Brak zmiennej / null", "false", "true", "Bezpieczne sprawdzenie istnienia"], ["\"\" (pusty napis)", "true", "true", "Pusty <input> ma isset === true!"], ["\"0\" (napis zero)", "true", "true", "PUŁAPKA: empty(\"0\") uznaje zero za puste!"], ["\"Jan\"", "true", "false", "Niepusta wartość"]]}}, {"title": "Ochrona XSS: htmlspecialchars() i Zero Trust", "bullets": ["Każde dane od użytkownika przed wypisaniem w HTML owijamy funkcją htmlspecialchars($s, ENT_QUOTES, 'UTF-8').", "Krótki tag wypisujący <?= $x ?> to skrót dla <?php echo $x; ?>.", "Cenników i rabatów nie przesyłamy w ukrytych polach HTML — przechowujemy je na serwerze w PHP/SQL."]}, {"title": "Sticky Form — zachowanie wartości pól po błędzie", "code": {"lang": "php", "code": "<input type=\"text\" name=\"imie\" value=\"<?= htmlspecialchars($imie, ENT_QUOTES, 'UTF-8') ?>\">\n<select name=\"raty\">\n    <option value=\"12\" <?= $raty === 12 ? \"selected\" : \"\" ?>>12 mies.<\/option>\n<\/select>"}}, {"title": "Alternatywna składnia szablonowa i walidacja", "bullets": ["<?php if (...): ?> ... <?php else: ?> ... <?php endif; ?>", "<?php foreach ($tab as $el): ?> ... <?php endforeach; ?>", "Walidacja e-maila: filter_var($email, FILTER_VALIDATE_EMAIL).", "Polska kwota z przecinkiem: (float)str_replace(\",\", \".\", $kwota)."]}]}, {"id": "L10", "week": "T4", "hours": 2, "key_cke": true, "topic": "Ciasteczka (setcookie, $_COOKIE) i sesje (session_start, $_SESSION, session_destroy) w PHP", "cke_codes": "INF.03.5.4", "slides": [{"title": "Ciasteczka w PHP: setcookie() i $_COOKIE", "bullets": ["HTTP jest bezstanowy — ciasteczko to mały plik zapisywany w przeglądarce klienta.", "setcookie(\"licznik\", \"1\", time() + 86400 * 7, \"/\"); (czas w sekundach; 0 = do zamknięcia przeglądarki).", "Usunięcie ciasteczka: ustawienie czasu w przeszłości, np. time() - 3600.", "Nigdy nie trzymaj w ciasteczkach ról (admin=1) ani cen — klient zmieni je w DevTools!"]}, {"title": "Dwie gigantyczne pułapki setcookie()", "callout": {"type": "warn", "title": "headers already sent & opóźnienie o 1 żądanie", "text": "1) setcookie() musi stać PRZED <!DOCTYPE html> i każdym echo. 2) Po wywołaniu setcookie() nowa wartość pojawia się w $_COOKIE dopiero przy KOLEJNYM żądaniu (po F5 lub header Location)."}}, {"title": "Ciasteczko ($_COOKIE) vs Sesja ($_SESSION)", "table": {"headers": ["Cecha", "$_COOKIE", "$_SESSION"], "rows": [["Gdzie leżą dane?", "U klienta (przeglądarka)", "Na serwerze (klient ma tylko PHPSESSID)"], ["Bezpieczeństwo", "Niskie (edytowalne)", "Wysokie"], ["Zastosowanie", "Motyw, zgoda RODO, licznik", "Logowanie, uprawnienia, koszyk"]]}}, {"title": "Strażnik sesji i wylogowanie (login / panel / logout)", "code": {"lang": "php", "code": "// Na górze panel.php:\nsession_start();\nif (!isset($_SESSION[\"zalogowany\"])) {\n    header(\"Location: login.php\");\n    exit; // OBOWIĄZKOWE exit!\n}\n\n// W logout.php:\nsession_start(); $_SESSION = []; session_unset(); session_destroy();"}}, {"title": "Bezpieczeństwo sesji: session_regenerate_id(true)", "bullets": ["Każdy plik korzystający z $_SESSION musi mieć session_start() przed wysłaniem HTML.", "Po udanym logowaniu wywołujemy session_regenerate_id(true) przeciw przejęciu sesji.", "Brak exit; po header(\"Location: login.php\") sprawia, że reszta strony i tak wysyła się w tle!"]}]}, {"id": "L11", "week": "T5", "hours": 1, "key_cke": true, "topic": "Sprawdzian 1 (L1–L10) i omówienie klucza", "cke_codes": "INF.03.3.1, INF.03.3.2, INF.03.5.2, INF.03.5.3, INF.03.5.4", "slides": [{"title": "Sprawdzian 1 (L1–L10) — zasady i punktacja", "bullets": ["Zakres: HTML5/Flexbox (L1), JS ES6+ i DOM (L2–L5), RegExp i galerie (L6), XAMPP/HTTP/PHP 8/formularze/stan (L7–L10).", "2 bloki zadań: część HTML/CSS/JS (10 pkt) + część PHP/HTTP/stan (10 pkt) = 20 pkt.", "Próg zaliczenia: 35% (7 pkt = ocena 2); 50% (10 pkt = ocena 3); 70%+ (ocena 4–6)."]}, {"title": "Najważniejsze pułapki JS z zakresu L1–L6", "bullets": ["\"10\" + 5 = \"105\", ale \"105\" - 2 = 103.", "NaN === NaN daje false -> używamy isNaN(x).", "Dla <input> czytamy .value, dla checkboxa .checked (nigdy .value!).", "RegExp musi mieć kotwice ^ i $; submit wymaga event.preventDefault()."]}, {"title": "Najważniejsze pułapki PHP z zakresu L7–L10", "bullets": ["Kropka . skleja napisy; '...' nie podstawia zmiennych; zmienna w funkcji jest lokalna.", "empty(\"0\") daje TRUE! Wielokrotne checkboxy wymagają name=\"opcje[]\".", "htmlspecialchars() chroni przed XSS przy wypisywaniu danych w HTML.", "setcookie() i session_start() przed HTML + obowiązkowe exit; po header(\"Location: ...\")."]}, {"title": "Omówienie klucza — szybka autokorekta", "callout": {"type": "info", "title": "Po sprawdzianie", "text": "Sprawdź na kartce szczególnie: kolejność wywołania session_start(), kotwice ^...$ w RegExp oraz różnicę między .value a .checked."}}]}, {"id": "L12", "week": "T5", "hours": 1, "key_cke": false, "topic": "Operacje na plikach tekstowych w PHP (fopen, fwrite, file_get_contents, fclose)", "cke_codes": "INF.03.5.4", "slides": [{"title": "Tryby otwarcia pliku w fopen() (pewniak CKE)", "table": {"headers": ["Tryb", "Operacja", "Gdy plik istnieje", "Gdy brak pliku"], "rows": [["\"r\"", "Tylko odczyt", "Czyta od początku", "false + Warning"], ["\"w\"", "Tylko zapis", "KASUJE całą treść!", "Tworzy nowy"], ["\"a\"", "Dopisywanie", "Zachowuje treść, pisze na końcu", "Tworzy nowy"], ["\"x\"", "Wyłączne tworzenie", "Błąd (nie nadpisuje)", "Tworzy nowy"]]}}, {"title": "Strumień fopen / fwrite / fclose", "code": {"lang": "php", "code": "$fp = fopen(__DIR__ . \"/zgloszenia.txt\", \"a\");\nif ($fp) {\n    fwrite($fp, date(\"Y-m-d H:i\") . \"|\" . $autor . PHP_EOL);\n    fclose($fp);\n}"}, "callout": {"type": "tip", "title": "Stała PHP_EOL", "text": "PHP_EOL wstawia przenośny znak nowej linii (\\r\\n w Windows, \\n w Linux)."}}, {"title": "Szybkie funkcje plikowe PHP 8", "bullets": ["file_exists($plik) — zawsze sprawdzaj przed odczytem pliku!", "file_get_contents($plik) — zwraca całą zawartość jako jeden string.", "file_put_contents($plik, $tekst . PHP_EOL, FILE_APPEND | LOCK_EX) — dopisuje z blokadą.", "file($plik, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) — wczytuje linie do tablicy."]}, {"title": "Higiena zapisu rekordów do pliku tekstowego", "bullets": ["Usuń znaki separatora (|) oraz znaki nowej linii (\\r, \\n) z pól <textarea> przed zapisem.", "Rozdzielaj kolumny przy odczycie przez explode(\"|\", $linia).", "Odwracaj kolejność historii przez array_reverse($linie) i chroń wyjście przez htmlspecialchars()."]}]}, {"id": "L13", "week": "T5", "hours": 2, "key_cke": true, "topic": "Bazy danych w phpMyAdmin – import/eksport .sql, kodowanie UTF-8, klucze i zapytania SQL (JOIN, GROUP BY)", "cke_codes": "INF.03.4, INF.03.5.5", "slides": [{"title": "Procedura startowa CKE w phpMyAdmin", "bullets": ["1. Nowa baza -> wpisz dokładną nazwę z arkusza + wybierz utf8mb4_polish_ci (lub utf8_polish_ci).", "2. Kliknij bazę w lewym drzewku -> dopiero wtedy zakładka Import (unikasz #1046 No database selected).", "3. Silnik InnoDB pozwala tworzyć klucze obce FOREIGN KEY i podglądać linie w Projektancie.", "4. Eksport: wybierz bazę -> Eksport -> Szybki -> SQL."]}, {"title": "Typy kolumn i integralność referencyjna", "table": {"headers": ["Typ / Atrybut", "Zastosowanie", "Pułapka"], "rows": [["INT + A_I + PRIMARY", "Klucz główny id", "Klucz obcy FK musi mieć identyczny typ INT"], ["DECIMAL(10, 2)", "Kwoty i ceny", "Nie używaj FLOAT do pieniędzy!"], ["VARCHAR(255)", "Krótkie napisy, hashe haseł", "Zbyt krótkie pole obcina password_hash()"], ["DATE / DATETIME", "Daty w formacie YYYY-MM-DD", "W SQL zawsze w apostrofach '2026-10-12'"]]}}, {"title": "Kolejność klauzul SQL oraz WHERE vs HAVING", "bullets": ["Kolejność: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT.", "WHERE filtruje pojedyncze wiersze PRZED grupowaniem.", "HAVING filtruje grupy PO GROUP BY (z COUNT, AVG, SUM)!", "DELETE usuwa wiersze; TRUNCATE czyści i zeruje AI; DROP TABLE kasuje całą tabelę."]}, {"title": "Złączenia JOIN oraz uprawnienia GRANT", "code": {"lang": "sql", "code": "SELECT a.nazwisko, COUNT(k.id) AS ile\nFROM autorzy a LEFT JOIN ksiazki k ON a.id = k.autor_id\nGROUP BY a.id, a.nazwisko HAVING COUNT(k.id) >= 1;\n\nCREATE USER 'bibliotekarz'@'localhost' IDENTIFIED BY 'haslo123';\nGRANT SELECT, INSERT ON biblioteka_4tia.wypozyczenia TO 'bibliotekarz'@'localhost';"}}, {"title": "Najczęstsze błędy w zadaniach SQL na INF.03", "callout": {"type": "warn", "title": "Błąd #150 oraz WHERE COUNT(*)", "text": "Różne typy kolumn PK i FK dają błąd #150. Umieszczenie COUNT(*) w klauzuli WHERE zamiast w HAVING kończy się błędem składni SQL!"}}]}, {"id": "L14", "week": "T6", "hours": 2, "key_cke": true, "topic": "Komunikacja PHP z MySQL (mysqli proceduralne) – mysqli_connect, mysqli_query, fetch_assoc, mysqli_close", "cke_codes": "INF.03.4, INF.03.5.4", "slides": [{"title": "5 świętych kroków mysqli proceduralnego na INF.03", "bullets": ["1. $conn = mysqli_connect(\"localhost\", \"root\", \"\", \"baza\"); (host, user, pass, db!)", "2. mysqli_set_charset($conn, \"utf8mb4\"); (ochrona polskich znaków).", "3. $wynik = mysqli_query($conn, \"SELECT ...\"); ($conn zawsze jako 1. argument!).", "4. while ($w = mysqli_fetch_assoc($wynik)) { ... }", "5. mysqli_close($conn); (zawsze PO pętli — punktowane 0/1 w kluczu CKE!)."]}, {"title": "fetch_row vs fetch_assoc vs fetch_array (PEWNIAK CKE)", "table": {"headers": ["Funkcja", "Typ tablicy", "Odczyt dla SELECT id, tytul"], "rows": [["mysqli_fetch_row($res)", "Numeryczna (MYSQLI_NUM)", "$w[0], $w[1]"], ["mysqli_fetch_assoc($res)", "Asocjacyjna (MYSQLI_ASSOC)", "$w[\"id\"], $w[\"tytul\"]"], ["mysqli_fetch_array($res)", "Obie naraz (MYSQLI_BOTH)", "$w[0] oraz $w[\"id\"]"]]}}, {"title": "Wzorzec pętli z INNER JOIN i htmlspecialchars()", "code": {"lang": "php", "code": "$sql = \"SELECT k.tytul, a.nazwisko FROM ksiazki k INNER JOIN autorzy a ON k.autor_id = a.id\";\n$res = mysqli_query($conn, $sql);\nwhile ($w = mysqli_fetch_assoc($res)) {\n    echo \"<li>\" . htmlspecialchars($w[\"tytul\"]) . \" (\" . htmlspecialchars($w[\"nazwisko\"]) . \")<\/li>\";\n}\nmysqli_close($conn);"}}, {"title": "Funkcje pomocnicze i najczęstsze błędy", "bullets": ["mysqli_num_rows($res) zwraca liczbę pobranych wierszy; mysqli_free_result($res) zwalnia wynik.", "W PHP 8.1+ literówka w SQL rzuca wyjątek mysqli_sql_exception (czytaj: Unknown column...).", "Nie zamykaj mysqli_close($conn) w środku pętli while!"]}, {"title": "Pułapka kolejności argumentów", "callout": {"type": "cke", "title": "mysqli_connect vs mysqli_query", "text": "W mysqli_connect podajesz kolejno (host, user, pass, db). W pozostałych funkcjach (mysqli_set_charset, mysqli_query, mysqli_close) 1. argumentem jest zawsze $conn!"}}]}, {"id": "L15", "week": "T6", "hours": 2, "key_cke": true, "topic": "Dynamiczne renderowanie tabel, list i galerii z bazy oraz filtrowanie WHERE/LIKE z formularza", "cke_codes": "INF.03.4, INF.03.5.4", "slides": [{"title": "Renderowanie kart i obrazków z bazy MySQL", "bullets": ["Kolizja nazw kolumn w JOIN: p.nazwa oraz k.nazwa -> konieczny alias k.nazwa AS kategoria_nazwa!", "Nazwa pliku w bazie (mysz.jpg) wymaga dopisania folderu: <img src=\"img/<?= htmlspecialchars($p['zdjecie']) ?>\">.", "Dynamiczny <select>: opcje generujemy pętlą z tabeli słownikowej kategorie.", "Zawsze sprawdzaj liczbę wyników przed pętlą i wyświetlaj komunikat przy 0 rekordach."]}, {"title": "Wyszukiwarka przez metodę GET i trik WHERE 1=1", "code": {"lang": "php", "code": "$sql = \"SELECT p.*, k.nazwa AS kat FROM produkty p INNER JOIN kategorie k ON p.kategoria_id = k.id WHERE 1=1\";\nif ($katId > 0) $sql .= \" AND p.kategoria_id = \" . $katId;\nif ($szukaj !== \"\") {\n    $fraza = mysqli_real_escape_string($conn, $szukaj);\n    $sql .= \" AND p.nazwa LIKE '%$fraza%'\";\n}"}}, {"title": "Biała lista sortowania ORDER BY (match)", "code": {"lang": "php", "code": "$orderBy = match ($_GET[\"sort\"] ?? \"nazwa_asc\") {\n    \"cena_asc\" => \"p.cena ASC\",\n    \"cena_desc\" => \"p.cena DESC\",\n    default => \"p.nazwa ASC\"\n};\n$sql .= \" ORDER BY \" . $orderBy;"}, "callout": {"type": "warn", "title": "Dlaczego biała lista?", "text": "Nigdy nie wklejaj $_GET['sort'] bezpośrednio do SQL ani nie próbuj bindować nazwy kolumny parametrem ? — użyj match/switch!"}}, {"title": "Utrzymanie wybranych filtrów w formularzu", "bullets": ["Pole tekstowe: value=\"<?= htmlspecialchars($szukaj) ?>\".", "Lista <select>: <?= $katId === (int)$k[\"id\"] ? \"selected\" : \"\" ?>.", "Przycisk czyszczący filtry: zwykły link <a href=\"wyszukiwarka.php\">Resetuj<\/a>."]}, {"title": "Formatowanie cen i dat z MySQL", "bullets": ["Cena: number_format((float)$p[\"cena\"], 2, \",\", \" \") . \" zł\".", "Data YYYY-MM-DD na polski format: date(\"d.m.Y\", strtotime($row[\"data\"])).", "Wszystkie pola tekstowe z bazy przed wyświetleniem przepuszczamy przez htmlspecialchars()."]}]}, {"id": "L16", "week": "T7", "hours": 2, "key_cke": true, "topic": "Zapis i modyfikacja danych z formularza PHP (INSERT INTO, UPDATE, DELETE) – wzorzec CRUD i PRG", "cke_codes": "INF.03.4, INF.03.5.4", "slides": [{"title": "CRUD i kolejność w pliku PHP", "bullets": ["CRUD = Create (INSERT INTO), Read (SELECT), Update (UPDATE), Delete (DELETE).", "Kolejność w pliku: 1) Połączenie -> 2) Obsługa POST (INSERT/UPDATE/DELETE + PRG) -> 3) SELECT -> 4) HTML.", "W INSERT pomijamy kolumnę id z AUTO_INCREMENT; polską cenę konwertujemy przez str_replace(\",\", \".\", ...)."]}, {"title": "Wzorzec PRG (Post-Redirect-Get) przeciw duplikatom po F5", "table": {"headers": ["Etap", "Co się dzieje?"], "rows": [["1. POST", "Przeglądarka wysyła formularz -> PHP robi INSERT/UPDATE/DELETE"], ["2. Redirect", "PHP wysyła header(\"Location: index.php?komunikat=ok\"); exit;"], ["3. GET", "Przeglądarka robi świeże GET -> wciśnięcie F5 nie dubluje wpisu!"]]}}, {"title": "Żelazna zasada SQL: NIGDY UPDATE/DELETE bez WHERE!", "bullets": ["DELETE FROM tabela bez WHERE czyści całą tabelę do zera!", "Usuwanie robimy formularzem POST (nie linkiem GET!) z <input type=\"hidden\" name=\"id\"> i confirm().", "W zapytaniu dodajemy ... WHERE id = $id LIMIT 1."]}, {"title": "Dwuetapowa edycja rekordu (edytuj.php)", "code": {"lang": "php", "code": "// Etap 1 (GET ?id=5): wczytaj rekord i sprawdź if (!$rekord) die(...);\n// W formularzu konieczne ukryte pole:\n<input type=\"hidden\" name=\"id\" value=\"<?= (int)$rekord['id'] ?>\">\n\n// Etap 2 (POST): UPDATE ogloszenia SET tytul=..., cena=... WHERE id=$id -> PRG!"}}, {"title": "Pułapka braku ukrytego pola id przy edycji", "callout": {"type": "warn", "title": "Dlaczego UPDATE nic nie zmienia?", "text": "Adres edytuj.php?id=5 przekazuje id tylko w żądaniu GET. Po kliknięciu Zapisz (POST) przeglądarka wysyła wyłącznie pola z wnętrza <form> — bez <input type=\"hidden\" name=\"id\"> zmienna $id wyniesie 0!"}}]}, {"id": "L17", "week": "T7", "hours": 2, "key_cke": false, "topic": "Podejście obiektowe new mysqli oraz debugowanie błędów PHP 8 i zapytań SQL", "cke_codes": "INF.03.5.4, INF.03.5.6", "slides": [{"title": "Mapowanie 1:1 mysqli proceduralne -> obiektowe", "table": {"headers": ["Operacja", "Proceduralne", "Obiektowe (new mysqli)"], "rows": [["Połączenie", "mysqli_connect(...)", "$conn = new mysqli(...)"], ["Kodowanie", "mysqli_set_charset($c, \"utf8mb4\")", "$conn->set_charset(\"utf8mb4\")"], ["Zapytanie", "mysqli_query($c, $sql)", "$wynik = $conn->query($sql)"], ["Liczba wierszy", "mysqli_num_rows($w)", "$wynik->num_rows (BEZ nawiasów!)"], ["Pobranie wiersza", "mysqli_fetch_assoc($w)", "$wynik->fetch_assoc()"], ["Zamknięcie", "mysqli_close($c)", "$conn->close()"]]}}, {"title": "include vs require vs require_once (pewniak CKE)", "table": {"headers": ["Instrukcja", "Gdy brak pliku", "Zastosowanie"], "rows": [["include", "Warning (skrypt leci dalej)", "Opcjonalny HTML (stopka)"], ["require", "Fatal error (STOP!)", "Krytyczne biblioteki"], ["require_once", "Fatal error + ładuje maks. 1 raz", "Połączenie db.php!"]]}}, {"title": "Wydzielony plik db.php z try/catch", "code": {"lang": "php", "code": "<?php\nmysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);\ntry {\n    $conn = new mysqli(\"localhost\", \"root\", \"\", \"biblioteka_4tia\");\n    $conn->set_charset(\"utf8mb4\");\n} catch (mysqli_sql_exception $e) {\n    die(\"Błąd połączenia z bazą danych.\");\n}\n?>"}}, {"title": "Ściąga debugowania PHP 8 i SQL", "bullets": ["Parse error on line X -> szukaj brakującego średnika ; lub nawiasu w linii X oraz X - 1!", "Call to undefined method num_rows() -> usuń nawiasy: $wynik->num_rows.", "Nie używaj kropki . do obiektów ($wynik.num_rows) — w PHP . skleja napisy, obiekt ma ->.", "Unknown column '...' -> sprawdź literówkę w nazwie kolumny w SQL."]}, {"title": "Właściwości $conn przy INSERT / UPDATE / DELETE", "bullets": ["$conn->insert_id zwraca wygenerowane przez AUTO_INCREMENT ID nowego rekordu.", "$conn->affected_rows zwraca liczbę wierszy zmienionych przez ostatni UPDATE lub DELETE.", "Na końcu skryptu zawsze zamykamy połączenie: $conn->close()."]}]}, {"id": "L18", "week": "T8", "hours": 2, "key_cke": true, "topic": "Bezpieczeństwo aplikacji webowych – SQL Injection (mysqli_prepare), XSS, CSRF i password_hash()", "cke_codes": "INF.03.5.4, INF.03.5.6", "slides": [{"title": "SQL Injection i instrukcje przygotowane (prepare)", "code": {"lang": "php", "code": "// Nigdy nie sklejaj zmiennych w SQL! Użyj szablonu ze znakami ?:\n$stmt = $conn->prepare(\"SELECT id, login FROM users WHERE login = ? AND wiek >= ?\");\n$stmt->bind_param(\"si\", $login, $wiek); // s=string, i=int, d=double, b=blob\n$stmt->execute();\n$wynik = $stmt->get_result();\n$stmt->close();"}}, {"title": "Wersja proceduralna i pułapka LIKE ? w prepare", "bullets": ["Proceduralnie: mysqli_prepare(), mysqli_stmt_bind_param(), mysqli_stmt_execute(), mysqli_stmt_get_result().", "W SQL piszemy samo WHERE tytul LIKE ? (BEZ '%?%'!).", "Procenty doklejamy w PHP: $fraza = \"%\" . $szukaj . \"%\"; i bindujemy jako \"s\".", "Do bind_param przekazujemy wyłącznie zmienne, nigdy literały typu 5."]}, {"title": "Ochrona przed XSS i CSRF w PHP 8", "bullets": ["XSS: każde wypisywanie danych w HTML owijamy przez htmlspecialchars($s, ENT_QUOTES, 'UTF-8') + flaga HttpOnly na cookies.", "prepare() chroni bazę przed SQLi, ale NIE chroni przeglądarki przed XSS!", "CSRF: losujemy w sesji $_SESSION['csrf'] = bin2hex(random_bytes(32)), dajemy <input type='hidden' name='csrf'> i w POST sprawdzamy hash_equals()."]}, {"title": "Bezpieczne hasła: password_hash() i password_verify()", "code": {"lang": "php", "code": "// Rejestracja (kolumna w SQL MUSI mieć VARCHAR(255)!):\n$hash = password_hash($haslo, PASSWORD_DEFAULT);\n\n// Logowanie:\nif ($user && password_verify($haslo, $user[\"haslo_hash\"])) {\n    session_regenerate_id(true);\n}"}}, {"title": "Czego NIE robić przy hasłach i na produkcji", "callout": {"type": "warn", "title": "md5 / sha1 i VARCHAR(50) to błędy krytyczne", "text": "md5() i sha1() łamie się w sekundę, a kolumna VARCHAR(50) obcina 60-znakowy hash bcrypt. Na produkcji wyłącz też display_errors = Off."}}]}, {"id": "L19", "week": "T8", "hours": 2, "key_cke": true, "topic": "Systemy zarządzania treścią (CMS WordPress) – architektura, motywy, wtyczki i role użytkowników", "cke_codes": "INF.03.3.3, INF.03.5.5", "slides": [{"title": "Architektura plików i bazy WordPressa", "bullets": ["wp-config.php: nazwa bazy, użytkownik, hasło, host oraz prefiks tabel (np. cos_).", "wp-content/themes/ (motywy — wygląd) | wp-content/plugins/ (wtyczki — funkcje) | uploads/ (media).", "Tabela *_posts przechowuje ZARÓWNO Wpisy (post_type='post') jak i Strony (post_type='page')!", "Tabela *_users przechowuje loginy i zahaszowane hasła użytkowników."]}, {"title": "Wpis (Post) vs Strona (Page) oraz Motyw vs Wtyczka", "bullets": ["Wpis: aktualności chronologiczne, przypisany do kategorii i tagów.", "Strona: statyczne treści ponadczasowe (O nas, Kontakt), bez kategorii i tagów.", "SEO: Ustawienia -> Bezpośrednie odnośniki -> Nazwa wpisu (/%postname%/).", "Zmiana motywu zmienia tylko wygląd — NIE usuwa wpisów ani stron z bazy!"]}, {"title": "Role użytkowników w WordPressie (PEWNIAK CKE!)", "table": {"headers": ["Rola", "Wtyczki", "Strony/cudze", "Publikuje swoje", "Media"], "rows": [["Administrator", "TAK", "TAK", "TAK", "TAK"], ["Redaktor", "NIE", "TAK", "TAK", "TAK"], ["Autor", "NIE", "NIE", "TAK", "TAK"], ["Współpracownik", "NIE", "NIE", "NIE (szkic)", "NIE"], ["Subskrybent", "NIE", "NIE", "NIE", "NIE"]]}}, {"title": "Bezpieczeństwo i pełny backup CMS WordPress", "bullets": ["Aktualizuj rdzeń, motywy i wtyczki; usuwaj (nie tylko wyłączaj!) nieużywane dodatki.", "Nie używaj loginu admin; w wp-config.php ustaw DISALLOW_FILE_EDIT na true.", "Pełny backup CMS = kopia plików (wp-content/ + wp-config.php) ORAZ eksport bazy .sql!"]}, {"title": "Najczęstsza pułapka przy lokalnej instalacji", "callout": {"type": "warn", "title": "Error establishing a database connection", "text": "Instalator WordPressa NIE tworzy bazy sam — najpierw musisz założyć pustą bazę wp_4tia w phpMyAdmin (utf8mb4_polish_ci)!"}}]}, {"id": "L20", "week": "T9", "hours": 2, "key_cke": false, "topic": "Publikacja witryny w sieci – hosting, domeny, rekordy DNS, FTP/SFTP i SSL/TLS", "cke_codes": "INF.03.3.7, INF.03.5.5", "slides": [{"title": "Rodzaje hostingu i najważniejsze rekordy DNS", "table": {"headers": ["Rekord DNS", "Rozwinięcie", "Co wskazuje?"], "rows": [["A / AAAA", "Address / IPv6", "Adres IPv4 / IPv6 serwera WWW"], ["CNAME", "Canonical Name", "Alias domeny (np. www -> domena.pl)"], ["MX", "Mail Exchanger", "Serwer poczty e-mail dla domeny"], ["TXT", "Text Record", "Weryfikacja domeny, SPF, DKIM, DMARC"]]}}, {"title": "Porty protokołów sieciowych (PEWNIAK CKE!)", "table": {"headers": ["Protokół", "Port", "Szyfrowanie"], "rows": [["FTP", "21 (polecenia) / 20 (dane)", "NIE (jawny tekst)"], ["SFTP (po SSH)", "22", "TAK (szyfrowany)"], ["HTTP / HTTPS", "80 / 443", "Brak / TAK (SSL/TLS)"], ["MySQL / MariaDB", "3306", "Opcjonalne"]]}}, {"title": "Migracja z XAMPP (Windows) na serwer Linux", "bullets": ["Linux rozróżnia wielkość liter: img/Baner.JPG != img/baner.jpg (błąd 404!).", "Pliki wgrywamy przez SFTP (FileZilla) do katalogu /public_html/ lub /www/.", "Usuwamy twarde linki http://localhost/..., importujemy .sql i aktualizujemy db.php.", "Aktywujemy certyfikat SSL/TLS (Let's Encrypt) i przekierowanie HTTP (80) -> HTTPS (443)."]}, {"title": "Optymalizacja wydajności witryny (Lighthouse)", "bullets": ["Konwersja ciężkich zdjęć na lekkie formaty WebP / AVIF.", "Atrybut loading=\"lazy\" dla obrazów poniżej pierwszego ekranu.", "Minifikacja CSS/JS (.min.css) oraz kompresja Gzip / Brotli i cache przeglądarki."]}, {"title": "Hostingi w pigułce", "callout": {"type": "info", "title": "Shared vs VPS vs Dedykowany vs Cloud", "text": "Shared to współdzielone zasoby z panelem cPanel/DirectAdmin; VPS daje wirtualny serwer z dostępem root; Dedykowany to cała fizyczna maszyna; Cloud to elastyczne zasoby."}}]}, {"id": "L21", "week": "T9", "hours": 2, "key_cke": true, "topic": "Powtórzenie pewniaków CKE INF.03 – analiza pułapek z części pisemnej i czytanie kodu", "cke_codes": "INF.03.3, INF.03.4, INF.03.5", "slides": [{"title": "Blok 1–2: HTML5, CSS3, Grafika, WCAG i SQL", "bullets": ["HTML/CSS: <article> vs <aside>; #id > div.klasa > .klasa; margin: góra boki dół; border-box trzyma width.", "Grafika/WCAG: PNG (alfa) vs JPG (brak alfa) vs SVG (wektor XML); RGB na ekran; WCAG AA = 4.5:1 (zwykły tekst).", "SQL: SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY -> LIMIT.", "COUNT/AVG w warunku = HAVING po GROUP BY! DELETE = wiersze, DROP TABLE = cała tabela."]}, {"title": "Blok 3: Pułapki JavaScript ES6+ i DOM", "bullets": ["\"8\" + 2 - 1 daje 81; let nie wychodzi poza { }; NaN === NaN to false (użyj isNaN()).", "do...while wykona się min. 1 raz; y = x++ zwraca starą wartość x.", "<input> czytamy przez .value, checkbox przez .checked (nigdy .value!).", "Losowanie 1..10: Math.floor(Math.random() * 10) + 1."]}, {"title": "Blok 4: Pułapki PHP 8, plików, stanu i mysqli", "bullets": [". skleja napisy; '...' nie interpoluje; zmienna w funkcji jest lokalna; empty(\"0\") === true.", "setcookie() i session_start() nad HTML; fopen \"a\" dopisuje, \"w\" kasuje!", "require = Fatal error (stop), include = Warning (leci dalej).", "mysqli_fetch_row -> $w[0]; mysqli_fetch_assoc -> $w['kol']; $wynik->num_rows (bez ()!)."]}, {"title": "Blok 5: Bezpieczeństwo, CMS WordPress i Sieć", "bullets": ["SQLi -> mysqli_prepare + bind_param | XSS -> htmlspecialchars | CSRF -> token + hash_equals.", "Hasła -> password_hash() + kolumna VARCHAR(255) + password_verify() (NIGDY md5!).", "WordPress: Współpracownik nie publikuje i nie wgrywa mediów; Wpisy i Strony siedzą w *_posts.", "Porty: FTP 21, SFTP 22, HTTP 80, HTTPS 443 | DNS: A=IPv4, CNAME=alias, MX=poczta."]}, {"title": "6 klasyków do naprawy w sekundę", "callout": {"type": "cke", "title": "Lista kontrolna przed testem", "text": "Sprawdź zawsze: 1) border-collapse na table, 2) onclick=\"fn()\" z nawiasami, 3) HAVING zamiast WHERE dla COUNT(*), 4) fetch_row [0] vs fetch_assoc ['kol'], 5) session_start przed HTML, 6) prepare() przeciw SQLi."}}]}, {"id": "L22", "week": "T10", "hours": 2, "key_cke": true, "topic": "Sprawdzian 2 (L13–L19) i próbny mini-test INF.03", "cke_codes": "INF.03.3, INF.03.4, INF.03.5", "slides": [{"title": "Sprawdzian 2 (L13–L19) i próbny mini-test INF.03", "subtitle": "Symulacja w reżimie egzaminacyjnym CKE", "bullets": ["Część A (30 min): Sprawdzian 2 z L13–L19 — 4 zadania otwarte (SQL, mysqli/PRG, bezpieczeństwo, WordPress) = 20 pkt.", "Część B (30 min): Próbny mini-test pisemny INF.03 — 20 pytań przekrojowych ABCD = 20 pkt.", "Próg zdawalności części pisemnej CKE: 50% (10/20 na mini-teście, 20/40 na właściwym egzaminie)."]}, {"title": "5 zasad strategii rozwiązywania testu CKE", "bullets": ["1. Pierwsze przejście: szybko zaznacz pewne pytania; trudniejsze odłóż na powrót.", "2. Czytaj uważnie słowa kluczowe i przeczenia ('NIE pozwala', 'NIE chroni').", "3. Śledź zmienne linia po linii na marginesie (uważaj na + vs ., '...' vs \"...\", x++).", "4. Sprawdź dokładność przeniesienia odpowiedzi na kartę.", "5. Brak punktów ujemnych — nie zostawiaj pustego pola!"]}, {"title": "Zakres Sprawdzianu 2 (L13–L19)", "table": {"headers": ["Blok", "Kluczowe umiejętności"], "rows": [["SQL (L13)", "INNER/LEFT JOIN, GROUP BY, HAVING, GRANT, InnoDB, DECIMAL(10,2)"], ["mysqli i CRUD (L14–L17)", "5 kroków mysqli, fetch_row vs fetch_assoc, PRG, UPDATE/DELETE z WHERE"], ["Bezpieczeństwo (L18)", "prepare + bind_param, htmlspecialchars, CSRF + hash_equals, password_hash"], ["CMS WordPress (L19)", "Tabela *_posts (post/page), 5 ról witryny, backup pliki + .sql"]]}}, {"title": "Skala ocen na próbnym mini-teście (20 pkt)", "table": {"headers": ["Punkty", "Procent", "Ocena"], "rows": [["19–20 pkt", "95%–100%", "6 (celujący)"], ["17–18 pkt", "85%–90%", "5 (bardzo dobry)"], ["13–16 pkt", "65%–80%", "4 (dobry)"], ["10–12 pkt", "50%–60%", "3 (dostateczny — próg CKE!)"], ["7–9 pkt / 0–6 pkt", "35%–45% / <35%", "2 (dopuszczający) / 1 (niedostateczny)"]]}}, {"title": "Powodzenia!", "callout": {"type": "cke", "title": "Po zakończeniu pracy", "text": "Szczegółowa analiza błędów ze wszystkich zadań oraz indywidualne rekomendacje przed egzaminem państwowym CKE INF.03 odbędą się na kolejnej lekcji (L23)."}}]}, {"id": "L23", "week": "T10", "hours": 2, "key_cke": false, "topic": "Analiza błędów egzaminacyjnych, rekomendacje przed CKE INF.03 i wystawienie ocen", "cke_codes": "INF.03.3, INF.03.4, INF.03.5", "slides": [{"title": "Analiza najczęstszych błędów z mini-testu INF.03", "bullets": ["HTML/CSS: waga #id > div.klasa; margin 3-wartościowy (góra, boki, dół); flex column -> justify-content.", "SQL: HAVING po GROUP BY dla COUNT/AVG; DROP TABLE usuwa tabelę, DELETE tylko wiersze.", "JS: \"8\" + 2 - 1 = 81; NaN === NaN to false; checkbox.checked; input.value.", "PHP: '...' nie interpoluje; empty(\"0\") === true; fetch_row -> [0], fetch_assoc -> ['kol']."]}, {"title": "Nie myl mechanizmów bezpieczeństwa!", "table": {"headers": ["Atak", "Obrona w PHP 8", "Czego NIE używać"], "rows": [["SQL Injection", "mysqli_prepare + bind_param", "htmlspecialchars() ani sklejania SQL"], ["XSS", "htmlspecialchars(..., ENT_QUOTES, 'UTF-8')", "Samego prepare()"], ["CSRF", "Token w $_SESSION + hash_equals()", "Samego sprawdzania sesji"], ["Wyciek haseł", "password_hash() + VARCHAR(255) + password_verify()", "md5(), sha1(), jawnego tekstu"]]}}, {"title": "Checklista 150 minut części praktycznej CKE", "bullets": ["1. Dokładne nazwy folderu, plików (.html, .css, .php, kwerendy.txt, zrzuty .png) i bazy!", "2. Kodowanie utf8/utf8mb4 w phpMyAdmin i w mysqli_set_charset().", "3. Wymiary w px i format grafiki z GIMP dokładnie wg polecenia + alt w <img>.", "4. Test PHP wyłącznie przez http://localhost/..., nigdy file:/// ani Live Server.", "5. Zamknięcie połączenia mysqli_close($conn) po pętli."]}, {"title": "Kryteria wystawienia ocen semestralnych (1–6)", "table": {"headers": ["Ocena", "Wymagania"], "rows": [["6 (celujący)", ">= 90% na testach + wzorowe PD1–PD3 z obroną ustną"], ["5 (bardzo dobry)", ">= 80% na testach + komplet działających PD1–PD3"], ["4 (dobry)", "65–79% + większość zadań z drobnymi usterkami"], ["3 (dostateczny)", ">= 50% (próg pisemny CKE) + podstawowe zaliczenie prac"], ["2 / 1", "35–49% / < 35% lub brak samodzielnych prac domowych"]]}}, {"title": "Plan powtórkowy przed egzaminem państwowym CKE", "callout": {"type": "tip", "title": "Ostatnia prosta przed INF.03", "text": "Powtórz na TSiAI pełne arkusze 150-minutowe ze szczególnym naciskiem na 5 kroków mysqli, zapytania JOIN/GROUP BY/HAVING oraz zerobłędowe nazewnictwo plików!"}}]}]};
 
-            slides.forEach((slide, idx) => {
-                const opt = document.createElement("option");
-                opt.value = String(idx);
-                const num = String(idx + 1).padStart(2, "0");
-                opt.textContent = `${num}. ${slide.dataset.title || "Slajd " + (idx + 1)}`;
-                select.appendChild(opt);
-            });
+  const KIND_LABELS = {
+    intro: "Wprowadzenie",
+    theory: "Teoria",
+    code: "Przykład kodu",
+    table: "Zestawienie",
+    compare: "Porównanie",
+    pitfalls: "Pułapki CKE",
+    exercises: "Ćwiczenia na lekcji"
+  };
 
-            function showSlide(index) {
-                if (index < 0) index = 0;
-                if (index >= slides.length) index = slides.length - 1;
-                current = index;
+  // Flatten slides while keeping lesson metadata
+  const FLAT = [];
+  const LESSON_FIRST_IDX = {};
+  DECK.lessons.forEach((lesson) => {
+    LESSON_FIRST_IDX[lesson.id] = FLAT.length;
+    lesson.slides.forEach((slide, sIdx) => {
+      FLAT.push({
+        lessonId: lesson.id,
+        week: lesson.week,
+        hours: lesson.hours,
+        keyCke: lesson.key_cke,
+        topic: lesson.topic,
+        ckeCodes: lesson.cke_codes,
+        slideInLesson: sIdx,
+        lessonSlideCount: lesson.slides.length,
+        slide: slide
+      });
+    });
+  });
 
-                slides.forEach((s, i) => s.classList.toggle("active", i === current));
-                select.value = String(current);
-                counter.textContent = `${current + 1} / ${slides.length}`;
-                btnPrev.disabled = current === 0;
-                btnNext.disabled = current === slides.length - 1;
-                progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-            }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-            btnPrev.addEventListener("click", () => showSlide(current - 1));
-            btnNext.addEventListener("click", () => showSlide(current + 1));
+  function formatInline(text) {
+    const tokens = [];
+    const masked = String(text).replace(/`([^`]+)`/g, (_, c) => {
+      const i = tokens.length;
+      tokens.push('<code class="inline">' + esc(c) + "</code>");
+      return "\x00C" + i + "\x00";
+    });
+    let out = esc(masked)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+    tokens.forEach((tok, i) => {
+      out = out.replace("\x00C" + i + "\x00", tok);
+    });
+    return out;
+  }
 
-            select.addEventListener("change", (e) => {
-                showSlide(Number(e.target.value));
-                select.blur();
-            });
+  function highlightCode(raw, lang) {
+    const l = (lang || "").toLowerCase();
+    if (l === "html" || l === "css" || l === "sql" || l === "bash" || l === "text") {
+      return esc(raw);
+    }
+    const kw = new Set(["def","return","if","elif","else","for","in","while","break","continue","try","except","with","as","assert","and","or","not","True","False","None","import","function","const","let","var","switch","case","echo","foreach","new","class","int","double","bool","void","using","namespace"]);
+    const bi = new Set(["print","input","range","len","type","int","float","str","bool","list","dict","tuple","open","document","console","mysqli_connect","mysqli_query","mysqli_fetch_assoc","mysqli_close","isset","empty","htmlspecialchars","cout","cin"]);
+    const rx = /(\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+    let out = "", last = 0, m;
+    while ((m = rx.exec(raw)) !== null) {
+      out += esc(raw.slice(last, m.index));
+      const t = m[0];
+      if (t.startsWith("//") || (t.startsWith("#") && !l.includes("c++"))) out += '<span class="tok-comment">' + esc(t) + "</span>";
+      else if (t.startsWith('"') || t.startsWith("'")) out += '<span class="tok-string">' + esc(t) + "</span>";
+      else if (/^\d/.test(t)) out += '<span class="tok-num">' + esc(t) + "</span>";
+      else if (kw.has(t)) out += '<span class="tok-kw">' + esc(t) + "</span>";
+      else if (bi.has(t)) out += '<span class="tok-builtin">' + esc(t) + "</span>";
+      else out += esc(t);
+      last = rx.lastIndex;
+    }
+    return out + esc(raw.slice(last));
+  }
 
-            document.addEventListener("keydown", (e) => {
-                if (e.target === select) return;
-                if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
-                    e.preventDefault();
-                    showSlide(current + 1);
-                } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-                    e.preventDefault();
-                    showSlide(current - 1);
-                } else if (e.key === "Home") {
-                    e.preventDefault();
-                    showSlide(0);
-                } else if (e.key === "End") {
-                    e.preventDefault();
-                    showSlide(slides.length - 1);
-                }
-            });
+  function renderCodeBox(c) {
+    return '<div class="code-box"><div class="code-cap"><span>' + esc(c.caption || c.lang || "Kod") + '</span><span>' + esc((c.lang || "").toUpperCase()) + '</span></div><pre><code>' + highlightCode(c.content || "", c.lang) + '</code></pre></div>';
+  }
 
-            showSlide(0);
-        })();
-    </script>
+  let currentIdx = 0;
+  let fontScale = 1;
+  const stage = document.getElementById("slideStage");
+  const container = document.getElementById("slideContainer");
+  const lessonSelect = document.getElementById("lessonSelect");
+  const counterEl = document.getElementById("counter");
+  const progressFill = document.getElementById("progressFill");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  DECK.lessons.forEach((l) => {
+    const opt = document.createElement("option");
+    opt.value = l.id;
+    opt.textContent = l.id + (l.key_cke ? " ★ " : " · ") + l.week + " (" + l.hours + "h) — " + l.topic;
+    lessonSelect.appendChild(opt);
+  });
+
+  function render() {
+    const item = FLAT[currentIdx];
+    const sl = item.slide;
+
+    let dotsHtml = '<div class="lesson-dots">';
+    const baseIdx = LESSON_FIRST_IDX[item.lessonId];
+    for (let i = 0; i < item.lessonSlideCount; i++) {
+      dotsHtml += '<button class="dot-btn' + (i === item.slideInLesson ? " active" : "") + '" data-jump="' + (baseIdx + i) + '" title="Slajd ' + (i + 1) + '"></button>';
+    }
+    dotsHtml += "</div>";
+
+    let bodyHtml = "";
+    if (sl.bullets && sl.bullets.length) {
+      bodyHtml += '<div class="card"><ul class="bullets">' + sl.bullets.map((b) => "<li>" + formatInline(b) + "</li>").join("") + "</ul></div>";
+    }
+    if (sl.table && sl.table.headers) {
+      const ths = sl.table.headers.map((h) => "<th>" + formatInline(h) + "</th>").join("");
+      const trs = (sl.table.rows || []).map((r) => "<tr>" + r.map((c) => "<td>" + formatInline(c) + "</td>").join("") + "</tr>").join("");
+      bodyHtml += '<div class="table-wrap"><table><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>";
+    }
+    if (sl.codes && sl.codes.length) {
+      bodyHtml += '<div class="codes-grid">' + sl.codes.map(renderCodeBox).join("") + "</div>";
+    } else if (sl.code) {
+      bodyHtml += renderCodeBox(sl.code);
+    }
+    if (sl.callout) {
+      const ct = sl.callout.type || "info";
+      bodyHtml += '<div class="callout ' + esc(ct) + '"><div class="callout-title">' + formatInline(sl.callout.title || "Wskazówka") + '</div><div>' + formatInline(sl.callout.text || "") + "</div></div>";
+    }
+
+    container.innerHTML =
+      '<div class="slide-header">' +
+        '<div class="badge-row">' +
+          '<div class="badges-left">' +
+            '<span class="badge">' + esc(item.lessonId) + " · " + esc(item.week) + " (" + item.hours + "h)</span>" +
+            (item.keyCke ? '<span class="badge star">★ Ważne na CKE</span>' : "") +
+            '<span class="badge kind">' + esc(KIND_LABELS[sl.kind] || "Materiał") + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ")</span>" +
+          "</div>" +
+          dotsHtml +
+        "</div>" +
+        '<h1 class="slide-title">' + formatInline(sl.title) + "</h1>" +
+        (sl.subtitle ? '<p class="slide-subtitle">' + formatInline(sl.subtitle) + "</p>" : "") +
+      "</div>" +
+      bodyHtml;
+
+    container.querySelectorAll(".dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-jump"))));
+    });
+
+    lessonSelect.value = item.lessonId;
+    counterEl.textContent = item.lessonId + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ") · " + (currentIdx + 1) + "/" + FLAT.length;
+    progressFill.style.width = (((currentIdx + 1) / FLAT.length) * 100).toFixed(1) + "%";
+    prevBtn.disabled = currentIdx === 0;
+    nextBtn.disabled = currentIdx === FLAT.length - 1;
+    stage.scrollTop = 0;
+
+    if (IS_TEACHER) {
+      
+    }
+  }
+
+  function goTo(idx) {
+    currentIdx = Math.max(0, Math.min(FLAT.length - 1, idx));
+    render();
+  }
+
+  function jumpHash() {
+    const h = window.location.hash.replace("#", "").toUpperCase();
+    if (h && LESSON_FIRST_IDX[h] !== undefined) {
+      goTo(LESSON_FIRST_IDX[h]);
+    }
+  }
+
+  lessonSelect.addEventListener("change", () => {
+    const idx = LESSON_FIRST_IDX[lessonSelect.value];
+    if (idx !== undefined) goTo(idx);
+  });
+  prevBtn.addEventListener("click", () => goTo(currentIdx - 1));
+  nextBtn.addEventListener("click", () => goTo(currentIdx + 1));
+
+  document.getElementById("fontUpBtn").addEventListener("click", () => {
+    fontScale = Math.min(1.45, fontScale + 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("fontDownBtn").addEventListener("click", () => {
+    fontScale = Math.max(0.75, fontScale - 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+  });
+
+  
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(currentIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIdx - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); goTo(FLAT.length - 1); }
+  });
+
+  window.addEventListener("hashchange", jumpHash);
+  render();
+  jumpHash();
+})();
+</script>
 </body>
 </html>

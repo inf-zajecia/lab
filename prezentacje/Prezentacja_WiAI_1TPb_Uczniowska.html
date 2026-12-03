@@ -1,1204 +1,405 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WiAI – Klasa 1TPb (Prezentacja semestralna offline)</title>
-    <style>
-        :root {
-            --bg-main: #0f172a;
-            --bg-slide: #1e293b;
-            --bg-card: #0b1220;
-            --bg-notes: #111827;
-            --accent: #38bdf8;
-            --accent-2: #a855f7;
-            --warn: #fbbf24;
-            --ok: #34d399;
-            --danger: #fb7185;
-            --text-main: #f8fafc;
-            --text-muted: #cbd5e1;
-            --border: #334155;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .progress-track {
-            width: 100%;
-            height: 5px;
-            background: #1e293b;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 5%;
-            background: linear-gradient(90deg, var(--accent), var(--accent-2));
-            transition: width 0.25s ease;
-        }
-
-        .topbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1.5rem;
-            background-color: #020617;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .badge-class {
-            background: var(--accent);
-            color: #020617;
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 800;
-        }
-
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        button, select {
-            font-family: inherit;
-            font-size: 0.92rem;
-            padding: 0.45rem 0.85rem;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-slide);
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
-        button:hover:not(:disabled), select:hover {
-            border-color: var(--accent);
-        }
-
-        button:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .btn-notes.active {
-            background-color: var(--warn);
-            color: #020617;
-            border-color: var(--warn);
-            font-weight: 700;
-        }
-
-        .counter {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            min-width: 85px;
-            text-align: center;
-        }
-
-        .workspace {
-            flex: 1;
-            display: flex;
-            gap: 1rem;
-            padding: 1.25rem 1.5rem;
-            max-width: 1540px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .stage {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .slide {
-            display: none;
-            background-color: var(--bg-slide);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.8rem 2.2rem;
-            flex: 1;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-        }
-
-        .slide.active {
-            display: flex;
-            flex-direction: column;
-            gap: 1.1rem;
-            animation: fadeIn 0.2s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .slide-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.75rem;
-        }
-
-        .week-pill {
-            background: rgba(56, 189, 248, 0.16);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 700;
-        }
-
-        .inf-pill {
-            background: rgba(52, 211, 153, 0.15);
-            color: var(--ok);
-            border: 1px solid rgba(52, 211, 153, 0.35);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        h1, h2, h3 {
-            margin: 0;
-            line-height: 1.25;
-        }
-
-        .slide h2 {
-            font-size: 1.75rem;
-            color: #ffffff;
-        }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.15rem;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.2rem;
-        }
-
-        .card h3 {
-            font-size: 1.05rem;
-            color: var(--accent);
-            margin-bottom: 0.6rem;
-        }
-
-        .card ul {
-            margin: 0;
-            padding-left: 1.2rem;
-            line-height: 1.55;
-            color: var(--text-muted);
-        }
-
-        .card li + li {
-            margin-top: 0.3rem;
-        }
-
-        pre {
-            margin: 0;
-            background-color: #020617;
-            border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 0.9rem 1rem;
-            overflow-x: auto;
-            font-family: Consolas, "Cascadia Code", "Courier New", monospace;
-            font-size: 0.92rem;
-            line-height: 1.45;
-            color: #e2e8f0;
-        }
-
-        code {
-            font-family: Consolas, "Courier New", monospace;
-            background: rgba(148, 163, 184, 0.16);
-            padding: 0.1rem 0.35rem;
-            border-radius: 4px;
-            color: #7dd3fc;
-        }
-
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-
-        .callout {
-            border-left: 4px solid var(--warn);
-            background: rgba(251, 191, 36, 0.1);
-            padding: 0.75rem 1rem;
-            border-radius: 0 8px 8px 0;
-            font-size: 0.95rem;
-            line-height: 1.45;
-        }
-
-        .callout strong {
-            color: var(--warn);
-        }
-
-        .callout.danger {
-            border-left-color: var(--danger);
-            background: rgba(251, 113, 133, 0.1);
-        }
-
-        .callout.danger strong {
-            color: var(--danger);
-        }
-
-        .notes-panel {
-            display: none;
-            width: 390px;
-            flex-shrink: 0;
-            background-color: var(--bg-notes);
-            border: 1px solid var(--warn);
-            border-radius: 14px;
-            padding: 1.2rem 1.35rem;
-            flex-direction: column;
-            gap: 0.85rem;
-            max-height: calc(100vh - 96px);
-            overflow-y: auto;
-        }
-
-        .notes-panel.open {
-            display: flex;
-        }
-
-        .notes-title {
-            color: var(--warn);
-            font-size: 1.05rem;
-            font-weight: 800;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .notes-body p {
-            margin: 0 0 0.7rem 0;
-            line-height: 1.5;
-            font-size: 0.94rem;
-            color: #e2e8f0;
-        }
-
-        .notes-body .script-quote {
-            background: rgba(251, 191, 36, 0.08);
-            border-left: 3px solid var(--warn);
-            padding: 0.6rem 0.8rem;
-            border-radius: 0 6px 6px 0;
-            font-style: italic;
-            margin-bottom: 0.75rem;
-        }
-
-        .notes-body h4 {
-            margin: 0.65rem 0 0.3rem 0;
-            color: var(--accent);
-            font-size: 0.92rem;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-        }
-
-        table.mini-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-
-        table.mini-table th, table.mini-table td {
-            border: 1px solid var(--border);
-            padding: 0.45rem 0.65rem;
-            text-align: left;
-        }
-
-        table.mini-table th {
-            background-color: #0f172a;
-            color: var(--accent);
-        }
-
-        .hero-cover {
-            justify-content: center;
-            text-align: left;
-            gap: 1.4rem;
-        }
-
-        .hero-cover h1 {
-            font-size: 2.5rem;
-            background: linear-gradient(90deg, #ffffff, var(--accent));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-
-        .kbd-hint {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        kbd {
-            background: #0f172a;
-            border: 1px solid #475569;
-            padding: 0.15rem 0.45rem;
-            border-radius: 4px;
-            font-family: Consolas, monospace;
-            font-size: 0.82rem;
-            color: #fff;
-        }
-
-        @media (max-width: 1050px) {
-            .workspace { flex-direction: column; }
-            .notes-panel { width: 100%; max-height: 420px; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Witryny i aplikacje internetowe (WiAI) — Klasa 1TPb — Prezentacja dla uczniów</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-code: #020617;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-green: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --font-scale: 1;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #ffffff;
+      --bg-code: #0f172a;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-green: #059669;
+      --accent-amber: #b45309;
+      --accent-rose: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .app { display: flex; flex-direction: column; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 18px; background: var(--bg-panel);
+      border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+    }
+    .controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    select, button {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 13.5px; font-family: inherit;
+      cursor: pointer; transition: border-color 0.15s;
+    }
+    select { max-width: 340px; font-weight: 600; }
+    button:hover:not(:disabled), select:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.active-notes { background: #0369a1; border-color: var(--accent); color: #fff; font-weight: 700; }
+    .counter { font-size: 13.5px; font-weight: 700; color: var(--accent); padding: 0 6px; white-space: nowrap; }
+    .progress-track { height: 4px; background: var(--border); width: 100%; flex-shrink: 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-green)); width: 0%; transition: width 0.2s; }
+    .workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+    .slide-stage {
+      flex: 1; overflow-y: auto; padding: 26px 40px 32px;
+      font-size: calc(18px * var(--font-scale)); line-height: 1.55;
+    }
+    .slide-inner { max-width: 1220px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .slide-header { border-bottom: 2px solid var(--border); padding-bottom: 12px; }
+    .badge-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .badges-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35); padding: 3px 10px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .badge.star { background: rgba(251, 191, 36, 0.16); color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.45); }
+    .badge.kind { background: rgba(52, 211, 153, 0.14); color: var(--accent-green); border-color: rgba(52, 211, 153, 0.35); }
+    .slide-title { margin: 0; font-size: 1.55em; line-height: 1.25; }
+    .slide-subtitle { margin: 6px 0 0; color: var(--text-muted); font-size: 0.92em; }
+    .lesson-dots { display: flex; gap: 6px; align-items: center; }
+    .dot-btn {
+      width: 26px; height: 8px; padding: 0; border-radius: 999px;
+      background: var(--border); border: none;
+    }
+    .dot-btn.active { background: var(--accent); width: 38px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px 22px;
+    }
+    ul.bullets { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+    ul.bullets li { line-height: 1.5; }
+    code.inline {
+      background: rgba(56, 189, 248, 0.13); color: var(--accent);
+      padding: 1px 6px; border-radius: 5px; font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.9em;
+    }
+    .codes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .code-box {
+      background: var(--bg-code); color: #e2e8f0; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .code-cap {
+      padding: 7px 14px; background: #1e293b; color: #94a3b8;
+      font-size: 12.5px; font-weight: 700; border-bottom: 1px solid #334155;
+      display: flex; justify-content: space-between;
+    }
+    .code-box pre {
+      margin: 0; padding: 14px 16px; overflow-x: auto;
+      font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 0.86em; line-height: 1.48;
+    }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-string { color: #34d399; }
+    .tok-num { color: #fbbf24; }
+    .tok-builtin { color: #38bdf8; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: var(--bg-card); }
+    th, td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: rgba(56, 189, 248, 0.1); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .callout {
+      border-radius: 10px; padding: 14px 18px; border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .callout.warn { border-left-color: var(--accent-rose); background: rgba(251, 113, 133, 0.1); }
+    .callout.tip { border-left-color: var(--accent-green); background: rgba(52, 211, 153, 0.1); }
+    .callout-title { font-weight: 700; margin-bottom: 4px; font-size: 0.95em; }
+    .notes-drawer {
+      width: 380px; max-width: 42vw; background: var(--bg-panel);
+      border-left: 2px solid var(--accent); display: flex; flex-direction: column; flex-shrink: 0;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border);
+      font-weight: 700; color: var(--accent-amber);
+    }
+    .notes-body { padding: 16px; overflow-y: auto; font-size: 14.5px; line-height: 1.55; }
+    .footer-hint {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 6px 18px; background: var(--bg-panel); border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; flex-shrink: 0;
+    }
+    kbd {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px;
+      padding: 1px 5px; font-family: Consolas, monospace; font-size: 11px;
+    }
+    @media (max-width: 900px) {
+      .slide-stage { padding: 16px; }
+      .codes-grid { grid-template-columns: 1fr; }
+      .notes-drawer { position: fixed; right: 0; top: 54px; bottom: 28px; width: 92vw; z-index: 50; }
+    }
+  </style>
 </head>
 <body>
-    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>WiAI (1TPb) · 1TPb</span>
+    </div>
+    <div class="controls">
+      <button id="prevBtn" title="Poprzedni slajd (←)">← Poprzedni</button>
+      <select id="lessonSelect" aria-label="Wybierz lekcję"></select>
+      <span class="counter" id="counter">1 / 1</span>
+      <button id="nextBtn" title="Następny slajd (→ lub Spacja)">Następny →</button>
+      <button id="fontDownBtn" title="Zmniejsz czcionkę">A-</button>
+      <button id="fontUpBtn" title="Powiększ czcionkę">A+</button>
+      <button id="themeBtn" title="Zmień motyw">☀️</button>
+      
+    </div>
+  </header>
 
-    <header class="topbar">
-        <div class="brand"><a href="../index.html" style="color:var(--accent);text-decoration:none;font-weight:700;margin-right:8px;">← Portal</a>
-            <span class="badge-class">1TPb</span>
-            <span>Witryny i aplikacje internetowe (WiAI) – Technikum Cosinus Gdańsk</span>
-        </div>
-        <div class="controls">
-            <button type="button" id="btn-prev" title="Poprzedni slajd (Strzałka w lewo)">&larr; Poprzedni</button>
-            <select id="slide-select" aria-label="Wybierz slajd"></select>
-            <span class="counter" id="slide-counter">1 / 18</span>
-            <button type="button" id="btn-next" title="Następny slajd (Strzałka w prawo)">Następny &rarr;</button>
-        </div>
-    </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
 
-    <main class="workspace">
-        <div class="stage">
-
-            <!-- SLAJD 1: TYTUŁOWY -->
-            <section class="slide hero-cover active" data-title="Start: Plan semestru 1TPb">
-                <div class="slide-meta">
-                    <span class="week-pill">SEMESTR 1 • TECHNIK PROGRAMISTA (351406)</span>
-                    <span class="inf-pill">Kwalifikacja INF.03 • Podstawy od zera</span>
-                </div>
-                <h1>Witryny i aplikacje internetowe (WiAI)</h1>
-                <p style="font-size: 1.15rem; color: var(--text-muted); margin: 0;">
-                    Technikum Cosinus w Gdańsku, ul. Jana Heweliusza 11 • Klasa <strong>1TPb</strong> • 60 godzin lekcyjnych (15 tygodni)
-                </p>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>Harmonogram zajęć</h3>
-                        <ul>
-                            <li><strong>Blok A:</strong> Środa 14:10–15:45 (2h)</li>
-                            <li><strong>Blok B:</strong> Czwartek 14:10–15:45 (2h)</li>
-                            <li><strong>Łącznie:</strong> 4 godz./tydz. (30 bloków)</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Ścieżka nauki w semestrze</h3>
-                        <ul>
-                            <li><strong>T1–T5:</strong> Sieć, VS Code, pełny HTML5</li>
-                            <li><strong>T6–T11:</strong> Grafika GIMP, CSS3, Flexbox, Grid</li>
-                            <li><strong>T12–T15:</strong> RWD, W3C/WCAG, JS DOM, test INF.03</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Narzędzia w pracowni</h3>
-                        <ul>
-                            <li>Visual Studio Code + Live Server</li>
-                            <li>Chrome / Firefox DevTools (F12)</li>
-                            <li>GIMP 2.10+ oraz walidatory W3C</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="kbd-hint">
-                    <span><kbd>&larr;</kbd> <kbd>&rarr;</kbd> lub <kbd>Spacja</kbd> nawigacja slajdami</span>
-                    <span><kbd>Home</kbd> / <kbd>End</kbd> pierwszy / ostatni slajd</span>
-                </div>
-            </section>
-
-            <!-- SLAJD 2: TYDZIEŃ 1 -->
-            <section class="slide" data-title="T1: Internet, HTTP, DNS, DevTools, VS Code">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 1 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.1 • INF.03.3.1 • INF.03.5.5</span>
-                </div>
-                <h2>Jak działa Internet i WWW? Konfiguracja VS Code + Live Server</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Klient–Serwer, DNS, HTTP/HTTPS</h3>
-                        <ul>
-                            <li><strong>Klient</strong> (przeglądarka) wysyła żądanie, <strong>Serwer</strong> zwraca pliki.</li>
-                            <li><strong>DNS</strong> tłumaczy nazwę domeny (<code>cosinus.pl</code>) na adres IP.</li>
-                            <li><strong>HTTP vs HTTPS:</strong> HTTPS szyfruje transmisję protokołem TLS/SSL.</li>
-                            <li><strong>Kody statusu:</strong> <code>200</code> OK, <code>301</code> przekierowanie, <code>404</code> brak pliku, <code>500</code> błąd serwera.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: DevTools i warsztat w VS Code</h3>
-                        <ul>
-                            <li>Przeglądarka składa stronę z: <strong>HTML</strong> (treść), <strong>CSS</strong> (wygląd), <strong>JS</strong> (logika).</li>
-                            <li><strong>DevTools (F12):</strong> zakładka <em>Elements</em> (DOM) i <em>Network</em> (żądania).</li>
-                            <li><strong>Złota zasada nazw:</strong> małe litery, bez spacji i bez polskich znaków (np. <code>index.html</code>).</li>
-                            <li>Skrót Emmeta <code>!</code> + <code>Tab</code> oraz podgląd <strong>Go Live</strong>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="pl"&gt;
-&lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;Wizytówka 1TPb&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;h1&gt;Witaj w klasie 1TPb!&lt;/h1&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-                <div class="callout danger">
-                    <strong>Najczęstszy błąd:</strong> Otwieranie pliku przez <code>file:///</code> lub otwarcie pojedynczego pliku w VS Code zamiast całego folderu (<code>File &rarr; Open Folder</code>) powoduje brak przycisku <em>Go Live</em>!
-                </div>
-            </section>
-
-            <!-- SLAJD 3: TYDZIEŃ 2 -->
-            <section class="slide" data-title="T2: Podstawy HTML5, formatowanie, encje">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 2 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1</span>
-                </div>
-                <h2>Podstawy HTML5 – struktura, nagłówki, formatowanie tekstu i encje</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Szkielet i hierarchia</h3>
-                        <ul>
-                            <li><code>&lt;!DOCTYPE html&gt;</code> włącza standard HTML5; <code>lang="pl"</code> pomaga czytnikom.</li>
-                            <li><code>&lt;head&gt;</code> zawiera metadane (<code>UTF-8</code>, <code>title</code>), <code>&lt;body&gt;</code> widoczną treść.</li>
-                            <li>Hierarchia <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> wynika z ważności treści, nie z wielkości czcionki!</li>
-                            <li>Akapity <code>&lt;p&gt;</code>, przełamanie wiersza <code>&lt;br&gt;</code>, linia tematyczna <code>&lt;hr&gt;</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Formatowanie i encje znakowe</h3>
-                        <ul>
-                            <li>Semantyczne: <code>&lt;strong&gt;</code> (ważne), <code>&lt;em&gt;</code> (akcent) zamiast samego <code>&lt;b&gt;</code>/<code>&lt;i&gt;</code>.</li>
-                            <li>Dodatkowe: <code>&lt;mark&gt;</code>, <code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code>, <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code>, <code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>, <code>&lt;kbd&gt;</code>.</li>
-                            <li>Encje: <code>&amp;lt;</code> (&lt;), <code>&amp;gt;</code> (&gt;), <code>&amp;amp;</code> (&amp;), <code>&amp;copy;</code> (&copy;), <code>&amp;euro;</code> (&euro;).</li>
-                            <li>Twarda spacja <code>&amp;nbsp;</code> zatrzymuje jednoliterowe spójniki (<code>w&amp;nbsp;Gdańsku</code>).</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;!-- Komentarz HTML niewidoczny na stronie --&gt;
-&lt;h1&gt;Wzory i promocje&lt;/h1&gt;
-&lt;p&gt;Wzór wody: H&lt;sub&gt;2&lt;/sub&gt;O, powierzchnia: 45&amp;nbsp;m&lt;sup&gt;2&lt;/sup&gt;.&lt;/p&gt;
-&lt;p&gt;Cena: &lt;del&gt;199 zł&lt;/del&gt; &lt;ins&gt;&lt;mark&gt;149 zł&lt;/mark&gt;&lt;/ins&gt;&lt;/p&gt;
-&lt;p&gt;Znacznik akapitu zapisujemy jako: &lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt; | &amp;copy; 2026&lt;/p&gt;</code></pre>
-                <div class="callout">
-                    <strong>Wskazówka:</strong> Przeglądarka zbija wiele spacji i Enterów w kodzie HTML w jedną spację. Odstępy między blokami robimy w CSS, a nie przez pięć <code>&lt;br&gt;&lt;br&gt;&lt;br&gt;</code>!
-                </div>
-            </section>
-
-            <!-- SLAJD 4: TYDZIEŃ 3 -->
-            <section class="slide" data-title="T3: Semantyka HTML5, listy i menu + PD1">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 3 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1 • INF.03.3.6</span>
-                </div>
-                <h2>Semantyczna struktura HTML5, listy (<code>ul</code>, <code>ol</code>, <code>dl</code>) i menu nawigacyjne</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>7 kluczowych znaczników sekcji</h3>
-                        <ul>
-                            <li><code>&lt;header&gt;</code> – nagłówek strony lub artykułu (logo, tytuł).</li>
-                            <li><code>&lt;nav&gt;</code> – główny blok nawigacji po serwisie.</li>
-                            <li><code>&lt;main&gt;</code> – unikalna główna treść strony (jedno na dokument!).</li>
-                            <li><code>&lt;section&gt;</code> – tematyczny dział z własnym nagłówkiem.</li>
-                            <li><code>&lt;article&gt;</code> – niezależny wpis (news, blog, karta produktu).</li>
-                            <li><code>&lt;aside&gt;</code> – pasek boczny, reklamy, powiązane linki.</li>
-                            <li><code>&lt;footer&gt;</code> – stopka strony (autor, prawa autorskie).</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Trzy rodzaje list i budowa menu</h3>
-                        <ul>
-                            <li><code>&lt;ul&gt;</code> – lista punktowana (menu w <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;</code>).</li>
-                            <li><code>&lt;ol&gt;</code> – lista numerowana (<code>type</code>, <code>start</code>, <code>reversed</code>).</li>
-                            <li><code>&lt;dl&gt;</code> – lista definicyjna z <code>&lt;dt&gt;</code> (pojęcie) i <code>&lt;dd&gt;</code> (opis).</li>
-                            <li><strong>Podlista:</strong> zagnieżdżone <code>&lt;ul&gt;</code> wkładamy <strong>WEWNĄTRZ</strong> <code>&lt;li&gt;</code> rodzica!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;nav&gt;
-    &lt;ul&gt;
-        &lt;li&gt;Start&lt;/li&gt;
-        &lt;li&gt;Kierunki
-            &lt;ul&gt;&lt;li&gt;Technik programista&lt;/li&gt;&lt;li&gt;Technik informatyk&lt;/li&gt;&lt;/ul&gt;
-        &lt;/li&gt;
-        &lt;li&gt;Kontakt&lt;/li&gt;
-    &lt;/ul&gt;
-&lt;/nav&gt;</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD1 (zadana w T3, termin: T4):</strong> <em>Wizytówka HTML5</em> – pełna struktura semantyczna bez CSS + zagnieżdżona lista + lista definicyjna <code>&lt;dl&gt;</code>.
-                </div>
-            </section>
-
-            <!-- SLAJD 5: TYDZIEŃ 4 -->
-            <section class="slide" data-title="T4: Hiperłącza, ścieżki względne, multimedia">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 4 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1 • INF.03.3.5</span>
-                </div>
-                <h2>Hiperłącza, ścieżki względne (<code>../</code>) oraz osadzanie multimediów</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Linki i nawigacja po folderach</h3>
-                        <ul>
-                            <li><strong>Ścieżka bezwzględna:</strong> <code>https://cosinus.pl</code> (do stron zewnętrznych).</li>
-                            <li><strong>Ścieżka względna:</strong> względem pliku, w którym piszemy:
-                                <br><code>strony/gdansk.html</code> (w dół) | <code>../index.html</code> (folder wyżej).</li>
-                            <li>Zakaz ścieżek dyskowych typu <code>C:\Users\...</code>!</li>
-                            <li>Kotwice <code>href="#sekcja"</code>, <code>mailto:</code>, <code>tel:</code>, <code>target="_blank" rel="noopener"</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Grafika i multimedia HTML5</h3>
-                        <ul>
-                            <li><code>&lt;img src="..." alt="..."&gt;</code> – obowiązkowy opisowy atrybut <code>alt</code>!</li>
-                            <li><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code> do obrazów z podpisem.</li>
-                            <li><code>&lt;audio controls&gt;</code> i <code>&lt;video controls poster="..."&gt;</code> z <code>&lt;source&gt;</code>.</li>
-                            <li><strong>Uwaga:</strong> link <code>&lt;a&gt;</code> ma <code>href</code>, obrazek <code>&lt;img&gt;</code> ma <code>src</code>!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;!-- W pliku strony/gdansk.html --&gt;
-&lt;a href="../index.html"&gt;Powrót na start&lt;/a&gt;
-&lt;figure&gt;
-    &lt;img src="../img/zuraw.jpg" alt="Żuraw nad Motławą w Gdańsku" width="600" height="400"&gt;
-    &lt;figcaption&gt;Fot. 1. Symbol Gdańska.&lt;/figcaption&gt;
-&lt;/figure&gt;
-&lt;video controls width="480" poster="../img/okladka.jpg"&gt;
-    &lt;source src="../media/spacer.mp4" type="video/mp4"&gt;
-&lt;/video&gt;</code></pre>
-                <div class="callout danger">
-                    <strong>Uwaga na serwerach Linux i CKE:</strong> Wielkość liter w nazwach plików ma znaczenie! <code>Foto.JPG</code> to nie to samo co <code>foto.jpg</code>, a ukośnik w sieci to zawsze <code>/</code>, nigdy <code>\</code>.
-                </div>
-            </section>
-
-            <!-- SLAJD 6: TYDZIEŃ 5 -->
-            <section class="slide" data-title="T5: Tabele (colspan/rowspan) i formularze + PD2">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 5 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1 • INF.03.5.3</span>
-                </div>
-                <h2>Tabele HTML5 (<code>colspan</code>, <code>rowspan</code>) oraz kompleksowe formularze</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Tabele danych i scalanie</h3>
-                        <ul>
-                            <li>Struktura: <code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>.</li>
-                            <li>Wiersz <code>&lt;tr&gt;</code>, komórka nagłówka <code>&lt;th&gt;</code>, danych <code>&lt;td&gt;</code>.</li>
-                            <li><strong><code>colspan="2"</code></strong> scala w poziomie (usuwamy komórkę w TYM samym wierszu!).</li>
-                            <li><strong><code>rowspan="2"</code></strong> scala w pionie (usuwamy komórkę w KOLEJNYM wierszu!).</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Formularze HTML5 i walidacja</h3>
-                        <ul>
-                            <li><code>&lt;form action="..." method="post"&gt;</code>, grupowanie <code>&lt;fieldset&gt;</code> + <code>&lt;legend&gt;</code>.</li>
-                            <li><code>&lt;label for="x"&gt;</code> łączy się z <code>id="x"</code>; serwer czyta po <code>name="..."</code>!</li>
-                            <li>Kontrolki: <code>text</code>, <code>password</code>, <code>email</code>, <code>number</code>, <code>date</code>, <code>radio</code> (wspólne <code>name</code>!), <code>checkbox</code>, <code>select</code>, <code>textarea</code>.</li>
-                            <li>Walidacja: <code>required</code>, <code>min</code>/<code>max</code>, <code>minlength</code>, <code>pattern</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;tr&gt;&lt;td rowspan="2"&gt;WiAI (2h)&lt;/td&gt;&lt;td&gt;14:10&lt;/td&gt;&lt;/tr&gt;
-&lt;tr&gt;&lt;!-- Pomijamy 1 komórkę z powodu rowspan="2" wyżej! --&gt;&lt;td&gt;15:00&lt;/td&gt;&lt;/tr&gt;
-
-&lt;label for="kod"&gt;Kod pocztowy:&lt;/label&gt;
-&lt;input type="text" id="kod" name="kod" pattern="[0-9]{2}-[0-9]{3}" required&gt;</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD2 (zadana w T5, termin: T6):</strong> <em>Rozkład jazdy / cennik z tabelą (<code>colspan</code> + <code>rowspan</code>) oraz walidowanym formularzem rezerwacji</em>.
-                </div>
-            </section>
-
-            <!-- SLAJD 7: TYDZIEŃ 6 -->
-            <section class="slide" data-title="T6: Grafika WWW i obróbka w GIMP (CKE)">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 6 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.4</span>
-                </div>
-                <h2>Grafika na potrzeby stron WWW (JPG/PNG/WebP/SVG) i program GIMP</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Dobór formatów graficznych na INF.03</h3>
-                        <table class="mini-table">
-                            <tr><th>Format</th><th>Typ / Kompresja</th><th>Alfa</th><th>Zastosowanie</th></tr>
-                            <tr><td><strong>JPG</strong></td><td>Rastrowa / Stratna</td><td>NIE</td><td>Fotografie, banery zdjęciowe</td></tr>
-                            <tr><td><strong>PNG</strong></td><td>Rastrowa / Bezstratna</td><td>TAK</td><td>Logo z przezroczystością, zrzuty</td></tr>
-                            <tr><td><strong>WebP</strong></td><td>Rastrowa / Strat.+Bezstr.</td><td>TAK</td><td>Lekkie zdjęcia na nowoczesne WWW</td></tr>
-                            <tr><td><strong>GIF</strong></td><td>Rastrowa (256 kol.)</td><td>1-bit</td><td>Proste krótkie animacje</td></tr>
-                            <tr><td><strong>SVG</strong></td><td>Wektorowa (XML)</td><td>TAK</td><td>Ikony i logotypy bez pikselizacji</td></tr>
-                        </table>
-                    </div>
-                    <div class="card">
-                        <h3>Procedura obróbki w GIMP (wzorzec CKE)</h3>
-                        <ul>
-                            <li><strong>1. Tryb barw:</strong> <code>Obraz &rarr; Tryb &rarr; RGB</code> (na WWW zawsze RGB, nigdy CMYK!).</li>
-                            <li><strong>2. Kadrowanie (Shift+C):</strong> ustaw <em>Stałe: Proporcje</em> przed skalowaniem!</li>
-                            <li><strong>3. Skalowanie:</strong> <code>Obraz &rarr; Skaluj obraz</code> ze spiętym łańcuszkiem proporcji.</li>
-                            <li><strong>4. Odbicie lustrzane:</strong> <code>Obraz &rarr; Przekształcenie &rarr; Odbij poziomo</code>.</li>
-                            <li><strong>5. Przezroczystość:</strong> Prawy klik na warstwie &rarr; <strong>Dodaj kanał alfa</strong>!</li>
-                            <li><strong>6. Eksport:</strong> <code>Ctrl + Shift + E</code> (<code>.jpg</code> / <code>.png</code>), NIE <code>Ctrl + S</code> (<code>.xcf</code>)!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;!-- Grafika wektorowa SVG może być edytowana bezpośrednio jako kod tekstowy! --&gt;
-&lt;svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"&gt;
-    &lt;circle cx="50" cy="50" r="40" fill="#38bdf8" /&gt;
-&lt;/svg&gt;</code></pre>
-                <div class="callout danger">
-                    <strong>Pułapka GIMP:</strong> <code>Ctrl + S</code> zapisuje plik projektowy <code>.xcf</code>, którego przeglądarka nie otworzy! Zawsze używamy <strong>Wyeksportuj jako (Ctrl + Shift + E)</strong>.
-                </div>
-            </section>
-
-            <!-- SLAJD 8: TYDZIEŃ 7 -->
-            <section class="slide" data-title="T7: Wprowadzenie do CSS3, selektory i specyficzność">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 7 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2</span>
-                </div>
-                <h2>Wprowadzenie do CSS3 – arkusze, selektory, pseudoklasy i specyficzność</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Podpinanie stylów i selektory</h3>
-                        <ul>
-                            <li><strong>Zewnętrzny CSS (zalecany):</strong> <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>.</li>
-                            <li>Proste: tag (<code>p</code>), klasa (<code>.karta</code>), ID (<code>#baner</code>), grupowanie (<code>h1, h2</code>).</li>
-                            <li>Złożone: potomek (<code>nav a</code>), dziecko (<code>ul &gt; li</code>), sąsiad (<code>h2 + p</code>), atrybut (<code>input[type="text"]</code>).</li>
-                            <li>Pseudoklasy: <code>:hover</code>, <code>:focus</code>, <code>:first-child</code>, <code>:nth-child(even)</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Kaskadowość i Specyficzność (Wagi)</h3>
-                        <ul>
-                            <li><strong>1000 pkt</strong> – styl inline (<code>style="..."</code>)</li>
-                            <li><strong>100 pkt (1,0,0)</strong> – identyfikator (<code>#naglowek</code>)</li>
-                            <li><strong>10 pkt (0,1,0)</strong> – klasa (<code>.btn</code>), pseudoklasa (<code>:hover</code>), atrybut</li>
-                            <li><strong>1 pkt (0,0,1)</strong> – znacznik (<code>p</code>, <code>div</code>)</li>
-                            <li>Kolejność w pliku CSS decyduje dopiero przy <strong>remisie</strong> punktów!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>/* Selektor klasy i potomka + pseudoklasa hover */
-.menu a { color: #1d3557; text-decoration: none; }
-.menu a:hover { color: #e63946; }
-
-/* Pasy zebry w tabeli (wiersze parzyste) */
-tbody tr:nth-child(even) { background-color: #eef2f7; }
-
-/* Pojedynek: #p1 (100 pkt) wygrywa z p.tekst (11 pkt), nawet jeśli jest wyżej! */
-#p1 { color: red; }
-p.tekst { color: green; }</code></pre>
-                <div class="callout danger">
-                    <strong>Uwaga na spację:</strong> <code>p.info</code> = akapit z klasą info; <code>p .info</code> = element o klasie info <em>wewnątrz</em> akapitu! A w pseudoklasie <code>a:hover</code> NIE stawiamy spacji przed dwukropkiem!
-                </div>
-            </section>
-
-            <!-- SLAJD 9: TYDZIEŃ 8 -->
-            <section class="slide" data-title="T8: Model pudełkowy (Box Model), jednostki i tła">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 8 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2</span>
-                </div>
-                <h2>Model pudełkowy (Box Model), jednostki miar oraz kolory i tła</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: 4 warstwy Box Modelu</h3>
-                        <ul>
-                            <li>Od środka: <strong>Content</strong> &rarr; <strong>Padding</strong> (wyściółka z tłem) &rarr; <strong>Border</strong> (ramka) &rarr; <strong>Margin</strong> (odstęp zewnętrzny).</li>
-                            <li>Kolejność skrótu: <strong>Góra &rarr; Prawa &rarr; Dół &rarr; Lewa</strong> (zegar 12-3-6-9).</li>
-                            <li>Wyśrodkowanie bloku o podanej szerokości: <code>margin: 0 auto;</code></li>
-                            <li><strong>Reset obowiązkowy:</strong> <code>* { box-sizing: border-box; }</code> (<code>width</code> zawiera w sobie padding i ramkę!).</li>
-                            <li><code>display: block</code> vs <code>inline</code> vs <code>inline-block</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Jednostki i tła (Hero)</h3>
-                        <ul>
-                            <li><code>px</code> (ramki, detale), <code>%</code> (względem rodzica).</li>
-                            <li><code>rem</code> (względem <code>&lt;html&gt;</code>, domyślnie 16px) – najlepsze do typografii!</li>
-                            <li><code>vw</code> / <code>vh</code> (1% szerokości / wysokości okna przeglądarki).</li>
-                            <li>Kolory: HEX (<code>#1d3557</code>), <code>rgb()</code>, <code>rgba(..., 0.7)</code>, <code>hsl()</code>.</li>
-                            <li>Obraz tła: <code>background-size: cover; background-position: center;</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>* { box-sizing: border-box; }
-
-.kontener { width: 90%; max-width: 1000px; margin: 2rem auto; padding: 1.5rem; }
-
-.hero {
-    min-height: 70vh;
-    background-image: linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)), url("img/tlo.jpg");
-    background-size: cover;
-    background-position: center;
-}</code></pre>
-                <div class="callout">
-                    <strong>Zapamiętaj:</strong> Ścieżka w <code>url("...")</code> w pliku CSS liczona jest względem położenia <strong>pliku CSS</strong> (np. jeśli <code>style.css</code> siedzi w folderze <code>css/</code>, to piszemy <code>../img/tlo.jpg</code>)!
-                </div>
-            </section>
-
-            <!-- SLAJD 10: TYDZIEŃ 9 -->
-            <section class="slide" data-title="T9: Typografia, listy, tabele, formularze i bloki CKE">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 9 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2 • INF.03.3.6</span>
-                </div>
-                <h2>Typografia, stylowanie list, tabel, formularzy i klasyczne bloki CKE</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Typografia, menu i tabele</h3>
-                        <ul>
-                            <li>Stos fontów: <code>font-family: "Segoe UI", Arial, sans-serif;</code></li>
-                            <li>Czytelność: <code>line-height: 1.6;</code>, <code>max-width: 65ch;</code></li>
-                            <li>Menu poziome: <code>nav ul { list-style: none; }</code> + <code>nav a { display: block; padding: ...; }</code></li>
-                            <li>Tabela bez podwójnych linii: <strong><code>table { border-collapse: collapse; }</code></strong></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Formularze i układ blokowy CKE</h3>
-                        <ul>
-                            <li>Pola formularza: <code>font-family: inherit; width: 100%; padding: 10px;</code></li>
-                            <li>Przycisk submit: <code>cursor: pointer; border: none;</code> + <code>:hover</code>.</li>
-                            <li>Klasyczny układ blokowy: baner + bloki z <code>float: left;</code> (suma = 100%).</li>
-                            <li><strong>Kluczowe przy <code>float</code>:</strong> stopka musi mieć <strong><code>clear: both;</code></strong>!</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>table { width: 100%; border-collapse: collapse; }
-th, td { border: 1px solid #cbd5e1; padding: 10px 14px; }
-
-#lewy  { float: left; width: 30%; min-height: 450px; }
-#prawy { float: left; width: 70%; min-height: 450px; }
-footer { clear: both; text-align: center; padding: 14px; }</code></pre>
-                <div class="callout danger">
-                    <strong>Pułapka egzaminacyjna:</strong> <code>border-collapse: collapse;</code> wpisujemy na znaczniku <code>table</code>, nigdy na <code>td</code>! Natomiast <code>padding</code> w menu dajemy na <code>a</code>, żeby cały kafelek reagował na kliknięcie i <code>:hover</code>.
-                </div>
-            </section>
-
-            <!-- SLAJD 11: TYDZIEŃ 10 -->
-            <section class="slide" data-title="T10: Układ Flexbox (CKE) + PD3">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 10 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2 • INF.03.3.6</span>
-                </div>
-                <h2>Układ strony za pomocą CSS Flexbox (<code>display: flex</code>)</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Właściwości kontenera (Rodzic)</h3>
-                        <ul>
-                            <li><code>display: flex;</code> aktywuje model jednowymiarowy (1D).</li>
-                            <li><code>flex-direction:</code> <code>row</code> (poziomo) lub <code>column</code> (pionowo) – wyznacza <strong>oś główną</strong>!</li>
-                            <li><strong><code>justify-content</code>:</strong> wyrównanie na <strong>osi głównej</strong> (<code>center</code>, <code>space-between</code>, <code>space-evenly</code>).</li>
-                            <li><strong><code>align-items</code>:</strong> wyrównanie na <strong>osi poprzecznej</strong> (<code>stretch</code>, <code>center</code>).</li>
-                            <li><code>flex-wrap: wrap;</code> pozwala zawijać karty do kolejnych linii + <code>gap: 16px;</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Właściwości elementów (Dzieci)</h3>
-                        <ul>
-                            <li><code>flex: 1;</code> – element rośnie, zajmując dostępną resztę miejsca.</li>
-                            <li><code>flex: 0 0 25%;</code> – stała baza szerokości 25%.</li>
-                            <li><code>flex: 1 1 220px;</code> – responsywne karty bez <code>@media</code>!</li>
-                            <li><code>order: -1;</code> – zmiana wizualnej kolejności bez ruszania HTML.</li>
-                            <li><strong>Sticky footer:</strong> <code>body { display: flex; flex-direction: column; min-height: 100vh; }</code> + <code>main { flex: 1; }</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>.navbar { display: flex; justify-content: space-between; align-items: center; }
-
-.uklad-cke { display: flex; }
-.panel-lewy { flex: 0 0 25%; }
-.tresc-prawa { flex: 1; } /* Automatycznie równa wysokość z panelem lewym! */</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD3 (zadana w T10, termin: T11):</strong> <em>Stylowana strona w układzie Flexbox CKE</em> (baner, panel boczny, treść główna z kartami <code>flex-wrap</code>, cennik i stopka – bez użycia <code>float</code>!).
-                </div>
-            </section>
-
-            <!-- SLAJD 12: TYDZIEŃ 11 -->
-            <section class="slide" data-title="T11: Pozycjonowanie i CSS Grid + PD4">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 11 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2 • INF.03.3.6</span>
-                </div>
-                <h2>Pozycjonowanie w CSS oraz dwuwymiarowy CSS Grid</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: 5 trybów <code>position</code> i <code>z-index</code></h3>
-                        <ul>
-                            <li><code>static</code> – domyślny (<code>top/left/z-index</code> nie działają).</li>
-                            <li><code>relative</code> – zostaje w obiegu, tworzy <strong>kotwicę</strong> dla dziecka <code>absolute</code>!</li>
-                            <li><code>absolute</code> – wyrywa z obiegu, ustawia względem najbliższego przodka z <code>position !== static</code>.</li>
-                            <li><code>fixed</code> – przyklejony na stałe do okna (przycisk „▲ Góra”).</li>
-                            <li><code>sticky</code> – przykleja się po przewinięciu do <code>top: 0;</code> (pasek nawigacji).</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: CSS Grid (siatka 2D)</h3>
-                        <ul>
-                            <li><code>display: grid;</code> + <code>grid-template-columns: repeat(3, 1fr);</code></li>
-                            <li>Jednostka <strong><code>fr</code></strong> = ułamek wolnej przestrzeni.</li>
-                            <li>Rozciąganie kafelka: <code>grid-column: span 2; grid-row: span 2;</code></li>
-                            <li>Szablon obszarów <strong><code>grid-template-areas</code></strong> do układów stron.</li>
-                            <li>Dla zdjęć w kafelkach: <code>width: 100%; height: 100%; object-fit: cover;</code></li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>.karta { position: relative; }
-.plakietka { position: absolute; top: 10px; right: 10px; z-index: 5; }
-
-.galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.galeria figure:first-child { grid-column: span 2; grid-row: span 2; }</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD4 (zadana w T11, termin: T12):</strong> <em>Galeria i układ CSS Grid z grafiką przygotowaną w GIMP</em> + plakietki <code>absolute</code>.
-                </div>
-            </section>
-
-            <!-- SLAJD 13: TYDZIEŃ 12 -->
-            <section class="slide" data-title="T12: Responsive Web Design (RWD) + PD5">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 12 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.2 • INF.03.3.7</span>
-                </div>
-                <h2>Responsive Web Design (RWD) – <code>viewport</code>, <code>@media</code> i Mobile First</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>3 filary RWD</h3>
-                        <ul>
-                            <li><strong>Meta viewport</strong> w <code>&lt;head&gt;</code>:<br><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></li>
-                            <li><strong>Płynne kontenery:</strong> <code>width: 92%; max-width: 1140px;</code> zamiast sztywnego <code>width: 1100px</code>!</li>
-                            <li><strong>Elastyczne media:</strong> <code>img, video { max-width: 100%; height: auto; }</code></li>
-                            <li>Automatyczna siatka: <code>repeat(auto-fit, minmax(240px, 1fr))</code></li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Strategia Mobile First (<code>@media</code>)</h3>
-                        <ul>
-                            <li>Bazowe reguły CSS piszemy dla smartfona (1 kolumna, menu pionowe).</li>
-                            <li>Na <strong>końcu pliku CSS</strong> dodajemy progi rosnąco przez <code>min-width</code>:</li>
-                            <li><code>@media (min-width: 768px)</code> &rarr; tablet (2 kolumny, menu poziome).</li>
-                            <li><code>@media (min-width: 1024px)</code> &rarr; desktop (3 kolumny, pełny układ).</li>
-                            <li>Test w Chrome DevTools: <strong>Toggle Device Toolbar</strong> (<code>Ctrl+Shift+M</code>).</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>/* Baza dla telefonu */
-nav ul { display: flex; flex-direction: column; gap: 0.5rem; }
-
-/* Od tabletu wzwyż */
-@media (min-width: 768px) {
-    nav ul { flex-direction: row; justify-content: center; }
-    .siatka { grid-template-columns: repeat(2, 1fr); }
-}</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa PD5 (zadana w T12, termin: T13):</strong> <em>Responsywny Landing Page RWD (Mobile First) + walidacja W3C</em> (zero poziomego suwaka na 375px, 768px i 1280px).
-                </div>
-            </section>
-
-            <!-- SLAJD 14: TYDZIEŃ 13 -->
-            <section class="slide" data-title="T13: Walidacja W3C, WCAG 2.1 i SEO">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 13 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.6 • INF.03.3.7</span>
-                </div>
-                <h2>Standardy jakości: Walidacja W3C, SEO oraz dostępność WCAG 2.1</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Walidator W3C i podstawy SEO</h3>
-                        <ul>
-                            <li>Walidacja HTML (<code>validator.w3.org</code>) i CSS (<code>jigsaw.w3.org/css-validator/</code>) – tryb <em>File Upload</em> / <em>Direct Input</em>.</li>
-                            <li>Błędy naprawiamy <strong>od góry dokumentu</strong> (jeden brakujący tag psuje dół!).</li>
-                            <li><strong>SEO:</strong> unikalny <code>&lt;title&gt;</code>, <code>&lt;meta name="description"&gt;</code>, jeden <code>&lt;h1&gt;</code>, opisowe teksty linków i <code>alt</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: 4 zasady WCAG 2.1 (POUR)</h3>
-                        <ul>
-                            <li><strong>Postrzegalność:</strong> kontrast tekstu min. <strong>4.5:1</strong> (duży 3.0:1), opisowy <code>alt</code> (lub <code>alt=""</code> dla ozdobników).</li>
-                            <li><strong>Funkcjonalność:</strong> pełna obsługa klawiaturą (<code>Tab</code>), klikalne <code>&lt;button&gt;</code>/<code>&lt;a&gt;</code> zamiast <code>&lt;div&gt;</code>, widoczny <code>:focus-visible</code>!</li>
-                            <li><strong>Zrozumiałość:</strong> <code>lang="pl"</code>, etykiety <code>&lt;label&gt;</code> przy polach.</li>
-                            <li><strong>Rzetelność:</strong> poprawny kod bez zdublowanych <code>id</code> + audyt <strong>Lighthouse</strong>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>&lt;meta name="description" content="Serwis komputerowy w Gdańsku – diagnoza i naprawa w 24h."&gt;
-&lt;button type="button" aria-label="Zamknij okno"&gt;&amp;times;&lt;/button&gt;
-
-/* Wyraźna ramka dla użytkownika nawigującego klawiaturą (Tab) */
-a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: 3px solid #f59e0b;
-    outline-offset: 3px;
-}</code></pre>
-                <div class="callout danger">
-                    <strong>Zasada WCAG:</strong> Nigdy nie usuwaj <code>outline: none;</code> bez zdefiniowania własnego wyraźnego stylu <code>:focus-visible</code>! Osoba korzystająca z klawiatury traci wtedy widok kursora.
-                </div>
-            </section>
-
-            <!-- SLAJD 15: TYDZIEŃ 14 -->
-            <section class="slide" data-title="T14: Pierwsze kroki z JavaScript i DOM + PD6">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 14 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.5.2 • INF.03.5.3</span>
-                </div>
-                <h2>Pierwsze kroki z JavaScript – konsola, zmienne, zdarzenia i DOM</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A: Podpięcie, zmienne i Console</h3>
-                        <ul>
-                            <li>Podpięcie skryptu: <code>&lt;script src="skrypt.js" defer&gt;&lt;/script&gt;</code> (z tagiem zamykającym!).</li>
-                            <li>Diagnostyka błędów i testy: <code>console.log()</code> w DevTools (<em>Console</em>).</li>
-                            <li><code>const</code> (stała – domyślna), <code>let</code> (zmienna modyfikowalna).</li>
-                            <li>Łączenie tekstu z zmiennymi (grawisy): <code>`Witaj, ${imie}!`</code>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B: Zdarzenia i manipulacja DOM</h3>
-                        <ul>
-                            <li>Łapanie elementu: <code>document.getElementById("id")</code> lub <code>document.querySelector("#id")</code>.</li>
-                            <li>Zmiana tekstu: <code>el.textContent = "Nowy napis";</code></li>
-                            <li>Odczyt z <code>&lt;input&gt;</code>: <strong><code>pole.value</code></strong> (NIE <code>textContent</code>!).</li>
-                            <li>Przełączanie klasy CSS: <code>document.body.classList.toggle("dark");</code></li>
-                            <li>Reakcja na kliknięcie: <code>onclick="fn()"</code> lub <code>btn.addEventListener("click", fn)</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>const btn = document.querySelector("#btn-motyw");
-btn.addEventListener("click", () =&gt; {
-    document.body.classList.toggle("dark");
-});
-
-function powitaj() {
-    const imie = document.getElementById("pole-imie").value.trim();
-    document.getElementById("wynik").textContent = imie ? `Cześć, ${imie}!` : "Wpisz imię!";
-}</code></pre>
-                <div class="callout">
-                    <strong>Praca Domowa Zaliczeniowa PD6 (zadana w T14, prezentacja i oddanie w T15):</strong> <em>Zaliczeniowy mini-portal tematyczny (min. 2 podstrony, Flexbox/Grid, RWD, 0 błędów W3C, kontrast WCAG + interakcja JS)</em>.
-                </div>
-            </section>
-
-            <!-- SLAJD 16: TYDZIEŃ 15 -->
-            <section class="slide" data-title="T15: Prezentacje PD6 i mini-test INF.03">
-                <div class="slide-meta">
-                    <span class="week-pill">TYDZIEŃ 15 (Blok A + B)</span>
-                    <span class="inf-pill">INF.03.3.1–INF.03.3.7 • INF.03.5.3</span>
-                </div>
-                <h2>Podsumowanie semestru: Prezentacje portali PD6, mini-test INF.03 i oceny</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Blok A (Śr): Obrona projektów PD6</h3>
-                        <ul>
-                            <li>Krótka prezentacja strony na rzutniku (3–4 min / osoba).</li>
-                            <li>Test responsywności w DevTools na <code>375px</code>, <code>768px</code> i <code>1280px</code>.</li>
-                            <li>Demonstracja działania interakcji JavaScript i wyniku walidatora W3C.</li>
-                            <li>Odpowiedź na 2 pytania weryfikujące samodzielność napisania kodu.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Blok B (Cz): Mini-test INF.03 i klasyfikacja</h3>
-                        <ul>
-                            <li><strong>Mini-test pisemny:</strong> 20 pytań ABCD (30 minut), próg zaliczenia <strong>50% (10 pkt)</strong>.</li>
-                            <li>Zakres: sieci/URL, HTML5, tabele/formularze, GIMP/formaty, CSS3, Flexbox/Grid, RWD, WCAG, JS DOM.</li>
-                            <li>Wspólne omówienie klucza odpowiedzi i rozbrojenie najczęstszych pułapek.</li>
-                            <li>Wystawienie ocen semestralnych w dzienniku Librus/Vulcan.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card">
-                    <h3>Checklista przed oddaniem PD6 i testem</h3>
-                    <ul>
-                        <li>Brak spacji i polskich znaków w nazwach plików • Wszystkie ścieżki względne działają na innych komputerach.</li>
-                        <li>Każdy obrazek ma <code>alt</code> • Brak poziomego paska przewijania na smartfonie (<code>375px</code>).</li>
-                        <li>W3C HTML i CSS = <strong>0 błędów</strong> • Kontrast tekstu w WCAG &ge; <strong>4.5:1</strong> • Konsola JS bez błędów.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- SLAJD 17: ŚCIĄGA TECHNICZNA 1TPb -->
-            <section class="slide" data-title="Ściąga 1TPb: Składnia HTML5 / CSS3 / RWD / JS">
-                <div class="slide-meta">
-                    <span class="week-pill">ŚCIĄGA ZALICZENIOWA 1TPb</span>
-                    <span class="inf-pill">Szybkie odniesienie do testu i projektów</span>
-                </div>
-                <h2>Niezbędnik programisty Front-end (Klasa 1TPb)</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>HTML5 &amp; Grafika</h3>
-                        <ul>
-                            <li>Szkielet: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>.</li>
-                            <li>Tabela: <code>colspan</code> (poziom), <code>rowspan</code> (pion).</li>
-                            <li>Radio: wspólne <code>name</code>; Label: <code>for</code> = <code>id</code>.</li>
-                            <li>Ścieżka w górę: <code>../img/foto.jpg</code>.</li>
-                            <li>Grafika: JPG (zdjęcia), PNG (alfa), SVG (wektor), WebP (lekkie), tryb <strong>RGB</strong>.</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>CSS3 &amp; Układy</h3>
-                        <ul>
-                            <li>Reset: <code>* { box-sizing: border-box; }</code></li>
-                            <li>Specyficzność: <code>#id</code> (100) &gt; <code>.klasa</code> (10) &gt; <code>tag</code> (1).</li>
-                            <li>Tabele: <code>table { border-collapse: collapse; }</code></li>
-                            <li>Flexbox: <code>justify-content</code> (oś główna), <code>align-items</code> (poprzeczna), <code>flex-wrap: wrap</code>.</li>
-                            <li>Grid: <code>repeat(auto-fit, minmax(240px, 1fr))</code>.</li>
-                            <li>Pozycja: <code>relative</code> (rodzic) + <code>absolute</code> (dziecko).</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>RWD, WCAG &amp; JS</h3>
-                        <ul>
-                            <li>Viewport: <code>width=device-width, initial-scale=1.0</code></li>
-                            <li>Mobile First: bazowo telefon, dalej <code>@media (min-width: 768px)</code>.</li>
-                            <li>WCAG 2.1 AA: kontrast <strong>4.5:1</strong>, fokus <code>:focus-visible</code>, <code>alt</code>.</li>
-                            <li>JS: <code>&lt;script src="..." defer&gt;&lt;/script&gt;</code></li>
-                            <li>DOM: <code>querySelector</code>, <code>textContent</code>, <code>.value</code> (dla inputów), <code>classList.toggle</code>.</li>
-                        </ul>
-                    </div>
-                </div>
-                <pre><code>/* Złota baza każdego projektu 1TPb */
-* { box-sizing: border-box; }
-img { max-width: 100%; height: auto; display: block; }
-body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; }</code></pre>
-            </section>
-
-            <!-- SLAJD 18: HARMONOGRAM PD1-PD6 I OCENIANIE -->
-            <section class="slide" data-title="Podsumowanie: Prace domowe PD1–PD6 i kryteria">
-                <div class="slide-meta">
-                    <span class="week-pill">OCENIANIE I ZALICZENIA</span>
-                    <span class="inf-pill">Prace domowe PD1–PD6 • Próg 50%</span>
-                </div>
-                <h2>Harmonogram 6 ocenianych prac domowych i skala ocen</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>6 Ocenianych Prac Domowych (PD1–PD6)</h3>
-                        <table class="mini-table">
-                            <tr><th>Nr</th><th>Tytuł pracy</th><th>Zadana &rarr; Oddanie</th></tr>
-                            <tr><td><strong>PD1</strong></td><td>Wizytówka HTML5 (semantyka + listy)</td><td>T3 &rarr; T4</td></tr>
-                            <tr><td><strong>PD2</strong></td><td>Rozkład jazdy / cennik + formularz</td><td>T5 &rarr; T6</td></tr>
-                            <tr><td><strong>PD3</strong></td><td>Strona w układzie Flexbox CKE</td><td>T10 &rarr; T11</td></tr>
-                            <tr><td><strong>PD4</strong></td><td>Galeria CSS Grid + grafika GIMP</td><td>T11 &rarr; T12</td></tr>
-                            <tr><td><strong>PD5</strong></td><td>Responsywny Landing Page RWD + W3C</td><td>T12 &rarr; T13</td></tr>
-                            <tr><td><strong>PD6</strong></td><td>Zaliczeniowy mini-portal z JS</td><td>T14 &rarr; T15</td></tr>
-                        </table>
-                    </div>
-                    <div class="card">
-                        <h3>Zasady weryfikacji i kryteria ocen (1–6)</h3>
-                        <ul>
-                            <li>Każda praca oddawana jest z <strong>2 pytaniami ustnymi weryfikującymi samodzielność</strong>.</li>
-                            <li><strong>6 (celujący):</strong> 0 błędów W3C, perfekcyjne RWD/WCAG, bezbłędna obrona, &ge; 90% test.</li>
-                            <li><strong>5 (bardzo dobry):</strong> pełne spełnienie wymagań, czytelny kod, &ge; 80% test.</li>
-                            <li><strong>4 (dobry):</strong> drobne usterki estetyczne/walidacyjne, 65–79% test.</li>
-                            <li><strong>3 (dostateczny):</strong> poprawne podstawy HTML/CSS, wynik testu <strong>&ge; 50%</strong>.</li>
-                            <li><strong>2 (dopuszczający):</strong> kod odtwórczy z pomocą nauczyciela, 35–49%.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="callout">
-                    <strong>Gratulacje dla klasy 1TPb!</strong> Opanowanie solidnego fundamentu HTML5, CSS3 i podstaw JS w pierwszej klasie to najlepsza inwestycja na kolejne lata nauki i przyszły egzamin INF.03.
-                </div>
-            </section>
-
-        </div>
+  <div class="workspace">
+    <main class="slide-stage" id="slideStage">
+      <div class="slide-inner" id="slideContainer"></div>
     </main>
+    
+  </div>
 
-    <script>
-        (function () {
-            const slides = Array.from(document.querySelectorAll(".slide"));
-            const select = document.getElementById("slide-select");
-            const btnPrev = document.getElementById("btn-prev");
-            const btnNext = document.getElementById("btn-next");
-            const counter = document.getElementById("slide-counter");
-            const progressFill = document.getElementById("progress-fill");
+  <footer class="footer-hint">
+    <span>Technikum Cosinus Gdańsk · Kwalifikacja INF.03 · Semestr 10-tygodniowy</span>
+    <span>Nawigacja: <kbd>←</kbd> <kbd>→</kbd> <kbd>Spacja</kbd> | <kbd>Home</kbd> <kbd>End</kbd></span>
+  </footer>
+</div>
 
-            let current = 0;
+<script>
+(function () {
+  "use strict";
+  const IS_TEACHER = false;
+  const DECK = {"course_id": "wiai_1tpb", "title": "Witryny i aplikacje internetowe (WiAI) — Klasa 1TPb", "qualification": "INF.03", "lessons": [{"id": "L1", "week": "T1", "hours": 1, "key_cke": true, "topic": "BHP pracowni, architektura klient–serwer, protokoły HTTP/HTTPS, DNS i budowa URL", "cke_codes": "INF.03.1, INF.03.3.1, INF.03.5.5", "slides": [{"kind": "intro", "title": "Jak działa WWW, protokoły sieciowe i BHP pracowni", "subtitle": "L1 · Tydzień 1 · Kwalifikacja INF.03", "bullets": ["Zasady bezpiecznej i ergonomicznej pracy w pracowni komputerowej", "Różnica między Internetem a usługą WWW oraz model klient–serwer", "Protokoły HTTP/HTTPS, DNS, FTP/SFTP i kody odpowiedzi serwera", "Budowa adresu URL oraz diagnostyka w terminalu i DevTools"], "callout": {"type": "info", "title": "Cel egzaminacyjny INF.03", "text": "Pytania o DNS, porty 80/443 oraz kody 200/301/404/500 regularnie pojawiają się w części pisemnej egzaminu zawodowego."}}, {"kind": "theory", "title": "BHP pracowni oraz model klient–serwer", "bullets": ["Monitor na wysokości oczu (40–70 cm), proste plecy, stopy na podłodze, przerwy co 45–60 min", "Zakaz napojów przy stanowisku oraz samodzielnego odpinania kabli zasilających", "Internet = infrastruktura (kable, routery, TCP/IP); WWW = usługa stron internetowych", "Klient (przeglądarka) wysyła żądanie HTTP → Serwer odsyła odpowiedź (kod + HTML/CSS/JS/obrazy)"], "callout": {"type": "tip", "title": "Prosta analogia", "text": "Internet to sieć autostrad i skrzyżowań, a WWW to jeden z pojazdów poruszających się po tej sieci (obok poczty czy przesyłania plików)."}}, {"kind": "table", "title": "Kluczowe protokoły i kody odpowiedzi HTTP", "subtitle": "Zestawienie egzaminacyjne INF.03", "table": {"headers": ["Element", "Port / Kod", "Znaczenie", "Zastosowanie"], "rows": [["HTTP", "80 (TCP)", "Przesyłanie stron jawnym tekstem", "Nieszyfrowany ruch WWW"], ["HTTPS", "443 (TCP)", "HTTP + szyfrowanie TLS/SSL", "Logowanie, płatności, standard WWW"], ["DNS", "53 (UDP/TCP)", "Domena → adres IP", "Tłumaczenie np. cke.gov.pl"], ["200 / 301", "Sukces / Przekierowanie", "OK / Trwałe przeniesienie", "Pobranie zasobu lub ruch na HTTPS"], ["404 / 500", "Błąd klienta / serwera", "Nie znaleziono / Błąd serwera", "Literówka w URL / awaria skryptu"]]}}, {"kind": "code", "title": "Budowa URL i polecenia diagnostyczne", "code": {"lang": "text", "caption": "Anatomia URL i szybkie testy w PowerShell", "content": "https://sklep.example.pl:443/katalog/strona.html?kat=ssd#opis\n  |            |          |        |               |      |\nprotokół    domena       port   ścieżka        parametry kotwica\n\n# Sprawdzenie adresu IP domeny (DNS):\nnslookup cke.gov.pl\n\n# Pobranie nagłówków odpowiedzi HTTP:\ncurl.exe -I https://cke.gov.pl"}, "callout": {"type": "warn", "title": "Pułapka w Chrome DevTools", "text": "Zakładka Network rejestruje ruch na bieżąco. Jeśli ją otworzysz po załadowaniu strony, będzie pusta — wciśnij Ctrl + R, aby odświeżyć!"}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne do wykonania na lekcji", "bullets": ["Ćwiczenie 1.1: Użyj nslookup, curl.exe -I oraz DevTools Network (Ctrl + R) dla gdansk.pl i nieistniejącej podstrony; zapisz raport_sieci.txt i rozpisz elementy przykładowego URL.", "Ćwiczenie 1.2: Odpowiedz na pytania kontrolne dotyczące portów HTTP/HTTPS/DNS, kodów 200/301/403/404/500 oraz zasad BHP."], "callout": {"type": "info", "title": "Wskazówka", "text": "Jeśli przy wejściu na adres zobaczysz najpierw kod 301 lub 302, spójrz na kolejny wpis w Network — tam pojawi się właściwy status 200 OK."}}]}, {"id": "L2", "week": "T1", "hours": 1, "key_cke": true, "topic": "Środowisko VS Code, Live Server, DevTools i szkielet dokumentu HTML5 (head, nagłówki, akapity)", "cke_codes": "INF.03.3.1, INF.03.5.5", "slides": [{"kind": "intro", "title": "Środowisko VS Code, DevTools i szkielet HTML5", "subtitle": "L2 · Tydzień 1 · Kwalifikacja INF.03", "bullets": ["Zasady nazewnictwa plików i organizacja folderu projektu w VS Code", "Praca z Live Server, skrótami Emmet (`!` + `Tab`) i Chrome DevTools", "Kompletna struktura dokumentu HTML5 (`<!DOCTYPE html>`, `<head>`, `<body>`)", "Hierarchia nagłówków `<h1>`–`<h6>`, akapity `<p>`, `<br>`, `<hr>` i komentarze"]}, {"kind": "table", "title": "VS Code + Live Server – najważniejsze skróty", "table": {"headers": ["Skrót / Opcja", "Działanie", "Wskazówka praktyczna"], "rows": [["File → Open Folder", "Otwiera katalog projektu", "Wymagane do działania Live Servera"], ["`!` + `Tab`", "Emmet: szkielet HTML5", "Działa w pliku zapisanym jako `.html`"], ["`Ctrl + S`", "Zapisuje zmiany", "Biała kropka na karcie = plik niezapisany!"], ["`Ctrl + /`", "Komentarz HTML/CSS", "Tworzy `<!-- ... -->`"], ["`Alt + Shift + F`", "Formatowanie kodu", "Automatycznie poprawia wcięcia"], ["`F12` → Elements", "Podgląd drzewa DOM", "Zmiany w DevTools znikają po `F5`"]]}}, {"kind": "code", "title": "Minimalny poprawny szkielet HTML5", "code": {"lang": "html", "caption": "index.html", "content": "<!DOCTYPE html>\n<html lang=\"pl\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Wizytówka 1TPb<\/title>\n<\/head>\n<body>\n    <!-- Komentarz niewidoczny na stronie -->\n    <h1>Główny tytuł dokumentu<\/h1>\n    <p>Pierwszy akapit treści.<\/p>\n<\/body>\n<\/html>"}, "callout": {"type": "info", "title": "Dlaczego `lang=\"pl\"` i `UTF-8`?", "text": "`UTF-8` gwarantuje poprawne polskie znaki (ąęćłńóśźż), a `lang=\"pl\"` informuje czytniki ekranu i wyszukiwarki o języku strony."}}, {"kind": "pitfalls", "title": "Nagłówki, akapity i pułapki CKE", "bullets": ["Jeden `<h1>` jako główny tytuł strony, potem `<h2>`, a wewnątrz niego `<h3>`", "Nie przeskakuj z `<h1>` na `<h4>` tylko dla rozmiaru czcionki — wygląd ustawiamy w CSS", "Znacznik `<br>` łamie wiersz np. w adresie — nie stosuj `<br><br>` zamiast nowego `<p>`", "Zamykaj tagi w odwrotnej kolejności niż je otwierasz (brak krzyżowania znaczników)"], "callout": {"type": "warn", "title": "Częsty błąd początkujących", "text": "Edycja kodu w Chrome DevTools (Elements) służy tylko do testów na żywo — po odświeżeniu `F5` wraca stan zapisany w pliku na dysku."}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne w VS Code", "bullets": ["Ćwiczenie 2.1: Utwórz folder `tydzien_01_strona` i plik `index.html` z `lang=\"pl\"`, tytułem, `<h1>` i dwoma `<p>`; uruchom przez Go Live i zbadaj w DevTools.", "Ćwiczenie 2.2: Napisz `artykul.html` z poprawną hierarchią `h1` → `h2` → `h3`, użyj `<br>` w adresie oraz `<hr>`, a następnie wskaż 4 błędy w podanym fragmencie HTML."]}]}, {"id": "L3", "week": "T1", "hours": 2, "key_cke": true, "topic": "Formatowanie tekstu, encje znakowe, listy (ul, ol, dl) i znaczniki semantyczne HTML5", "cke_codes": "INF.03.3.1, INF.03.3.6", "slides": [{"kind": "intro", "title": "Formatowanie, encje, listy i semantyka HTML5", "subtitle": "L3 · Tydzień 1 · Kwalifikacja INF.03", "bullets": ["Semantyczne formatowanie tekstu (`strong`, `em`, `mark`, `del`, `sub`, `sup`, `code`, `pre`)", "Encje znakowe HTML (`&lt;`, `&gt;`, `&nbsp;`, `&copy;`, `&euro;`)", "Listy `<ul>`, `<ol>`, `<dl>` oraz poprawne zagnieżdżanie podlist", "Znaczniki struktury strony HTML5 zamiast nadużywania `<div>`"]}, {"kind": "table", "title": "Formatowanie tekstu i najważniejsze encje", "table": {"headers": ["Znacznik / Encja", "Zastosowanie", "Przykład"], "rows": [["`<strong>` / `<em>`", "Ważny tekst / akcent w zdaniu", "`<strong>Uwaga:<\/strong>`"], ["`<del>` / `<mark>`", "Stara cena / podświetlenie nowej", "`<del>20 zł<\/del> <mark>15 zł<\/mark>`"], ["`<sub>` / `<sup>`", "Indeks dolny / górny", "`H<sub>2<\/sub>O`, `m<sup>2<\/sup>`"], ["`<code>` / `<pre>`", "Kod liniowy / blok z wcięciami", "`<code>&lt;p&gt;<\/code>`"], ["`&lt;` `&gt;` `&amp;`", "Znaki `<`, `>`, `&` jako tekst", "`&lt;h1&gt;`"], ["`&nbsp;` / `&copy;`", "Twarda spacja / symbol `©`", "`w&nbsp;Gdańsku`, `&copy; 2026`"]]}}, {"kind": "code", "title": "Listy HTML5 i poprawne zagnieżdżanie", "code": {"lang": "html", "caption": "ul, ol (zagnieżdżenie wewnątrz li) oraz dl/dt/dd", "content": "<ol type=\"I\">\n    <li>Sprzęt<\/li>\n    <li>Programowanie\n        <ul>\n            <li>HTML5<\/li>\n            <li>CSS3<\/li>\n        <\/ul>\n    <\/li>\n<\/ol>\n\n<dl>\n    <dt>DNS<\/dt>\n    <dd>Tłumaczy nazwę domeny na adres IP.<\/dd>\n<\/dl>"}, "callout": {"type": "warn", "title": "Najczęstszy błąd egzaminacyjny", "text": "Bezpośrednim dzieckiem `<ul>` i `<ol>` może być WYŁĄCZNIE `<li>`! Podlistę wstawiamy przed zamknięciem `<\/li>`, nigdy między dwoma `<li>`."}}, {"kind": "table", "title": "Semantyka sekcji HTML5 zamiast `<div>`", "table": {"headers": ["Znacznik", "Rola na stronie", "Typowa zawartość"], "rows": [["`<header>`", "Nagłówek strony lub artykułu", "Logo, tytuł `<h1>`, hasło"], ["`<nav>`", "Menu nawigacyjne", "Lista `<ul><li>...<\/li><\/ul>`"], ["`<main>`", "Główna treść strony (unikalna)", "Sekcje `<section>` i artykuły"], ["`<section>`", "Sekcja tematyczna z nagłówkiem", "`<h2>` + powiązana treść"], ["`<article>`", "Niezależna treść (np. news, wpis)", "Własny `<header>` i `<footer>`"], ["`<aside>` / `<footer>`", "Panel boczny / stopka", "Słowniczek / prawa autorskie"]]}}, {"kind": "exercises", "title": "Zadania do wykonania na lekcji", "bullets": ["Ćwiczenie 3.1: Karta produktu i mini-ściąga kodera (`formatowanie.html`) z `sub`, `sup`, `del`, `mark`, `kbd`, `pre` i encjami.", "Ćwiczenie 3.2: Szkielet semantyczny portalu informacyjnego (`portal.html`) z `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`.", "Ćwiczenie 3.3: Menu `<ul>` w `<nav>`, lista `<ol type=\"I\">` z zagnieżdżoną podlistą `<ul>` wewnątrz `<li>` oraz słowniczek `<dl>` w `<aside>`."]}]}, {"id": "L4", "week": "T2", "hours": 2, "key_cke": true, "topic": "Hiperłącza (a), ścieżki względne/bezwzględne oraz grafika i multimedia (img, audio, video)", "cke_codes": "INF.03.3.1, INF.03.3.5", "slides": [{"kind": "intro", "title": "Hiperłącza, ścieżki oraz grafika i multimedia", "subtitle": "L4 · Tydzień 2 · Kwalifikacja INF.03", "bullets": ["Linki zewnętrzne (`target=\"_blank\"`), kotwice (`#id`), `mailto:` i `tel:`", "Ścieżki względne (`./`, `../`, `podfolder/plik`) vs ścieżki bezwzględne", "Osadzanie obrazów (`<img>`, `alt`, `width`, `height`, `<figure>/<figcaption>`)", "Odtwarzacze HTML5: `<audio controls>` i `<video controls poster>`"]}, {"kind": "compare", "title": "Ścieżki względne w praktyce — pułapki katalogowe", "codes": [{"lang": "html", "caption": "Z poziomu index.html (katalog główny)", "content": "<a href=\"strony/gdansk.html\">Gdańsk<\/a>\n<img src=\"img/logo.png\" alt=\"Logo\">"}, {"lang": "html", "caption": "Z poziomu strony/gdansk.html (podfolder)", "content": "<a href=\"../index.html\">Start<\/a>\n<a href=\"sopot.html\">Sopot<\/a>\n<img src=\"../img/zuraw.jpg\" alt=\"Żuraw\">"}], "callout": {"type": "warn", "title": "Błąd dyskwalifikujący!", "text": "Nigdy nie wpisuj ścieżek typu `C:\\Users\\Jan\\img\\foto.jpg`! Zawsze używamy ścieżek względnych względem pliku HTML."}}, {"kind": "table", "title": "Rodzaje odnośników w znaczniku `<a>`", "table": {"headers": ["Cel linku", "Zapis `href` / atrybuty", "Działanie"], "rows": [["Strona zewnętrzna", "`href=\"https://...\" target=\"_blank\" rel=\"noopener noreferrer\"`", "Otwiera bezpiecznie w nowej karcie"], ["Kotwica na tej stronie", "`href=\"#kontakt\"` (cel ma `id=\"kontakt\"`)", "Przewija płynnie do wybranej sekcji"], ["Kotwica na innej stronie", "`href=\"../index.html#kontakt\"`", "Przechodzi do pliku i przewija do sekcji"], ["Poczta / telefon", "`href=\"mailto:...\"` / `href=\"tel:+48...\"`", "Uruchamia klienta poczty / połączenie"]]}}, {"kind": "code", "title": "Grafika i multimedia HTML5", "code": {"lang": "html", "caption": "figure, audio oraz video z posterem", "content": "<figure>\n    <img src=\"img/zuraw.jpg\" alt=\"Żuraw w Gdańsku\" width=\"600\" height=\"400\">\n    <figcaption>Fot. 1. Żuraw nad Motławą<\/figcaption>\n<\/figure>\n\n<audio controls>\n    <source src=\"media/mewy.mp3\" type=\"audio/mpeg\">\n    Brak obsługi audio.\n<\/audio>\n\n<video controls width=\"640\" poster=\"img/okladka.jpg\">\n    <source src=\"media/gdansk.mp4\" type=\"video/mp4\">\n    Brak obsługi wideo.\n<\/video>"}}, {"kind": "exercises", "title": "Ćwiczenia do wykonania na lekcji", "bullets": ["Ćwiczenie 4.1: Zbuduj serwis 3-stronicowy (`index.html` + `strony/gdansk.html` + `strony/sopot.html`) z nawigacją względną, kotwicami `#historia` i `#kontakt`, `mailto:`, `tel:` oraz linkiem `target=\"_blank\"`.", "Ćwiczenie 4.2: Dodaj klikalne logo w nagłówku, zdjęcie `../img/zuraw.jpg` w `<figure>` na podstronie oraz odtwarzacze `<audio>` i `<video>` na stronie głównej."]}]}, {"id": "L5", "week": "T2", "hours": 2, "key_cke": true, "topic": "Tabele danych w HTML5 (table, thead, tbody, colspan, rowspan)", "cke_codes": "INF.03.3.1", "slides": [{"kind": "intro", "title": "Tabele danych w HTML5 (`colspan` i `rowspan`)", "subtitle": "L5 · Tydzień 2 · Kwalifikacja INF.03", "bullets": ["Semantyczna struktura tabeli (`caption`, `thead`, `tbody`, `tfoot`)", "Komórki nagłówkowe `<th>` z atrybutem `scope=\"col\"` i `scope=\"row\"`", "Scalanie komórek w poziomie (`colspan`) oraz w pionie (`rowspan`)", "Algorytm liczenia komórek w wierszu bez wystających krawędzi"]}, {"kind": "table", "title": "Znaczniki i atrybuty tabeli HTML5", "table": {"headers": ["Znacznik / Atrybut", "Rola", "Zasada poprawności"], "rows": [["`<table>` / `<caption>`", "Kontener tabeli / tytuł", "`<caption>` jako pierwszy element w tabeli"], ["`<thead>` `<tbody>` `<tfoot>`", "Nagłówek / dane / stopka", "Dzielą tabelę logicznie na 3 sekcje"], ["`<tr>`", "Wiersz tabeli", "Zawiera wyłącznie `<th>` lub `<td>`"], ["`<th scope=\"col|row\">`", "Nagłówek kolumny lub wiersza", "Poprawia dostępność dla czytników"], ["`colspan=\"N\"`", "Scala `N` kolumn w poziomie", "W TYM SAMYM `<tr>` o `N - 1` komórek mniej"], ["`rowspan=\"N\"`", "Scala `N` wierszy w pionie", "W `N - 1` KOLEJNYCH `<tr>` o 1 komórkę mniej"]]}}, {"kind": "code", "title": "Przykład scalania `rowspan` i `colspan`", "code": {"lang": "html", "caption": "Fragment 3-kolumnowej tabeli", "content": "<tbody>\n    <tr>\n        <td rowspan=\"2\">Blok E1<\/td>\n        <td>Gdańsk → Sopot<\/td>\n        <td>8 zł<\/td>\n    <\/tr>\n    <tr>\n        <!-- Pierwsza kolumna zajęta z wiersza wyżej! -->\n        <td>Gdańsk → Gdynia<\/td>\n        <td>12 zł<\/td>\n    <\/tr>\n<\/tbody>\n<tfoot>\n    <tr><td colspan=\"3\">Ulga uczniowska 49%<\/td><\/tr>\n<\/tfoot>"}, "callout": {"type": "tip", "title": "Złota reguła liczenia", "text": "Suma komórek wpisanych w wierszu plus komórek 'spadających' z góry przez `rowspan` musi zawsze równać się liczbie kolumn całej tabeli."}}, {"kind": "pitfalls", "title": "Pułapki egzaminacyjne w tabelach", "bullets": ["Nieusunięcie komórki w kolejnym wierszu po `rowspan` powoduje efekt wystającego zęba po prawej", "Wpisanie `<th>` lub `<td>` bez obejmującego wiersza `<tr>` jest błędem walidacji W3C", "Nie używamy tabel do budowania układu strony — od tego są CSS Flexbox i CSS Grid", "Atrybut `border=\"1\"` stosujemy tylko roboczo do podglądu siatki przed dodaniem CSS"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z tabel", "bullets": ["Ćwiczenie 5.1: Zbuduj `tabela_plan.html` (4 kolumny, 5 wierszy, wielokrotne `rowspan=\"2\"`, `colspan=\"2\"` oraz `tfoot` z `colspan=\"4\"`).", "Ćwiczenie 5.2: Zbuduj `cennik_tabela.html` (3 kolumny, `scope=\"col\"` i `scope=\"row\"`, `rowspan=\"2\"` dla kategorii, wiersz promocyjny `colspan=\"2\"` oraz `tfoot`)."]}]}, {"id": "L6", "week": "T3", "hours": 2, "key_cke": true, "topic": "Formularze HTML5 (form, input, label, select, textarea) i wbudowana walidacja pól", "cke_codes": "INF.03.3.1, INF.03.5.3", "slides": [{"kind": "intro", "title": "Formularze HTML5 i wbudowana walidacja pól", "subtitle": "L6 · Tydzień 3 · Kwalifikacja INF.03", "bullets": ["Struktura `<form>`, metody `GET` vs `POST`, grupy `<fieldset>` i `<legend>`", "Powiązanie `<label for=\"...\">` z `id` oraz rola atrybutu `name`", "Typy `<input>`, listy `<select>` i pola `<textarea>`", "Walidacja HTML5: `required`, `min`/`max`, `minlength`, `pattern`"]}, {"kind": "table", "title": "Kluczowe typy pól i walidacja HTML5", "table": {"headers": ["Kontrolka / Atrybut", "Zastosowanie", "Pułapka"], "rows": [["`method=\"post\"` vs `get`", "Przesyłanie danych formularza", "Hasła zawsze przez `post` (nie widać ich w URL)"], ["`<label for=\"x\">`", "Opis kontrolki", "`for` łączy się z `id=\"x\"`, nie z `name`!"], ["`type=\"radio\"`", "Wybór jednej opcji z wielu", "Wspólne `name`, ale unikalne `id` i różne `value`"], ["`type=\"number\"` / `date`", "Liczba / kalendarz", "Kontrola zakresu przez `min` i `max`"], ["`pattern=\"[0-9]{2}-[0-9]{3}\"`", "Wzorzec np. kodu pocztowego", "Wymusza format po dodaniu `required`"], ["`<textarea>`", "Dłuższy tekst wieloliniowy", "Bez spacji w środku, inaczej znika `placeholder`"]]}}, {"kind": "code", "title": "Wzorcowy fragment formularza", "code": {"lang": "html", "caption": "fieldset, label, pattern oraz grupa radio", "content": "<form action=\"#\" method=\"post\">\n    <fieldset>\n        <legend>Dane uczestnika<\/legend>\n        <label for=\"kod\">Kod pocztowy:<\/label>\n        <input type=\"text\" id=\"kod\" name=\"kod\" pattern=\"[0-9]{2}-[0-9]{3}\" required>\n\n        <input type=\"radio\" id=\"p1\" name=\"poziom\" value=\"podst\" checked>\n        <label for=\"p1\">Od podstaw<\/label>\n        <input type=\"radio\" id=\"p2\" name=\"poziom\" value=\"zaaw\">\n        <label for=\"p2\">Zaawansowany<\/label>\n    <\/fieldset>\n    <button type=\"submit\">Wyślij<\/button>\n    <button type=\"reset\">Wyczyść<\/button>\n<\/form>"}}, {"kind": "pitfalls", "title": "Najczęstsze błędy w formularzach CKE", "bullets": ["Nadanie różnych atrybutów `name` w grupie `radio` (wtedy można zaznaczyć wszystkie naraz)", "Brak `id` lub błędne `for` w `<label>` — uczeń myli `id` z `name`", "Pozostawienie spacji wewnątrz `<textarea>   <\/textarea>` po autoformatowaniu kodu", "Przesyłanie hasła metodą `GET`, co ujawnia je w pasku adresu przeglądarki"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z formularzy", "bullets": ["Ćwiczenie 6.1: Zbuduj `formularz.html` z dwoma `<fieldset>`, polami `text`, `email`, `password`, `number`, `date`, `pattern`, grupą `radio`, `<select>`, `<textarea>`, `checkbox` i przyciskami `submit`/`reset`.", "Ćwiczenie 6.2: Znajdź i napraw 4 błędy w podanym fragmencie formularza rejestracyjnego."]}]}, {"id": "L7", "week": "T3", "hours": 1, "key_cke": true, "topic": "Grafika komputerowa w WWW – rastrowa vs wektorowa (JPG, PNG, WebP, SVG) i model RGB/HEX", "cke_codes": "INF.03.3.4", "slides": [{"kind": "intro", "title": "Grafika komputerowa w WWW i model barw RGB/HEX", "subtitle": "L7 · Tydzień 3 · Kwalifikacja INF.03", "bullets": ["Grafika rastrowa (bitmapa) vs grafika wektorowa (SVG)", "Porównanie formatów JPG, PNG, WebP, GIF oraz SVG", "Modele barw RGB, RGBA oraz zapis szesnastkowy HEX (`#RRGGBB`)", "Edycja prostego kodu wektorowego SVG w VS Code"]}, {"kind": "table", "title": "Formaty graficzne WWW — porównanie egzaminacyjne", "table": {"headers": ["Format", "Typ", "Kompresja", "Alfa (przezroczystość)", "Najlepsze użycie"], "rows": [["JPG", "Rastrowa", "Stratna", "Nie", "Fotografie i zdjęcia"], ["PNG-24", "Rastrowa", "Bezstratna", "Tak (pełna)", "Logo rastrowe, zrzuty ekranu"], ["WebP", "Rastrowa", "Stratna / bezstratna", "Tak (pełna)", "Nowoczesne lekkie obrazy WWW"], ["GIF", "Rastrowa (256 kol.)", "Bezstratna", "1-bit (tak/nie)", "Proste animacje"], ["SVG", "Wektorowa (XML)", "Tekst XML", "Tak", "Ikony i logo o nieskończonej skali"]]}}, {"kind": "theory", "title": "Modele kolorów: RGB, RGBA, HEX (i kiedy CMYK)", "bullets": ["RGB (0–255 na kanał): `rgb(255, 0, 0)` = czerwień, `rgb(0, 0, 0)` = czerń, `rgb(255, 255, 255)` = biel", "RGBA: 4. parametr alfa (`0.0` do `1.0`) steruje przezroczystością koloru", "HEX `#RRGGBB`: szesnastkowy zapis kanałów (`00` = 0, `FF` = 255), np. `#00FF00` to zieleń", "Tryb CMYK służy wyłącznie do druku; w plikach na WWW zawsze pracujemy w trybie RGB"]}, {"kind": "code", "title": "Grafika wektorowa SVG wprost w kodzie", "code": {"lang": "xml", "caption": "ikona.svg — edytowalny kod XML", "content": "<svg width=\"120\" height=\"120\" viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\">\n    <rect x=\"5\" y=\"5\" width=\"110\" height=\"110\" rx=\"16\" fill=\"#1d3557\" />\n    <circle cx=\"60\" cy=\"60\" r=\"35\" fill=\"#e63946\" />\n    <text x=\"60\" y=\"66\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"18\">WWW<\/text>\n<\/svg>"}, "callout": {"type": "info", "title": "Skalowanie bez straty jakości", "text": "Plik `ikona.svg` osadzony przez `<img src=\"ikona.svg\" width=\"800\">` pozostanie idealnie ostry w przeciwieństwie do małego pliku JPG/PNG."}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne", "bullets": ["Ćwiczenie 7.1: Napisz w VS Code ikonę `ikona.svg` (prostokąt, okrąg, napis), a w `formaty.html` osadź ją i stwórz tabelę porównującą JPG, PNG, WebP i SVG.", "Ćwiczenie 7.2: Rozwiąż zestaw pytań CKE o dobór formatu grafiki, kolory `#00FF00` / `rgb(0,0,255)` / `rgba` oraz różnicę RGB vs CMYK."]}]}, {"id": "L8", "week": "T3", "hours": 1, "key_cke": true, "topic": "Obróbka i optymalizacja grafiki pod strony WWW w programie GIMP (wzorzec CKE)", "cke_codes": "INF.03.3.4", "slides": [{"kind": "intro", "title": "Obróbka i optymalizacja grafiki w GIMP (wzorzec CKE)", "subtitle": "L8 · Tydzień 3 · Kwalifikacja INF.03", "bullets": ["Tryb RGB i bezpieczne kadrowanie + skalowanie ze spiętym łańcuszkiem", "Odbicie lustrzane poziome/pionowe całego obrazu", "Kanał alfa i usuwanie tła do przezroczystego PNG", "Eksport na WWW (`Ctrl + Shift + E`) vs zapis roboczy `.xcf` (`Ctrl + S`)"]}, {"kind": "table", "title": "Ściąga poleceń GIMP pod egzamin INF.03", "table": {"headers": ["Zadanie CKE", "Polecenie / Skrót w GIMP", "Ważna zasada"], "rows": [["Tryb kolorów", "`Obraz → Tryb → RGB`", "Obowiązkowe przed obróbką GIF/skali szarości"], ["Kadrowanie", "`Shift + C` → `Stałe: Proporcje`", "Wpisz np. `800:250` przed skalowaniem"], ["Skalowanie", "`Obraz → Skaluj obraz...`", "Pilnuj spiętego łańcuszka! Jednostka `px`"], ["Odbicie lustrzane", "`Obraz → Przekształcenie → Odbij...`", "Obraca cały obraz bez ucinania"], ["Przezroczystość", "`Warstwa → Przezroczystość → Dodaj kanał alfa`", "Musi być szachownica przed eksportem PNG"], ["Eksport WWW", "`Ctrl + Shift + E` (*Wyeksportuj jako*)", "`Ctrl + S` tworzy `.xcf`, który nie działa w HTML"]]}}, {"kind": "pitfalls", "title": "3 najczęstsze pułapki w GIMP na egzaminie", "bullets": ["Rozpięcie łańcuszka przy skalowaniu zniekształca zdjęcie — najpierw kadruj do docelowej proporcji (`800:250`), potem skaluj", "Kasowanie tła różdżką (`U`) bez dodanego kanału alfa zostawia jednolitą plamę zamiast przezroczystości", "Ręczna zmiana rozszerzenia w Eksploratorze Windows z `.png` na `.jpg` nie konwertuje pliku — zawsze używaj *Wyeksportuj jako*"], "callout": {"type": "tip", "title": "Szybki test w HTML", "text": "Sprawdź wyeksportowane logo PNG na ciemnym tle (`background-color: #1d3557`), aby od razu wyłapać zapomniany kanał alfa."}}, {"kind": "exercises", "title": "Zadania praktyczne w GIMP", "bullets": ["Ćwiczenie 8.1: Przygotuj `baner.jpg` (800×250 px, kadrowanie + skalowanie), `produkt_odbicie.jpg` (300×300 px, odbicie poziome) i `logo_przezroczyste.png` (kanał alfa) oraz osadź je w `galeria_grafik.html`.", "Ćwiczenie 8.2: Rozwiąż 3 scenariusze diagnostyki błędów GIMP (`.xcf` w `<img>`, brak szachownicy po `Delete`, spłaszczony baner)."]}]}, {"id": "L9", "week": "T4", "hours": 2, "key_cke": true, "topic": "Wprowadzenie do CSS3 – dołączanie stylów, selektory proste i złożone, pseudoklasy i specyficzność", "cke_codes": "INF.03.3.2", "slides": [{"kind": "intro", "title": "Wprowadzenie do CSS3, selektory i specyficzność", "subtitle": "L9 · Tydzień 4 · Kwalifikacja INF.03", "bullets": ["Zewnętrzny arkusz stylów `<link rel=\"stylesheet\" href=\"style.css\">`", "Selektory proste (`tag`, `.klasa`, `#id`, `*`, grupowanie `h1, h2`)", "Kombinatory (` `, `>`, `+`), selektory atrybutów i pseudoklasy (`:hover`, `:focus`, `:nth-child`)", "Kaskadowość i obliczanie specyficzności selektorów"]}, {"kind": "table", "title": "Selektory złożone i pseudoklasy", "table": {"headers": ["Selektor", "Nazwa", "Co wybiera?"], "rows": [["`.klasa` / `#id`", "Klasa / ID", "Elementy z `class` / unikalny z `id`"], ["`nav > ul > li`", "Bezpośrednie dziecko", "`li` będące wprost w `ul` wewnątrz `nav`"], ["`h2 + p`", "Bezpośredni sąsiad", "Pierwszy `<p>` zaraz po `<h2>`"], ["`a[target=\"_blank\"]`", "Selektor atrybutu", "Linki otwierające się w nowej karcie"], ["`:hover` / `:focus`", "Pseudoklasy stanu", "Najechanie myszą / aktywne pole"], ["`:nth-child(even)`", "Pseudoklasa pozycji", "Co drugi (parzysty) element, np. wiersz tabeli"]]}}, {"kind": "code", "title": "Specyficzność selektorów (ID > klasa > tag)", "code": {"lang": "css", "caption": "Trójka wag: (liczba ID, liczba klas/atrybutów/pseudoklas, liczba tagów)", "content": "#p1     { color: red; }   /* (1, 0, 0) -> najwyższa waga! */\np.tekst { color: green; } /* (0, 1, 1) */\n.tekst  { color: blue; }  /* (0, 1, 0) */\np       { color: gray; }  /* (0, 0, 1) */"}, "callout": {"type": "warn", "title": "Pułapka kolejności", "text": "Kolejność zapisu w pliku CSS decyduje dopiero wtedy, gdy dwa selektory mają IDENTYCZNĄ specyficzność. ID zawsze wygrywa z klasą, nawet jeśli zapisano je wyżej."}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne w CSS3", "bullets": ["Ćwiczenie 9.1: Podepnij `style.css` do `wizytowka.html` i ostyluj `#naglowek`, `.sekcja`, `.sekcja.wyrozniona`, `h1, h2` oraz `.stopka`.", "Ćwiczenie 9.2: W `selektory.html` / `selektory.css` użyj `nav > ul > li`, `a[target=\"_blank\"]`, `h2 + p`, `tbody tr:nth-child(even)`, `:hover`, `:focus` oraz rozwiąż zagadkę specyficzności w komentarzu."]}]}, {"id": "L10", "week": "T4", "hours": 2, "key_cke": true, "topic": "Model pudełkowy (Box Model, box-sizing: border-box), jednostki miar, kolory i tła", "cke_codes": "INF.03.3.2", "slides": [{"kind": "intro", "title": "Box Model, `border-box`, jednostki miar i tła", "subtitle": "L10 · Tydzień 4 · Kwalifikacja INF.03", "bullets": ["Cztery warstwy Box Modelu: `content`, `padding`, `border`, `margin`", "Różnica `content-box` vs `border-box` i reset `* { box-sizing: border-box; }`", "Właściwość `display`: `block`, `inline`, `inline-block`", "Jednostki `px`, `%`, `rem`, `vh`/`vw` oraz kolory `rgba()`, `hsl()` i tła"]}, {"kind": "compare", "title": "`content-box` vs `border-box` (obliczanie szerokości)", "codes": [{"lang": "css", "caption": "content-box (domyślnie): width + 2×padding + 2×border", "content": ".pudelko-content {\n    box-sizing: content-box;\n    width: 300px;\n    padding: 30px;\n    border: 10px solid #e63946;\n    /* Całkowita szerokość: 300 + 60 + 20 = 380px */\n}"}, {"lang": "css", "caption": "border-box (zalecane): szerokość zamyka się w width", "content": "* { box-sizing: border-box; }\n.pudelko-border {\n    width: 300px;\n    padding: 30px;\n    border: 10px solid #1d3557;\n    /* Całkowita szerokość: dokładnie 300px */\n}"}]}, {"kind": "table", "title": "Jednostki miar oraz modele kolorów w CSS3", "table": {"headers": ["Zapis", "Znaczenie", "Praktyczne użycie"], "rows": [["`px` / `%`", "Piksele stałe / % szerokości rodzica", "`border: 1px`, `width: 90%`"], ["`rem` / `em`", "Względem `html` / rodzica", "`font-size: 2rem`, `padding: 1.5rem`"], ["`vh` / `vw`", "1% wysokości / szerokości okna", "Sekcja Hero: `min-height: 70vh;`"], ["`rgba(..., 0.7)`", "Kolor z kanałem alfa", "Półprzezroczyste tło (tekst zostaje ostry!)"], ["`hsl(H, S%, L%)`", "Odcień, nasycenie, jasność", "Łatwe tworzenie palet barw"]]}}, {"kind": "pitfalls", "title": "Pułapki z tłami i `display`", "bullets": ["Ścieżka w `background-image: url(...)` jest względem pliku `.css`, nie `.html`!", "Link `<a>` jest domyślnie `inline` — aby przycisk przyjął pionowy `padding` i `width`, ustaw `display: inline-block;`", "`opacity: 0.5` przygasza także tekst w środku — do półprzezroczystego tła używaj `rgba()`", "`margin: 0 auto` wyśrodkuje blok tylko wtedy, gdy ma on ograniczoną szerokość (`width` lub `max-width`)"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne na lekcji", "bullets": ["Ćwiczenie 10.1: Zbadaj w DevTools różnicę między `.pudelko-content` a `.pudelko-border`, wyśrodkuj `.kontener` przez `margin: 30px auto` i ostyluj `.przycisk` jako `inline-block`.", "Ćwiczenie 10.2: Zbuduj sekcję `.hero` (`70vh`, `linear-gradient` + `background-size: cover`) oraz karty z kolorami `rgba()` i `hsl()` w jednostkach `rem`."]}]}, {"id": "L11", "week": "T5", "hours": 1, "key_cke": true, "topic": "Sprawdzian 1 (L1–L10) i omówienie klucza", "cke_codes": "INF.03.1, INF.03.3.1, INF.03.3.2, INF.03.3.4, INF.03.3.5, INF.03.5.5", "slides": [{"kind": "intro", "title": "Sprawdzian 1 (zakres L1–L10)", "subtitle": "L11 · Tydzień 5 · Zasady i zakres egzaminacyjny", "bullets": ["4 zadania praktyczno-teoretyczne po 5 pkt (razem 20 pkt)", "Czas pracy: 27 minut + wspólne omówienie klucza na lekcji", "Próg zaliczenia szkolnego: 35% (7 pkt) · Próg teoretyczny CKE: 50% (10 pkt)", "Praca całkowicie samodzielna (bez podpowiedzi AI i bez korzystania z notatek)"]}, {"kind": "table", "title": "Szybka ściąga przed startem (L1–L10)", "table": {"headers": ["Dział", "Kluczowe pojęcia do zapamiętania"], "rows": [["Sieć i HTML5", "DNS (53), HTTP (80), HTTPS (443), kody 200/404/500, `DOCTYPE`, `lang=\"pl\"`, `UTF-8`"], ["Struktura i listy", "`header/nav/main/article/aside/footer`, podlisty zawsze w `<li>`, `<dl><dt><dd>`"], ["Ścieżki, tabele, formularze", "`../`, `colspan` (w tym samym `tr`), `rowspan` (w kolejnych `tr`), wspólne `name` dla `radio`, `for=id`"], ["Grafika i CSS3", "SVG (wektor), kanał alfa w GIMP, `#id` > `p.klasa`, `content-box` vs `border-box`"]]}}, {"kind": "pitfalls", "title": "Na co uważać podczas pisania sprawdzianu?", "bullets": ["W Zadaniu 2 czytaj dokładnie pary otwierających i zamykających tagów oraz zagnieżdżenia", "W Zadaniu 3 pamiętaj o zmniejszeniu liczby `<td>` w wierszu pod `rowspan=\"2\"`", "W Zadaniu 4 nie pomyl `content-box` (dodajemy `2×padding + 2×border`) z `border-box`", "Pisz czytelnie, szczególnie w nazwach atrybutów i znakach encji (`&...;`)"]}, {"kind": "exercises", "title": "Zestaw zadań — Sprawdzian 1 (20 pkt)", "bullets": ["Zadanie 1 (5 pkt): Sieć, DNS, HTTP/HTTPS, kody statusu, `index.html` i ścieżka `../`.", "Zadanie 2 (5 pkt): Znajdź i popraw 5 błędów w podanym fragmencie kodu HTML5.", "Zadanie 3 (5 pkt): Kod tabeli 2-kolumnowej z `rowspan=\"2\"` oraz zasady formularzy (`label`, `radio`) i encji.", "Zadanie 4 (5 pkt): Format grafiki i kanał alfa w GIMP, specyficzność CSS oraz obliczenie szerokości w `content-box` i `border-box`."]}]}, {"id": "L12", "week": "T5", "hours": 1, "key_cke": true, "topic": "Typografia internetowa oraz stylowanie list, tabel i formularzy w CSS3", "cke_codes": "INF.03.3.2, INF.03.3.6", "slides": [{"kind": "intro", "title": "Typografia, menu z listy, tabele i formularze w CSS3", "subtitle": "L12 · Tydzień 5 · Kwalifikacja INF.03", "bullets": ["Czytelna typografia: `font-family`, `line-height`, `max-width: 65ch`", "Poziome menu nawigacyjne z listy `<ul>` (`list-style-type: none`, `:hover`)", "Profesjonalne tabele bez `border=\"1\"`: `border-collapse: collapse;` i pasy zebry", "Stylowanie formularzy (`font-family: inherit`, `:focus`, `cursor: pointer`)"]}, {"kind": "code", "title": "Poziome menu z listy i `border-collapse: collapse`", "codes": [{"lang": "css", "caption": "Menu z <ul>", "content": "nav ul { list-style-type: none; margin: 0; padding: 0; }\nnav li { display: inline-block; }\nnav a { display: block; padding: 14px 20px; text-decoration: none; }\nnav a:hover { background-color: #2563eb; color: #fff; }"}, {"lang": "css", "caption": "Tabela danych", "content": "table { width: 100%; border-collapse: collapse; }\nth, td { border: 1px solid #cbd5e1; padding: 12px; }\ntbody tr:nth-child(even) { background-color: #f1f5f9; }"}]}, {"kind": "pitfalls", "title": "Drobne pułapki w formularzach i typografii", "bullets": ["Pola `<input>`, `<select>` i `<textarea>` nie dziedziczą czcionki `body` — wymagają `font-family: inherit;`", "Nie zostawiaj przestarzałego `border=\"1\"` w kodzie HTML tabeli po podpięciu CSS", "Dla długich opisów warto stosować `line-height: 1.6;` (bez jednostki) oraz `max-width: 65ch;`", "Przyciski powinny zmieniać kursor na dłoń (`cursor: pointer;`) oraz reagować na `:hover` i `:focus`"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne", "bullets": ["Ćwiczenie 12.1: Stwórz `cennik.html` i `cennik.css` z poziomym menu z `<ul>`, akapitem `65ch` i tabelą cennika (`border-collapse: collapse`, pasy zebry, ceny wyrównane do prawej).", "Ćwiczenie 12.2: Ostyluj formularz konsultacji (`formularz_css.html`/`.css`) z `display: block` na `label`, `font-family: inherit`, `:focus` i `cursor: pointer`."]}]}, {"id": "L13", "week": "T5", "hours": 2, "key_cke": true, "topic": "Układ strony w CSS Flexbox (display: flex, justify-content, align-items, flex-wrap, gap)", "cke_codes": "INF.03.3.2", "slides": [{"kind": "intro", "title": "Układ strony w CSS Flexbox", "subtitle": "L13 · Tydzień 5 · Kwalifikacja INF.03", "bullets": ["Podział na rodzica (`flex container`) i bezpośrednie dzieci (`flex items`)", "Oś główna (`justify-content`) i oś poprzeczna (`align-items`) oraz zmiana `flex-direction`", "Odstępy `gap` i zawijanie wierszy `flex-wrap: wrap`", "Rozrastanie i kurczenie dzieci: `flex-grow`, `flex-shrink`, `flex-basis`, skrót `flex`"]}, {"kind": "table", "title": "Kluczowe właściwości Flexboxa", "table": {"headers": ["Właściwość", "Gdzie piszemy?", "Najczęstsze wartości i efekt"], "rows": [["`display: flex;`", "Rodzic", "Stawia bezpośrednie dzieci obok siebie w rzędzie"], ["`flex-direction`", "Rodzic", "`row` (poziomo) lub `column` (pionowo — zamienia osie!)"], ["`justify-content`", "Rodzic", "Oś główna: `center`, `space-between`, `space-evenly`"], ["`align-items`", "Rodzic", "Oś poprzeczna: `stretch` (równe wysokości), `center`"], ["`flex-wrap` / `gap`", "Rodzic", "`wrap` zawija wiersze; `gap: 16px` robi odstępy między dziećmi"], ["`flex: 1 1 220px;`", "Dziecko", "`grow=1`, `shrink=1`, baza `220px` (idealne do kart)"]]}}, {"kind": "code", "title": "Trzy klasyczne wzorce Flexboxa", "code": {"lang": "css", "caption": "Nawigacja, centrowanie Hero i elastyczne karty", "content": "/* 1. Nawigacja: logo lewo, linki prawo */\n.navbar { display: flex; justify-content: space-between; align-items: center; }\n\n/* 2. Pełne centrowanie w obu osiach */\n.hero   { display: flex; flex-direction: column; justify-content: center; align-items: center; }\n\n/* 3. Zawijana siatka kart */\n.siatka { display: flex; flex-wrap: wrap; gap: 16px; }\n.karta  { flex: 1 1 220px; }"}}, {"kind": "pitfalls", "title": "Pułapki Flexboxa", "bullets": ["Wpisanie `display: flex;` na kartach zamiast na ich wspólnym rodzicu", "Zapomnienie, że przy `flex-direction: column` właściwość `justify-content` działa PIONOWO, a `align-items` POZIOMO", "Ustawienie `width: 33.33%` na 3 kartach z `gap: 20px` — suma przekracza `100%` i trzecia karta spada!"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne w CSS Flexbox", "bullets": ["Ćwiczenie 13.1: Zbuduj `flex_podstawy.html`/`.css` — pasek nawigacji `space-between`, wyśrodkowany Hero `50vh` i 3 karty o równej wysokości.", "Ćwiczenie 13.2: Zbuduj `siatka_flex.html`/`.css` — 6 kart w kontenerze `flex-wrap: wrap; gap: 16px;` z `flex: 1 1 220px;` oraz kartą `.wyrozniona` z `order: -1;`."]}]}, {"id": "L14", "week": "T6", "hours": 2, "key_cke": true, "topic": "Budowanie klasycznych układów blokowych CKE INF.03 w Flexboxie (baner, kolumny, stopka)", "cke_codes": "INF.03.3.2, INF.03.3.6", "slides": [{"kind": "intro", "title": "Klasyczne układy blokowe CKE INF.03 we Flexboxie", "subtitle": "L14 · Tydzień 6 · Kwalifikacja INF.03", "bullets": ["Anatomia typowych makiet egzaminacyjnych CKE (baner, 2/3 kolumny, stopka)", "Dlaczego Flexbox zastępuje starsze `float: left` + `clear: both`", "Technika Sticky Footer (`min-height: 100vh`, `flex-direction: column`, `.srodek { flex: 1 }`)", "Stałe kolumny boczne (`flex: 0 0 30%`) i elastyczny obszar główny (`flex: 1`)"]}, {"kind": "compare", "title": "Tradycyjny `float` vs nowoczesny Flexbox", "codes": [{"lang": "css", "caption": "Starsze podejście float (podatne na błędy)", "content": "#lewy  { float: left; width: 30%; height: 480px; }\n#prawy { float: left; width: 70%; height: 480px; }\nfooter { clear: both; } /* Bez tego wjeżdża pod kolumny! */"}, {"lang": "css", "caption": "Wzorzec Flexbox CKE (równa wysokość + Sticky Footer)", "content": "body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }\n.srodek { flex: 1; display: flex; }\n#lewy  { flex: 0 0 30%; }\n#prawy { flex: 1; }"}]}, {"kind": "pitfalls", "title": "Najczęstsze błędy przy budowie layoutu CKE", "bullets": ["Zapomnienie o `body { margin: 0; }` przy `min-height: 100vh` powoduje pojawienie się zbędnego suwaka pionowego", "Brak `flex: 1;` na środkowym kontenerze sprawia, że stopka wisi w połowie ekranu przy małej ilości tekstu", "W układzie `float` dodanie `margin` do `30% + 70%` spycha prawą kolumnę pod spód — we Flexboxie `flex: 1` wylicza resztę miejsca automatycznie"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne — szablony CKE", "bullets": ["Ćwiczenie 14.1: Układ 2-kolumnowy CKE (`header` + `.srodek` z `#lewy` `30%` i `#prawy` `flex: 1` z formularzem + `footer` Sticky Footer).", "Ćwiczenie 14.2: Układ 3-kolumnowy CKE (`22%` menu + `flex: 1` tabela cennika + `25%` promocja + Sticky Footer)."]}]}, {"id": "L15", "week": "T6", "hours": 2, "key_cke": false, "topic": "Pozycjonowanie elementów w CSS (relative, absolute, fixed, sticky) i warstwy z-index", "cke_codes": "INF.03.3.2", "slides": [{"kind": "intro", "title": "Pozycjonowanie w CSS i warstwy `z-index`", "subtitle": "L15 · Tydzień 6 · Kwalifikacja INF.03", "bullets": ["Pięć trybów `position`: `static`, `relative`, `absolute`, `fixed`, `sticky`", "Złota para: `relative` na karcie + `absolute` na plakietce/podpisie", "Przyciski `fixed` i nawigacja `sticky`", "Kolejność nakładania warstw dzięki `z-index`"]}, {"kind": "table", "title": "Porównanie trybów `position` w CSS", "table": {"headers": ["Wartość", "Punkt odniesienia", "W obiegu strony?", "Zastosowanie"], "rows": [["`static`", "Domyślny przepływ", "Tak", "Ignoruje `top`/`left` i `z-index`"], ["`relative`", "Własne pierwotne miejsce", "Tak", "Rodzic dla elementów `absolute`"], ["`absolute`", "Najbliższy przodek nie-`static`", "Nie", "Plakietka `-25%`, podpis na zdjęciu"], ["`fixed`", "Okno przeglądarki (viewport)", "Nie", "Przycisk `▲ Góra` w rogu ekranu"], ["`sticky`", "Rodzic → okno po przewinięciu", "Tak", "Przyklejony pasek `<nav>` (`top: 0`)"]]}}, {"kind": "code", "title": "Wzorzec `relative` + `absolute` + `sticky` + `fixed`", "code": {"lang": "css", "caption": "Karta produktu z plakietką i przyklejone menu", "content": ".sticky-nav { position: sticky; top: 0; z-index: 100; }\n\n.produkt { position: relative; } /* Punkt odniesienia! */\n.badge   { position: absolute; top: 12px; right: 12px; z-index: 2; }\n\n.btn-top { position: fixed; bottom: 24px; right: 24px; z-index: 200; }"}, "callout": {"type": "warn", "title": "Uwaga na brak `position: relative`", "text": "Jeśli zapomnisz `position: relative;` na karcie `.produkt`, wszystkie plakietki `.badge` przykleją się do rogu całego okna przeglądarki."}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z pozycjonowania", "bullets": ["Ćwiczenie 15.1: Stwórz stronę sklepową z nawigacją `sticky`, 3 kartami `relative` + plakietkami `absolute` oraz przyciskiem `fixed` z `z-index`.", "Ćwiczenie 15.2: Stwórz kartę ze zdjęciem i podpisem `<figcaption>` nałożonym na dół za pomocą `position: absolute` i `linear-gradient`."]}]}, {"id": "L16", "week": "T7", "hours": 2, "key_cke": true, "topic": "CSS Grid – siatki dwuwymiarowe (grid-template-columns, fr, repeat, grid-area) i galerie", "cke_codes": "INF.03.3.2, INF.03.3.6", "slides": [{"kind": "intro", "title": "CSS Grid — dwuwymiarowe siatki i galerie", "subtitle": "L16 · Tydzień 7 · Kwalifikacja INF.03", "bullets": ["Różnica między Flexboxem (1D) a CSS Grid (2D)", "Tworzenie kolumn i wierszy: `grid-template-columns`, `repeat()`, jednostka `fr`, `gap`", "Czytelne makiety stron w `grid-template-areas` i `grid-area`", "Asymetryczne galerie kafelków (`grid-column: span 2`, `object-fit: cover`)"]}, {"kind": "table", "title": "Najważniejsze właściwości CSS Grid", "table": {"headers": ["Właściwość", "Gdzie piszemy?", "Działanie i przykład"], "rows": [["`display: grid;`", "Rodzic", "Włącza układ siatki 2D"], ["`grid-template-columns`", "Rodzic", "`240px 1fr` lub `repeat(3, 1fr)`"], ["`grid-auto-rows` / `gap`", "Rodzic", "Stała wysokość wierszy (`180px`) i odstępy (`12px`)"], ["`grid-template-areas`", "Rodzic", "Mapa tekstowa wierszy układu w cudzysłowach"], ["`grid-area`", "Dziecko", "Przypisanie do nazwanego obszaru (BEZ cudzysłowów!)"], ["`grid-column: span 2;`", "Dziecko", "Rozciąga kafelek na 2 kolumny"]]}}, {"kind": "code", "title": "Layout strony oraz galeria asymetryczna", "codes": [{"lang": "css", "caption": "Układ w grid-template-areas", "content": ".strona {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-rows: auto 1fr auto;\n  grid-template-areas:\n    \"gora gora\"\n    \"bok  tresc\"\n    \"stopka stopka\";\n}\nheader { grid-area: gora; }"}, {"lang": "css", "caption": "Galeria 3-kolumnowa ze span 2×2", "content": ".galeria {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-rows: 180px;\n  gap: 12px;\n}\n.galeria figure:first-child {\n  grid-column: span 2;\n  grid-row: span 2;\n}\n.galeria img { width: 100%; height: 100%; object-fit: cover; }"}]}, {"kind": "pitfalls", "title": "Pułapki w CSS Grid", "bullets": ["Umieszczenie cudzysłowów w `grid-area: \"gora\";` zamiast `grid-area: gora;` psuje układ", "Różna liczba kolumn w wierszach `grid-template-areas` unieważnia całą deklarację", "Brak `object-fit: cover;` na `<img>` w sztywnym kafelku zniekształca proporcje fotografii"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne w CSS Grid", "bullets": ["Ćwiczenie 16.1: Zbuduj `grid_layout.html`/`.css` — pełna strona w `grid-template-areas` (`240px 1fr`, `auto 1fr auto`).", "Ćwiczenie 16.2: Dodaj galerię 6 zdjęć `repeat(3, 1fr)` z pierwszym kafelkiem `span 2` w kolumnach i wierszach oraz `object-fit: cover`."]}]}, {"id": "L17", "week": "T7", "hours": 2, "key_cke": true, "topic": "Responsive Web Design (RWD) – viewport, elastyczne obrazy i zapytania @media (Mobile First)", "cke_codes": "INF.03.3.2, INF.03.3.7", "slides": [{"kind": "intro", "title": "Responsive Web Design (RWD) i Mobile First", "subtitle": "L17 · Tydzień 7 · Kwalifikacja INF.03", "bullets": ["Tag `<meta name=\"viewport\">` i elastyczne kontenery (`width: 92%; max-width`)", "Elastyczne obrazy (`max-width: 100%; height: auto;`) i przewijalne tabele", "Automatyczna siatka `repeat(auto-fit, minmax(220px, 1fr))`", "Zapytania `@media (min-width: ...)` w strategii Mobile First"]}, {"kind": "table", "title": "Narzędzia RWD — co naprawia rozjeżdżanie na telefonie?", "table": {"headers": ["Problem na 375 px", "Rozwiązanie CSS / HTML"], "rows": [["Strona miniaturowa (jak 980 px)", "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">`"], ["Sztywny kontener `1100px` wystaje", "`width: 92%; max-width: 1100px; margin: 0 auto;`"], ["Duży obrazek rozpycha stronę", "`img { max-width: 100%; height: auto; display: block; }`"], ["Szeroka tabela psuje układ", "Wrapper z `overflow-x: auto;` wokół `<table>`"], ["Karty ściskają się w 4 kolumnach", "`grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));`"]]}}, {"kind": "code", "title": "Mobile First (`@media min-width`) — kolejność rosnąca", "code": {"lang": "css", "caption": "Najpierw smartfon, potem progi 768px i 1024px na końcu pliku", "content": "/* 1. Baza: smartfon (1 kolumna) */\n.kursy { display: grid; grid-template-columns: 1fr; gap: 1rem; }\n\n/* 2. Tablet (>= 768px) */\n@media (min-width: 768px) {\n    .kursy { grid-template-columns: repeat(2, 1fr); }\n}\n\n/* 3. Desktop (>= 1024px) */\n@media (min-width: 1024px) {\n    .kursy { grid-template-columns: repeat(3, 1fr); }\n}"}, "callout": {"type": "warn", "title": "Uwaga na kolejność progów!", "text": "W Mobile First (`min-width`) progi MUSZĄ iść rosnąco (np. 768px → 1024px) na końcu pliku CSS. Odwrotna kolejność nadpisze styl desktopowy stylem tabletowym!"}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z RWD", "bullets": ["Ćwiczenie 17.1: Napraw układ strony `rwd_naprawa.html`/`.css` pod `375px` (`viewport`, `max-width`, elastyczny obrazek, `auto-fit/minmax`, `overflow-x: auto` na tabeli).", "Ćwiczenie 17.2: Zbuduj `mobile_first.html`/`.css` reagujące na progi `@media (min-width: 768px)` i `@media (min-width: 1024px)`."]}]}, {"id": "L18", "week": "T8", "hours": 1, "key_cke": true, "topic": "Walidacja kodu W3C (HTML i CSS) oraz podstawy optymalizacji SEO", "cke_codes": "INF.03.3.7", "slides": [{"kind": "intro", "title": "Walidacja kodu W3C (HTML/CSS) i podstawy SEO", "subtitle": "L18 · Tydzień 8 · Kwalifikacja INF.03", "bullets": ["Oficjalne walidatory W3C dla HTML (`validator.w3.org`) i CSS (`jigsaw.w3.org`)", "Najczęstsze błędy W3C: duplikaty `id`, brak `alt`, błędy w `<ul>`, brak `lang`", "Podstawy SEO: `<title>`, `<meta name=\"description\">`, hierarchia `<h1>`–`<h3>`", "Opisowe teksty linków i przyjazne nazwy plików"]}, {"kind": "pitfalls", "title": "TOP 6 błędów zgłaszanych przez walidator W3C", "bullets": ["Zduplikowane `id` na dwóch różnych elementach (powtarzalne style robimy przez `class`)", "Brak atrybutu `lang=\"pl\"` w `<html>` lub brak `alt` na `<img>`", "Wrzucanie `<p>` lub `<div>` bezpośrednio w `<ul>`/`<ol>` poza `<li>`", "Brak nagłówka `<h2>` wewnątrz `<section>` (ostrzeżenie W3C)", "Niedomknięte tagi i krzyżowe zamykanie znaczników", "W CSS: brak średnika `;`, brak jednostki przy `width: 300px` lub zła nazwa właściwości (np. `text-color` zamiast `color`)"]}, {"kind": "table", "title": "Checklist SEO przy tworzeniu strony WWW", "table": {"headers": ["Element SEO", "Zła praktyka", "Dobra praktyka"], "rows": [["`<title>`", "`Strona`, `Dokument`", "`Cennik usług IT w Gdańsku – ByteFix`"], ["`<meta name=\"description\">`", "Brak tagu w `<head>`", "Zwięzły opis strony (120–155 znaków)"], ["Nagłówki", "Wiele `<h1>`, przeskok na `<h4>`", "Jeden `<h1>` + logiczne `<h2>`, `<h3>`"], ["Treść linku", "`<a>Kliknij tutaj<\/a>`", "`<a>Zobacz cennik usług<\/a>`"], ["Obrazy", "`foto1.jpg`, brak `alt`", "`serwis-laptopa.jpg` + opisowy `alt`"]]}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne: W3C i SEO", "bullets": ["Ćwiczenie 18.1: Napraw wszystkie błędy W3C i braki SEO w `zepsuta_w3c.html` do osiągnięcia 0 errors / 0 warnings.", "Ćwiczenie 18.2: Wykryj i napraw błędy składniowe w podanym fragmencie CSS."]}]}, {"id": "L19", "week": "T8", "hours": 1, "key_cke": false, "topic": "Dostępność cyfrowa WCAG 2.1 (kontrast 4.5:1, klawiatura, alt, label, ARIA)", "cke_codes": "INF.03.3.6, INF.03.3.7", "slides": [{"kind": "intro", "title": "Dostępność cyfrowa WCAG 2.1", "subtitle": "L19 · Tydzień 8 · Standardy jakości WWW", "bullets": ["Cztery filary WCAG: Postrzegalność, Funkcjonalność, Zrozumiałość, Rzetelność (POUR)", "Kontrast kolorów na poziomie AA (`4.5:1` zwykły tekst, `3.0:1` duży tekst)", "Obsługa z klawiatury (`Tab`, `:focus-visible`, natywne `<button>` i `<label>`)", "Atrybuty `alt` oraz podstawy ARIA (`aria-label`, `role=\"status\"`)"]}, {"kind": "table", "title": "Najważniejsze wymagania WCAG 2.1 AA", "table": {"headers": ["Obszar", "Wymóg WCAG 2.1", "Jak sprawdzamy / realizujemy?"], "rows": [["Kontrast zwykłego tekstu", "Minimum **4.5 : 1**", "Color Picker w DevTools lub Lighthouse"], ["Kontrast dużego tekstu", "Minimum **3.0 : 1**", "Tekst `≥ 24px` lub pogrubiony `≥ 18.66px`"], ["Klawiatura i fokus", "Pełna nawigacja `Tab`/`Enter`", "Natywne `<button>`, widoczny `:focus-visible`"], ["Formularze", "Stała etykieta każdej kontrolki", "`<label for=\"...\">` (sam `placeholder` nie wystarcza!)"], ["Obrazy i ikony", "Opis alternatywny lub wyciszenie", "Opisowy `alt`, dekoracyjne `alt=\"\"`, przyciski ikonowe z `aria-label`"]]}}, {"kind": "pitfalls", "title": "4 bariery dostępności, których unikamy", "bullets": ["Jasnoszary tekst `#aaaaaa` na białym tle ma za niski kontrast i męczy wzrok", "Wyłączenie `outline: none;` bez własnego stylu `:focus-visible` odbiera orientację użytkownikom klawiatury", "Klikalny `<div onclick=\"...\">` jest niewidoczny dla klawisza `Tab` — używaj `<button>`", "Zastąpienie `<label>` samym `placeholder` powoduje, że po wpisaniu znaku znika opis pola"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z WCAG 2.1", "bullets": ["Ćwiczenie 19.1: Napraw niedostępny formularz (`wcag_poprawiona.html`/`.css`): kontrast ≥ `4.5:1`, `<label>`, natywny `<button>`, `:focus-visible` i `alt`.", "Ćwiczenie 19.2: Dobierz poprawne atrybuty `alt` i ARIA dla przycisku z ikoną `×`, obrazka dekoracyjnego i komunikatu statusu."]}]}, {"id": "L20", "week": "T8", "hours": 2, "key_cke": true, "topic": "Wprowadzenie do JavaScript – podpinanie skryptu, zmienne (let/const), konsola i operacje", "cke_codes": "INF.03.5.2, INF.03.5.3", "slides": [{"kind": "intro", "title": "Pierwsze kroki z JavaScript (JS po stronie klienta)", "subtitle": "L20 · Tydzień 8 · Kwalifikacja INF.03", "bullets": ["Poprawne podpinanie zewnętrznego pliku JS: `<script src=\"skrypt.js\" defer><\/script>`", "Deklaracja zmiennych: `const` (stała) vs `let` (zmienna)", "Typy danych (`string`, `number`, `boolean`) i template strings `` `${...}` ``", "Praca z konsolą `console.log()` oraz operatory i warunek `if / else`"]}, {"kind": "table", "title": "Podpinanie `<script>` i słowa kluczowe JS", "table": {"headers": ["Zapis", "Działanie / Znaczenie", "Zalecenie"], "rows": [["`<script src=\"skrypt.js\" defer><\/script>`", "Uruchamia skrypt po wczytaniu HTML", "**Zalecany standard w `<head>`**"], ["`<script src=\"skrypt.js\"><\/script>` (przed `<\/body>`)", "Uruchamia po zbudowaniu elementów wyżej", "Często w starszych arkuszach CKE"], ["`<script src=\"skrypt.js\" />`", "Błąd składni — brak tagu zamykającego", "**Błąd krytyczny!**"], ["`const` / `let`", "Stała / zmienna blokowa", "Domyślnie `const`; `let` gdy wartość się zmienia"], ["`===` vs `==`", "Ścisłe porównanie (wartość i typ)", "W JS zawsze stosuj `===` i `!==`"]]}}, {"kind": "code", "title": "Przykład skryptu: obliczenia i template strings", "code": {"lang": "js", "caption": "skrypt.js", "content": "const imie = \"Kacper\";\nconst srednia = (5 + 4 + 6) / 3;\nconst czyPasek = srednia >= 4.75;\n\nconsole.log(`Uczeń: ${imie}, średnia: ${srednia.toFixed(2)}`);\nif (czyPasek) {\n    console.log(\"Wyróżnienie: TAK\");\n} else {\n    console.log(\"Wyróżnienie: NIE\");\n}"}}, {"kind": "exercises", "title": "Ćwiczenia praktyczne w JavaScript", "bullets": ["Ćwiczenie 20.1: Podepnij `skrypt.js` przez `defer`, oblicz średnią 3 ocen, sprawdź `>= 4.75` i wypisz wynik template stringiem w konsoli.", "Ćwiczenie 20.2: Napisz w `rabat.js` kalkulator rabatu (15%) z warunkiem darmowej dostawy od 300 zł i wypisaniem kwoty przez `.toFixed(2)`."]}]}, {"id": "L21", "week": "T9", "hours": 2, "key_cke": true, "topic": "Zdarzenia w JS (onclick, addEventListener) i podstawowa manipulacja DOM (textContent, value, classList)", "cke_codes": "INF.03.5.3", "slides": [{"kind": "intro", "title": "Zdarzenia w JS i manipulacja DOM", "subtitle": "L21 · Tydzień 9 · Kwalifikacja INF.03", "bullets": ["Pobieranie elementów: `getElementById(\"id\")` vs `querySelector(\"#id\")`", "Odczyt i zapis danych: `.textContent`, `.innerHTML`, `.value`", "Przełączanie klas CSS przez `classList.toggle(\"dark\")`", "Obsługa kliknięć: `addEventListener(\"click\", ...)` oraz atrybut `onclick`"]}, {"kind": "table", "title": "DOM w pigułce — metody i właściwości", "table": {"headers": ["Narzędzie JS", "Składnia", "Do czego służy?"], "rows": [["`getElementById`", "`document.getElementById(\"licznik\")`", "Łapie element po `id` (BEZ `#`)"], ["`querySelector`", "`document.querySelector(\".panel\")`", "Łapie pierwszy pasujący selektor CSS (Z `#` / `.`)"], ["`.textContent`", "`p.textContent = \"OK\";`", "Zmienia czysty tekst w `<p>`, `<span>`, `<button>`"], ["`.value`", "`input.value.trim()`", "Odczytuje tekst wpisany w `<input>` / `<textarea>`"], ["`classList.toggle`", "`document.body.classList.toggle(\"dark\")`", "Dodaje/usuwa klasę CSS (BEZ kropki)"]]}}, {"kind": "code", "title": "`addEventListener` i walidacja pola formularza", "code": {"lang": "js", "caption": "Dark mode + odczyt .value", "content": "btnMotyw.addEventListener(\"click\", () => {\n    document.body.classList.toggle(\"dark\");\n});\n\nfunction wyswietlPowitanie() {\n    const tekst = document.getElementById(\"pole-imie\").value.trim();\n    const out = document.getElementById(\"powitanie\");\n    out.textContent = tekst === \"\" ? \"Wpisz imię!\" : `Cześć, ${tekst}!`;\n}"}}, {"kind": "pitfalls", "title": "3 częste błędy JS DOM w klasie 1", "bullets": ["Użycie `.textContent` na `<input>` zamiast `.value` (lub odwrotnie: `.value` na `<p>`)", "Zapis `btn.addEventListener(\"click\", funkcja())` z nawiasami `()` — funkcja wykona się od razu przy załadowaniu strony zamiast po kliknięciu!", "Błąd `Cannot read properties of null` w Console przez literówkę w `id` albo brak atrybutu `defer` w `<script>`"]}, {"kind": "exercises", "title": "Ćwiczenia praktyczne z DOM", "bullets": ["Ćwiczenie 21.1: Zbuduj `interakcja.html`/`.css`/`.js` — przełącznik trybu ciemnego (`classList.toggle(\"dark\")`) ze zmianą napisu na przycisku oraz licznik kliknięć (`+1` i `Reset`).", "Ćwiczenie 21.2: Dodaj pole `#pole-imie`, przycisk z `onclick=\"wyswietlPowitanie()\"`, walidację pustego pola i komunikat w `#powitanie`."]}]}, {"id": "L22", "week": "T9", "hours": 2, "key_cke": false, "topic": "Warsztat projektowy – budowa responsywnej mini-witryny tematycznej z interakcją JS", "cke_codes": "INF.03.3.1, INF.03.3.2, INF.03.3.6, INF.03.3.7, INF.03.5.3", "slides": [{"kind": "intro", "title": "Warsztat projektowy — responsywna mini-witryna z JS", "subtitle": "L22 · Tydzień 9 · Projekt zaliczeniowy", "bullets": ["Połączenie 4 warstw: HTML5 + CSS3 (Grid/Flexbox/RWD) + WCAG/W3C + JavaScript DOM", "Dwupodstronowy serwis (`index.html` i `kontakt.html`) ze wspólnym `style.css` i `skrypt.js`", "Bezpieczne podpinanie zdarzeń na wielu podstronach (`if (element)`)", "Przechwytywanie formularza przez `submit` i `e.preventDefault()`"]}, {"kind": "code", "title": "Wzorzec bezpiecznego `skrypt.js` dla wielu podstron", "code": {"lang": "js", "caption": "Ochrona przed null oraz e.preventDefault()", "content": "const btnLike = document.getElementById(\"btn-like\");\nif (btnLike) {\n    btnLike.addEventListener(\"click\", () => { /* działa na index.html */ });\n}\n\nconst form = document.getElementById(\"form-kontakt\");\nif (form) {\n    form.addEventListener(\"submit\", (e) => {\n        e.preventDefault(); // Zatrzymuje przeładowanie strony!\n        /* walidacja .value.trim() i komunikat w DOM */\n    });\n}"}, "callout": {"type": "info", "title": "Dlaczego `if (btnLike)` jest obowiązkowe?", "text": "Na podstronie `kontakt.html` przycisk `#btn-like` nie istnieje (`getElementById` zwraca `null`). Bez `if` w konsoli pojawi się błąd `TypeError` i zatrzyma dalszy kod!"}}, {"kind": "table", "title": "Lista kontrolna jakości projektu przed oddaniem", "table": {"headers": ["Kryterium", "Jak sprawdzamy?"], "rows": [["Nazewnictwo i ścieżki", "Brak spacji i polskich znaków, działające linki względne"], ["RWD (375 / 768 / 1280 px)", "Device Toolbar w DevTools — brak poziomego paska przewijania"], ["W3C & WCAG 2.1", "0 błędów w walidatorach W3C, kontrast ≥ `4.5:1`, `:focus-visible`"], ["JavaScript DOM", "Atrybut `defer`, brak błędów w Console na OBU podstronach"]]}}, {"kind": "exercises", "title": "Zadania warsztatowe (2 etapy)", "bullets": ["Ćwiczenie 22.1: Zbuduj szkielet `index.html`, `kontakt.html` i wspólny `style.css` (Grid/Flexbox, Sticky Footer, RWD od `768px`, `body.dark`, `:focus-visible`).", "Ćwiczenie 22.2: Napisz wspólny `skrypt.js` z trybem ciemnym, licznikiem polubień (`if (btnLike)`) i walidacją formularza (`e.preventDefault()`) — 0 błędów w Console."]}]}, {"id": "L23", "week": "T10", "hours": 2, "key_cke": true, "topic": "Powtórzenie przekrojowe INF.03 (HTML5/CSS3/RWD/JS) i Sprawdzian 2 (L12–L21)", "cke_codes": "INF.03.3.2, INF.03.3.6, INF.03.3.7, INF.03.5.2, INF.03.5.3", "slides": [{"kind": "intro", "title": "Powtórzenie przekrojowe INF.03 i Sprawdzian 2", "subtitle": "L23 · Tydzień 10 · Zakres L12–L21", "bullets": ["Część 1 (25 min): Szybkie powtórzenie pewniaków CKE INF.03", "Część 2 (50 min): Sprawdzian 2 (12 pytań ABCD + naprawa kodu + JS DOM = 20 pkt)", "Próg zaliczenia szkolnego: 35% (7 pkt) · Próg teoretyczny CKE: 50% (10 pkt)", "Praca w pełni samodzielna"]}, {"kind": "table", "title": "Powtórka pewniaków CKE (L12–L21)", "table": {"headers": ["Dział", "Najważniejsze reguły do zapamiętania"], "rows": [["Tabele i Flexbox", "`border-collapse: collapse` na `<table>`; w `flex-direction: column` oś główna jest pionowa (`justify-content`)"], ["Pozycjonowanie i Grid", "`relative` na karcie + `absolute` na plakietce; `repeat(4, 1fr)`; w `grid-area` bez cudzysłowów"], ["RWD, W3C i WCAG", "`viewport`, `max-width: 100%`, `@media (min-width: ...)` = Mobile First; brak duplikatów `id`; kontrast `4.5:1`, `<button>`, `:focus-visible`"], ["JavaScript DOM", "`<script src=\"...\" defer><\/script>`, `const`/`let`, `===`, `.value` (input) vs `.textContent` (`p`/`span`), `classList.toggle`, `addEventListener`"]]}}, {"kind": "pitfalls", "title": "Najczęstsze błędy do wyeliminowania", "bullets": ["Pomylenie `justify-content` i `align-items` przy `flex-direction: column`", "Użycie `.textContent` zamiast `.value` przy odczycie z `<input>`", "Brak `<meta name=\"viewport\">` lub zostawienie sztywnej szerokości na obrazku", "Zapomnienie `position: relative` na rodzicu dla elementu `position: absolute`"]}, {"kind": "exercises", "title": "Struktura Sprawdzianu 2 (20 pkt)", "bullets": ["Zadanie 1 (12 pkt): 12 pytań zamkniętych ABCD w formacie egzaminu CKE INF.03.", "Zadanie 2 (4 pkt): Wskazanie i naprawa 4 błędów z zakresu CSS, RWD i WCAG 2.1.", "Zadanie 3 (4 pkt): Napisanie krótkiego skryptu JS obsługującego kliknięcie, odczyt `.value` i wypisanie wyniku w DOM."]}]}, {"id": "L24", "week": "T10", "hours": 2, "key_cke": false, "topic": "Omówienie Sprawdzianu 2, prezentacja mini-witryn i wystawienie ocen semestralnych", "cke_codes": "INF.03.3.1, INF.03.3.2, INF.03.3.6, INF.03.3.7, INF.03.5.3", "slides": [{"kind": "intro", "title": "Podsumowanie semestru, prezentacje i oceny", "subtitle": "L24 · Tydzień 10 · Zakończenie kursu 1TPb", "bullets": ["Omówienie wyników i najczęstszych pułapek ze Sprawdzianu 2", "Prezentacja responsywnych mini-witryn z interakcją JS (PD3)", "Obrona ustna kodu i wzajemny przegląd jakości (W3C, RWD, WCAG)", "Podsumowanie ocen semestralnych w skali 1–6"]}, {"kind": "table", "title": "Checklista prezentacji projektu (6 punktów)", "table": {"headers": ["Obszar", "Wymaganie zaliczeniowe"], "rows": [["Pliki i ścieżki", "Brak spacji/polskich znaków, działające linki między podstronami"], ["HTML5 i obrazy", "Semantyczne sekcje, `lang=\"pl\"`, `viewport`, opisowe `alt`"], ["RWD (375 / 768 / 1280)", "Brak poziomego suwaka w Device Toolbar"], ["W3C i WCAG 2.1", "0 błędów walidatora W3C, kontrast ≥ `4.5:1`, `:focus-visible`"], ["JavaScript DOM", "Działające min. 2 interakcje i 0 błędów w Console na obu podstronach"]]}}, {"kind": "table", "title": "Kryteria wystawienia ocen semestralnych", "table": {"headers": ["Ocena", "Progi sprawdzianów i wymagania"], "rows": [["6 (celujący)", "≥ 90% na testach, bezbłędne projekty W3C/WCAG/RWD i obrona"], ["5 (bardzo dobry)", "≥ 80% na testach, pełna realizacja zadań i prac domowych"], ["4 (dobry)", "65–79% na testach, poprawne projekty z drobnymi uwagami"], ["3 (dostateczny)", "50–64% (próg CKE), opanowanie podstaw HTML5/CSS3/JS"], ["2 (dopuszczający)", "35–49%, podstawowe zadania odtwórcze według wzorca"]]}}, {"kind": "exercises", "title": "Zadania końcowe na lekcji", "bullets": ["Ćwiczenie 24.1: Przeprowadź końcowy audyt swojej mini-witryny PD3 według 6-punktowej checklisty (Device Toolbar, W3C, Console).", "Ćwiczenie 24.2: Przygotuj odpowiedzi na 4 pytania weryfikujące samodzielność kodu (`if (element)`, `defer`, kolejność `@media`, `.value` vs `.textContent`)."]}]}]};
 
-            slides.forEach((slide, idx) => {
-                const opt = document.createElement("option");
-                opt.value = String(idx);
-                const num = String(idx + 1).padStart(2, "0");
-                opt.textContent = `${num}. ${slide.dataset.title || "Slajd " + (idx + 1)}`;
-                select.appendChild(opt);
-            });
+  const KIND_LABELS = {
+    intro: "Wprowadzenie",
+    theory: "Teoria",
+    code: "Przykład kodu",
+    table: "Zestawienie",
+    compare: "Porównanie",
+    pitfalls: "Pułapki CKE",
+    exercises: "Ćwiczenia na lekcji"
+  };
 
-            function showSlide(index) {
-                if (index < 0) index = 0;
-                if (index >= slides.length) index = slides.length - 1;
-                current = index;
+  // Flatten slides while keeping lesson metadata
+  const FLAT = [];
+  const LESSON_FIRST_IDX = {};
+  DECK.lessons.forEach((lesson) => {
+    LESSON_FIRST_IDX[lesson.id] = FLAT.length;
+    lesson.slides.forEach((slide, sIdx) => {
+      FLAT.push({
+        lessonId: lesson.id,
+        week: lesson.week,
+        hours: lesson.hours,
+        keyCke: lesson.key_cke,
+        topic: lesson.topic,
+        ckeCodes: lesson.cke_codes,
+        slideInLesson: sIdx,
+        lessonSlideCount: lesson.slides.length,
+        slide: slide
+      });
+    });
+  });
 
-                slides.forEach((s, i) => s.classList.toggle("active", i === current));
-                select.value = String(current);
-                counter.textContent = `${current + 1} / ${slides.length}`;
-                btnPrev.disabled = current === 0;
-                btnNext.disabled = current === slides.length - 1;
-                progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
-            }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
-            btnPrev.addEventListener("click", () => showSlide(current - 1));
-            btnNext.addEventListener("click", () => showSlide(current + 1));
+  function formatInline(text) {
+    const tokens = [];
+    const masked = String(text).replace(/`([^`]+)`/g, (_, c) => {
+      const i = tokens.length;
+      tokens.push('<code class="inline">' + esc(c) + "</code>");
+      return "\x00C" + i + "\x00";
+    });
+    let out = esc(masked)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(?<!\*)\*([^*]+)\*(?!\*)/g, "<em>$1</em>");
+    tokens.forEach((tok, i) => {
+      out = out.replace("\x00C" + i + "\x00", tok);
+    });
+    return out;
+  }
 
-            select.addEventListener("change", (e) => {
-                showSlide(Number(e.target.value));
-                select.blur();
-            });
+  function highlightCode(raw, lang) {
+    const l = (lang || "").toLowerCase();
+    if (l === "html" || l === "css" || l === "sql" || l === "bash" || l === "text") {
+      return esc(raw);
+    }
+    const kw = new Set(["def","return","if","elif","else","for","in","while","break","continue","try","except","with","as","assert","and","or","not","True","False","None","import","function","const","let","var","switch","case","echo","foreach","new","class","int","double","bool","void","using","namespace"]);
+    const bi = new Set(["print","input","range","len","type","int","float","str","bool","list","dict","tuple","open","document","console","mysqli_connect","mysqli_query","mysqli_fetch_assoc","mysqli_close","isset","empty","htmlspecialchars","cout","cin"]);
+    const rx = /(\/\/[^\n]*|#[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b)/g;
+    let out = "", last = 0, m;
+    while ((m = rx.exec(raw)) !== null) {
+      out += esc(raw.slice(last, m.index));
+      const t = m[0];
+      if (t.startsWith("//") || (t.startsWith("#") && !l.includes("c++"))) out += '<span class="tok-comment">' + esc(t) + "</span>";
+      else if (t.startsWith('"') || t.startsWith("'")) out += '<span class="tok-string">' + esc(t) + "</span>";
+      else if (/^\d/.test(t)) out += '<span class="tok-num">' + esc(t) + "</span>";
+      else if (kw.has(t)) out += '<span class="tok-kw">' + esc(t) + "</span>";
+      else if (bi.has(t)) out += '<span class="tok-builtin">' + esc(t) + "</span>";
+      else out += esc(t);
+      last = rx.lastIndex;
+    }
+    return out + esc(raw.slice(last));
+  }
 
-            document.addEventListener("keydown", (e) => {
-                if (e.target === select) return;
-                if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") {
-                    e.preventDefault();
-                    showSlide(current + 1);
-                } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
-                    e.preventDefault();
-                    showSlide(current - 1);
-                } else if (e.key === "Home") {
-                    e.preventDefault();
-                    showSlide(0);
-                } else if (e.key === "End") {
-                    e.preventDefault();
-                    showSlide(slides.length - 1);
-                }
-            });
+  function renderCodeBox(c) {
+    return '<div class="code-box"><div class="code-cap"><span>' + esc(c.caption || c.lang || "Kod") + '</span><span>' + esc((c.lang || "").toUpperCase()) + '</span></div><pre><code>' + highlightCode(c.content || "", c.lang) + '</code></pre></div>';
+  }
 
-            showSlide(0);
-        })();
-    </script>
+  let currentIdx = 0;
+  let fontScale = 1;
+  const stage = document.getElementById("slideStage");
+  const container = document.getElementById("slideContainer");
+  const lessonSelect = document.getElementById("lessonSelect");
+  const counterEl = document.getElementById("counter");
+  const progressFill = document.getElementById("progressFill");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  DECK.lessons.forEach((l) => {
+    const opt = document.createElement("option");
+    opt.value = l.id;
+    opt.textContent = l.id + (l.key_cke ? " ★ " : " · ") + l.week + " (" + l.hours + "h) — " + l.topic;
+    lessonSelect.appendChild(opt);
+  });
+
+  function render() {
+    const item = FLAT[currentIdx];
+    const sl = item.slide;
+
+    let dotsHtml = '<div class="lesson-dots">';
+    const baseIdx = LESSON_FIRST_IDX[item.lessonId];
+    for (let i = 0; i < item.lessonSlideCount; i++) {
+      dotsHtml += '<button class="dot-btn' + (i === item.slideInLesson ? " active" : "") + '" data-jump="' + (baseIdx + i) + '" title="Slajd ' + (i + 1) + '"></button>';
+    }
+    dotsHtml += "</div>";
+
+    let bodyHtml = "";
+    if (sl.bullets && sl.bullets.length) {
+      bodyHtml += '<div class="card"><ul class="bullets">' + sl.bullets.map((b) => "<li>" + formatInline(b) + "</li>").join("") + "</ul></div>";
+    }
+    if (sl.table && sl.table.headers) {
+      const ths = sl.table.headers.map((h) => "<th>" + formatInline(h) + "</th>").join("");
+      const trs = (sl.table.rows || []).map((r) => "<tr>" + r.map((c) => "<td>" + formatInline(c) + "</td>").join("") + "</tr>").join("");
+      bodyHtml += '<div class="table-wrap"><table><thead><tr>' + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div>";
+    }
+    if (sl.codes && sl.codes.length) {
+      bodyHtml += '<div class="codes-grid">' + sl.codes.map(renderCodeBox).join("") + "</div>";
+    } else if (sl.code) {
+      bodyHtml += renderCodeBox(sl.code);
+    }
+    if (sl.callout) {
+      const ct = sl.callout.type || "info";
+      bodyHtml += '<div class="callout ' + esc(ct) + '"><div class="callout-title">' + formatInline(sl.callout.title || "Wskazówka") + '</div><div>' + formatInline(sl.callout.text || "") + "</div></div>";
+    }
+
+    container.innerHTML =
+      '<div class="slide-header">' +
+        '<div class="badge-row">' +
+          '<div class="badges-left">' +
+            '<span class="badge">' + esc(item.lessonId) + " · " + esc(item.week) + " (" + item.hours + "h)</span>" +
+            (item.keyCke ? '<span class="badge star">★ Ważne na CKE</span>' : "") +
+            '<span class="badge kind">' + esc(KIND_LABELS[sl.kind] || "Materiał") + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ")</span>" +
+          "</div>" +
+          dotsHtml +
+        "</div>" +
+        '<h1 class="slide-title">' + formatInline(sl.title) + "</h1>" +
+        (sl.subtitle ? '<p class="slide-subtitle">' + formatInline(sl.subtitle) + "</p>" : "") +
+      "</div>" +
+      bodyHtml;
+
+    container.querySelectorAll(".dot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => goTo(Number(btn.getAttribute("data-jump"))));
+    });
+
+    lessonSelect.value = item.lessonId;
+    counterEl.textContent = item.lessonId + " (" + (item.slideInLesson + 1) + "/" + item.lessonSlideCount + ") · " + (currentIdx + 1) + "/" + FLAT.length;
+    progressFill.style.width = (((currentIdx + 1) / FLAT.length) * 100).toFixed(1) + "%";
+    prevBtn.disabled = currentIdx === 0;
+    nextBtn.disabled = currentIdx === FLAT.length - 1;
+    stage.scrollTop = 0;
+
+    if (IS_TEACHER) {
+      
+    }
+  }
+
+  function goTo(idx) {
+    currentIdx = Math.max(0, Math.min(FLAT.length - 1, idx));
+    render();
+  }
+
+  function jumpHash() {
+    const h = window.location.hash.replace("#", "").toUpperCase();
+    if (h && LESSON_FIRST_IDX[h] !== undefined) {
+      goTo(LESSON_FIRST_IDX[h]);
+    }
+  }
+
+  lessonSelect.addEventListener("change", () => {
+    const idx = LESSON_FIRST_IDX[lessonSelect.value];
+    if (idx !== undefined) goTo(idx);
+  });
+  prevBtn.addEventListener("click", () => goTo(currentIdx - 1));
+  nextBtn.addEventListener("click", () => goTo(currentIdx + 1));
+
+  document.getElementById("fontUpBtn").addEventListener("click", () => {
+    fontScale = Math.min(1.45, fontScale + 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("fontDownBtn").addEventListener("click", () => {
+    fontScale = Math.max(0.75, fontScale - 0.08);
+    stage.style.setProperty("--font-scale", fontScale.toFixed(2));
+  });
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+  });
+
+  
+
+  document.addEventListener("keydown", (e) => {
+    if (e.target.tagName === "SELECT") return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); goTo(currentIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goTo(currentIdx - 1); }
+    else if (e.key === "Home") { e.preventDefault(); goTo(0); }
+    else if (e.key === "End") { e.preventDefault(); goTo(FLAT.length - 1); }
+  });
+
+  window.addEventListener("hashchange", jumpHash);
+  render();
+  jumpHash();
+})();
+</script>
 </body>
 </html>
