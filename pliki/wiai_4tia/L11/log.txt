@@ -1,0 +1,2 @@
+[2026-11-18 08:05:11] INFO Start serwera lokalnego
+[2026-11-18 08:12:44] WARN Brak pliku favicon.ico

@@ -1,0 +1,3 @@
+Klawiatura;299.00
+Mysz;149.90
+Monitor;899.00

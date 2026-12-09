@@ -23,79 +23,122 @@
   <main class="container">
     <section class="hero">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
-        <span class="meta-chip">Klasa 1 · INF.03 · 40h (10 tyg.)</span>
+        <span class="meta-chip">Klasa 1 · INF.03 · 64h (16 tyg.)</span>
+        <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
         <span class="meta-chip">★ = kluczowy temat CKE</span>
       </div>
       <h1>Witryny i aplikacje internetowe (WiAI) — Klasa 1</h1>
-      <p>Intensywny 10-tygodniowy kurs od podstaw (40 godzin, 24 lekcje) przygotowujący klasę 1 do kwalifikacji INF.03: protokoły WWW, semantyczny HTML5, tabele i formularze, grafika webowa w GIMP/SVG, CSS3 (selektory, Box Model, Flexbox, CSS Grid, pozycjonowanie, RWD Mobile First), walidacja W3C, dostępność WCAG 2.1 oraz wprowadzenie do JavaScript i modelu DOM.</p>
+      <p>Kompletny całoroczny 16-tygodniowy kurs od podstaw (64 godziny, 33 lekcje; Semestr 1: T1–T7, Semestr 2: T8–T16) przygotowujący klasę 1 do kwalifikacji INF.03: protokoły WWW (HTTP/HTTPS, DNS, URL), semantyczny HTML5, tabele i formularze, grafika webowa w GIMP/SVG, CSS3 (selektory, Box Model, typografia, Flexbox, pozycjonowanie, CSS Grid, RWD Mobile First, animacje i zmienne CSS), walidacja W3C, SEO, dostępność WCAG 2.1, JavaScript z modelem DOM, mini-projekt całoroczny oraz publikacja strony statycznej (GitHub Pages / FTP / SSL).</p>
       <div class="action-row">
         <a class="btn-primary" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki startowe</a>
+        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj lekcji lub zadania..." aria-label="Szukaj zadań">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form" autocomplete="off">
+          <input type="text" class="code-jump-input compact" placeholder="Kod np. W107" maxlength="6" aria-label="Kod lekcji">
+          <button type="submit" class="btn-secondary">Skocz</button>
+          <span class="code-jump-msg" role="alert"></span>
+        </form>
         <div style="display:flex;gap:8px;">
           <button type="button" id="expandAllBtn" class="btn-secondary">Rozwiń wszystkie</button>
           <button type="button" id="collapseAllBtn" class="btn-secondary">Zwiń wszystkie</button>
         </div>
       </div>
       <div class="week-pills">
-        <a class="week-pill" href="#l1">L1 ★</a>
-<a class="week-pill" href="#l2">L2 ★</a>
-<a class="week-pill" href="#l3">L3 ★</a>
-<a class="week-pill" href="#l4">L4 ★</a>
-<a class="week-pill" href="#l5">L5 ★</a>
-<a class="week-pill" href="#l6">L6 ★</a>
-<a class="week-pill" href="#l7">L7 ★</a>
-<a class="week-pill" href="#l8">L8 ★</a>
-<a class="week-pill" href="#l9">L9 ★</a>
-<a class="week-pill" href="#l10">L10 ★</a>
-<a class="week-pill" href="#l11">L11 ★</a>
-<a class="week-pill" href="#l12">L12 ★</a>
-<a class="week-pill" href="#l13">L13 ★</a>
-<a class="week-pill" href="#l14">L14 ★</a>
-<a class="week-pill" href="#l15">L15</a>
-<a class="week-pill" href="#l16">L16 ★</a>
-<a class="week-pill" href="#l17">L17 ★</a>
-<a class="week-pill" href="#l18">L18 ★</a>
-<a class="week-pill" href="#l19">L19</a>
-<a class="week-pill" href="#l20">L20 ★</a>
-<a class="week-pill" href="#l21">L21 ★</a>
-<a class="week-pill" href="#l22">L22</a>
-<a class="week-pill" href="#l23">L23 ★</a>
-<a class="week-pill" href="#l24">L24</a>
+        <a class="week-pill" href="#L01">W101 ★</a>
+<a class="week-pill" href="#L02">W102 ★</a>
+<a class="week-pill" href="#L03">W103 ★</a>
+<a class="week-pill" href="#L04">W104 ★</a>
+<a class="week-pill" href="#L05">W105 ★</a>
+<a class="week-pill" href="#L06">W106 ★</a>
+<a class="week-pill" href="#L07">W107 ★</a>
+<a class="week-pill" href="#L08">W108 ★</a>
+<a class="week-pill" href="#L09">W109 ★</a>
+<a class="week-pill" href="#L10">W110 ★</a>
+<a class="week-pill" href="#L11">W111</a>
+<a class="week-pill" href="#L12">W112 ★</a>
+<a class="week-pill" href="#L13">W113 ★</a>
+<a class="week-pill" href="#L14">W114 ★</a>
+<a class="week-pill" href="#L15">W115</a>
+<a class="week-pill" href="#L16">W116 ★</a>
+<a class="week-pill" href="#L17">W117 ★</a>
+<a class="week-pill" href="#L18">W118 ★</a>
+<a class="week-pill" href="#L19">W119</a>
+<a class="week-pill" href="#L20">W120 ★</a>
+<a class="week-pill" href="#L21">W121</a>
+<a class="week-pill" href="#L22">W122 ★</a>
+<a class="week-pill" href="#L23">W123</a>
+<a class="week-pill" href="#L24">W124 ★</a>
+<a class="week-pill" href="#L25">W125 ★</a>
+<a class="week-pill" href="#L26">W126</a>
+<a class="week-pill" href="#L27">W127</a>
+<a class="week-pill" href="#L28">W128</a>
+<a class="week-pill" href="#L29">W129</a>
+<a class="week-pill" href="#L30">W130 ★</a>
+<a class="week-pill" href="#L31">W131 ★</a>
+<a class="week-pill" href="#L32">W132</a>
+<a class="week-pill" href="#L33">W133</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
 <a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
-    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (24 lekcji · 10 tygodni)</h2>
-    <article class="week-card" id="l1">
+    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (33 lekcji · cały rok 16 tyg.)</h2>
+    <article class="week-card" id="L01" data-code="W101">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L1 (T1 · 1h): BHP pracowni, architektura klient–serwer, protokoły HTTP/HTTPS, DNS i budowa URL</h3>
-    <button type="button" class="week-toggle">Zwiń ▲</button>
+    <h3><span class="code-badge">W101</span><span class="star-badge">★ CKE</span> L1 (T1 · 1h): BHP pracowni, architektura klient–serwer, HTTP/HTTPS, DNS i URL</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Zwiń ▲</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz zasady bezpiecznej pracy na stanowisku komputerowym w pracowni oraz fundamenty działania sieci WWW: architekturę klient–serwer, system nazw domenowych DNS, protokoły HTTP/HTTPS i kody odpowiedzi serwera. Nauczysz się też odczytywać budowę adresu URL i badać ruch sieciowy w konsoli i Chrome DevTools. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L1">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz zasady bezpiecznej pracy na stanowisku komputerowym w pracowni oraz fundamenty działania sieci WWW: architekturę klient–serwer, system nazw domenowych DNS, protokoły HTTP/HTTPS i kody odpowiedzi serwera. Nauczysz się też odczytywać budowę adresu URL i badać ruch sieciowy w konsoli i Chrome DevTools.</p>
+    
+    
     <h4>Ćwiczenie 1.1: Detektyw sieciowy – DNS, nagłówki HTTP i DevTools Network</h4>
 <p>Wykonaj analizę ruchu sieciowego i zapisz odpowiedzi w pliku tekstowym <code>raport_sieci.txt</code>:</p>
 <ol><li>W terminalu PowerShell sprawdź adres IP dla domeny <code>cke.gov.pl</code> poleceniem <code>nslookup cke.gov.pl</code> oraz nagłówki HTTP poleceniem <code>curl.exe -I https://cke.gov.pl</code>.</li><li>Otwórz przeglądarkę Chrome, wciśnij <code>F12</code>, przejdź do zakładki <strong>Network</strong>, wciśnij <code>Ctrl + R</code> i wejdź na <code>https://www.gdansk.pl</code>.</li><li>Zapisz: zwrócony adres IP z <code>nslookup</code>, kod statusu HTTP głównego dokumentu, wartość nagłówka <code>Content-Type</code>, informację czy połączenie jest szyfrowane oraz kod statusu po dopisaniu <code>/nieistniejaca_podstrona_1tpb</code> do adresu URL.</li><li>Rozłóż na części składowe adres: <code>https://portal.cosinus.pl/kursy/index.html?klasa=1tpb#plan</code>.</li></ol>
 <h4>Ćwiczenie 1.2: Protokoły, kody HTTP i BHP pracowni (format INF.03)</h4>
 <p>Odpowiedz zwięźle na 4 pytania kontrolne:</p>
 <ol><li>Jaka jest główna różnica między protokołem HTTP a HTTPS (podaj również numery ich domyślnych portów)?</li><li>Za co odpowiada system DNS i na jakim porcie domyślnie pracuje?</li><li>Dopasuj opis do kodu odpowiedzi HTTP: <code>200</code>, <code>301</code>, <code>403</code>, <code>404</code>, <code>500</code>.</li><li>Wymień 3 zasady bezpiecznej i ergonomicznej pracy przy komputerze w pracowni.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 1.3 ⭐: Tropienie przekierowań HTTP 301/302 w terminalu</h4>
+<p>Wpisz w PowerShell polecenie <code>curl.exe -I http://cke.gov.pl</code> (zwróć uwagę na <strong>http</strong> bez <code>s</code>). Odczytaj kod odpowiedzi serwera i wartość nagłówka <code>Location</code>, a następnie wyjaśnij jednym zdaniem, dlaczego serwer tak zareagował.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>raport_sieci.txt</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l2">
+<article class="week-card collapsed" id="L02" data-code="W102">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L2 (T1 · 1h): Środowisko VS Code, Live Server, DevTools i szkielet dokumentu HTML5 (head, nagłówki, akapity)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W102</span><span class="star-badge">★ CKE</span> L2 (T1 · 1h): VS Code, Live Server, DevTools i szkielet HTML5</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Skonfigurujesz środowisko pracy w Visual Studio Code z rozszerzeniem Live Server i poznasz narzędzia deweloperskie Chrome DevTools. Zbudujesz także pierwszy poprawny dokument HTML5 z sekcją head, polskim kodowaniem UTF-8, hierarchią nagłówków h1–h6 i akapitami. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L2">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W102.zip" download>📦 Pobierz paczkę W102.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Skonfigurujesz środowisko pracy w Visual Studio Code z rozszerzeniem Live Server i poznasz narzędzia deweloperskie Chrome DevTools. Zbudujesz także pierwszy poprawny dokument HTML5 z sekcją head, polskim kodowaniem UTF-8, hierarchią nagłówków h1–h6 i akapitami.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W102.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szablon_startowy_html5.html</code> — Czysty szkielet HTML5 z UTF-8, viewport oraz pustymi sekcjami header, nav, main, section i footer.</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Podręczna karta wzorców INF.03: semantyka HTML5, border-box, Flexbox, CSS Grid i @media.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon startowy HTML5 (index.html / artykul.html) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Tytuł strony&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Wpisz treść ćwiczenia poniżej --&gt;
+    
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 2.1: Pierwsza wizytówka w VS Code + Live Server</h4>
 <ol><li>Utwórz katalog roboczy <code>tydzien_01_strona</code> (bez spacji i polskich znaków) i otwórz go w VS Code (<code>Open Folder</code>).</li><li>Utwórz plik <code>index.html</code>, wygeneruj szkielet Emmetem (<code>!</code> + <code>Tab</code>), ustaw język dokumentu na polski (<code>lang=&quot;pl&quot;</code>) oraz tytuł karty na <code>Wizytówka 1TPb</code>.</li><li>Wewnątrz <code>&lt;body&gt;</code> umieść komentarz HTML ze swoim imieniem, jeden główny nagłówek <code>&lt;h1&gt;</code> ze swoim imieniem i nazwiskiem oraz dwa akapity <code>&lt;p&gt;</code> o swoich zainteresowaniach informatycznych.</li><li>Uruchom stronę przyciskiem <strong>Go Live</strong> i sprawdź w DevTools (<code>F12</code> → zakładka <strong>Elements</strong>) strukturę drzewa dokumentu.</li></ol>
 <h4>Ćwiczenie 2.2: Artykuł techniczny z hierarchią nagłówków + znajdź błędy</h4>
@@ -111,15 +154,69 @@
     &lt;p&gt;Akapit testowy
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 2.3 ⭐: Eksperyment na żywo w DevTools Elements</h4>
+<p>Otwórz swoją stronę <code>index.html</code> przez Live Server, wciśnij <code>F12</code> → zakładka <strong>Elements</strong>, kliknij dwukrotnie tekst w <code>&lt;h1&gt;</code> i zmień go na <code>Hacked in DevTools</code>, po czym wciśnij <code>F5</code> (odświeżenie). Wyjaśnij w komentarzu HTML w <code>index.html</code>, dlaczego zmiana zniknęła.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>index.html</code>, <code>artykul.html</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l3">
+<article class="week-card collapsed" id="L03" data-code="W103">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L3 (T1 · 2h): Formatowanie tekstu, encje znakowe, listy (ul, ol, dl) i znaczniki semantyczne HTML5</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W103</span><span class="star-badge">★ CKE</span> L3 (T1 · 2h): Formatowanie tekstu, encje znakowe, listy (ul, ol, dl) i znaczniki semantyczne HTML5</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz semantyczne znaczniki formatowania tekstu, najważniejsze encje znakowe oraz wszystkie trzy typy list HTML (ul, ol, dl) wraz z poprawnym zagnieżdżaniem podlist. Zbudujesz także pełną semantyczną strukturę strony w HTML5 przy użyciu header, nav, main, section, article, aside i footer. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L3">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W103.zip" download>📦 Pobierz paczkę W103.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz semantyczne znaczniki formatowania tekstu, najważniejsze encje znakowe oraz wszystkie trzy typy list HTML (ul, ol, dl) wraz z poprawnym zagnieżdżaniem podlist. Zbudujesz także pełną semantyczną strukturę strony w HTML5 przy użyciu header, nav, main, section, article, aside i footer.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W103.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szablon_startowy_html5.html</code> — Czysty szkielet HTML5 z UTF-8, viewport oraz pustymi sekcjami header, nav, main, section i footer.</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Podręczna karta wzorców INF.03: semantyka HTML5, border-box, Flexbox, CSS Grid i @media.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon startowy dla formatowanie.html (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Formatowanie tekstu i encje znakowe&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Karta produktu i ściąga HTML5&lt;/h1&gt;
+    &lt;!-- Sekcja 1: Opis produktu --&gt;
+
+    &lt;hr&gt;
+
+    &lt;!-- Sekcja 2: Mini-ściąga programisty --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szkielet semantyczny HTML5 (portal.html / przewodnik_listy.html) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Semantyka HTML5 i listy&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;!-- Tytuł strony --&gt;
+    &lt;/header&gt;
+    &lt;nav&gt;
+        &lt;!-- Nawigacja --&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;section&gt;
+            &lt;!-- Sekcja treści --&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;aside&gt;
+        &lt;!-- Panel boczny --&gt;
+    &lt;/aside&gt;
+    &lt;footer&gt;
+        &lt;!-- Stopka --&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 3.1: Karta produktu i mini-ściąga programisty (formatowanie i encje)</h4>
 <p>Utwórz plik <code>formatowanie.html</code> z dwiema sekcjami rozdzielonymi linią <code>&lt;hr&gt;</code>:</p>
 <ol><li><strong>Opis produktu:</strong> użyj <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, wzoru z <code>&lt;sub&gt;</code> (np. <code>H2O</code>), potęgi lub jonu z <code>&lt;sup&gt;</code> (np. <code>10^3</code> lub <code>Mg2+</code>), przekreślonej starej ceny <code>&lt;del&gt;</code> oraz podświetlonej nowej ceny <code>&lt;ins&gt;&lt;mark&gt;...&lt;/mark&gt;&lt;/ins&gt;</code> z symbolem <code>&amp;euro;</code>.</li><li><strong>Mini-ściąga kodera:</strong> wstaw skrótowiec <code>&lt;abbr title=&quot;...&quot;&gt;</code>, skrót klawiszowy <code>&lt;kbd&gt;Ctrl&lt;/kbd&gt; + &lt;kbd&gt;S&lt;/kbd&gt;</code>, cytat <code>&lt;blockquote&gt;</code> z <code>cite</code>, blok <code>&lt;pre&gt;</code> pokazujący dosłownie znacznik <code>&lt;h1&gt;</code> dzięki encjom <code>&amp;lt;</code> i <code>&amp;gt;</code>, oraz stopkę z <code>&amp;copy;</code> i twardą spacją <code>&amp;nbsp;</code>.</li></ol>
@@ -129,15 +226,78 @@
 <h4>Ćwiczenie 3.3: Listy ul, ol (zagnieżdżona podlista), dl oraz menu nawigacyjne</h4>
 <p>Rozbuduj <code>portal.html</code> lub utwórz <code>przewodnik_listy.html</code>:</p>
 <ol><li>Wewnątrz <code>&lt;nav&gt;</code> zamień tekst na semantyczną listę <code>&lt;ul&gt;</code> z 4 elementami <code>&lt;li&gt;</code>.</li><li>W <code>&lt;main&gt;</code> utwórz listę numerowaną <code>&lt;ol type=&quot;I&quot;&gt;</code> opisującą 3 etapy budowy strony, gdzie w punkcie drugim zagnieździsz podlistę punktowaną <code>&lt;ul&gt;</code> z 3 elementami (pamiętaj o poprawnym umieszczeniu podlisty wewnątrz <code>&lt;li&gt;</code>).</li><li>W panelu bocznym <code>&lt;aside&gt;</code> utwórz słowniczek 3 pojęć (<code>HTML5</code>, <code>DNS</code>, <code>HTTP</code>) przy użyciu listy definicyjnej <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code> i <code>&lt;dd&gt;</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 3.4 ⭐: Naprawa błędnie zagnieżdżonej listy i zamiana div na semantykę</h4>
+<p>Poniższy fragment zawiera 2 błędy strukturalne list oraz same nieczytelne <code>&lt;div&gt;</code>. Przepisz go tak, aby był w 100% poprawny semantycznie w HTML5:</p>
+<div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;div id=&quot;gora&quot;&gt;&lt;h1&gt;Blog 1TPb&lt;/h1&gt;&lt;/div&gt;
+&lt;div id=&quot;tresc&quot;&gt;
+    &lt;ol&gt;
+        &lt;li&gt;Front-end&lt;/li&gt;
+        &lt;ul&gt;
+            &lt;li&gt;HTML5&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;li&gt;Back-end&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/div&gt;
+&lt;div id=&quot;dol&quot;&gt;&lt;p&gt;(c) 2026 1TPb&lt;/p&gt;&lt;/div&gt;</code></pre></div></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>formatowanie.html</code>, <code>portal.html</code>, <code>przewodnik_listy.html</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l4">
+<article class="week-card collapsed" id="L04" data-code="W104">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L4 (T2 · 2h): Hiperłącza (a), ścieżki względne/bezwzględne oraz grafika i multimedia (img, audio, video)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W104</span><span class="star-badge">★ CKE</span> L4 (T2 · 2h): Hiperłącza (a), ścieżki względne/bezwzględne oraz grafika i multimedia (img, audio, video)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Opanujesz tworzenie hiperłączy, kotwic wewnętrznych, linków mailto/tel oraz bezbłędne posługiwanie się ścieżkami względnymi i bezwzględnymi w strukturze katalogów. Nauczysz się również osadzać obrazy z opisowym atrybutem alt, podpisy figure/figcaption oraz odtwarzacze audio i video HTML5. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L4">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W104.zip" download>📦 Pobierz paczkę W104.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Opanujesz tworzenie hiperłączy, kotwic wewnętrznych, linków mailto/tel oraz bezbłędne posługiwanie się ścieżkami względnymi i bezwzględnymi w strukturze katalogów. Nauczysz się również osadzać obrazy z opisowym atrybutem alt, podpisy figure/figcaption oraz odtwarzacze audio i video HTML5.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W104.zip</code> (wypakuj przed pracą):</strong><ul><li><code>img/logo.png</code> — Przezroczyste logo PNG (240×90) do nagłówka strony głównej.</li>
+<li><code>img/zuraw.jpg</code> — Zdjęcie Gdańska (800×533) do podstrony strony/gdansk.html.</li>
+<li><code>img/okladka.jpg</code> — Miniatura poster (640×360) dla odtwarzacza &lt;video&gt;.</li>
+<li><code>img/baner.jpg</code> — Baner serwisowy (1200×300) do ćwiczeń ze ścieżkami.</li>
+<li><code>media/mewy.mp3</code> — Plik audio MP3 do ćwiczenia znacznika &lt;audio controls&gt;.</li>
+<li><code>media/gdansk.mp4</code> — Lekki plik wideo MP4 (H.264) do ćwiczenia &lt;video controls&gt;.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon startowy: serwis_podroze/index.html (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Trójmiasto – Strona główna&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;!-- Logo i główny nagłówek h1 --&gt;
+    &lt;/header&gt;
+    &lt;nav&gt;
+        &lt;!-- Lista odnośników do podstron i kotwic --&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;!-- Sekcje: historia, multimedia, kontakt --&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon startowy: serwis_podroze/strony/gdansk.html (oraz sopot.html) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Gdańsk – Przewodnik&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Gdańsk&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;nav&gt;
+        &lt;!-- Uwaga na ścieżkę wyjścia folder wyżej: ../ --&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;!-- Treść i figure z obrazem ../img/zuraw.jpg --&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 4.1: Wielostronicowy serwis i nawigacja po podfolderach</h4>
 <p>Utwórz strukturę katalogów:</p>
 <ul><li><code>serwis_podroze/index.html</code></li><li><code>serwis_podroze/strony/gdansk.html</code></li><li><code>serwis_podroze/strony/sopot.html</code></li></ul>
@@ -146,30 +306,104 @@
 <h4>Ćwiczenie 4.2: Osadzanie grafiki (img, figure) i multimediów (audio, video)</h4>
 <p>Rozbuduj projekt <code>serwis_podroze</code>, zakładając istnienie plików w podfolderach <code>img/</code> i <code>media/</code>:</p>
 <ol><li>W <code>index.html</code> w <code>&lt;header&gt;</code> wstaw klikalne logo <code>img/logo.png</code> (wewnątrz <code>&lt;a href=&quot;index.html&quot;&gt;</code>) z opisowym <code>alt</code>, <code>width=&quot;160&quot;</code> i <code>height=&quot;60&quot;</code>.</li><li>W <code>strony/gdansk.html</code> osadź zdjęcie <code>../img/zuraw.jpg</code> wewnątrz <code>&lt;figure&gt;</code> z podpisem <code>&lt;figcaption&gt;</code>.</li><li>W <code>index.html</code> dodaj sekcję z odtwarzaczem <code>&lt;audio controls&gt;</code> (<code>media/mewy.mp3</code>, <code>audio/mpeg</code>) oraz <code>&lt;video controls width=&quot;640&quot; poster=&quot;img/okladka.jpg&quot;&gt;</code> (<code>media/gdansk.mp4</code>, <code>video/mp4</code>) i komunikatami awaryjnymi.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 4.3 ⭐: Zagadki nawigacji po wielopoziomowych podfolderach</h4>
+<p>Projekt ma strukturę: <code>index.html</code>, <code>img/baner.jpg</code>, <code>podstrony/oferta/cennik.html</code> oraz <code>podstrony/kontakt.html</code>. Zapisz dokładne <strong>ścieżki względne</strong>:</p>
+<ol><li>Z <code>cennik.html</code> do <code>baner.jpg</code>.</li><li>Z <code>cennik.html</code> do <code>kontakt.html</code>.</li><li>Z <code>cennik.html</code> do sekcji <code>#mapa</code> w <code>index.html</code>.</li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>serwis_podroze/index.html</code>, <code>serwis_podroze/strony/gdansk.html</code>, <code>serwis_podroze/strony/sopot.html</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l5">
+<article class="week-card collapsed" id="L05" data-code="W105">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L5 (T2 · 2h): Tabele danych w HTML5 (table, thead, tbody, colspan, rowspan)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W105</span><span class="star-badge">★ CKE</span> L5 (T2 · 2h): Tabele danych w HTML5 (table, thead, tbody, colspan, rowspan)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Nauczysz się projektować czytelne, semantyczne tabele danych w HTML5 z podziałem na caption, thead, tbody i tfoot oraz nagłówkami th z atrybutem scope. Opanujesz technikę bezbłędnego scalania komórek w poziomie (colspan) i w pionie (rowspan) bez efektu wystających kolumn. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L5">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nauczysz się projektować czytelne, semantyczne tabele danych w HTML5 z podziałem na caption, thead, tbody i tfoot oraz nagłówkami th z atrybutem scope. Opanujesz technikę bezbłędnego scalania komórek w poziomie (colspan) i w pionie (rowspan) bez efektu wystających kolumn.</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szkielet startowy tabeli semantycznej (tabela_plan.html / cennik_tabela.html) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Tabela danych HTML5&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tytuł tabeli&lt;/h1&gt;
+    &lt;table border=&quot;1&quot;&gt;
+        &lt;caption&gt;Opis tabeli&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;!-- Nagłówki th z atrybutem scope=&quot;col&quot; --&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;!-- Wiersze danych z colspan / rowspan --&gt;
+        &lt;/tbody&gt;
+        &lt;tfoot&gt;
+            &lt;!-- Wiersz podsumowania --&gt;
+        &lt;/tfoot&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 5.1: Rozkład zajęć pracowni ze scalaniem colspan i rowspan</h4>
 <p>Utwórz plik <code>tabela_plan.html</code> prezentujący harmonogram pracowni (4 kolumny: <code>Godziny</code>, <code>Środa (1TPb)</code>, <code>Czwartek rano</code>, <code>Czwartek po południu</code>):</p>
 <ol><li>Zastosuj pełną strukturę semantyczną: <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;th&gt;</code> z <code>scope=&quot;col&quot;</code> oraz tymczasowy atrybut <code>border=&quot;1&quot;</code>.</li><li>Wprowadź 5 wierszy godzinowych: w wierszach 1–2 zastosuj <code>rowspan=&quot;2&quot;</code> w trzech kolumnach, w wierszach 3–4 zastosuj <code>rowspan=&quot;2&quot;</code> dla dwóch bloków WiAI 1TPb (Środa i Czwartek po południu), a w wierszu 5 scal dwie kolumny w poziomie (<code>colspan=&quot;2&quot;</code>).</li><li>W <code>&lt;tfoot&gt;</code> umieść podsumowanie rozciągnięte na całą szerokość tabeli (<code>colspan=&quot;4&quot;</code>).</li></ol>
 <h4>Ćwiczenie 5.2: Cennik usług serwisu IT z nagłówkami scope i scalaniem</h4>
 <p>Utwórz plik <code>cennik_tabela.html</code> zawierający 3-kolumnową tabelę (<code>Kategoria</code>, <code>Usługa</code>, <code>Cena</code>):</p>
 <ol><li>Dodaj <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>scope=&quot;col&quot;</code> w nagłówku oraz <code>scope=&quot;row&quot;</code> dla nazw kategorii.</li><li>W <code>&lt;tbody&gt;</code> umieść dwie kategorie po 2 usługi każda, scalając nazwę kategorii w pionie przez <code>rowspan=&quot;2&quot;</code>.</li><li>Dodaj jeden wiersz promocji weekendowej z komunikatem scalonym na 2 kolumny (<code>colspan=&quot;2&quot;</code>) i jedną ceną promocyjną, oraz stopkę <code>&lt;tfoot&gt;</code> scaloną na wszystkie 3 kolumny (<code>colspan=&quot;3&quot;</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 5.3 ⭐: Naprawa wystających komórek w tabeli 3×3</h4>
+<p>Poniższa 3-kolumnowa tabela ma błąd w scalaniu (wystaje czwarta kolumna!). Wskaż, która komórka jest nadmiarowa, i podaj poprawiony kod:</p>
+<div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;table border=&quot;1&quot;&gt;
+    &lt;tr&gt;&lt;th&gt;Dzień&lt;/th&gt;&lt;th&gt;Przedmiot&lt;/th&gt;&lt;th&gt;Sala&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Środa&lt;/td&gt;&lt;td colspan=&quot;2&quot;&gt;WiAI 1TPb (sala 12)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Środa&lt;/td&gt;&lt;td&gt;PP 1TPb&lt;/td&gt;&lt;td&gt;12&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre></div></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>tabela_plan.html</code>, <code>cennik_tabela.html</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l6">
+<article class="week-card collapsed" id="L06" data-code="W106">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L6 (T3 · 2h): Formularze HTML5 (form, input, label, select, textarea) i wbudowana walidacja pól</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W106</span><span class="star-badge">★ CKE</span> L6 (T3 · 2h): Formularze HTML5 (form, input, label, select, textarea) i wbudowana walidacja</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Zbudujesz kompletne formularze HTML5 podzielone na sekcje fieldset i legend, z prawidłowo powiązanymi etykietami label oraz wszystkimi typami pól input, select i textarea. Poznasz także wbudowaną walidację po stronie przeglądarki bez użycia JavaScriptu (required, min, max, minlength, pattern). <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L6">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zbudujesz kompletne formularze HTML5 podzielone na sekcje fieldset i legend, z prawidłowo powiązanymi etykietami label oraz wszystkimi typami pól input, select i textarea. Poznasz także wbudowaną walidację po stronie przeglądarki bez użycia JavaScriptu (required, min, max, minlength, pattern).</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon startowy formularza HTML5 (formularz.html) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Formularz zgłoszeniowy na warsztaty IT&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Rejestracja na warsztaty programistyczne&lt;/h1&gt;
+    &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+        &lt;fieldset&gt;
+            &lt;legend&gt;Dane uczestnika&lt;/legend&gt;
+            &lt;!-- Pola: text, email, password, number, pattern --&gt;
+        &lt;/fieldset&gt;
+
+        &lt;fieldset&gt;
+            &lt;legend&gt;Wybór ścieżki szkoleniowej&lt;/legend&gt;
+            &lt;!-- Pola: date, radio (wspólne name), select, textarea, checkbox --&gt;
+        &lt;/fieldset&gt;
+
+        &lt;p&gt;
+            &lt;button type=&quot;submit&quot;&gt;Wyślij zgłoszenie&lt;/button&gt;
+            &lt;button type=&quot;reset&quot;&gt;Wyczyść formularz&lt;/button&gt;
+        &lt;/p&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 6.1: Kompleksowy formularz rejestracji uczestnika kursu IT</h4>
 <p>Utwórz plik <code>formularz.html</code> z formularzem (<code>action=&quot;#&quot;</code>, <code>method=&quot;post&quot;</code>) podzielonym na dwa <code>&lt;fieldset&gt;</code> z <code>&lt;legend&gt;</code>:</p>
 <ol><li><strong>Dane uczestnika:</strong> imię i nazwisko (<code>text</code>, <code>required</code>, <code>minlength=&quot;3&quot;</code>, <code>placeholder</code>), e-mail (<code>email</code>, <code>required</code>), hasło (<code>password</code>, <code>required</code>, <code>minlength=&quot;6&quot;</code>), wiek (<code>number</code>, <code>min=&quot;14&quot;</code>, <code>max=&quot;99&quot;</code>, <code>value=&quot;15&quot;</code>), kod pocztowy (<code>text</code>, <code>pattern=&quot;[0-9]{2}-[0-9]{3}&quot;</code>, <code>required</code>).</li><li><strong>Wybór ścieżki:</strong> data startu (<code>date</code>, <code>required</code>), 3 przyciski <code>radio</code> dla poziomu zaawansowania (jedno wspólne <code>name=&quot;poziom&quot;</code>, pierwszy <code>checked</code>), lista <code>&lt;select&gt;</code> z 3 miastami, <code>&lt;textarea rows=&quot;4&quot; cols=&quot;40&quot;&gt;</code> z <code>placeholder</code> oraz wymagany <code>checkbox</code> akceptacji regulaminu.</li><li>Każde pole musi mieć poprawne <code>&lt;label for=&quot;...&quot;&gt;</code>, atrybut <code>name</code> oraz przyciski <code>submit</code> i <code>reset</code>.</li></ol>
@@ -184,74 +418,588 @@
 
     &lt;textarea name=&quot;opis&quot; placeholder=&quot;Napisz wiadomość&quot;&gt;   &lt;/textarea&gt;
 &lt;/form&gt;</code></pre></div>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 6.3 ⭐: Walidacja kodu pocztowego, daty i grupy radio w jednym formularzu</h4>
+<p>Dopisz do formularza z Ćwiczenia 6.1 pole typu <code>tel</code> z atrybutem <code>pattern=&quot;[0-9]{3}-[0-9]{3}-[0-9]{3}&quot;</code> oraz <code>title=&quot;Format: 600-123-456&quot;</code>, a także suwak oceny zadowolenia (<code>type=&quot;range&quot;</code>, <code>min=&quot;1&quot;</code>, <code>max=&quot;5&quot;</code>, <code>value=&quot;5&quot;</code>). Sprawdź w przeglądarce działanie podpowiedzi <code>title</code> przy błędnym numerze telefonu.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>formularz.html</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l7">
+<article class="week-card collapsed" id="L07" data-code="W107">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L7 (T3 · 1h): Grafika komputerowa w WWW – rastrowa vs wektorowa (JPG, PNG, WebP, SVG) i model RGB/HEX</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W107</span><span class="star-badge">★ CKE</span> L7 (T3 · 2h): Grafika komputerowa w WWW (JPG, PNG, WebP, SVG) oraz obróbka grafiki w programie GIMP (wzorzec CKE)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz kluczowe różnice między grafiką rastrową a wektorową oraz zasady doboru formatów JPG, PNG, WebP, GIF i SVG na potrzeby stron WWW. Opanujesz także zapis kolorów w modelach RGB, RGBA i szesnastkowym HEX oraz podstawy tworzenia prostych ikon wektorowych bezpośrednio w kodzie SVG. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L7">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W107.zip" download>📦 Pobierz paczkę W107.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz różnicę między grafiką rastrową a wektorową, zasady doboru formatów JPG, PNG, WebP, GIF i SVG oraz model barw RGB/HEX. W drugiej części wykonasz kompletny zestaw operacji egzaminacyjnych w programie GIMP: tryb RGB, proporcjonalne kadrowanie i skalowanie ze spiętym łańcuszkiem, odbicie lustrzane, dodawanie kanału alfa oraz eksport na WWW.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W107.zip</code> (wypakuj przed pracą):</strong><ul><li><code>baner_zrodlo.jpg</code> — Obraz źródłowy 1600×900 do kadrowania 800:250 i skalowania na baner.jpg.</li>
+<li><code>logo_zrodlo.png</code> — Logo 400×400 na białym tle do dodania kanału alfa i wycięcia Różdżką [U].</li>
+<li><code>produkt_zrodlo.jpg</code> — Asymetryczna grafika produktu 600×600 do odbicia poziomego i skalowania 300×300.</li>
+<li><code>ikona.svg</code> — Gotowy wzorzec wektorowy SVG (120×120) do porównania z własną ikoną z Ćw. 7.1.</li></ul></div>
+    
     <h4>Ćwiczenie 7.1: Tworzenie ikony wektorowej SVG i tabeli porównawczej formatów</h4>
 <ol><li>Utwórz w VS Code plik <code>ikona.svg</code> o wymiarach <code>120×120</code> (<code>viewBox=&quot;0 0 120 120&quot;</code>) zawierający zaokrąglony prostokąt <code>&lt;rect&gt;</code>, okrąg <code>&lt;circle&gt;</code> oraz wyśrodkowany napis <code>&lt;text&gt;</code>. Zastosuj kolory w zapisie HEX.</li><li>Utwórz plik <code>formaty.html</code>, osadź <code>ikona.svg</code> znacznikiem <code>&lt;img&gt;</code> (z <code>alt</code>, <code>width</code>, <code>height</code>) oraz zbuduj tabelę HTML porównującą formaty <strong>JPG, PNG, WebP, SVG</strong> pod względem typu grafiki, kompresji, przezroczystości i najlepszego zastosowania.</li></ol>
-<h4>Ćwiczenie 7.2: Dobór formatu i model RGB / HEX (pytania INF.03)</h4>
+<h4>Ćwiczenie 8.1: Trzy zadania obróbki grafiki w GIMP (wzorzec CKE INF.03)</h4>
+<p>Wykorzystując program GIMP oraz trzy pliki źródłowe z paczki <code>W107.zip</code> (<code>baner_zrodlo.jpg</code>, <code>produkt_zrodlo.jpg</code>, <code>logo_zrodlo.png</code>), przygotuj w podfolderze <code>img/</code> trzy pliki wynikowe i osadź je w <code>galeria_grafik.html</code>:</p>
+<ol><li><strong><code>baner.jpg</code></strong> (na bazie <code>baner_zrodlo.jpg</code>): wykadruj zdjęcie w proporcji <code>800:250</code>, przeskaluj ze spiętym łańcuszkiem do dokładnych wymiarów <code>800 × 250 px</code>, ustaw tryb RGB i wyeksportuj jako JPG (jakość ok. 80%, bez EXIF).</li><li><strong><code>produkt_odbicie.jpg</code></strong> (na bazie <code>produkt_zrodlo.jpg</code>): przygotuj kwadrat <code>300 × 300 px</code>, wykonaj odbicie lustrzane w poziomie (<code>Obraz → Przekształcenie → Odbij poziomo</code>) i wyeksportuj jako JPG.</li><li><strong><code>logo_przezroczyste.png</code></strong> (na bazie <code>logo_zrodlo.png</code>): dodaj <strong>kanał alfa</strong>, usuń jednolite białe tło różdżką (<code>U</code> + <code>Delete</code>) do uzyskania szachownicy i wyeksportuj jako PNG; na stronie sprawdź przezroczystość na ciemnym tle.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 7.2: Dobór formatu i model RGB / HEX (pytania INF.03)</h4>
 <p>Rozwiąż zadania testowe:</p>
 <ol><li>Jaki format wybierzesz dla: a) fotografii produktu do sklepu (mała waga), b) logo firmy wymagającego idealnej ostrości przy powiększeniu, c) zrzutu ekranu z przezroczystym cieniem?</li><li>Który kolor reprezentuje zapis <code>#00FF00</code> oraz <code>rgb(0, 0, 255)</code>? Co oznacza wartość <code>0.5</code> w <code>rgba(0, 0, 0, 0.5)</code>?</li><li>Dlaczego do grafiki publikowanej na stronie WWW nie stosujemy trybu kolorów CMYK?</li></ol>
-  </div>
-</article>
-<article class="week-card collapsed" id="l8">
-  <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L8 (T3 · 1h): Obróbka i optymalizacja grafiki pod strony WWW w programie GIMP (wzorzec CKE)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
-  </div>
-  <div class="week-body">
-    <p class="lesson-summary">Przećwiczysz standardowe operacje wymagane na egzaminie praktycznym INF.03 w programie GIMP: ustawianie trybu RGB, bezstratne proporcjonalnie kadrowanie i skalowanie do zadanych pikseli, odbicie lustrzane, dodawanie kanału alfa do usunięcia tła oraz poprawny eksport do JPG i PNG. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L8">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćwiczenie 8.1: Trzy zadania obróbki grafiki w GIMP (wzorzec CKE INF.03)</h4>
-<p>Wykorzystując program GIMP oraz obrazy źródłowe w pracowni (lub własne zdjęcia testowe), przygotuj w podfolderze <code>img/</code> trzy pliki i osadź je w <code>galeria_grafik.html</code>:</p>
-<ol><li><strong><code>baner.jpg</code></strong>: wykadruj zdjęcie w proporcji <code>800:250</code>, przeskaluj ze spiętym łańcuszkiem do dokładnych wymiarów <code>800 × 250 px</code>, ustaw tryb RGB i wyeksportuj jako JPG (jakość ok. 80%, bez EXIF).</li><li><strong><code>produkt_odbicie.jpg</code></strong>: przygotuj kwadrat <code>300 × 300 px</code>, wykonaj odbicie lustrzane w poziomie (<code>Obraz → Przekształcenie → Odbij poziomo</code>) i wyeksportuj jako JPG.</li><li><strong><code>logo_przezroczyste.png</code></strong>: dodaj <strong>kanał alfa</strong>, usuń jednolite białe tło różdżką (<code>U</code> + <code>Delete</code>) do uzyskania szachownicy i wyeksportuj jako PNG; na stronie sprawdź przezroczystość na ciemnym tle.</li></ol>
-<h4>Ćwiczenie 8.2: Diagnostyka błędów w GIMP przed egzaminem</h4>
+<h4>⭐ Zadanie dodatkowe: Ćwiczenie 8.2: Diagnostyka błędów w GIMP przed egzaminem</h4>
 <p>Rozwiąż 3 krótkie problemy z pracy w GIMP:</p>
-<ol><li>Uczeń zapisał plik skrótem <code>Ctrl + S</code> i wpisał <code>&lt;img src=&quot;img/baner.xcf&quot;&gt;</code> — obrazek nie wyświetla się w przeglądarce. Co poszło nie tak i jak to naprawić?</li><li>Po zaznaczeniu białego tła różdżką i wciśnięciu <code>Delete</code> tło stało się jednolicie czarne lub białe zamiast szachownicy. Czego zapomniano?</li><li>Obraz po przeskalowaniu do <code>800 × 250 px</code> wygląda na nienaturalnie spłaszczony. Jaki błąd popełniono podczas zmiany rozmiaru?</li></ol>
+<ol><li>Uczeń zapisał plik skrótem <code>Ctrl + S</code> i wpisał <code>&lt;img src=&quot;img/baner.xcf&quot;&gt;</code> — obrazek nie wyświetla się w przeglądarce. Co poszło nie tak i jak to naprawić?</li><li>Po zaznaczeniu białego tła różdżką i wciśnięciu <code>Delete</code> tło stało się jednolicie czarne lub białe zamiast szachownicy. Czego zapomniano?</li><li>Obraz po przeskalowaniu do <code>800 × 250 px</code> wygląda na nienaturalnie spłaszczony. Jaki błąd popełniono podczas zmiany rozmiaru?</li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>ikona.svg</code>, <code>formaty.html</code>, <code>galeria_grafik.html</code>, <code>img/baner.jpg</code>, <code>img/produkt_odbicie.jpg</code>, <code>img/logo_przezroczyste.png</code>, <code>baner.xcf</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l9">
+<article class="week-card collapsed" id="L08" data-code="W108">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L9 (T4 · 2h): Wprowadzenie do CSS3 – dołączanie stylów, selektory proste i złożone, pseudoklasy i specyficzność</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W108</span><span class="star-badge">★ CKE</span> L8 (T4 · 2h): Wprowadzenie do CSS3 – dołączanie stylów, selektory proste/złożone, pseudoklasy i specyficzność</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Rozpoczniesz pracę z kaskadowymi arkuszami stylów CSS3. Poznasz trzy sposoby dołączania stylów, budowę reguł CSS, selektory proste, kombinatory, selektory atrybutów i pseudoklasy oraz nauczysz się obliczać specyficzność selektorów, aby przewidywać, która reguła wygra. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L9">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W108.zip" download>📦 Pobierz paczkę W108.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Rozpoczniesz pracę z kaskadowymi arkuszami stylów CSS3. Poznasz trzy sposoby dołączania stylów, budowę reguł CSS, selektory proste, kombinatory, selektory atrybutów i pseudoklasy oraz nauczysz się obliczać specyficzność selektorów, aby przewidywać, która reguła wygra.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W108.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_html5_css3_flexbox_grid.html</code> — Podręczna karta wzorców INF.03: semantyka HTML5, border-box, Flexbox, CSS Grid i @media.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 9.1: wizytowka.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Wizytówka CSS3 – 1TPb&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header id=&quot;naglowek&quot;&gt;
+        &lt;h1&gt;Pracownia Programowania 1TPb&lt;/h1&gt;
+        &lt;p&gt;Pierwsze kroki w CSS3&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+        &lt;section class=&quot;sekcja&quot;&gt;
+            &lt;h2&gt;Czym jest CSS3?&lt;/h2&gt;
+            &lt;p&gt;CSS odpowiada za warstwę prezentacji dokumentu HTML.&lt;/p&gt;
+        &lt;/section&gt;
+        &lt;section class=&quot;sekcja wyrozniona&quot;&gt;
+            &lt;h2&gt;Złota zasada arkuszy&lt;/h2&gt;
+            &lt;p&gt;Oddzielamy strukturę HTML od zewnętrznego pliku stylów.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;footer class=&quot;stopka&quot;&gt;
+        &lt;p&gt;&amp;copy; 2026 Technikum Cosinus&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 9.2: selektory.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Selektory złożone i pseudoklasy&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;selektory.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#tabela&quot;&gt;Cennik&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#kontakt&quot;&gt;Formularz&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;https://developer.mozilla.org&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;MDN&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;section id=&quot;tabela&quot;&gt;
+            &lt;h2&gt;Oferta zajęć&lt;/h2&gt;
+            &lt;p&gt;Pierwszy akapit bezpośrednio po nagłówku h2.&lt;/p&gt;
+            &lt;p&gt;Drugi akapit o standardowym wyglądzie.&lt;/p&gt;
+            &lt;p id=&quot;p1&quot; class=&quot;tekst&quot;&gt;Test specyficzności selektorów&lt;/p&gt;
+            &lt;table&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Kurs&lt;/th&gt;&lt;th&gt;Godziny&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;tr&gt;&lt;td&gt;HTML5&lt;/td&gt;&lt;td&gt;16h&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;CSS3 Flexbox&lt;/td&gt;&lt;td&gt;12h&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;CSS Grid&lt;/td&gt;&lt;td&gt;8h&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;JS DOM&lt;/td&gt;&lt;td&gt;10h&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;W3C/WCAG&lt;/td&gt;&lt;td&gt;4h&lt;/td&gt;&lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+        &lt;section id=&quot;kontakt&quot;&gt;
+            &lt;h2&gt;Kontakt&lt;/h2&gt;
+            &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+                &lt;label for=&quot;nick&quot;&gt;Nick:&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;nick&quot; name=&quot;nick&quot;&gt;
+                &lt;label for=&quot;mail&quot;&gt;E-mail:&lt;/label&gt;
+                &lt;input type=&quot;email&quot; id=&quot;mail&quot; name=&quot;mail&quot;&gt;
+                &lt;input type=&quot;submit&quot; value=&quot;Wyślij&quot;&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 9.1: Podpinanie zewnętrznego style.css i selektory podstawowe</h4>
 <p>Utwórz plik <code>wizytowka.html</code> z elementami <code>#naglowek</code>, dwiema sekcjami <code>.sekcja</code> (druga ma dodatkowo klasę <code>.wyrozniona</code>) oraz <code>.stopka</code>. Podepnij zewnętrzny plik <code>style.css</code> i ustaw w nim:</p>
 <ul><li>dla <code>body</code>: tło <code>#f1f5f9</code>, czcionkę bezszeryfową i kolor tekstu <code>#1e293b</code>,</li><li>dla <code>#naglowek</code>: tło <code>#0f172a</code> i biały tekst <code>#ffffff</code>,</li><li>dla <code>.sekcja</code>: białe tło <code>#ffffff</code> i ramkę <code>1px solid #cbd5e1</code>,</li><li>dla <code>.wyrozniona</code>: tło <code>#fef9c3</code> i kolor ramki <code>#eab308</code>,</li><li>wspólnym selektorem grupowym <code>h1, h2</code>: <code>letter-spacing: 0.5px;</code>,</li><li>dla <code>.stopka</code>: kolor <code>#475569</code> i rozmiar <code>14px</code>.</li></ul>
 <h4>Ćwiczenie 9.2: Selektory złożone, pseudoklasy i zagadka specyficzności</h4>
 <p>Utwórz <code>selektory.html</code> zawierający <code>&lt;nav&gt;&lt;ul&gt;&lt;li&gt;&lt;a&gt;...</code> (z jednym linkiem <code>target=&quot;_blank&quot;</code>), sekcję z <code>&lt;h2&gt;</code>, dwoma <code>&lt;p&gt;</code> oraz <code>&lt;p id=&quot;p1&quot; class=&quot;tekst&quot;&gt;</code>, 5-wierszową tabelę oraz formularz z polami <code>text</code>, <code>email</code> i <code>submit</code>. W <code>selektory.css</code> (bez dodawania nowych klas do HTML):</p>
 <ol><li>Ustaw poziome pozycje menu przez <code>nav &gt; ul &gt; li</code> (<code>display: inline-block; margin-right: 15px;</code>) oraz kolor linków <code>nav a</code> i efekt <code>nav a:hover</code>.</li><li>Linki <code>a[target=&quot;_blank&quot;]</code> pogrub i wyróżnij kolorem.</li><li>Pierwszy akapit po <code>&lt;h2&gt;</code> (<code>h2 + p</code>) powiększ i pogrub.</li><li>W tabeli nadaj pasy zebry przez <code>tbody tr:nth-child(even)</code> i podświetlenie <code>tbody tr:hover</code>.</li><li>Polom <code>input[type=&quot;text&quot;]:focus</code> i <code>input[type=&quot;email&quot;]:focus</code> ustaw kolorowe tło przy aktywacji.</li><li>Dopisz reguły <code>#p1 { color: red; }</code>, <code>.tekst { color: blue; }</code>, <code>p.tekst { color: green; }</code> i wyjaśnij w komentarzu CSS, jaki kolor będzie miał akapit i dlaczego.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 8.3 ⭐: Obliczanie trójki wag specyficzności (ID, klasa, tag)</h4>
+<p>Dla każdego z 4 selektorów zapisz wektor wag <code>(ID, klasa/atrybut/pseudoklasa, znacznik)</code> i wskaż, który kolor wygra dla <code>&lt;a id=&quot;cta&quot; class=&quot;btn aktywny&quot; href=&quot;#&quot;&gt;Start&lt;/a&gt;</code>:</p>
+<ol><li><code>nav a</code> → kolor <code>gray</code></li><li><code>a.btn:hover</code> → kolor <code>orange</code></li><li><code>#cta</code> → kolor <code>crimson</code></li><li><code>a.btn.aktywny</code> → kolor <code>navy</code></li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wizytowka.html</code>, <code>style.css</code>, <code>selektory.html</code>, <code>selektory.css</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l10">
+<article class="week-card collapsed" id="L09" data-code="W109">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L10 (T4 · 2h): Model pudełkowy (Box Model, box-sizing: border-box), jednostki miar, kolory i tła</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W109</span><span class="star-badge">★ CKE</span> L9 (T4 · 2h): Model pudełkowy (Box Model, box-sizing: border-box), jednostki miar, kolory i tła</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Zrozumiesz budowę modelu pudełkowego w CSS (content, padding, border, margin) oraz kluczową różnicę między content-box a border-box, która decyduje o zachowaniu układów na egzaminie INF.03. Poznasz też jednostki względne (%, rem, vw, vh), modele kolorów rgba/hsl oraz techniki stylowania teł i gradientów. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L10">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W109.zip" download>📦 Pobierz paczkę W109.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zrozumiesz budowę modelu pudełkowego w CSS (content, padding, border, margin) oraz kluczową różnicę między content-box a border-box, która decyduje o zachowaniu układów na egzaminie INF.03. Poznasz też jednostki względne (%, rem, vw, vh), modele kolorów rgba/hsl oraz techniki stylowania teł i gradientów.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W109.zip</code> (wypakuj przed pracą):</strong><ul><li><code>img/gdansk_tlo.jpg</code> — Fotografia panoramiczna 1280×720 do sekcji Hero w hero.css.</li>
+<li><code>img/tlo.jpg</code> — Alternatywna grafika tła 1280×720 do testowania background-size: cover.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 10.1: boxmodel.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Laboratorium Box Model&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;boxmodel.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;kontener&quot;&gt;
+        &lt;h1&gt;Test modelu pudełkowego&lt;/h1&gt;
+        &lt;div class=&quot;pudelko-content&quot;&gt;
+            Pudełko &lt;strong&gt;content-box&lt;/strong&gt; (zbadaj szerokość w DevTools).
+        &lt;/div&gt;
+        &lt;div class=&quot;pudelko-border&quot;&gt;
+            Pudełko &lt;strong&gt;border-box&lt;/strong&gt; (zbadaj szerokość w DevTools).
+        &lt;/div&gt;
+        &lt;a href=&quot;#&quot; class=&quot;przycisk&quot;&gt;Przycisk inline-block&lt;/a&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 10.2: hero.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Sekcja Hero i jednostki CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;hero.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class=&quot;hero&quot;&gt;
+        &lt;h1&gt;Odkryj Gdańsk nad Motławą&lt;/h1&gt;
+        &lt;p&gt;Prezentacja miasta w jednostkach względnych CSS3.&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;main class=&quot;opis&quot;&gt;
+        &lt;section class=&quot;karta-rgba&quot;&gt;
+            &lt;h2&gt;Karta z kolorem RGBA&lt;/h2&gt;
+            &lt;p&gt;Półprzezroczyste tło bez przyciemniania samego tekstu.&lt;/p&gt;
+        &lt;/section&gt;
+        &lt;section class=&quot;karta-hsl&quot;&gt;
+            &lt;h2&gt;Karta z kolorem HSL&lt;/h2&gt;
+            &lt;p&gt;Model oparty o odcień, nasycenie i jasność.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 10.1: Laboratorium Box Model (content-box vs border-box i inline-block)</h4>
 <p>Utwórz pliki <code>boxmodel.html</code> i <code>boxmodel.css</code>:</p>
 <ol><li>Główny kontener <code>.kontener</code> ustaw na <code>width: 90%; max-width: 900px; margin: 30px auto; padding: 25px;</code> z zaokrągloną ramką.</li><li>Umieść w nim dwa bloki: <code>.pudelko-content</code> (<code>box-sizing: content-box</code>) oraz <code>.pudelko-border</code> (<code>box-sizing: border-box</code>). Oba mają identyczne <code>width: 300px; padding: 30px; border: 10px solid ...;</code>.</li><li>Zbadaj oba pudełka w zakładce <strong>Computed / Layout</strong> w Chrome DevTools i wpisz w treści HTML ich faktyczną szerokość całkowitą.</li><li>Poniżej wstaw przycisk <code>&lt;a href=&quot;#&quot; class=&quot;przycisk&quot;&gt;...&lt;/a&gt;</code> ostylowany z <code>display: inline-block; padding: 12px 24px; border-radius: 8px;</code>.</li></ol>
 <h4>Ćwiczenie 10.2: Sekcja Hero (vh, cover, gradient) oraz jednostki rem, rgba i hsl</h4>
 <p>Utwórz <code>hero.html</code> i <code>hero.css</code> z resetem <code>* { box-sizing: border-box; }</code>:</p>
 <ol><li>Na górze stwórz <code>&lt;header class=&quot;hero&quot;&gt;</code> o wysokości <code>min-height: 70vh</code>, ciemnym półprzezroczystym <code>linear-gradient</code> nałożonym na obrazek tła (<code>background-size: cover; background-position: center;</code>), białym tytułem <code>h1</code> (<code>2.5rem</code>) i opisem (<code>1.2rem</code>).</li><li>Poniżej umieść <code>&lt;main class=&quot;opis&quot;&gt;</code> (<code>width: 85%; max-width: 1000px; margin: 2rem auto;</code>) z dwiema kartami używającymi kolorów w <code>rgba()</code> i <code>hsl()</code> oraz odstępów w <code>rem</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 9.3 ⭐: Obliczanie wymiarów i wyśrodkowanie przycisków inline-block</h4>
+<p>Dany jest styl: <code>.karta { width: 250px; padding: 20px; border: 5px solid #334155; margin: 15px; }</code>.</p>
+<ol><li>Podaj całkowitą szerokość zajmowaną przez <code>.karta</code> (bez <code>margin</code>) w trybie <code>content-box</code> oraz w trybie <code>border-box</code>.</li><li>Napisz regułę CSS, która ustawi 3 linki <code>&lt;a class=&quot;tag&quot;&gt;</code> obok siebie z wewnętrznym odstępem <code>8px 16px</code> oraz pozwoli nadać im stałą szerokość <code>120px</code>.</li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>boxmodel.html</code>, <code>boxmodel.css</code>, <code>hero.html</code>, <code>hero.css</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l11">
+<article class="week-card collapsed" id="L10" data-code="W110">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L11 (T5 · 1h): Sprawdzian 1 (L1–L10) i omówienie klucza</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W110</span><span class="star-badge">★ CKE</span> L10 (T5 · 2h): Typografia internetowa oraz stylowanie list i tabel w CSS3</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Podsumujesz i zweryfikujesz na Sprawdzianie 1 wiedzę z pierwszej połowy semestru (L1–L10): sieci i protokoły, strukturę HTML5, listy, ścieżki względne, tabele, formularze, grafikę WWW w GIMP oraz selektory, specyficzność i Box Model w CSS3. Po oddaniu prac omówimy wspólnie klucz odpowiedzi. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L11">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nadamy czytelny i profesjonalny wygląd tekstom, listom oraz tabelom HTML5 w arkuszach CSS3. Nauczysz się dobierać stosy fontów, interlinię line-height i szerokość kolumny 65ch, przekształcać listy ul w poziome paski nawigacji oraz scalać obramowania tabel regułą border-collapse: collapse.</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 12.1: cennik.html (bez CSS i bez border=&quot;1&quot;) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Cennik serwisu IT&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;cennik.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href=&quot;#opis&quot;&gt;O serwisie&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#cennik&quot;&gt;Cennik&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href=&quot;#kontakt&quot;&gt;Kontakt&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;main class=&quot;kontener&quot;&gt;
+        &lt;section id=&quot;opis&quot;&gt;
+            &lt;h1&gt;Serwis Komputerowy ByteFix&lt;/h1&gt;
+            &lt;p class=&quot;czytelny-tekst&quot;&gt;
+                Zajmujemy się diagnostyką sprzętu, wymianą dysków SSD oraz konserwacją układów chłodzenia.
+                Dobra typografia oraz ograniczona długość wiersza sprawiają, że tekst czyta się lekko.
+            &lt;/p&gt;
+        &lt;/section&gt;
+        &lt;section id=&quot;cennik&quot;&gt;
+            &lt;h2&gt;Cennik usług&lt;/h2&gt;
+            &lt;table&gt;
+                &lt;thead&gt;
+                    &lt;tr&gt;&lt;th&gt;Usługa&lt;/th&gt;&lt;th&gt;Czas&lt;/th&gt;&lt;th class=&quot;cena&quot;&gt;Cena brutto&lt;/th&gt;&lt;/tr&gt;
+                &lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;tr&gt;&lt;td&gt;Diagnoza sprzętu&lt;/td&gt;&lt;td&gt;24h&lt;/td&gt;&lt;td class=&quot;cena&quot;&gt;80 zł&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;Czyszczenie + pasta&lt;/td&gt;&lt;td&gt;1 dzień&lt;/td&gt;&lt;td class=&quot;cena&quot;&gt;150 zł&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;Instalacja systemu&lt;/td&gt;&lt;td&gt;1 dzień&lt;/td&gt;&lt;td class=&quot;cena&quot;&gt;180 zł&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;Wymiana dysku na SSD&lt;/td&gt;&lt;td&gt;2 dni&lt;/td&gt;&lt;td class=&quot;cena&quot;&gt;160 zł&lt;/td&gt;&lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 10.2: artykul_typo.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Typografia i listy CSS3&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;artykul_typo.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;strona&quot;&gt;
+        &lt;h1&gt;Zasady czytelnej typografii WWW&lt;/h1&gt;
+        &lt;blockquote&gt;„Dobra typografia to niewidzialna rama, która prowadzi wzrok czytelnika przez treść.”&lt;/blockquote&gt;
+        &lt;h2&gt;Etapy przygotowania tekstu&lt;/h2&gt;
+        &lt;ol class=&quot;kroki&quot;&gt;
+            &lt;li&gt;Dobierz czcionkę bezszeryfową z rodziną zapasową.&lt;/li&gt;
+            &lt;li&gt;Ustaw interlinię 1.6 i ogranicz długość wiersza do 65ch.&lt;/li&gt;
+            &lt;li&gt;Wyróżnij dane liczbowe w czytelnej tabeli.&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;h2&gt;Dobre praktyki&lt;/h2&gt;
+        &lt;ul class=&quot;punkty&quot;&gt;
+            &lt;li&gt;Unikaj długich ścian tekstu bez nagłówków.&lt;/li&gt;
+            &lt;li&gt;Kwoty w tabeli wyrównuj do prawej krawędzi.&lt;/li&gt;
+        &lt;/ul&gt;
+        &lt;table&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Parametr&lt;/th&gt;&lt;th&gt;Zalecenie&lt;/th&gt;&lt;th class=&quot;srodek&quot;&gt;Jednostka&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;tr&gt;&lt;td&gt;Rozmiar bazowy&lt;/td&gt;&lt;td&gt;16 px (1 rem)&lt;/td&gt;&lt;td class=&quot;srodek&quot;&gt;rem&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;Interlinia&lt;/td&gt;&lt;td&gt;1.5 – 1.7&lt;/td&gt;&lt;td class=&quot;srodek&quot;&gt;bez jednostki&lt;/td&gt;&lt;/tr&gt;
+                &lt;tr&gt;&lt;td&gt;Szerokość akapitu&lt;/td&gt;&lt;td&gt;55 – 75 znaków&lt;/td&gt;&lt;td class=&quot;srodek&quot;&gt;ch&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+    <h4>Ćwiczenie 12.1: Poziome menu z listy, typografia 65ch i tabela cennika</h4>
+<p>Utwórz <code>cennik.html</code> oraz <code>cennik.css</code> (z <code>* { box-sizing: border-box; }</code>):</p>
+<ol><li>Zamień <code>&lt;nav&gt;&lt;ul&gt;...&lt;/ul&gt;&lt;/nav&gt;</code> w poziome menu bez punktorów (<code>list-style-type: none</code>), z wyklikiwalnymi linkami <code>display: block; padding: 14px 24px;</code> i efektem <code>:hover</code>.</li><li>Akapitowi opisowemu nadaj <code>line-height: 1.6; max-width: 65ch;</code> i czcionkę bezszeryfową.</li><li>Ostyluj tabelę cennika (min. 4 usługi) bez użycia <code>border=&quot;1&quot;</code> w HTML: zastosuj <code>border-collapse: collapse;</code>, ciemny nagłówek <code>thead th</code>, <code>padding</code> w komórkach, pasy zebry <code>tbody tr:nth-child(even)</code> oraz wyrównanie kolumny cen do prawej (<code>text-align: right</code>).</li></ol>
+<h4>Ćwiczenie 10.2: Stylizowana lista kroków, cytat typograficzny i tabela porównawcza</h4>
+<p>Utwórz pliki <code>artykul_typo.html</code> i <code>artykul_typo.css</code>:</p>
+<ol><li>Ostyluj <code>&lt;ol class=&quot;kroki&quot;&gt;</code> z <code>list-style-type: upper-roman;</code> i odstępem między elementami <code>margin-bottom: 0.6rem;</code> oraz listę <code>&lt;ul&gt;</code> z <code>list-style-type: square;</code>.</li><li>Dodaj blok <code>&lt;blockquote&gt;</code> z lewym paskiem <code>border-left: 4px solid #0284c7;</code>, tłem <code>#f0f9ff</code>, kursywą (<code>font-style: italic;</code>) i <code>padding: 1rem 1.25rem;</code>.</li><li>Umieść 3-kolumnową tabelę z <code>border-collapse: collapse;</code>, podświetleniem wiersza <code>tbody tr:hover</code> oraz wyśrodkowaną trzecią kolumną.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 10.3 ⭐: Naprawa podwójnych ramek i nieklikalnych brzegów menu</h4>
+<p>Uczeń zapisał:</p>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>td { border-collapse: collapse; border: 1px solid black; }
+nav ul { list-style: none; }
+nav a { padding: 12px 20px; }</code></pre></div>
+<p>Wyjaśnij dwa błędy widoczne na stronie: (1) dlaczego tabela nadal ma podwójne ramki, oraz (2) dlaczego w menu kliknięcie w górny/dolny odstęp wokół tekstu nie działa lub rozjeżdża się z sąsiednim tekstem.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>cennik.html</code>, <code>cennik.css</code>, <code>artykul_typo.html</code>, <code>artykul_typo.css</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L11" data-code="W111">
+  <div class="week-header">
+    <h3><span class="code-badge">W111</span>L11 (T5 · 2h): Stylowanie formularzy HTML5 i komponentów interfejsu (przyciski, karty, stany :focus/:hover)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nauczysz się zamieniać surowe formularze HTML5 i proste bloki w estetyczne, nowoczesne komponenty interfejsu: karty z cieniem box-shadow, przyciski z wyraźnymi stanami :hover, :active i :focus oraz czytelne pola tekstowe dziedziczące czcionkę dzięki font-family: inherit.</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 12.2: formularz_css.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Ostylowany formularz CSS3&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;formularz_css.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;karta-form&quot;&gt;
+        &lt;h1&gt;Zapisy na konsultacje IT&lt;/h1&gt;
+        &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+            &lt;label for=&quot;uczen&quot;&gt;Imię i nazwisko:&lt;/label&gt;
+            &lt;input type=&quot;text&quot; id=&quot;uczen&quot; name=&quot;uczen&quot; required&gt;
+
+            &lt;label for=&quot;temat&quot;&gt;Temat:&lt;/label&gt;
+            &lt;select id=&quot;temat&quot; name=&quot;temat&quot;&gt;
+                &lt;option value=&quot;html&quot;&gt;HTML5 i tabele&lt;/option&gt;
+                &lt;option value=&quot;css&quot;&gt;CSS3 i selektory&lt;/option&gt;
+                &lt;option value=&quot;gimp&quot;&gt;Obróbka w GIMP&lt;/option&gt;
+            &lt;/select&gt;
+
+            &lt;label for=&quot;opis&quot;&gt;Pytanie:&lt;/label&gt;
+            &lt;textarea id=&quot;opis&quot; name=&quot;opis&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;
+
+            &lt;button type=&quot;submit&quot;&gt;Zapisz się&lt;/button&gt;
+        &lt;/form&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 11.2: komponenty_ui.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Komponenty UI w CSS3&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;komponenty_ui.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;scena&quot;&gt;
+        &lt;article class=&quot;karta-oferta&quot;&gt;
+            &lt;span class=&quot;pill&quot;&gt;Bestseller 1TPb&lt;/span&gt;
+            &lt;h2&gt;Pakiet Start Front-end&lt;/h2&gt;
+            &lt;p&gt;Kompletny kurs HTML5, CSS3 oraz podstaw dostępności cyfrowej.&lt;/p&gt;
+            &lt;div class=&quot;akcje&quot;&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot;&gt;Zapisz się&lt;/button&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot;&gt;Program&lt;/button&gt;
+                &lt;button type=&quot;button&quot; class=&quot;btn btn-primary&quot; disabled&gt;Brak miejsc&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+    <h4>Ćwiczenie 12.2: Estetyczne stylowanie formularza w CSS3</h4>
+<p>Utwórz <code>formularz_css.html</code> i <code>formularz_css.css</code> zawierający formularz zgłoszenia na konsultacje (pola: imię <code>text</code>, temat <code>select</code>, opis <code>textarea</code>, przycisk <code>submit</code>). Ostyluj go tak, aby:</p>
+<ol><li>Etykiety <code>&lt;label&gt;</code> stały nad polami (<code>display: block</code>), a kontrolki dziedziczyły czcionkę (<code>font-family: inherit</code>).</li><li>Pola zajmowały pełną szerokość kontenera (max <code>450px</code>), miały <code>padding: 10px</code> i <code>border-radius: 6px</code>.</li><li>Aktywne pole <code>:focus</code> wyróżniało się kolorową obwódką (<code>box-shadow</code>), a przycisk miał <code>cursor: pointer</code> i efekt <code>:hover</code>.</li></ol>
+<h4>Ćwiczenie 11.2: Karta produktu i system przycisków (primary, outline, disabled)</h4>
+<p>Utwórz <code>komponenty_ui.html</code> i <code>komponenty_ui.css</code>:</p>
+<ol><li>Zbuduj kartę <code>.karta-oferta</code> (<code>max-width: 360px</code>, <code>border-radius: 12px</code>, <code>box-shadow</code>, górny pasek akcentu <code>border-top: 4px solid #2563eb</code>).</li><li>Wewnątrz karty umieść plakietkę <code>.pill</code> (<code>display: inline-block; border-radius: 999px;</code>), nagłówek, opis oraz dwa przyciski: <code>.btn.btn-primary</code> (wypełniony, <code>:hover</code>, <code>:active</code>) i <code>.btn.btn-outline</code> (przezroczysty z ramką <code>2px solid #2563eb</code>, który wypełnia się kolorem na <code>:hover</code>).</li><li>Dodaj poniżej trzeci przycisk z atrybutem <code>disabled</code> ostylowany selektorem <code>.btn:disabled</code> (<code>opacity: 0.5; cursor: not-allowed;</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 11.3 ⭐: Naprawa rozciągniętego checkboxa w formularzu</h4>
+<p>W arkuszu CSS wpisano <code>input { width: 100%; padding: 10px; }</code>, przez co pole <code>&lt;input type=&quot;checkbox&quot; id=&quot;zgoda&quot;&gt;</code> rozciągnęło się na całą szerokość karty i zepchnęło tekst zgody do nowej linii. Jak naprawić ten selektor bez zmiany kodu HTML?</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>formularz_css.html</code>, <code>formularz_css.css</code>, <code>komponenty_ui.html</code>, <code>komponenty_ui.css</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L12" data-code="W112">
+  <div class="week-header">
+    <h3><span class="code-badge">W112</span><span class="star-badge">★ CKE</span> L12 (T6 · 2h): Układ strony w CSS Flexbox (display: flex, justify-content, align-items, flex-wrap, gap)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W112.zip" download>📦 Pobierz paczkę W112.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Opanujesz jednowymiarowy moduł układania elementów CSS Flexbox. Nauczysz się rozróżniać rolę rodzica (flex container) i dzieci (flex items), sterować osią główną i poprzeczną (flex-direction, justify-content, align-items), stosować odstępy gap oraz budować zawijane siatki kart dzięki flex-wrap i skrótowi flex.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W112.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_html5_css3_flexbox_grid.html</code> — Podręczna karta wzorców INF.03: semantyka HTML5, border-box, Flexbox, CSS Grid i @media.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 13.1: flex_podstawy.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Flexbox – podstawy&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;flex_podstawy.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header class=&quot;navbar&quot;&gt;
+        &lt;div class=&quot;logo&quot;&gt;DevStart 1TPb&lt;/div&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Start&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Kursy&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Projekty&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Kontakt&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;section class=&quot;hero-flex&quot;&gt;
+        &lt;h1&gt;Układy Flexbox bez wysiłku&lt;/h1&gt;
+        &lt;p&gt;Pełne centrowanie w pionie i poziomie w trzech linijkach kodu.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;main class=&quot;karty&quot;&gt;
+        &lt;article class=&quot;karta&quot;&gt;&lt;h2&gt;Karta 1&lt;/h2&gt;&lt;p&gt;Krótki opis pierwszej karty.&lt;/p&gt;&lt;/article&gt;
+        &lt;article class=&quot;karta&quot;&gt;&lt;h2&gt;Karta 2&lt;/h2&gt;&lt;p&gt;Znacznie dłuższy opis zawierający kilka zdań, aby sprawdzić automatyczne wyrównanie wysokości sąsiednich kart.&lt;/p&gt;&lt;/article&gt;
+        &lt;article class=&quot;karta&quot;&gt;&lt;h2&gt;Karta 3&lt;/h2&gt;&lt;p&gt;Średniej długości treść trzeciej karty.&lt;/p&gt;&lt;/article&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 13.2: siatka_flex.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Siatka Flex Wrap&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;siatka_flex.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;main class=&quot;kontener&quot;&gt;
+        &lt;h1&gt;Pakiety usług IT&lt;/h1&gt;
+        &lt;section class=&quot;siatka-uslug&quot;&gt;
+            &lt;article class=&quot;usluga&quot;&gt;&lt;h3&gt;Pakiet 1&lt;/h3&gt;&lt;p&gt;HTML5 i semantyka&lt;/p&gt;&lt;/article&gt;
+            &lt;article class=&quot;usluga&quot;&gt;&lt;h3&gt;Pakiet 2&lt;/h3&gt;&lt;p&gt;CSS3 Flexbox&lt;/p&gt;&lt;/article&gt;
+            &lt;article class=&quot;usluga&quot;&gt;&lt;h3&gt;Pakiet 3&lt;/h3&gt;&lt;p&gt;CSS Grid&lt;/p&gt;&lt;/article&gt;
+            &lt;article class=&quot;usluga wyrozniona&quot;&gt;&lt;h3&gt;Pakiet 4 (Polecany)&lt;/h3&gt;&lt;p&gt;RWD Mobile First&lt;/p&gt;&lt;/article&gt;
+            &lt;article class=&quot;usluga&quot;&gt;&lt;h3&gt;Pakiet 5&lt;/h3&gt;&lt;p&gt;Audyt WCAG 2.1&lt;/p&gt;&lt;/article&gt;
+            &lt;article class=&quot;usluga&quot;&gt;&lt;h3&gt;Pakiet 6&lt;/h3&gt;&lt;p&gt;Walidacja W3C&lt;/p&gt;&lt;/article&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+    <h4>Ćwiczenie 13.1: Pasek nawigacji, centrowanie Hero i równe karty we Flexboxie</h4>
+<p>Utwórz <code>flex_podstawy.html</code> i <code>flex_podstawy.css</code> (z <code>* { box-sizing: border-box; }</code>):</p>
+<ol><li>Pasek <code>&lt;header class=&quot;navbar&quot;&gt;</code> z <code>.logo</code> po lewej i poziomą listą 4 linków po prawej (<code>display: flex; justify-content: space-between; align-items: center;</code>, lista <code>ul</code> też we Flexboxie z <code>gap</code>).</li><li>Sekcja <code>&lt;section class=&quot;hero-flex&quot;&gt;</code> (<code>min-height: 50vh</code>) z idealnie wyśrodkowanym w pionie i poziomie tytułem oraz opisem (<code>flex-direction: column; justify-content: center; align-items: center;</code>).</li><li>Kontener <code>&lt;main class=&quot;karty&quot;&gt;</code> z 3 artykułami o różnej długości tekstu ustawionymi obok siebie o równej wysokości (<code>align-items: stretch; gap: 20px;</code> na rodzicu i <code>flex: 1;</code> na kartach).</li></ol>
+<h4>Ćwiczenie 13.2: Zawijana siatka 6 kart (flex-wrap i flex: 1 1 220px)</h4>
+<p>Utwórz <code>siatka_flex.html</code> i <code>siatka_flex.css</code> z kontenerem <code>&lt;section class=&quot;siatka-uslug&quot;&gt;</code> zawierającym 6 kart <code>&lt;article class=&quot;usluga&quot;&gt;</code> (tytuł <code>&lt;h3&gt;</code> + krótki opis <code>&lt;p&gt;</code>):</p>
+<ol><li>Na kontenerze włącz <code>display: flex; flex-wrap: wrap; gap: 16px;</code>.</li><li>Każdej karcie nadaj <code>flex: 1 1 220px;</code>, ramkę, zaokrąglenie i <code>padding</code>.</li><li>Pierwszej karcie dodaj klasę <code>.wyrozniona</code> ze zmienionym kolorem tła i większym współczynnikiem rozrostu lub wcześniejszą kolejnością (<code>order</code>). Sprawdź zawijanie przy zwężaniu okna przeglądarki.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 12.3 ⭐: Zagadka odwróconych osi i kalkulacja gap</h4>
+<p>Odpowiedz na 2 krótkie pytania:</p>
+<ol><li>Masz kontener <code>.karta { display: flex; flex-direction: column; height: 300px; }</code>. Jaką właściwością i wartością wyśrodkujesz napis wewnątrz <code>.karta</code> w <strong>pionie</strong>, a jaką w <strong>poziomie</strong>?</li><li>Dlaczego 3 karty z <code>width: 33.33%</code> i <code>gap: 20px</code> w kontenerze <code>flex-wrap: wrap</code> układają się po 2 w pierwszym rzędzie i 1 pod spodem?</li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>flex_podstawy.html</code>, <code>flex_podstawy.css</code>, <code>siatka_flex.html</code>, <code>siatka_flex.css</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L13" data-code="W113">
+  <div class="week-header">
+    <h3><span class="code-badge">W113</span><span class="star-badge">★ CKE</span> L13 (T6 · 2h): Budowanie klasycznych układów blokowych CKE INF.03 w Flexboxie (baner, kolumny, stopka)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W113.zip" download>📦 Pobierz paczkę W113.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nauczysz się odtwarzać klasyczne układy blokowe z arkuszy egzaminacyjnych CKE INF.03 (baner, 2 lub 3 kolumny obok siebie, stopka zawsze u dołu) za pomocą nowoczesnego Flexboxa. Zrozumiesz też tradycyjne podejście float/clear spotykane w starszych kluczach CKE oraz dlaczego Flexbox skutecznie eliminuje jego pułapki.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W113.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_html5_css3_flexbox_grid.html</code> — Podręczna karta wzorców INF.03: semantyka HTML5, border-box, Flexbox, CSS Grid i @media.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 14.1: uklad_cke_2kol.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Układ blokowy CKE – Flexbox&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;uklad_cke_2kol.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Rejestracja na konsultacje informatyczne&lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;srodek&quot;&gt;
+        &lt;aside id=&quot;lewy&quot;&gt;
+            &lt;h2&gt;Godziny przyjęć&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;Środa: 14:10–15:45&lt;/li&gt;
+                &lt;li&gt;Czwartek: 14:10–15:45&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/aside&gt;
+        &lt;main id=&quot;prawy&quot;&gt;
+            &lt;h2&gt;Formularz zgłoszenia&lt;/h2&gt;
+            &lt;form action=&quot;#&quot; method=&quot;post&quot;&gt;
+                &lt;label for=&quot;uczen&quot;&gt;Imię i nazwisko:&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;uczen&quot; name=&quot;uczen&quot; required&gt;
+                &lt;label for=&quot;temat&quot;&gt;Temat konsultacji:&lt;/label&gt;
+                &lt;select id=&quot;temat&quot; name=&quot;temat&quot;&gt;
+                    &lt;option value=&quot;html&quot;&gt;HTML5 i tabele&lt;/option&gt;
+                    &lt;option value=&quot;css&quot;&gt;CSS3 i Flexbox&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;button type=&quot;submit&quot;&gt;Zapisz się&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/main&gt;
+    &lt;/div&gt;
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; 2026 Technikum Cosinus Gdańsk &amp;ndash; Pracownia&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 14.2: uklad_cke_3kol.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Układ 3-kolumnowy CKE – Flexbox&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;uklad_cke_3kol.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;&lt;h1&gt;Serwis IT &amp;ndash; Portal Informacyjny&lt;/h1&gt;&lt;/header&gt;
+    &lt;div class=&quot;kontener-3kol&quot;&gt;
+        &lt;nav class=&quot;lewy&quot;&gt;
+            &lt;h2&gt;Menu&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Diagnoza&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Modernizacja&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Sieci LAN&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+        &lt;main class=&quot;srodkowy&quot;&gt;
+            &lt;h2&gt;Cennik podstawowy&lt;/h2&gt;
+            &lt;table&gt;
+                &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Usługa&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+                &lt;tbody&gt;
+                    &lt;tr&gt;&lt;td&gt;Czyszczenie laptopa&lt;/td&gt;&lt;td&gt;150 zł&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;Montaż dysku SSD&lt;/td&gt;&lt;td&gt;160 zł&lt;/td&gt;&lt;/tr&gt;
+                    &lt;tr&gt;&lt;td&gt;Konfiguracja routera&lt;/td&gt;&lt;td&gt;120 zł&lt;/td&gt;&lt;/tr&gt;
+                &lt;/tbody&gt;
+            &lt;/table&gt;
+        &lt;/main&gt;
+        &lt;aside class=&quot;prawy&quot;&gt;
+            &lt;h2&gt;Promocja tygodnia&lt;/h2&gt;
+            &lt;p&gt;Dla uczniów z legitymacją 15% zniżki na wymianę pasty termoprzewodzącej.&lt;/p&gt;
+        &lt;/aside&gt;
+    &lt;/div&gt;
+    &lt;footer&gt;&lt;p&gt;&amp;copy; 2026 Serwis IT Gdańsk&lt;/p&gt;&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+    <h4>Ćwiczenie 14.1: Klasyczny układ CKE (baner + 30%/70% + stopka) we Flexboxie</h4>
+<p>Odwzoruj układ egzaminacyjny CKE w plikach <code>uklad_cke_2kol.html</code> i <code>uklad_cke_2kol.css</code> <strong>wyłącznie we Flexboxie</strong> (bez <code>float</code>):</p>
+<ol><li><code>body</code> jako kolumnowy kontener Flex (<code>min-height: 100vh</code>) utrzymujący <code>&lt;footer&gt;</code> zawsze na dole ekranu.</li><li>Baner <code>&lt;header&gt;</code> u góry z wyśrodkowanym nagłówkiem <code>&lt;h1&gt;</code>.</li><li>Środkowy kontener <code>&lt;div class=&quot;srodek&quot;&gt;</code> (<code>flex: 1; display: flex;</code>) dzielący przestrzeń na <code>&lt;aside id=&quot;lewy&quot;&gt;</code> (<code>flex: 0 0 30%</code>, lista godzin przyjęć) oraz <code>&lt;main id=&quot;prawy&quot;&gt;</code> (<code>flex: 1</code>, krótki ostylowany formularz zapisu).</li><li>Stopka <code>&lt;footer&gt;</code> na dole z wyśrodkowanym tekstem.</li></ol>
+<h4>Ćwiczenie 14.2: Układ 3-kolumnowy CKE (lewy + środek + prawy) ze Sticky Footer</h4>
+<p>Utwórz <code>uklad_cke_3kol.html</code> i <code>uklad_cke_3kol.css</code> realizujące klasyczny 3-kolumnowy szablon egzaminacyjny:</p>
+<ol><li>Góra: <code>&lt;header&gt;</code> z tytułem serwisu komputerowego.</li><li>Część środkowa <code>&lt;div class=&quot;kontener-3kol&quot;&gt;</code> (<code>flex: 1; display: flex;</code>) złożona z:</li></ol>
+<ul><li>lewego bloku <code>&lt;nav class=&quot;lewy&quot;&gt;</code> (<code>flex: 0 0 22%</code>) z listą 3 usług,</li><li>głównego bloku <code>&lt;main class=&quot;srodkowy&quot;&gt;</code> (<code>flex: 1</code>) z krótkim cennikiem w tabeli (<code>border-collapse: collapse</code>),</li><li>prawego bloku <code>&lt;aside class=&quot;prawy&quot;&gt;</code> (<code>flex: 0 0 25%</code>) z komunikatem promocji.</li></ul>
+<ol><li>Dół: <code>&lt;footer&gt;</code> przyklejony na dole ekranu przy krótkiej treści.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 13.3 ⭐: Naprawa zsuwającej się prawej kolumny w starym układzie float</h4>
+<p>Poniższy stary kod CSS zepsuł układ 2-kolumnowy (prawa kolumna spadła pod lewą, a stopka wjechała pod tekst):</p>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>#lewy { float: left; width: 30%; padding: 20px; }
+#prawy { float: left; width: 70%; padding: 20px; }</code></pre></div>
+<p>Przepisz ten układ na stabilny <strong>Flexbox CKE</strong> ze Sticky Footerem, w którym <code>#lewy</code> ma stałe <code>30%</code>, <code>#prawy</code> wypełnia resztę miejsca z równą wysokością, a <code>&lt;footer&gt;</code> trzyma się dolnej krawędzi okna.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>uklad_cke_2kol.html</code>, <code>uklad_cke_2kol.css</code>, <code>uklad_cke_3kol.html</code>, <code>uklad_cke_3kol.css</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L14" data-code="W114">
+  <div class="week-header">
+    <h3><span class="code-badge">W114</span><span class="star-badge">★ CKE</span> L14 (T7 · 2h): Powtórzenie Semestru 1 (HTML5/GIMP/CSS3/Box Model) i Sprawdzian 1 (L1–L9)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Podsumujesz cały materiał Semestru 1 (L1–L9): protokoły sieciowe i URL, szkielet oraz semantykę HTML5, ścieżki względne, tabele z scalaniem, formularze, formaty WWW i obróbkę w GIMP, selektory CSS, specyficzność oraz Box Model. W drugiej części napiszesz Sprawdzian 1 i wspólnie omówimy klucz odpowiedzi.</p>
+    
+    
     <h4>Zadanie 1 (5 pkt): Sieć, protokoły WWW i organizacja projektu</h4>
 <p>Odpowiedz krótko na 5 pytań (po 1 pkt): a) Jaką rolę pełni w Internecie system DNS? b) Czym różni się protokół HTTPS od HTTP i jakie są ich domyślne porty? c) Co oznaczają kody odpowiedzi serwera HTTP: <code>200</code>, <code>404</code>, <code>500</code>? d) Jak powinien nazywać się główny plik strony startowej i jakich 3 rzeczy unikamy w nazwach plików/folderów WWW? e) Jaka jest ścieżka względna do pliku <code>img/logo.png</code> z pliku <code>podstrony/oferta.html</code>?</p>
 <h4>Zadanie 2 (5 pkt): Analiza kodu HTML5 – wskaż 5 błędów</h4>
@@ -274,107 +1022,203 @@
 <p>a) <strong>(2 pkt)</strong> Napisz poprawny kod HTML 2-kolumnowej tabeli z nagłówkami <code>Kategoria</code> i <code>Usługa</code>, w której komórka <code>Sprzęt</code> obejmuje dwa wiersze (<code>rowspan=&quot;2&quot;</code>): pierwszym wierszem jest <code>Diagnoza</code>, a drugim <code>Czyszczenie</code>. b) <strong>(3 pkt)</strong> W formularzu rejestracyjnym podaj: (1) co łączy <code>&lt;label&gt;</code> z polem <code>&lt;input&gt;</code>, (2) co trzeba ustawić w dwóch polach <code>type=&quot;radio&quot;</code>, aby można było wybrać tylko jedną opcję, (3) jakiej encji użyć do wyświetlenia znaku <code>©</code> oraz twardej spacji.</p>
 <h4>Zadanie 4 (5 pkt): Grafika/GIMP, specyficzność CSS i Box Model</h4>
 <p>a) <strong>(2 pkt)</strong> Który format graficzny (JPG, PNG, SVG) wybierzesz do skalowalnego logo firmy, a którą operację musisz wykonać w GIMP przed usunięciem tła różdżką, aby uzyskać przezroczystość? b) <strong>(1,5 pkt)</strong> Akapit <code>&lt;p id=&quot;info&quot; class=&quot;box&quot;&gt;Tekst&lt;/p&gt;</code> ma reguły: <code>#info { color: navy; }</code> i poniżej <code>p.box { color: red; }</code>. Jaki kolor będzie miał tekst i dlaczego? c) <strong>(1,5 pkt)</strong> Oblicz całkowitą szerokość elementu z <code>width: 200px; padding: 15px; border: 5px solid black;</code> dla <code>box-sizing: content-box</code> oraz dla <code>box-sizing: border-box</code>.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ (2 pkt): Błyskawiczna rozgrzewka — GIMP + Box Model</h4>
+<p>Dla chętnych przed lub po sprawdzianie: (1) Jaką dokładnie komendę w menu GIMP wykonasz przed usunięciem białego tła różdżką, aby po zapisie jako PNG tło było przezroczyste? (2) Podaj łączną szerokość na ekranie pudełka <code>width: 180px; padding: 10px; border: 4px solid black;</code> dla <code>content-box</code> oraz <code>border-box</code>.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l12">
+<article class="week-card collapsed" id="L15" data-code="W115">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L12 (T5 · 1h): Typografia internetowa oraz stylowanie list, tabel i formularzy w CSS3</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W115</span>L15 (T7 · 2h): Pozycjonowanie elementów w CSS (relative, absolute, fixed, sticky) i warstwy z-index</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Nadamy estetyczny wygląd wcześniejszym elementom HTML5: sformatujemy czytelne akapity za pomocą typografii CSS3, zamienimy zwykłą listę ul w poziomy pasek nawigacji, usuniemy podwójne ramki tabel regułą border-collapse: collapse oraz ostylujemy formularze z widocznym focusem i kursorem przycisku. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L12">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćwiczenie 12.1: Poziome menu z listy, typografia 65ch i tabela cennika</h4>
-<p>Utwórz <code>cennik.html</code> oraz <code>cennik.css</code> (z <code>* { box-sizing: border-box; }</code>):</p>
-<ol><li>Zamień <code>&lt;nav&gt;&lt;ul&gt;...&lt;/ul&gt;&lt;/nav&gt;</code> w poziome menu bez punktorów (<code>list-style-type: none</code>), z wyklikiwalnymi linkami <code>display: block; padding: 14px 24px;</code> i efektem <code>:hover</code>.</li><li>Akapitowi opisowemu nadaj <code>line-height: 1.6; max-width: 65ch;</code> i czcionkę bezszeryfową.</li><li>Ostyluj tabelę cennika (min. 4 usługi) bez użycia <code>border=&quot;1&quot;</code> w HTML: zastosuj <code>border-collapse: collapse;</code>, ciemny nagłówek <code>thead th</code>, <code>padding</code> w komórkach, pasy zebry <code>tbody tr:nth-child(even)</code> oraz wyrównanie kolumny cen do prawej (<code>text-align: right</code>).</li></ol>
-<h4>Ćwiczenie 12.2: Estetyczne stylowanie formularza w CSS3</h4>
-<p>Utwórz <code>formularz_css.html</code> i <code>formularz_css.css</code> zawierający formularz zgłoszenia na konsultacje (pola: imię <code>text</code>, temat <code>select</code>, opis <code>textarea</code>, przycisk <code>submit</code>). Ostyluj go tak, aby:</p>
-<ol><li>Etykiety <code>&lt;label&gt;</code> stały nad polami (<code>display: block</code>), a kontrolki dziedziczyły czcionkę (<code>font-family: inherit</code>).</li><li>Pola zajmowały pełną szerokość kontenera (max <code>450px</code>), miały <code>padding: 10px</code> i <code>border-radius: 6px</code>.</li><li>Aktywne pole <code>:focus</code> wyróżniało się kolorową obwódką (<code>box-shadow</code>), a przycisk miał <code>cursor: pointer</code> i efekt <code>:hover</code>.</li></ol>
-  </div>
-</article>
-<article class="week-card collapsed" id="l13">
-  <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L13 (T5 · 2h): Układ strony w CSS Flexbox (display: flex, justify-content, align-items, flex-wrap, gap)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
-  </div>
-  <div class="week-body">
-    <p class="lesson-summary">Opanujesz jednowymiarowy moduł układania elementów CSS Flexbox. Nauczysz się rozróżniać rolę rodzica (flex container) i dzieci (flex items), sterować osią główną i poprzeczną (flex-direction, justify-content, align-items), stosować odstępy gap oraz budować zawijane siatki kart dzięki flex-wrap i skrótowi flex. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L13">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćwiczenie 13.1: Pasek nawigacji, centrowanie Hero i równe karty we Flexboxie</h4>
-<p>Utwórz <code>flex_podstawy.html</code> i <code>flex_podstawy.css</code> (z <code>* { box-sizing: border-box; }</code>):</p>
-<ol><li>Pasek <code>&lt;header class=&quot;navbar&quot;&gt;</code> z <code>.logo</code> po lewej i poziomą listą 4 linków po prawej (<code>display: flex; justify-content: space-between; align-items: center;</code>, lista <code>ul</code> też we Flexboxie z <code>gap</code>).</li><li>Sekcja <code>&lt;section class=&quot;hero-flex&quot;&gt;</code> (<code>min-height: 50vh</code>) z idealnie wyśrodkowanym w pionie i poziomie tytułem oraz opisem (<code>flex-direction: column; justify-content: center; align-items: center;</code>).</li><li>Kontener <code>&lt;main class=&quot;karty&quot;&gt;</code> z 3 artykułami o różnej długości tekstu ustawionymi obok siebie o równej wysokości (<code>align-items: stretch; gap: 20px;</code> na rodzicu i <code>flex: 1;</code> na kartach).</li></ol>
-<h4>Ćwiczenie 13.2: Zawijana siatka 6 kart (flex-wrap i flex: 1 1 220px)</h4>
-<p>Utwórz <code>siatka_flex.html</code> i <code>siatka_flex.css</code> z kontenerem <code>&lt;section class=&quot;siatka-uslug&quot;&gt;</code> zawierającym 6 kart <code>&lt;article class=&quot;usluga&quot;&gt;</code> (tytuł <code>&lt;h3&gt;</code> + krótki opis <code>&lt;p&gt;</code>):</p>
-<ol><li>Na kontenerze włącz <code>display: flex; flex-wrap: wrap; gap: 16px;</code>.</li><li>Każdej karcie nadaj <code>flex: 1 1 220px;</code>, ramkę, zaokrąglenie i <code>padding</code>.</li><li>Pierwszej karcie dodaj klasę <code>.wyrozniona</code> ze zmienionym kolorem tła i większym współczynnikiem rozrostu lub wcześniejszą kolejnością (<code>order</code>). Sprawdź zawijanie przy zwężaniu okna przeglądarki.</li></ol>
-  </div>
-</article>
-<article class="week-card collapsed" id="l14">
-  <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L14 (T6 · 2h): Budowanie klasycznych układów blokowych CKE INF.03 w Flexboxie (baner, kolumny, stopka)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
-  </div>
-  <div class="week-body">
-    <p class="lesson-summary">Nauczysz się odtwarzać klasyczne układy blokowe z arkuszy egzaminacyjnych CKE INF.03 (baner, 2 lub 3 kolumny obok siebie, stopka zawsze u dołu) za pomocą nowoczesnego Flexboxa. Zrozumiesz też tradycyjne podejście float/clear spotykane w starszych kluczach CKE oraz dlaczego Flexbox skutecznie eliminuje jego pułapki. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L14">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćwiczenie 14.1: Klasyczny układ CKE (baner + 30%/70% + stopka) we Flexboxie</h4>
-<p>Odwzoruj układ egzaminacyjny CKE w plikach <code>uklad_cke_2kol.html</code> i <code>uklad_cke_2kol.css</code> <strong>wyłącznie we Flexboxie</strong> (bez <code>float</code>):</p>
-<ol><li><code>body</code> jako kolumnowy kontener Flex (<code>min-height: 100vh</code>) utrzymujący <code>&lt;footer&gt;</code> zawsze na dole ekranu.</li><li>Baner <code>&lt;header&gt;</code> u góry z wyśrodkowanym nagłówkiem <code>&lt;h1&gt;</code>.</li><li>Środkowy kontener <code>&lt;div class=&quot;srodek&quot;&gt;</code> (<code>flex: 1; display: flex;</code>) dzielący przestrzeń na <code>&lt;aside id=&quot;lewy&quot;&gt;</code> (<code>flex: 0 0 30%</code>, lista godzin przyjęć) oraz <code>&lt;main id=&quot;prawy&quot;&gt;</code> (<code>flex: 1</code>, krótki ostylowany formularz zapisu).</li><li>Stopka <code>&lt;footer&gt;</code> na dole z wyśrodkowanym tekstem.</li></ol>
-<h4>Ćwiczenie 14.2: Układ 3-kolumnowy CKE (lewy + środek + prawy) ze Sticky Footer</h4>
-<p>Utwórz <code>uklad_cke_3kol.html</code> i <code>uklad_cke_3kol.css</code> realizujące klasyczny 3-kolumnowy szablon egzaminacyjny:</p>
-<ol><li>Góra: <code>&lt;header&gt;</code> z tytułem serwisu komputerowego.</li><li>Część środkowa <code>&lt;div class=&quot;kontener-3kol&quot;&gt;</code> (<code>flex: 1; display: flex;</code>) złożona z:</li></ol>
-<ul><li>lewego bloku <code>&lt;nav class=&quot;lewy&quot;&gt;</code> (<code>flex: 0 0 22%</code>) z listą 3 usług,</li><li>głównego bloku <code>&lt;main class=&quot;srodkowy&quot;&gt;</code> (<code>flex: 1</code>) z krótkim cennikiem w tabeli (<code>border-collapse: collapse</code>),</li><li>prawego bloku <code>&lt;aside class=&quot;prawy&quot;&gt;</code> (<code>flex: 0 0 25%</code>) z komunikatem promocji.</li></ul>
-<ol><li>Dół: <code>&lt;footer&gt;</code> przyklejony na dole ekranu przy krótkiej treści.</li></ol>
-  </div>
-</article>
-<article class="week-card collapsed" id="l15">
-  <div class="week-header">
-    <h3>L15 (T6 · 2h): Pozycjonowanie elementów w CSS (relative, absolute, fixed, sticky) i warstwy z-index</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
-  </div>
-  <div class="week-body">
-    <p class="lesson-summary">Poznasz wszystkie tryby pozycjonowania w CSS (static, relative, absolute, fixed, sticky) oraz sterowanie kolejnością nakładania warstw za pomocą z-index. Przećwiczysz budowę przyklejonego paska nawigacji, kart produktów z plakietkami promocji oraz pływającego przycisku powrotu na górę strony. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L15">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W115.zip" download>📦 Pobierz paczkę W115.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz wszystkie tryby pozycjonowania w CSS (static, relative, absolute, fixed, sticky) oraz sterowanie kolejnością nakładania warstw za pomocą z-index. Przećwiczysz budowę przyklejonego paska nawigacji, kart produktów z plakietkami promocji oraz pływającego przycisku powrotu na górę strony.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W115.zip</code> (wypakuj przed pracą):</strong><ul><li><code>img/gdansk.jpg</code> — Fotografia Gdańska (800×533) do karty z nakładanym podpisem figcaption w karta_nakladka.html.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 15.1: pozycjonowanie.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Pozycjonowanie w CSS&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;pozycjonowanie.css&quot;&gt;
+&lt;/head&gt;
+&lt;body id=&quot;top&quot;&gt;
+    &lt;header class=&quot;baner&quot;&gt;&lt;h1&gt;Sklep Sprzętu IT – Promocje&lt;/h1&gt;&lt;/header&gt;
+    &lt;nav class=&quot;sticky-nav&quot;&gt;
+        &lt;a href=&quot;#oferty&quot;&gt;Oferty&lt;/a&gt;
+        &lt;a href=&quot;#regulamin&quot;&gt;Regulamin&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;main&gt;
+        &lt;section id=&quot;oferty&quot; class=&quot;produkty&quot;&gt;
+            &lt;article class=&quot;produkt&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;-25%&lt;/span&gt;
+                &lt;div class=&quot;foto-box&quot;&gt;Klawiatura RGB&lt;/div&gt;
+                &lt;h2&gt;Klawiatura Pro&lt;/h2&gt;
+                &lt;p&gt;Cena: 299 zł&lt;/p&gt;
+            &lt;/article&gt;
+            &lt;article class=&quot;produkt&quot;&gt;
+                &lt;span class=&quot;badge nowosc&quot;&gt;NOWOŚĆ&lt;/span&gt;
+                &lt;div class=&quot;foto-box&quot;&gt;Mysz bezprzewodowa&lt;/div&gt;
+                &lt;h2&gt;Mysz Gaming&lt;/h2&gt;
+                &lt;p&gt;Cena: 189 zł&lt;/p&gt;
+            &lt;/article&gt;
+            &lt;article class=&quot;produkt&quot;&gt;
+                &lt;span class=&quot;badge&quot;&gt;-15%&lt;/span&gt;
+                &lt;div class=&quot;foto-box&quot;&gt;Monitor 27 cali&lt;/div&gt;
+                &lt;h2&gt;Monitor IPS&lt;/h2&gt;
+                &lt;p&gt;Cena: 849 zł&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+        &lt;section id=&quot;regulamin&quot; class=&quot;dluga-sekcja&quot;&gt;
+            &lt;h2&gt;Szczegóły promocji&lt;/h2&gt;
+            &lt;p&gt;Długa sekcja umożliwiająca przetestowanie sticky oraz przycisku fixed.&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    &lt;a href=&quot;#top&quot; class=&quot;btn-top&quot;&gt;▲ Góra&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon HTML5 do Ćw. 15.2: karta_nakladka.html (bez CSS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Karta z nakładką absolute&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;karta_nakladka.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;figure class=&quot;kafel&quot;&gt;
+        &lt;img src=&quot;img/gdansk.jpg&quot; alt=&quot;Panorama Gdańska nad Motławą&quot;&gt;
+        &lt;figcaption&gt;Panorama Głównego Miasta w Gdańsku&lt;/figcaption&gt;
+    &lt;/figure&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 15.1: Przyklejona nawigacja sticky, plakietki absolute i przycisk fixed</h4>
 <p>Utwórz <code>pozycjonowanie.html</code> i <code>pozycjonowanie.css</code>:</p>
 <ol><li>Na górze <code>&lt;header class=&quot;baner&quot;&gt;</code>, a pod nim <code>&lt;nav class=&quot;sticky-nav&quot;&gt;</code> z <code>position: sticky; top: 0; z-index: 100;</code>.</li><li>Poniżej 3 karty <code>.produkt</code> w rzędzie Flexbox; każda ma <code>position: relative;</code> oraz plakietkę <code>&lt;span class=&quot;badge&quot;&gt;-25%&lt;/span&gt;</code> ustawioną w prawym górnym rogu przez <code>position: absolute; top: 12px; right: 12px;</code>.</li><li>Długa sekcja o <code>min-height: 900px;</code>, aby można było przewijać stronę, oraz pływający przycisk <code>&lt;a href=&quot;#top&quot; class=&quot;btn-top&quot;&gt;▲ Góra&lt;/a&gt;</code> (<code>position: fixed; bottom: 24px; right: 24px; z-index: 200;</code>).</li></ol>
 <h4>Ćwiczenie 15.2: Karta ze zdjęciem i nakładanym podpisem (absolute + gradient)</h4>
 <p>Utwórz <code>karta_nakladka.html</code> i <code>karta_nakladka.css</code>:</p>
 <ol><li>Stwórz kartę <code>&lt;figure class=&quot;kafel&quot;&gt;</code> (<code>position: relative; width: 360px; height: 240px; overflow: hidden; border-radius: 10px;</code>) zawierającą obrazek oraz <code>&lt;figcaption&gt;</code>.</li><li>Wypozycjonuj <code>&lt;figcaption&gt;</code> przy dolnej krawędzi karty (<code>position: absolute; bottom: 0; left: 0; right: 0;</code>) z półprzezroczystym gradientem <code>linear-gradient(transparent, rgba(0, 0, 0, 0.8))</code> i białym tekstem.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 15.3 ⭐: Naprawa uciekającej plakietki i kolejności warstw z-index</h4>
+<p>Na stronie z kartami i przyklejonym paskiem <code>&lt;nav class=&quot;topbar&quot;&gt;</code> wystąpiły 2 błędy: (1) czerwona plakietka <code>.badge { position: absolute; top: 8px; right: 8px; }</code> zamiast w rogu <code>.karta</code> wylądowała w rogu okna przeglądarki; (2) podczas przewijania plakietki <code>.badge</code> (mające <code>z-index: 50</code>) prześwitują NAD przyklejonym menu <code>.topbar</code> (bez <code>z-index</code>). Podaj dokładne poprawki CSS.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>pozycjonowanie.html</code>, <code>pozycjonowanie.css</code>, <code>karta_nakladka.html</code>, <code>karta_nakladka.css</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l16">
+<article class="week-card collapsed" id="L16" data-code="W116">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L16 (T7 · 2h): CSS Grid – siatki dwuwymiarowe (grid-template-columns, fr, repeat, grid-area) i galerie</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W116</span><span class="star-badge">★ CKE</span> L16 (T8 · 2h): CSS Grid cz. 1 – siatki dwuwymiarowe (grid-template-columns, fr, repeat, gap)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz dwuwymiarowy system układania stron CSS Grid, umożliwiający jednoczesne projektowanie wierszy i kolumn. Nauczysz się definiować siatki za pomocą grid-template-columns, funkcji repeat() i jednostki fr, budować pełne makiety stron przez grid-template-areas oraz tworzyć asymetryczne galerie zdjęć. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L16">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Rozpoczynamy Semestr 2 od dwuwymiarowego modułu układania stron CSS Grid. Nauczysz się definiować kolumny i wiersze za pomocą grid-template-columns, grid-template-rows, jednostki ułamkowej fr, funkcji repeat() oraz odstępów gap, a także rozciągać kafelki na kilka kolumn lub wierszy przez span.</p>
+    
+    
+    <h4>Ćwiczenie 16.1: Dashboard kafelków w CSS Grid (repeat, fr, span 2)</h4>
+<p>Utwórz <code>grid_dashboard.html</code> i <code>grid_dashboard.css</code>:</p>
+<ol><li>Zbuduj kontener <code>&lt;main class=&quot;dashboard&quot;&gt;</code> zawierający 6 kafelków <code>&lt;article class=&quot;kafel&quot;&gt;</code>.</li><li>Ustaw siatkę 3-kolumnową: <code>display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 140px; gap: 16px;</code>.</li><li>Pierwszemu kafelkowi nadaj klasę <code>.glowny</code>, aby zajmował 2 kolumny i 2 wiersze (<code>grid-column: span 2; grid-row: span 2;</code>) i wyróżnij go kolorem.</li><li>Ostatniemu kafelkowi (6.) ustaw rozciągnięcie na wszystkie 3 kolumny (<code>grid-column: 1 / -1;</code>).</li></ol>
+<h4>Ćwiczenie 16.2: Siatka proporcjonalna `220px 1fr 2fr` w katalogu kursów</h4>
+<p>Utwórz <code>grid_proporcje.html</code> i <code>grid_proporcje.css</code> z trzema kolumnami: lewa kolumna nawigacji o stałej szerokości <code>220px</code>, środkowa <code>1fr</code> oraz prawa <code>2fr</code> (<code>gap: 20px</code>), a wewnątrz prawej kolumny zagnieżdżoną siatkę 2×2 z <code>repeat(2, 1fr)</code> i <code>gap: 12px</code>.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 16.3 ⭐: Obliczanie szerokości kolumn z jednostką fr i gap</h4>
+<p>Kontener ma szerokość <code>1000px</code>, <code>gap: 20px</code> oraz <code>grid-template-columns: 200px 1fr 2fr;</code>. Oblicz dokładną szerokość w pikselach każdej z trzech kolumn.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L17" data-code="W117">
+  <div class="week-header">
+    <h3><span class="code-badge">W117</span><span class="star-badge">★ CKE</span> L17 (T8 · 2h): CSS Grid cz. 2 – grid-template-areas, minmax(), auto-fit i responsywne galerie</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz dwuwymiarowy system układania stron CSS Grid, umożliwiający jednoczesne projektowanie wierszy i kolumn. Nauczysz się definiować siatki za pomocą grid-template-columns, funkcji repeat() i jednostki fr, budować pełne makiety stron przez grid-template-areas oraz tworzyć asymetryczne galerie zdjęć.</p>
+    
+    
     <h4>Ćwiczenie 16.1: Pełny układ strony w grid-template-areas</h4>
 <p>Utwórz <code>grid_layout.html</code> i <code>grid_layout.css</code> (z <code>* { box-sizing: border-box; }</code>):</p>
 <ol><li>Cały układ strony (<code>header</code>, <code>aside</code>, <code>main</code>, <code>footer</code>) oprzyj na <code>body.strona</code> z <code>min-height: 100vh; display: grid;</code>.</li><li>Zdefiniuj 2 kolumny (<code>240px 1fr</code>) i 3 wiersze (<code>auto 1fr auto</code>).</li><li>Rozmieść obszary przez <code>grid-template-areas</code> (baner u góry przez obie kolumny, lewy panel i główna treść w środku, stopka u dołu przez obie kolumny) i przypisz sekcjom <code>grid-area</code>.</li></ol>
 <h4>Ćwiczenie 16.2: Asymetryczna galeria zdjęć CSS Grid (span 2 i object-fit: cover)</h4>
 <p>Rozbuduj układ z Ćwiczenia 16.1 (lub utwórz <code>grid_galeria.html</code> / <code>grid_galeria.css</code>), umieszczając wewnątrz <code>&lt;main&gt;</code> galerię <code>&lt;div class=&quot;galeria&quot;&gt;</code> z 6 elementami <code>&lt;figure&gt;&lt;img&gt;&lt;/figure&gt;</code>:</p>
 <ol><li>Ustaw siatkę 3-kolumnową: <code>display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 180px; gap: 12px;</code>.</li><li>Pierwsze zdjęcie (<code>.galeria figure:first-child</code>) rozciągnij na 2 kolumny i 2 wiersze (<code>grid-column: span 2; grid-row: span 2;</code>).</li><li>Na obrazkach ustaw <code>width: 100%; height: 100%; object-fit: cover; display: block;</code>, a na <code>&lt;figure&gt;</code> dodaj <code>margin: 0; overflow: hidden; border-radius: 8px;</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 17.3 ⭐: Jednolinijkowa responsywna siatka kart bez @media</h4>
+<p>Napisz regułę CSS dla kontenera <code>.galeria-auto</code>, która automatycznie ustawia tyle kolumn po minimum <code>240px</code>, ile zmieści się na ekranie, a gdy jest trochę wolnego miejsca, rozciąga je równomiernie do pełnej szerokości (<code>1fr</code>). Dodaj odstęp <code>16px</code> oraz zabezpiecz obrazy wewnątrz przed zniekształceniem przy stałej wysokości <code>200px</code>.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l17">
+<article class="week-card collapsed" id="L18" data-code="W118">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L17 (T7 · 2h): Responsive Web Design (RWD) – viewport, elastyczne obrazy i zapytania @media (Mobile First)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W118</span><span class="star-badge">★ CKE</span> L18 (T9 · 2h): Responsive Web Design (RWD) – viewport, elastyczne obrazy i zapytania @media (Mobile First)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz zasady tworzenia stron dopasowujących się automatycznie do smartfonów, tabletów i monitorów (RWD). Nauczysz się unikać poziomego suwaka dzięki tagowi viewport, elastycznym obrazom i przewijalnym tabelom, a także pisać zapytania @media w nowoczesnej strategii Mobile First (min-width). <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L17">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz zasady tworzenia stron dopasowujących się automatycznie do smartfonów, tabletów i monitorów (RWD). Nauczysz się unikać poziomego suwaka dzięki tagowi viewport, elastycznym obrazom i przewijalnym tabelom, a także pisać zapytania @media w nowoczesnej strategii Mobile First (min-width).</p>
+    
+    
     <h4>Ćwiczenie 17.1: Audyt i naprawa zepsutej strony pod urządzenia mobilne (375px)</h4>
 <p>Wyobraź sobie stronę, która ma: brak tagu <code>viewport</code>, kontener <code>width: 1100px</code>, obrazek bez limitu szerokości, siatkę <code>repeat(4, 250px)</code> oraz szeroką tabelę 6-kolumnową powodującą poziomy suwak na telefonie <code>375px</code>. Utwórz naprawioną wersję <code>rwd_naprawa.html</code> i <code>rwd_naprawa.css</code>, stosując:</p>
 <ol><li><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code>.</li><li>Elastyczny kontener <code>.kontener { width: 92%; max-width: 1100px; margin: 1rem auto; }</code>.</li><li>Zasadę <code>img { max-width: 100%; height: auto; display: block; }</code>.</li><li>Płynną siatkę 4 kart <code>.siatka-kart</code> przez <code>repeat(auto-fit, minmax(220px, 1fr))</code>.</li><li>Kontener <code>.tabela-wrapper { width: 100%; overflow-x: auto; }</code> wokół szerokiej tabeli.</li></ol>
 <h4>Ćwiczenie 17.2: Pełna witryna w podejściu Mobile First (@media min-width)</h4>
 <p>Utwórz <code>mobile_first.html</code> i <code>mobile_first.css</code> zawierające <code>header</code>, <code>nav</code> (4 linki w <code>ul</code>), <code>main</code> (3 karty kursów <code>.kurs</code>), <code>aside</code> i <code>footer</code> w strategii <strong>Mobile First</strong>:</p>
 <ol><li><strong>Domyślnie (&lt; 768px):</strong> menu pionowe (<code>flex-direction: column</code>), układ strony 1-kolumnowy (<code>grid-template-columns: 1fr</code>), karty w 1 kolumnie.</li><li><strong>Tablet (<code>@media (min-width: 768px)</code>):</strong> menu poziome (<code>flex-direction: row</code>), układ strony 2-kolumnowy (<code>220px 1fr</code> z <code>aside</code> po lewej i <code>main</code> po prawej), karty w 2 kolumnach (<code>repeat(2, 1fr)</code>).</li><li><strong>Desktop (<code>@media (min-width: 1024px)</code>):</strong> cały układ wyśrodkowany o <code>max-width: 1200px</code>, karty w 3 kolumnach (<code>repeat(3, 1fr)</code>), większy nagłówek <code>h1</code> (<code>2.25rem</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 18.3 ⭐: Naprawa błędnej kolejności progów Mobile First</h4>
+<p>Uczeń napisał na końcu <code>style.css</code> progi Mobile First w odwrotnej kolejności:</p>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>@media (min-width: 1024px) { .siatka { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 768px)  { .siatka { grid-template-columns: repeat(2, 1fr); } }</code></pre></div>
+<p>Wyjaśnij, ile kolumn zobaczy użytkownik na monitorze <code>1280px</code> i dlaczego, a następnie podaj poprawną kolejność.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l18">
+<article class="week-card collapsed" id="L19" data-code="W119">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L18 (T8 · 1h): Walidacja kodu W3C (HTML i CSS) oraz podstawy optymalizacji SEO</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W119</span>L19 (T9 · 2h): Warsztat RWD: konwersja strony desktopowej na responsywną i testy w DevTools</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Nauczysz się korzystać z oficjalnych walidatorów W3C (HTML i CSS), aby wyłapywać ukryte błędy składniowe jeszcze przed oddaniem pracy lub egzaminem praktycznym INF.03. Poznasz także podstawowe zasady optymalizacji pod wyszukiwarki internetowe (SEO): opisowe tytuły, meta description, hierarchię nagłówków i czytelne linki. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L18">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przeprowadzisz pełną konwersję gotowej strony desktopowej (sztywny układ 1100px, poziome menu, 3 kolumny i szeroka tabela) do wersji responsywnej działającej płynnie na smartfonach, tabletach i laptopach. Nauczysz się systematycznie diagnozować problemy RWD w Chrome DevTools i dodawać responsywną typografię clamp().</p>
+    
+    
+    <h4>Ćwiczenie 19.1: Konwersja sztywnej strony desktopowej na wersję RWD</h4>
+<p>Masz sztywną wersję strony firmowej: <code>body</code> ma kontener <code>.strona { width: 1080px; margin: 0 auto; }</code>, pasek <code>&lt;nav&gt;</code> ma sztywne 5 linków obok siebie bez zawijania, <code>.uklad</code> ma dwie sztywne kolumny (<code>300px</code> + <code>780px</code>), w <code>&lt;main&gt;</code> jest obrazek <code>width=&quot;900&quot;</code> oraz tabela 5-kolumnowa. Utwórz w pełni responsywną wersję <code>warsztat_rwd.html</code> i <code>warsztat_rwd.css</code>:</p>
+<ol><li>Dodaj <code>viewport</code>, <code>box-sizing: border-box</code> oraz elastyczny <code>.strona { width: 92%; max-width: 1080px; margin: 0 auto; }</code>.</li><li>Zabezpiecz obrazek (<code>max-width: 100%; height: auto;</code>) i owiń tabelę w <code>.tabela-wrapper { overflow-x: auto; }</code>.</li><li>Na smartfonie (<code>&lt; 768px</code>) ustaw menu i kolumny w pionie (<code>1fr</code>), a od <code>@media (min-width: 768px)</code> w poziomie (<code>flex-direction: row</code> w menu oraz <code>260px 1fr</code> w <code>.uklad</code>).</li><li>Ustaw tytułowi <code>h1</code> płynny rozmiar przez <code>clamp(1.4rem, 3vw + 0.5rem, 2.3rem)</code>.</li></ol>
+<h4>Ćwiczenie 19.2: Test krzyżowy RWD na 4 szerokościach w Chrome DevTools</h4>
+<p>Przetestuj plik <code>warsztat_rwd.html</code> w trybie Device Toolbar (<code>Ctrl + Shift + M</code>) dla szerokości: <code>320px</code>, <code>375px</code>, <code>768px</code> i <code>1280px</code>. Dla każdej szerokości wpisz w konsoli <code>document.documentElement.scrollWidth &gt; window.innerWidth</code> oraz zanotuj w komentarzu CSS liczbę kolumn menu, układu <code>.uklad</code> i wynik testu przepełnienia.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 19.3 ⭐: Dlaczego kontener w Gridzie rozpycha się przez tabelę (min-width: 0)?</h4>
+<p>Podczas konwersji strony z Ćwiczenia 19.1 element <code>&lt;main class=&quot;tresc&quot;&gt;</code> leżący w kolumnie CSS Grid (<code>1fr</code>) z szeroką tabelą wewnątrz nie chciał się zwęzić mimo <code>overflow-x: auto;</code> na wrapperze. Jaka jedna właściwość CSS na <code>.tresc</code> natychmiast rozwiązuje ten problem i dlaczego?</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L20" data-code="W120">
+  <div class="week-header">
+    <h3><span class="code-badge">W120</span><span class="star-badge">★ CKE</span> L20 (T10 · 2h): Walidacja kodu W3C (HTML i CSS) oraz podstawy optymalizacji SEO</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nauczysz się korzystać z oficjalnych walidatorów W3C (HTML i CSS), aby wyłapywać ukryte błędy składniowe jeszcze przed oddaniem pracy lub egzaminem praktycznym INF.03. Poznasz także podstawowe zasady optymalizacji pod wyszukiwarki internetowe (SEO): opisowe tytuły, meta description, hierarchię nagłówków i czytelne linki.</p>
+    
+    
     <h4>Ćwiczenie 18.1: Naprawa kodu do stanu 0 błędów W3C i dodanie SEO</h4>
 <p>Poniższy kod <code>zepsuta_w3c.html</code> zawiera błędy W3C i braki SEO. Wypisz wszystkie problemy i zapisz w pełni poprawną wersję <code>poprawiona_w3c.html</code> (z podpiętym <code>poprawiona_w3c.css</code>) spełniającą 0 errors / 0 warnings oraz zasady SEO (<code>title</code>, <code>meta description</code>, semantyka, opisowy link):</p>
 <div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;!DOCTYPE html&gt;
@@ -408,75 +1252,286 @@
     padding: 16px;
     border: 1px solid #cbd5e1;
 }</code></pre></div>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 20.3 ⭐: Optymalizacja SEO nagłówka i linków dla lokalnej firmy</h4>
+<p>Masz fragment kodu lokalnego serwisu rowerowego w Gdańsku:</p>
+<div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;title&gt;Strona&lt;/title&gt;
+&lt;h1&gt;Witamy&lt;/h1&gt;
+&lt;img src=&quot;img/foto1.jpg&quot;&gt;
+&lt;p&gt;Oferta rowerów: &lt;a href=&quot;oferta.html&quot;&gt;Kliknij tutaj&lt;/a&gt;&lt;/p&gt;</code></pre></div>
+<p>Przepisz ten fragment zgodnie z zasadami SEO i walidacji W3C (dodaj też odpowiedni tag <code>&lt;meta name=&quot;description&quot;&gt;</code>).</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l19">
+<article class="week-card collapsed" id="L21" data-code="W121">
   <div class="week-header">
-    <h3>L19 (T8 · 1h): Dostępność cyfrowa WCAG 2.1 (kontrast 4.5:1, klawiatura, alt, label, ARIA)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W121</span>L21 (T10 · 2h): Dostępność cyfrowa WCAG 2.1 (kontrast 4.5:1, nawigacja klawiaturą, alt, label, ARIA)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznasz standard dostępności cyfrowej WCAG 2.1, dzięki któremu ze stron WWW mogą korzystać osoby niewidome, słabowidzące oraz obsługujące komputer samą klawiaturą. Nauczysz się badać kontrast kolorów (minimum 4.5:1), zachowywać wyraźny fokus klawiatury (:focus-visible), używać natywnych przycisków oraz podstawowych atrybutów ARIA. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L19">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz standard dostępności cyfrowej WCAG 2.1, dzięki któremu ze stron WWW mogą korzystać osoby niewidome, słabowidzące oraz obsługujące komputer samą klawiaturą. Nauczysz się badać kontrast kolorów (minimum 4.5:1), zachowywać wyraźny fokus klawiatury (:focus-visible), używać natywnych przycisków oraz podstawowych atrybutów ARIA.</p>
+    
+    
     <h4>Ćwiczenie 19.1: Naprawa barier WCAG 2.1 w formularzu kontaktowym</h4>
 <p>Masz kod strony o słabej dostępności: tekst w kolorze <code>#aaaaaa</code> na białym tle, pola bez <code>&lt;label&gt;</code> (tylko <code>placeholder</code>), przycisk zbudowany jako <code>&lt;div onclick=&quot;wyslij()&quot;&gt;Wyślij&lt;/div&gt;</code>, wyłączony fokus <code>outline: none</code> oraz obrazek bez <code>alt</code>. Utwórz naprawioną wersję <code>wcag_poprawiona.html</code> i <code>wcag_poprawiona.css</code> spełniającą normę WCAG 2.1 AA:</p>
 <ol><li>Kontrast zwykłego tekstu i przycisku min. <code>4.5:1</code> (np. tekst <code>#1e293b</code> na <code>#ffffff</code>, przycisk <code>#1d4ed8</code> z białym napisem).</li><li>Pola <code>imie</code> i <code>email</code> z jawnymi etykietami <code>&lt;label for=&quot;...&quot;&gt;</code>.</li><li>Natywny przycisk <code>&lt;button type=&quot;submit&quot;&gt;</code> zamiast klikalnego <code>&lt;div&gt;</code>.</li><li>Wyraźny fokus klawiatury na <code>input:focus-visible, button:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }</code>.</li><li>Obrazek z opisowym atrybutem <code>alt</code>.</li></ol>
 <h4>Ćwiczenie 19.2: Dobór atrybutów alt i ARIA w praktyce</h4>
 <p>Jak poprawnie uzupełnisz kod zgodnie z WCAG 2.1 w poniższych 3 przypadkach?</p>
 <ol><li>Przycisk zamykania okna modalnego zawiera wyłącznie symbol <code>×</code> bez tekstu widocznego na ekranie.</li><li>Obok tytułu sekcji wstawiono czysto ozdobną gwiazdkę <code>&lt;img src=&quot;gwiazdka.png&quot;&gt;</code>, która nie wnosi nowej treści.</li><li>Na stronie bez widocznego napisu dla menu nawigacji głównej znajduje się znacznik <code>&lt;nav&gt;</code> oraz osobny blok z komunikatem statusu po wysłaniu formularza (<code>&lt;p id=&quot;status&quot;&gt;</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 21.3 ⭐: Eksperyment kontrastu w DevTools Color Picker i Lighthouse</h4>
+<p>W pliku <code>wcag_poprawiona.css</code> zmień tymczasowo kolor tekstu w <code>body</code> na <code>#94a3b8</code> na białym tle <code>#ffffff</code>, otwórz DevTools (<code>F12</code> → Styles → kliknij kwadracik koloru → <strong>Contrast ratio</strong>), odczytaj współczynnik kontrastu i popraw go na najjaśniejszy odcień szarości z tej samej palety, który przechodzi poziom <strong>AA (<code>&gt;= 4.5:1</code>)</strong>.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l20">
+<article class="week-card collapsed" id="L22" data-code="W122">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L20 (T8 · 2h): Wprowadzenie do JavaScript – podpinanie skryptu, zmienne (let/const), konsola i operacje</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W122</span><span class="star-badge">★ CKE</span> L22 (T11 · 2h): Wprowadzenie do JavaScript – podpinanie skryptu (defer), zmienne (let/const), typy i konsola</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Zrobisz pierwszy krok w programowaniu stron internetowych po stronie klienta (JavaScript). Nauczysz się bezpiecznie podpinać zewnętrzny plik skrypt.js z atrybutem defer, korzystać z konsoli przeglądarki DevTools, deklarować zmienne za pomocą let i const oraz wykonywać obliczenia i porównania. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L20">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zrobisz pierwszy krok w programowaniu stron internetowych po stronie klienta (JavaScript). Nauczysz się bezpiecznie podpinać zewnętrzny plik skrypt.js z atrybutem defer, korzystać z konsoli przeglądarki DevTools, deklarować zmienne za pomocą let i const oraz wykonywać obliczenia i porównania.</p>
+    
+    
     <h4>Ćwiczenie 20.1: Pierwszy skrypt JS z defer, zmiennymi i konsolą</h4>
 <p>Utwórz <code>js_start.html</code> oraz zewnętrzny plik <code>skrypt.js</code> podpięty w <code>&lt;head&gt;</code> z atrybutem <code>defer</code>:</p>
 <ol><li>W <code>skrypt.js</code> zadeklaruj stałe <code>imie</code> i <code>klasa = &quot;1TPb&quot;</code> oraz zmienną <code>let rok = 2026</code>.</li><li>Zadeklaruj trzy oceny (<code>ocena1 = 5</code>, <code>ocena2 = 4</code>, <code>ocena3 = 6</code>), oblicz ich średnią arytmetyczną oraz utwórz zmienną logiczną <code>czyPasek = srednia &gt;= 4.75</code>.</li><li>Wypisz w konsoli DevTools imię, klasę, rok, średnią zaokrągloną przez <code>.toFixed(2)</code> (użyj template string `<code> </code>... ${zmienna}<code> </code><code>) oraz wynik </code>czyPasek`.</li></ol>
 <h4>Ćwiczenie 20.2: Kalkulator rabatu i darmowej dostawy w konsoli JS</h4>
 <p>Utwórz <code>rabat.html</code> i <code>rabat.js</code> (podpięty przez <code>defer</code>):</p>
 <ol><li>Zadeklaruj <code>const produkt = &quot;Klawiatura mechaniczna&quot;</code>, <code>const cena = 240</code>, <code>let ilosc = 2</code>, <code>const rabatProcent = 15</code>.</li><li>Oblicz <code>wartoscPrzedRabatem</code>, kwotę rabatu oraz <code>kwotaPoRabacie</code>.</li><li>Sprawdź instrukcją <code>if / else</code>, czy <code>kwotaPoRabacie &gt;= 300</code> — jeśli tak, wypisz informację o darmowej dostawie, w przeciwnym razie dolicz <code>15</code> zł wysyłki i wypisz sumę całkowitą z <code>.toFixed(2)</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 22.3 ⭐: Przewidywanie pułapek typów JS w konsoli (===, +, parseInt)</h4>
+<p>Bez uruchamiania kodu przewidź wynik każdego z 4 wyrażeń, a potem sprawdź je w konsoli Chrome DevTools (<code>F12</code> → Console):</p>
+<ol><li><code>&quot;10&quot; + 5</code></li><li><code>&quot;10&quot; - 5</code></li><li><code>10 === &quot;10&quot;</code> oraz <code>10 == &quot;10&quot;</code></li><li><code>parseInt(&quot;24px&quot;, 10) + 6</code></li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l21">
+<article class="week-card collapsed" id="L23" data-code="W123">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L21 (T9 · 2h): Zdarzenia w JS (onclick, addEventListener) i podstawowa manipulacja DOM (textContent, value, classList)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W123</span>L23 (T11 · 2h): Instrukcje warunkowe, pętle i funkcje w JavaScript na prostych przykładach WWW</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Połączysz JavaScript z elementami strony WWW za pomocą modelu DOM. Nauczysz się pobierać elementy przez getElementById i querySelector, reagować na kliknięcia (addEventListener i onclick), przełączać klasy CSS (classList.toggle) oraz odczytywać dane z pól formularza (.value) i wyświetlać je na stronie (.textContent). <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L21">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz instrukcje sterujące i podprogramy w JavaScript: rozgałęzienia if/else if/else oraz switch, pętle for, while i do...while, a także deklaracje funkcji i funkcje strzałkowe (=&gt;). Zastosujesz je od razu w praktycznych skryptach WWW obliczających taryfikatory, generujących listy i walidujących dane.</p>
+    
+    
+    <h4>Ćwiczenie 23.1: Taryfikator strefowy (switch) i zliczanie w pętli for</h4>
+<p>Utwórz <code>logika.html</code> i <code>logika.js</code> (z <code>defer</code>) i zaimplementuj dwie funkcje:</p>
+<ol><li><code>obliczOplate(strefa, godziny)</code>: konwertuje <code>godziny</code> przez <code>Number()</code>, przy <code>isNaN(h) || h &lt;= 0</code> zwraca komunikat błędu; w <code>switch (strefa)</code> ustawia stawkę <code>&quot;A&quot;</code> = <code>5</code> zł/h, <code>&quot;B&quot;</code> = <code>3.50</code> zł/h, <code>&quot;C&quot;</code> = <code>2</code> zł/h (inna strefa → błąd); dla <code>h &gt;= 5</code> nalicza 15% rabatu i zwraca napis z kwotą <code>.toFixed(2)</code>.</li><li><code>wypiszPodzielne(a, b)</code>: w pętli <code>for</code> znajduje liczby z <code>[a, b]</code> podzielne przez <code>3</code>, wypisuje je w konsoli i zwraca ich sumę.</li></ol>
+<h4>Ćwiczenie 23.2: Przetwarzanie listy wyników i funkcje strzałkowe</h4>
+<p>W pliku <code>raport_js.js</code> (podpiętym do <code>raport_js.html</code> przez <code>defer</code>):</p>
+<ol><li>Zadeklaruj tablicę wyników testu <code>const punkty = [12, 8, 19, 15, 6, 20, 10];</code>.</li><li>Napisz funkcję <code>analizujWyniki(tab)</code>, która w pętli <code>for</code> zliczy ile osób zdało próg CKE (<code>&gt;= 10</code> pkt), wyliczy średnią wszystkich wyników oraz znajdzie najwyższy wynik (<code>maks</code>).</li><li>Napisz jednolinijkową funkcję strzałkową <code>procentCKE = (pkt) =&gt; ((pkt / 20) * 100).toFixed(0) + &quot;%&quot;</code> i wypisz w konsoli wynik procentowy najlepszego ucznia.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 23.3 ⭐: Pułapki pętli do...while oraz funkcji strzałkowej z klamrami</h4>
+<p>Co wypisze w konsoli każdy z poniższych fragmentów i dlaczego?</p>
+<ol><li><code>let x = 10; do { console.log(x); x++; } while (x &lt; 5);</code></li><li><code>const dodaj = (a, b) =&gt; { a + b; }; console.log(dodaj(3, 4));</code></li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L24" data-code="W124">
+  <div class="week-header">
+    <h3><span class="code-badge">W124</span><span class="star-badge">★ CKE</span> L24 (T12 · 2h): Model DOM w JavaScript – pobieranie elementów, textContent, value, .style i .classList</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznasz obiektowy model dokumentu (DOM), który łączy kod JavaScript z elementami na żywej stronie HTML. Nauczysz się pobierać znaczniki przez getElementById i querySelector, odróżniać .textContent od .innerHTML i .value oraz zmieniać wygląd elementów przez .style i .classList.</p>
+    
+    
+    <h4>Ćwiczenie 24.1: Dynamiczna karta ucznia w DOM (.textContent, .style, .classList)</h4>
+<p>Utwórz <code>dom_wizytowka.html</code>, <code>dom_wizytowka.css</code> i <code>dom_wizytowka.js</code> (z <code>defer</code>):</p>
+<ol><li>W HTML przygotuj kartę <code>&lt;article id=&quot;karta-ucznia&quot; class=&quot;karta&quot;&gt;</code> z pustymi polami <code>&lt;span id=&quot;uczen-imie&quot;&gt;&lt;/span&gt;</code>, <code>&lt;span id=&quot;uczen-srednia&quot;&gt;&lt;/span&gt;</code> oraz <code>&lt;p id=&quot;uczen-status&quot;&gt;&lt;/p&gt;</code>.</li><li>W CSS zdefiniuj wygląd <code>.karta</code> oraz klasę <code>.karta.wyrozniona</code> (złote tło <code>#fef9c3</code> i ramka <code>#eab308</code>).</li><li>W JS pobierz elementy przez <code>getElementById</code> / <code>querySelector</code>, wpisz imię i obliczoną średnią z ocen <code>[5, 5, 4, 6]</code> przez <code>.textContent</code>, a jeśli średnia <code>&gt;= 4.75</code>, dodaj klasę <code>wyrozniona</code> przez <code>.classList.add()</code> i ustaw kolor tekstu <code>#uczen-status</code> na <code>#15803d</code> przez <code>.style.color</code>.</li></ol>
+<h4>Ćwiczenie 24.2: Pętla po querySelectorAll oraz .innerHTML vs .value</h4>
+<p>Utwórz <code>dom_lista.html</code> i <code>dom_lista.js</code> (z <code>defer</code>):</p>
+<ol><li>Umieść 3 akapity z klasą <code>.wskazowka</code>, pole <code>&lt;input type=&quot;text&quot; id=&quot;miasto&quot; value=&quot;Gdańsk&quot;&gt;</code> oraz pustą listę <code>&lt;ul id=&quot;lista-miast&quot;&gt;&lt;/ul&gt;</code>.</li><li>W JS za pomocą <code>document.querySelectorAll(&quot;.wskazowka&quot;)</code> i pętli <code>for</code> dodaj przed każdym akapitem numer <code>1. </code>, <code>2. </code>, <code>3. </code> używając <code>.textContent</code>.</li><li>Odczytaj <code>.value</code> z pola <code>#miasto</code>, sprawdź jego długość w konsoli i wypełnij <code>#lista-miast</code> przez <code>.innerHTML</code> trzema elementami <code>&lt;li&gt;&lt;strong&gt;...&lt;/strong&gt;&lt;/li&gt;</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 24.3 ⭐: Rozpoznanie 3 typowych błędów DOM (bez uruchamiania)</h4>
+<p>Wskaż 3 błędy w poniższym kodzie JS (HTML ma <code>&lt;input id=&quot;wiek&quot; value=&quot;16&quot;&gt;</code> i <code>&lt;p id=&quot;opis&quot;&gt;&lt;/p&gt;</code>):</p>
+<div class="code-wrap"><div class="code-bar"><span>javascript</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>const pole = document.getElementById(&quot;#wiek&quot;);
+const opis = document.getElementById(&quot;opis&quot;);
+const wartosc = pole.textContent;
+opis.style.background-color = &quot;#e0f2fe&quot;;</code></pre></div></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L25" data-code="W125">
+  <div class="week-header">
+    <h3><span class="code-badge">W125</span><span class="star-badge">★ CKE</span> L25 (T12 · 2h): Obsługa zdarzeń (onclick, addEventListener) i proste interakcje (motyw ciemny, licznik, walidacja)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Połączysz JavaScript z elementami strony WWW za pomocą modelu DOM. Nauczysz się pobierać elementy przez getElementById i querySelector, reagować na kliknięcia (addEventListener i onclick), przełączać klasy CSS (classList.toggle) oraz odczytywać dane z pól formularza (.value) i wyświetlać je na stronie (.textContent).</p>
+    
+    
     <h4>Ćwiczenie 21.1: Przełącznik Dark Mode (classList.toggle) i licznik kliknięć</h4>
 <p>Utwórz pliki <code>interakcja.html</code>, <code>interakcja.css</code> i <code>interakcja.js</code> (podpięty przez <code>defer</code>):</p>
 <ol><li>Dodaj przycisk <code>&lt;button type=&quot;button&quot; id=&quot;btn-motyw&quot;&gt;Włącz tryb ciemny&lt;/button&gt;</code>, który po kliknięciu (<code>addEventListener</code>) przełącza klasę <code>dark</code> na <code>document.body</code> (zdefiniowaną w CSS) oraz zmienia napis na przycisku (<code>Włącz tryb jasny</code> / <code>Włącz tryb ciemny</code>).</li><li>Dodaj <code>&lt;strong id=&quot;licznik&quot;&gt;0&lt;/strong&gt;</code> oraz przyciski <code>#btn-plus</code> (<code>+1</code>) i <code>#btn-reset</code> (<code>Resetuj</code>), które w zdarzeniu <code>click</code> zmieniają zmienną <code>licznik</code> i aktualizują tekst przez <code>.textContent</code>.</li></ol>
 <h4>Ćwiczenie 21.2: Odczyt pola input (.value) i walidacja w DOM (onclick)</h4>
 <p>Do strony z Ćwiczenia 21.1 dopisz sekcję z <code>&lt;label for=&quot;pole-imie&quot;&gt;Wpisz imię:&lt;/label&gt;</code>, polem <code>&lt;input type=&quot;text&quot; id=&quot;pole-imie&quot;&gt;</code>, przyciskiem <code>&lt;button type=&quot;button&quot; onclick=&quot;wyswietlPowitanie()&quot;&gt;Przywitaj&lt;/button&gt;</code> oraz pustym akapitem <code>&lt;p id=&quot;powitanie&quot;&gt;&lt;/p&gt;</code>. W <code>interakcja.js</code> napisz funkcję <code>wyswietlPowitanie()</code>, która:</p>
 <ol><li>Pobiera wpisaną wartość przez <code>.value.trim()</code>.</li><li>Jeśli tekst jest pusty (<code>=== &quot;&quot;</code>), wypisuje w <code>#powitanie</code> czerwony komunikat błędu (<code>#e11d48</code>).</li><li>W przeciwnym razie wypisuje zielone powitanie (<code>#16a34a</code>) zawierające wpisane imię.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 25.3 ⭐: Zdarzenie submit formularza z e.preventDefault()</h4>
+<p>Dodaj do pliku HTML krótki formularz <code>&lt;form id=&quot;form-kontakt&quot;&gt;</code> z polem <code>&lt;input type=&quot;text&quot; id=&quot;temat&quot;&gt;</code> i <code>&lt;button type=&quot;submit&quot;&gt;Wyślij&lt;/button&gt;</code> oraz <code>&lt;p id=&quot;info-submit&quot;&gt;&lt;/p&gt;</code>. Podepnij zdarzenie <code>submit</code> w <code>addEventListener</code>, zatrzymaj domyślne przeładowanie strony przez <code>e.preventDefault()</code> i wypisz w <code>#info-submit</code> długość wpisanego tematu (lub błąd, gdy pusty).</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l22">
+<article class="week-card collapsed" id="L26" data-code="W126">
   <div class="week-header">
-    <h3>L22 (T9 · 2h): Warsztat projektowy – budowa responsywnej mini-witryny tematycznej z interakcją JS</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W126</span>L26 (T13 · 2h): Animacje i przejścia CSS (transition, @keyframes) oraz zmienne CSS (--kolor)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Połączysz wszystkie technologie całego kursu w jeden spójny, dwupodstronowy mini-projekt webowy: semantyczny HTML5, układ Flexbox/Grid z RWD Mobile First, kontrast WCAG 2.1, walidację W3C oraz wspólny plik skrypt.js obsługujący wiele podstron bez błędów w konsoli. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L22">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćwiczenie 22.1: Struktura 2 podstron, układ RWD i tryb ciemny w CSS</h4>
-<p>Utwórz katalog <code>warsztat_portal</code> z plikami <code>index.html</code>, <code>kontakt.html</code> oraz wspólnym <code>style.css</code>:</p>
-<ol><li>Na obu stronach umieść spójny <code>&lt;header class=&quot;topbar&quot;&gt;</code> z logo, nawigacją między <code>index.html</code> i <code>kontakt.html</code> oraz przyciskiem <code>&lt;button type=&quot;button&quot; id=&quot;btn-motyw&quot;&gt;Tryb ciemny&lt;/button&gt;</code>.</li><li>W <code>index.html</code> stwórz sekcję <code>.hero</code> oraz sekcję 3 kart <code>.siatka</code> (1 kolumna na smartfonie → <code>repeat(3, 1fr)</code> od <code>@media (min-width: 768px)</code>), a także sekcję oceny portalu z <code>&lt;strong id=&quot;licznik-polubien&quot;&gt;0&lt;/strong&gt;</code> i przyciskiem <code>#btn-like</code>.</li><li>W <code>kontakt.html</code> umieść formularz <code>#form-kontakt</code> (pola <code>#imie-nadawcy</code>, <code>#wiadomosc</code>, przycisk <code>submit</code>) oraz <code>&lt;p id=&quot;status-wysylki&quot; role=&quot;status&quot;&gt;&lt;/p&gt;</code>.</li><li>W <code>style.css</code> zapewnij Sticky Footer (<code>min-height: 100vh</code>), style dla <code>body.dark</code>, kontrast WCAG ≥ <code>4.5:1</code> i <code>:focus-visible</code>.</li></ol>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Nadamy interfejsowi płynności i spójności kolorystycznej: nauczysz się definiować zmienne CSS w :root (--kolor, --odstep) i dynamicznie podmieniać je w trybie ciemnym, tworzyć płynne przejścia transition przy najechaniu myszą (:hover) oraz wieloetapowe animacje klatkowe @keyframes z uwzględnieniem dostępności prefers-reduced-motion.</p>
+    
+    
+    <h4>Ćwiczenie 26.1: Paleta zmiennych CSS (:root + body.dark) i płynne karty transition</h4>
+<p>Utwórz <code>motyw_zmienne.html</code>, <code>motyw_zmienne.css</code> i <code>motyw_zmienne.js</code>:</p>
+<ol><li>W <code>:root</code> zdefiniuj zmienne <code>--bg</code>, <code>--surface</code>, <code>--text</code>, <code>--accent</code>, <code>--border</code>, a w <code>body.dark</code> nadpisz ich wartości na ciemną paletę o kontraście <code>&gt;= 4.5:1</code>.</li><li>Ostyluj 3 karty <code>.karta</code> używając <code>var(...)</code>, z bazowym <code>transition: transform 0.25s ease, box-shadow 0.25s ease;</code> oraz efektem <code>.karta:hover { transform: translateY(-6px); box-shadow: ...; }</code>.</li><li>Podepnij przycisk <code>#btn-motyw</code> w JS (<code>classList.toggle(&quot;dark&quot;)</code>) i zobacz, jak cała paleta płynnie się zmienia.</li></ol>
+<h4>Ćwiczenie 26.2: Animacja @keyframes i reguła prefers-reduced-motion</h4>
+<p>Dodaj do projektu <code>motyw_zmienne.css</code>:</p>
+<ol><li>Animację <code>@keyframes pojawienie</code> (od <code>opacity: 0; transform: translateY(20px);</code> do <code>opacity: 1; transform: translateY(0);</code>) dla sekcji <code>.hero</code> (<code>animation: pojawienie 0.6s ease-out both;</code>).</li><li>Nieskończoną, subtelną animację <code>@keyframes puls</code> dla plakietki <code>.badge-live</code> (<code>scale(1)</code> → <code>scale(1.06)</code> → <code>scale(1)</code> przez <code>2s infinite</code>).</li><li>Sekcję <code>@media (prefers-reduced-motion: reduce)</code> wyłączającą animacje i przejścia dla osób wrażliwych na ruch.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 26.3 ⭐: Dlaczego przejście szarpie przy powrocie?</h4>
+<p>Uczeń zapisał:</p>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>.btn { background: #2563eb; }
+.btn:hover { background: #1d4ed8; transition: background-color 0.4s; }</code></pre></div>
+<p>Wyjaśnij, dlaczego przycisk płynnie zmienia kolor po najechaniu kursorem, ale natychmiast „przeskakuje” bez animacji po zjechaniu myszą, oraz jak to naprawić.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L27" data-code="W127">
+  <div class="week-header">
+    <h3><span class="code-badge">W127</span>L27 (T13 · 2h): Mini-projekt całoroczny cz. 1 – projektowanie makiety, grafiki GIMP i szkieletu HTML5</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Rozpoczynasz dwuetapowy mini-projekt całoroczny podsumowujący cały rok nauki w klasie 1TPb (baza pod zaliczeniowe PD3). W pierwszej części zaprojektujesz strukturę dwupodstronowej witryny tematycznej, przygotujesz i zoptymalizujesz w GIMP własny baner JPG/WebP oraz logo PNG z kanałem alfa, a następnie zakodujesz poprawny semantycznie szkielet HTML5 obu podstron z tabelą i formularzem.</p>
+    
+    
+    <h4>Ćwiczenie 27.1: Makieta blokowa i przygotowanie grafik projektu w GIMP</h4>
+<ol><li>Utwórz katalog <code>projekt_roczny_imie_nazwisko</code> wraz z podfolderem <code>img/</code> oraz pustymi plikami <code>index.html</code>, <code>kontakt.html</code>, <code>style.css</code>, <code>skrypt.js</code>.</li><li>Na kartce (lub w komentarzu na górze <code>index.html</code>) rozpisz układ sekcji dla <code>375px</code> i <code>1280px</code>.</li><li>W GIMP przygotuj dwa pliki w <code>img/</code>: <code>baner.jpg</code> (wykadrowany <code>900:300</code>, przeskalowany do <code>900 × 300 px</code> ze spiętym łańcuszkiem) oraz <code>logo.png</code> (z dodanym kanałem alfa i usuniętym jednolitym tłem różdżką).</li></ol>
+<h4>Ćwiczenie 27.2: Kompletny semantyczny szkielet HTML5 obu podstron (index + kontakt)</h4>
+<p>Zakoduj obie podstrony w czystym, zwalidowanym HTML5 (podpinając od razu <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code> i <code>&lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;</code>):</p>
+<ol><li>Wspólny <code>&lt;header&gt;</code> z logo <code>img/logo.png</code>, tytułem/marką, <code>&lt;nav aria-label=&quot;Nawigacja główna&quot;&gt;&lt;ul&gt;...&lt;/ul&gt;&lt;/nav&gt;</code> oraz przyciskiem <code>&lt;button type=&quot;button&quot; id=&quot;btn-motyw&quot;&gt;Tryb ciemny&lt;/button&gt;</code>.</li><li>W <code>index.html</code>: sekcja <code>.hero</code> z banerem <code>img/baner.jpg</code>, sekcja 3 kart <code>.siatka</code>, semantyczna tabela cennika/harmonogramu (<code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>scope=&quot;col&quot;</code>) oraz sekcja oceny <code>#btn-like</code> + <code>&lt;strong id=&quot;licznik-polubien&quot;&gt;0&lt;/strong&gt;</code>.</li><li>W <code>kontakt.html</code>: formularz <code>#form-kontakt</code> (<code>#imie-nadawcy</code>, <code>#email-nadawcy</code>, <code>#wiadomosc</code>, przycisk <code>submit</code>) oraz <code>&lt;p id=&quot;status-wysylki&quot; role=&quot;status&quot;&gt;&lt;/p&gt;</code>.</li><li>Sprawdź oba pliki w <code>validator.w3.org</code> (cel: 0 błędów).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 27.3 ⭐: Audyt HTML5 przed przejściem do CSS (checklista W3C i WCAG)</h4>
+<p>Przejrzyj swoje pliki <code>index.html</code> i <code>kontakt.html</code> i wypisz w komentarzu HTML weryfikację 4 punktów: (1) czy każda <code>&lt;section&gt;</code> ma własny nagłówek <code>h2</code>/<code>h3</code>, (2) czy każde <code>&lt;img&gt;</code> ma opisowy <code>alt</code>, (3) czy wszystkie <code>id</code> są unikalne na stronie, (4) czy pola formularza mają <code>&lt;label for=&quot;...&quot;&gt;</code> pasujące do <code>id</code>.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L28" data-code="W128">
+  <div class="week-header">
+    <h3><span class="code-badge">W128</span>L28 (T14 · 2h): Mini-projekt całoroczny cz. 2 – stylowanie Flexbox/Grid/RWD oraz interakcja JS DOM</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Połączysz wszystkie technologie całego kursu w jeden spójny, dwupodstronowy mini-projekt webowy: semantyczny HTML5, układ Flexbox/Grid z RWD Mobile First, kontrast WCAG 2.1, walidację W3C oraz wspólny plik skrypt.js obsługujący wiele podstron bez błędów w konsoli.</p>
+    
+    
+    <h4>Ćwiczenie 28.1: Wspólny style.css (Flexbox, Grid, RWD Mobile First, WCAG i zmienne)</h4>
+<p>Napisz plik <code>style.css</code> podpięty do <code>index.html</code> i <code>kontakt.html</code> z Etapu 1:</p>
+<ol><li>Zastosuj reset <code>* { box-sizing: border-box; }</code>, zmienne w <code>:root</code> + <code>body.dark</code> oraz Sticky Footer (<code>min-height: 100vh; display: flex; flex-direction: column;</code> + <code>main { flex: 1; }</code>).</li><li>Ostyluj <code>.topbar-inner</code> we Flexboxie (<code>space-between</code>, <code>flex-wrap: wrap</code>), tabelę cennika (<code>border-collapse: collapse</code>, pasy zebry) oraz formularz na <code>kontakt.html</code>.</li><li>Siatkę 3 kart <code>.siatka</code> ustaw domyślnie na <code>1fr</code> (smartfon), a w <code>@media (min-width: 768px)</code> na <code>repeat(3, 1fr)</code>.</li><li>Zachowaj kontrast WCAG <code>&gt;= 4.5:1</code> oraz wyraźny <code>:focus-visible</code> na linkach, przyciskach i polach.</li></ol>
 <h4>Ćwiczenie 22.2: Wspólny skrypt JS na obu podstronach bez błędów null</h4>
 <p>Napisz plik <code>skrypt.js</code> podpięty przez <code>defer</code> zarówno w <code>index.html</code>, jak i w <code>kontakt.html</code> z Ćwiczenia 22.1:</p>
 <ol><li>Obsłuż przełącznik motywu <code>#btn-motyw</code> (zabezpieczony przez <code>if (btnMotyw)</code>).</li><li>Obsłuż licznik polubień <code>#btn-like</code> i <code>#licznik-polubien</code> (zabezpieczony przez <code>if (btnLike &amp;&amp; licznikSpan)</code>), aby na <code>kontakt.html</code> nie pojawiał się błąd <code>null</code>.</li><li>Obsłuż formularz <code>#form-kontakt</code> na zdarzenie <code>submit</code> z użyciem <code>e.preventDefault()</code>, walidacją pustych pól (<code>.value.trim() === &quot;&quot;</code>) i wypisaniem wyniku w <code>#status-wysylki</code> + <code>formKontakt.reset()</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 28.3 ⭐: Zapamiętanie wybranego motywu Dark Mode między podstronami (localStorage)</h4>
+<p>W obecnie napisanym <code>skrypt.js</code> po włączeniu trybu ciemnego na <code>index.html</code> i przejściu na <code>kontakt.html</code> strona wraca do trybu jasnego. Rozbuduj obsługę <code>#btn-motyw</code> o zapis wyboru w <code>localStorage.setItem(&quot;motyw&quot;, &quot;dark&quot;/&quot;light&quot;)</code> oraz odczyt przy starcie strony (<code>localStorage.getItem(&quot;motyw&quot;) === &quot;dark&quot;</code>).</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l23">
+<article class="week-card collapsed" id="L29" data-code="W129">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L23 (T10 · 2h): Powtórzenie przekrojowe INF.03 (HTML5/CSS3/RWD/JS) i Sprawdzian 2 (L12–L21)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W129</span>L29 (T14 · 2h): Publikacja strony statycznej (GitHub Pages / hosting FTP, domena, certyfikat SSL)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Powtórzysz przekrojowo cały zakres drugiej połowy semestru oraz pewniaki egzaminacyjne INF.03 (typografia, tabele CSS, Flexbox, pozycjonowanie, CSS Grid, RWD Mobile First, walidacja W3C, WCAG 2.1 i podstawy JS DOM), a następnie napiszesz Sprawdzian 2. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L23">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przeniesiesz swój mini-projekt z dysku lokalnego do prawdziwego Internetu! Poznasz proces publikacji strony statycznej na dwa sposoby: przez nowoczesny GitHub Pages oraz klasyczny hosting z protokołem FTP/SFTP (np. FileZilla). Zrozumiesz też rolę domeny, rekordów DNS (A, CNAME) oraz darmowego certyfikatu SSL/TLS (HTTPS).</p>
+    
+    
+    <h4>Ćwiczenie 29.1: Audyt wdrożeniowy projektu przed wysłaniem na serwer Linux</h4>
+<p>Sprawdź katalog swojego mini-projektu z L28 i popraw ewentualne problemy przed publikacją:</p>
+<ol><li>Czy plik główny nazywa się dokładnie <code>index.html</code> (małymi literami) i leży w głównym folderze projektu?</li><li>Czy w całym projekcie (<code>HTML</code>, <code>CSS</code>, <code>JS</code> oraz nazwy plików w <code>img/</code>) wielkość liter w nazwach plików zgadza się <strong>co do jednej litery</strong> (np. <code>img/baner.jpg</code> = <code>baner.jpg</code>, nigdy <code>Baner.JPG</code>)?</li><li>Czy wszystkie ścieżki są względne (brak <code>C:\...</code>) i brak linków <code>http://</code> powodujących ostrzeżenia <em>Mixed Content</em>?</li></ol>
+<h4>Ćwiczenie 29.2: Wdrożenie projektu na GitHub Pages / serwer FTP i test HTTPS</h4>
+<ol><li>Opublikuj swój mini-projekt na <strong>GitHub Pages</strong> (repozytorium publiczne → upload plików z <code>index.html</code> w root → <code>Settings → Pages → main / root</code>) <strong>lub</strong> wyślij go w trybie demonstracyjnym przez klienta FTP/SFTP (<strong>FileZilla</strong>) do katalogu <code>public_html/</code>.</li><li>Uruchom stronę pod publicznym adresem <code>https://...</code>, otwórz DevTools (<code>F12</code> → Network → <code>Ctrl + R</code>) i sprawdź: kod statusu głównego dokumentu, <code>style.css</code>, <code>skrypt.js</code>, obrazków z <code>img/</code> oraz obecność kłódki HTTPS (certyfikat SSL/TLS).</li><li>Wpisz w <code>raport_publikacji.txt</code> swój działający URL oraz odpowiedzi: czym różni się rekord DNS <code>A</code> od <code>CNAME</code> oraz port <code>21</code> (FTP) od <code>22</code> (SFTP).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 29.3 ⭐: Dlaczego obrazek działał w Windows, a po wrzuceniu na serwer zwraca 404?</h4>
+<p>Uczeń zapisał zdjęcie pod nazwą <code>Zdjecie.JPG</code>, a w HTML napisał <code>&lt;img src=&quot;img/zdjecie.jpg&quot; alt=&quot;...&quot;&gt;</code>. Na komputerze w pracowni (Windows + Live Server) zdjęcie wyświetlało się poprawnie, ale po wrzuceniu na GitHub Pages / hosting WWW obrazek zniknął (błąd <code>404 Not Found</code> w DevTools). Wyjaśnij przyczynę i podaj rozwiązanie.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L30" data-code="W130">
+  <div class="week-header">
+    <h3><span class="code-badge">W130</span><span class="star-badge">★ CKE</span> L30 (T15 · 2h): Powtórzenie przekrojowe INF.03 (HTML5/CSS3/Flexbox/Grid/RWD/JS)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przeprowadzisz kompleksową powtórkę przekrojową całego materiału przed Sprawdzianem 2 (L10–L25) oraz przyszłym egzaminem INF.03: typografia i tabele CSS, Flexbox i układy blokowe CKE, pozycjonowanie, CSS Grid, RWD Mobile First, walidacja W3C, dostępność WCAG 2.1 oraz JavaScript i model DOM.</p>
+    
+    
+    <h4>Ćwiczenie 30.1: Przekrojowy sprint naprawczy (Tabele CSS, Flexbox, Grid, RWD, WCAG)</h4>
+<p>Poniższy fragment HTML+CSS zawiera <strong>5 błędów</strong> z zakresu L10–L21. Wypisz je wszystkie i zapisz poprawioną wersję w plikach <code>powtorka_rwd.html</code> i <code>powtorka_rwd.css</code>:</p>
+<div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;head&gt;&lt;meta charset=&quot;UTF-8&quot;&gt;&lt;title&gt;Test&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;powtorka_rwd.css&quot;&gt;&lt;/head&gt;
+&lt;body&gt;
+    &lt;img src=&quot;baner.jpg&quot;&gt;
+    &lt;div class=&quot;karta&quot;&gt;&lt;span class=&quot;badge&quot;&gt;NOWE&lt;/span&gt;&lt;div onclick=&quot;akcja()&quot;&gt;Wybierz&lt;/div&gt;&lt;/div&gt;
+    &lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;th&gt;Nazwa&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;SSD&lt;/td&gt;&lt;td&gt;250 zł&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/body&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>css</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>img { width: 1200px; }
+td { border-collapse: collapse; }
+.badge { position: absolute; top: 8px; right: 8px; }
+div[onclick] { color: #aaaaaa; background: #ffffff; outline: none; }</code></pre></div>
+<h4>Ćwiczenie 30.2: Trening skryptu JS DOM w formacie zadań praktycznych INF.03</h4>
+<p>Utwórz pliki <code>powtorka_js.html</code> i <code>powtorka_js.js</code> (podpięty przez <code>defer</code>):</p>
+<ol><li>W HTML umieść <code>&lt;input type=&quot;number&quot; id=&quot;liczba-sztuk&quot; placeholder=&quot;Liczba sztuk&quot;&gt;</code>, przycisk <code>&lt;button type=&quot;button&quot; id=&quot;btn-oblicz&quot;&gt;Oblicz koszt&lt;/button&gt;</code> oraz <code>&lt;p id=&quot;wynik-koszt&quot;&gt;&lt;/p&gt;</code>.</li><li>W CSS dodaj klasę <code>.blad { color: #dc2626; font-weight: bold; }</code> oraz <code>.sukces { color: #16a34a; font-weight: bold; }</code>.</li><li>W JS po kliknięciu <code>#btn-oblicz</code> odczytaj <code>.value</code>, zamień na liczbę (<code>Number</code>), sprawdź czy wartość jest pusta albo <code>&lt;= 0</code> albo <code>isNaN</code>. Przy błędzie nadaj klasę <code>blad</code> (i usuń <code>sukces</code>) oraz wypisz komunikat błędu; dla poprawnej liczby <code>N</code> policz <code>N × 45 zł</code> (powyżej 5 sztuk rabat 10%) i wypisz w <code>#wynik-koszt</code> z klasą <code>sukces</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 30.3 ⭐: Szybki test ustny — 5 pewniaków CKE w 60 sekund</h4>
+<p>Odpowiedz jednym zdaniem na każde z 5 pytań:</p>
+<ol><li>Jak zapiszesz 4 równe kolumny w CSS Grid?</li><li>Czym różni się <code>grid-template-areas</code> od <code>grid-area</code> w zapisie nazw?</li><li>Jaki warunek <code>@media</code> odpowiada podejściu Mobile First?</li><li>Jak sprawdzisz w Console, czy strona ma poziomy suwak?</li><li>Co robi atrybut <code>defer</code> w <code>&lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;</code>?</li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L31" data-code="W131">
+  <div class="week-header">
+    <h3><span class="code-badge">W131</span><span class="star-badge">★ CKE</span> L31 (T15 · 2h): Sprawdzian 2 (L10–L25)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Napiszesz całoroczny Sprawdzian 2 obejmujący materiał z lekcji L10–L25: typografię, tabele i formularze CSS, Flexbox i układy CKE, pozycjonowanie, CSS Grid, RWD Mobile First, walidację W3C, WCAG 2.1 oraz JavaScript i model DOM. Po zebraniu prac wspólnie omówimy klucz do najtrudniejszych pytań.</p>
+    
+    
     <h4>Zadanie 1 (12 pkt): Test zamknięty w stylu CKE INF.03 (12 pytań ABCD)</h4>
 <p>Wybierz jedną prawidłową odpowiedź (<code>A</code>, <code>B</code>, <code>C</code> lub <code>D</code>) — po 1 pkt za pytanie:</p>
 <ol><li>Która właściwość CSS usuwa podwójne linie obramowania komórek tabeli, scalając je w jedną siatkę? A. <code>border-spacing: 0;</code> B. <code>border-collapse: collapse;</code> C. <code>display: grid;</code> D. <code>clear: both;</code></li><li>W kontenerze z <code>display: flex; flex-direction: column;</code> za wyśrodkowanie dzieci w <strong>pionie</strong> odpowiada: A. <code>align-items: center;</code> B. <code>justify-content: center;</code> C. <code>text-align: center;</code> D. <code>float: center;</code></li><li>Aby element z <code>position: absolute; top: 10px; right: 10px;</code> ustawił się względem karty <code>.karta</code> zamiast okna, na <code>.karta</code> dodajemy: A. <code>position: static;</code> B. <code>position: relative;</code> C. <code>z-index: 10;</code> D. <code>display: block;</code></li><li>Który zapis CSS Grid tworzy 4 równe kolumny? A. <code>grid-template-columns: repeat(4, 1fr);</code> B. <code>grid-template-rows: 4fr;</code> C. <code>flex-wrap: 4;</code> D. <code>grid-area: 1 / 4;</code></li><li>Zapis <code>@media (min-width: 768px) { ... }</code> na końcu CSS oznacza, że reguły działają: A. poniżej 768 px B. od 768 px wzwyż (Mobile First) C. tylko do druku D. tylko dla obrazów</li><li>Minimalny kontrast zwykłego tekstu w WCAG 2.1 AA wynosi: A. <code>1.5:1</code> B. <code>3.0:1</code> C. <code>4.5:1</code> D. <code>10.0:1</code></li><li>Który element HTML5 zapewnia obsługę z klawiatury dla akcji klikalnej zamiast nieprzystępnego <code>&lt;div onclick&gt;</code>: A. <code>&lt;span&gt;</code> B. <code>&lt;button&gt;</code> C. <code>&lt;p&gt;</code> D. <code>&lt;b&gt;</code></li><li>Co wykryje walidator W3C HTML jako błąd? A. dwa elementy z tym samym <code>class=&quot;karta&quot;</code> B. dwa elementy z tym samym <code>id=&quot;box&quot;</code> C. użycie <code>&lt;strong&gt;</code> w <code>&lt;p&gt;</code> D. brak pliku CSS</li><li>Co daje atrybut <code>defer</code> w <code>&lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;</code>? A. usuwa komentarze B. wykonuje skrypt dopiero po sparsowaniu HTML C. wyłącza konsolę D. kompiluje JS do CSS</li><li>Aby odczytać tekst wpisany do <code>&lt;input type=&quot;text&quot; id=&quot;imie&quot;&gt;</code>, użyjesz: A. <code>.value</code> B. <code>.href</code> C. <code>.alt</code> D. <code>.src</code></li><li>Która metoda dodaje klasę <code>&quot;dark&quot;</code>, gdy jej brak, i usuwa, gdy już istnieje? A. <code>classList.add(&quot;dark&quot;)</code> B. <code>classList.toggle(&quot;dark&quot;)</code> C. <code>classList.has(&quot;dark&quot;)</code> D. <code>style.dark = true</code></li><li>Który operator porównuje w JS zarówno wartość, jak i typ danych? A. <code>=</code> B. <code>==</code> C. <code>===</code> D. <code>!=</code></li></ol>
@@ -497,28 +1552,70 @@
 &lt;button type=&quot;button&quot; id=&quot;btn&quot;&gt;Pokaż&lt;/button&gt;
 &lt;p id=&quot;wynik&quot;&gt;&lt;/p&gt;</code></pre></div>
 <p>Napisz kod JavaScript, który po kliknięciu przycisku <code>#btn</code> (<code>addEventListener</code>) odczyta wpisane miasto, sprawdzi czy pole nie jest puste (<code>.trim() === &quot;&quot;</code>), i wypisze w <code>#wynik</code> tekst <code>&quot;Wybrano: [miasto]&quot;</code> lub komunikat błędu <code>&quot;Wpisz nazwę miasta!&quot;</code>.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ (2 pkt na ocenę 6): Pętla JS + manipulacja klasami DOM</h4>
+<p>Dany jest fragment HTML:</p>
+<div class="code-wrap"><div class="code-bar"><span>html</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>&lt;ul id=&quot;oceny&quot;&gt;
+    &lt;li&gt;3&lt;/li&gt;&lt;li&gt;5&lt;/li&gt;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;6&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<p>Napisz krótki fragment JS, który pobierze wszystkie <code>&lt;li&gt;</code> wewnątrz <code>#oceny</code> (<code>querySelectorAll</code>), policzy ile z nich ma wartość <code>&gt;= 5</code> (po konwersji <code>Number(el.textContent)</code>) i każdej takiej pozycji doda klasę <code>&quot;wzorowa&quot;</code> (<code>classList.add</code>).</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l24">
+<article class="week-card collapsed" id="L32" data-code="W132">
   <div class="week-header">
-    <h3>L24 (T10 · 2h): Omówienie Sprawdzianu 2, prezentacja mini-witryn i wystawienie ocen semestralnych</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">W132</span>L32 (T16 · 2h): Omówienie wyników Sprawdzianu 2 i przegląd projektów uczniowskich (peer review)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Podsumujemy wyniki Sprawdzianu 2 i rozbroimy najczęstsze pułapki z części teoretycznej oraz praktycznej. Przeprowadzisz prezentację oraz krótką obronę ustną swojej responsywnej mini-witryny (PD3), po czym nastąpi podsumowanie całego kursu i wystawienie ocen semestralnych. <a class="inline-slide-link" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L24">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Omówimy szczegółowo wyniki i klucz Sprawdzianu 2, analizując pytania, które sprawiły najwięcej trudności. Następnie przeprowadzisz wzajemny przegląd projektów uczniowskich (peer review) w parach oraz krótką prezentację swojej responsywnej mini-witryny (PD3 / projekt roczny) przed grupą.</p>
+    
+    
     <h4>Ćwiczenie 24.1: Karta samooceny i przeglądu krzyżowego projektu PD3</h4>
 <p>Przed podejściem do prezentacji swojej mini-witryny sprawdź swój projekt (lub w parze projekt kolegi/koleżanki) według 6 punktów i zanotuj wynik TAK/NIE oraz ewentualną poprawkę:</p>
 <ol><li>Brak spacji/polskich znaków w nazwach plików i działające linki względne między podstronami.</li><li>Poprawny szkielet HTML5 (<code>lang=&quot;pl&quot;</code>, <code>viewport</code>, <code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>).</li><li>Zoptymalizowane obrazy z <code>alt</code> i poprawnymi proporcjami (<code>max-width: 100%; height: auto;</code>).</li><li>Brak poziomego paska przewijania na <code>375px</code>, <code>768px</code> i <code>1280px</code> w DevTools Device Toolbar.</li><li>Walidacja W3C HTML/CSS (0 błędów) oraz kontrast WCAG ≥ <code>4.5:1</code> i widoczny <code>:focus-visible</code>.</li><li>Minimum 2 działające interakcje w <code>skrypt.js</code> oraz <strong>0 czerwonych błędów w Console</strong> na każdej podstronie.</li></ol>
 <h4>Ćwiczenie 24.2: Mini-obrona ustna — 4 pytania weryfikujące samodzielność kodu</h4>
 <p>Przygotuj zwięzłe odpowiedzi na 4 typowe pytania zadawane podczas obrony projektu:</p>
 <ol><li>Dlaczego w pliku <code>skrypt.js</code> przed podpięciem <code>addEventListener</code> do elementu z pierwszej strony używamy warunku <code>if (element)</code>?</li><li>Po co w <code>&lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;</code> dopisujemy atrybut <code>defer</code>?</li><li>Co daje wpisanie <code>@media (min-width: 768px)</code> na końcu pliku <code>style.css</code> zamiast na jego początku?</li><li>Czym różni się właściwość <code>.value</code> od <code>.textContent</code> w JavaScript?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 32.3 ⭐: Konstruktywna recenzja peer review (szablon raportu)</h4>
+<p>Po przetestowaniu projektu kolegi lub koleżanki zapisz w 3 zwięzłych punktach raportu:</p>
+<ol><li><strong>Co działa najlepiej</strong> (mocna strona projektu, np. spójna paleta zmiennych CSS, czyste RWD).</li><li><strong>Jedna znaleziona usterka</strong> (konkretna lokalizacja w DevTools/W3C/Console/WCAG).</li><li><strong>Konkretna propozycja poprawki</strong> w HTML, CSS lub JS.</li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L33" data-code="W133">
+  <div class="week-header">
+    <h3><span class="code-badge">W133</span>L33 (T16 · 2h): Podsumowanie roku szkolnego i wystawienie ocen rocznych</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Podsumujesz cały rok pracy na zajęciach Witryny i aplikacje internetowe w klasie 1TPb (64 godziny, 33 lekcje): od protokołów sieciowych, semantycznego HTML5, tabel, formularzy i grafiki w GIMP po CSS3 (Box Model, Flexbox, Grid, RWD), W3C, WCAG 2.1, JavaScript DOM oraz publikację strony. Poznasz uzasadnienie ocen rocznych oraz plan dalszego rozwoju w kierunku egzaminu INF.03.</p>
+    
+    
+    <h4>Ćwiczenie 33.1: Karta retrospekcji rocznej i archiwizacja portfolio 1TPb</h4>
+<p>Przygotuj krótki plik <code>podsumowanie_roku_1tpb.txt</code> w swoim folderze roboczym:</p>
+<ol><li>Wypisz <strong>3 najważniejsze umiejętności</strong> zdobyte w tym roku (np. Flexbox/Grid, RWD Mobile First, GIMP, JS DOM).</li><li>Zapisz <strong>link do swojego projektu</strong> na GitHub Pages (lub nazwę folderu PD3) oraz <strong>1 obszar</strong>, który chcesz najmocniej rozwinąć w klasie 2 (np. płynniejszy JavaScript, bazy danych SQL, PHP).</li><li>Sprawdź, czy masz kopię zapasową swoich prac (GitHub / chmura / pendrive) przed końcem roku szkolnego.</li></ol>
+<h4>Ćwiczenie 33.2: Mapa powiązań klasy 1 z pełnym arkuszem CKE INF.03</h4>
+<p>Przyporządkuj każdy z 4 etapów typowego zadania praktycznego INF.03 do odpowiednich narzędzi poznanych w tym roku (lub zaplanowanych na kolejne klasy):</p>
+<ol><li>Przygotowanie zdjęcia i banera o dokładnych wymiarach.</li><li>Zbudowanie szkieletu blokowego i nadanie kolorów/kolumn.</li><li>Dynamiczne wyliczenie ceny lub zmiana tekstu po kliknięciu przycisku bez przeładowania strony.</li><li>Zapytania do bazy danych i generowanie tabeli po stronie serwera.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie 33.3 ⭐: Przykładowe pytanie przekrojowe z oficjalnej puli INF.03 (na rozstanie)</h4>
+<p>Sprawdź swoją gotowość po 1. klasie na dwóch krótkich pytaniach w stylu CKE:</p>
+<ol><li>W kodzie HTML użyto <code>&lt;img src=&quot;logo.png&quot; alt=&quot;Logo&quot;&gt;</code>, a w CSS <code>div { width: 200px; padding: 20px; border: 5px solid; box-sizing: border-box; }</code>. Ile wynosi szerokość całkowita <code>div</code> na ekranie i jaki format grafiki pozwala na bezstratną przezroczystość tła w tym pliku?</li><li>Który atrybut w <code>&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;</code> sprawia, że skrypt wykona się dopiero po wczytaniu całego drzewa DOM?</li></ol></div>
+    
   </div>
 </article>
 
     <h2 class="section-title" id="prace-domowe">Prace domowe na ocenę (3)</h2>
     <article class="week-card">
   <div class="week-header">
-    <h3>PD1: Dwustronicowy mini-serwis HTML5: tabela ze scalaniem, formularz i grafika z GIMP <span class="hw-when">(Zadana po T3 (L8) · Termin oddania: T5 (L11))</span></h3>
+    <h3>PD1: Dwustronicowy mini-serwis HTML5: tabela ze scalaniem, formularz i grafika z GIMP <span class="hw-when">(Zadana po T3 (L7) · Termin oddania: T5 (L11))</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -531,7 +1628,7 @@
 </article>
 <article class="week-card">
   <div class="week-header">
-    <h3>PD2: Stylowana strona w układzie Flexbox CKE z pozycjonowaniem i tabelą CSS <span class="hw-when">(Zadana po T6 (L15) · Termin oddania: T8 (L18))</span></h3>
+    <h3>PD2: Stylowana strona w układzie Flexbox CKE z pozycjonowaniem i tabelą CSS <span class="hw-when">(Zadana po T6 (L13) · Termin oddania: T9 (L19))</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -544,7 +1641,7 @@
 </article>
 <article class="week-card">
   <div class="week-header">
-    <h3>PD3: Zaliczeniowy responsywny mini-portal tematyczny z interakcją JavaScript DOM <span class="hw-when">(Zadana po T9 (L22) · Termin oddania i prezentacja: T10 (L24))</span></h3>
+    <h3>PD3: Zaliczeniowy responsywny mini-portal tematyczny z interakcją JavaScript DOM <span class="hw-when">(Zadana po T12 (L25) · Termin oddania i prezentacja: T16 (L32))</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -553,12 +1650,12 @@
 <ul><li>przełącznik trybu jasny/ciemny (<code>classList.toggle(&quot;dark&quot;)</code> + zmiana napisu przycisku),</li><li>licznik polubień lub obsługa formularza na <code>submit</code> (<code>e.preventDefault()</code>, walidacja pustych pól <code>.value.trim()</code>, komunikat przez <code>.textContent</code>).</li></ul>
     <h4>Wymagania na ocenę (2–6)</h4>
     <div class="table-wrap"><table><thead><tr><th>Ocena</th><th>Wymagania do spełnienia</th></tr></thead><tbody><tr><td><strong>2 (dopuszczający)</strong></td><td>Dwie działające podstrony z podstawowym CSS i przynajmniej jedną reakcją JS na kliknięcie, choć z usterkami RWD lub walidatora.</td></tr><tr><td><strong>3 (dostateczny)</strong></td><td>Poprawna nawigacja między podstronami, spójny układ Flex/Grid, brak błędów JS w Console, jedna działająca interakcja DOM.</td></tr><tr><td><strong>4 (dobry)</strong></td><td>Pełna responsywność na <code>375px</code> i <code>1280px</code>, 2 działające interakcje w <code>skrypt.js</code> z <code>defer</code>, zoptymalizowane obrazy z <code>alt</code>.</td></tr><tr><td><strong>5 (bardzo dobry)</strong></td><td>Wszystkie wymagania z 4 + walidacja pustych pól w JS, zabezpieczenie <code>if (el)</code> na obu podstronach, 0 błędów W3C i poprawny kontrast WCAG + <code>:focus-visible</code>.</td></tr><tr><td><strong>6 (celujący)</strong></td><td>Wzorcowa prezentacja przed klasą, 100% zgodności W3C i wysokie wyniki Lighthouse, czysty kod JS z <code>addEventListener</code> i płynnym działaniem obu podstron.</td></tr></tbody></table></div>
-<p><em>(Obrona ustna na L24: 2 pytania weryfikujące samodzielność — np. po co jest <code>if (element)</code> w wspólnym <code>skrypt.js</code> oraz co robi atrybut <code>defer</code>).</em></p>
+<p><em>(Obrona ustna na L32: 2 pytania weryfikujące samodzielność — np. po co jest <code>if (element)</code> w wspólnym <code>skrypt.js</code> oraz co robi atrybut <code>defer</code>).</em></p>
   </div>
 </article>
 
     <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i startowe</h2>
+      <h2>Pliki pomocnicze i ściągi kursowe</h2>
       <ul>
         <li><a href="../pliki/wiai_1tpb/szablon_startowy_html5.html" download>Szablon startowy HTML5</a> — Gotowy szkielet HTML5 z poprawnym kodowaniem UTF-8, viewport oraz sekcjami header, nav, main, section i footer.</li>
 <li><a href="../pliki/wiai_1tpb/sciaga_html5_css3_flexbox_grid.html" download>Ściąga HTML5 + CSS3 (Box Model, Flexbox, Grid, RWD)</a> — Podręczna karta wzorców egzaminacyjnych INF.03: semantyka, border-box, Flexbox, CSS Grid i zapytania @media.</li>
@@ -569,6 +1666,7 @@
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · WiAI (kl. 1)</footer>
+  <script src="../assets/codes.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

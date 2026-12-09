@@ -23,10 +23,16 @@
   <main class="container">
     <section class="hero">
       <h1>Materiały do zajęć — Technikum Cosinus Gdańsk</h1>
-      <p>Wybierz swój przedmiot i klasę. W środku znajdziesz prezentacje z lekcji, krótkie zadania do wykonania na zajęciach oraz pliki startowe.</p>
+      <p>Wpisz <strong>4-znakowy kod lekcji</strong> podany na slajdzie (np. <code>TS07</code>, <code>W104</code>, <code>PP03</code>), aby od razu pobrać paczkę plików <code>.zip</code>, skopiować kod startowy i zobaczyć zadania. Możesz też wybrać przedmiot poniżej.</p>
+      <form class="code-jump-form hero-jump" autocomplete="off">
+        <label class="code-jump-label" for="heroCodeInput">🔑 Szybki skok kodem lekcji:</label>
+        <input id="heroCodeInput" type="text" class="code-jump-input" placeholder="np. TS07" maxlength="6" aria-label="Kod lekcji">
+        <button type="submit" class="btn-primary">Idź do lekcji →</button>
+        <span class="code-jump-msg" role="alert"></span>
+      </form>
       <div class="meta-row">
         <span class="meta-chip">📘 INF.02 · INF.03 · INF.04</span>
-        <span class="meta-chip">📅 Semestr: 10 tygodni</span>
+        <span class="meta-chip">📅 Cały rok: 16 tygodni (Semestr 1: T1–T7 · Semestr 2: T8–T16)</span>
         <span class="meta-chip">★ Tematy kluczowe na egzamin CKE</span>
       </div>
     </section>
@@ -40,67 +46,67 @@
     <section class="cards-grid" aria-label="Lista przedmiotów">
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 1 · INF.04 · 10h (10 tyg.)</span>
+          <span class="course-tag">Klasa 1 · INF.04 · 16h (kody PP01–PP16)</span>
           <h2>Podstawy programowania (PP) — Klasa 1</h2>
-          <p>Skondensowany 10-tygodniowy kurs podstaw programowania dla klasy 1 pod kwalifikację INF.04 (Technik programista 351406). Obejmuje drogę od BHP pracowni, schematów blokowych ISO 5807 i zmiennych w Pythonie 3 (z porównaniami do C++) aż po pętle, kolekcje (list, str, dict, tuple), funkcje, klasyczne algorytmy liczbowe (NWD, liczby pierwsze), pliki, wyjątki i testy assert.</p>
+          <p>Całoroczny 16-tygodniowy kurs (16 lekcji, 16h: Semestr 1 T1–T7 oraz Semestr 2 T8–T16) podstaw programowania dla klasy 1 pod kwalifikację INF.04 (Technik programista 351406). Obejmuje drogę od BHP pracowni, schematów blokowych ISO 5807, zmiennych, operatorów, warunków i pętli w Pythonie 3 aż po kolekcje (list, str, dict, tuple), funkcje, klasyczne algorytmy liczbowe (dzielniki, NWD Euklidesa, liczby pierwsze), pliki tekstowe, wyjątki, testy assert, podstawy C++ oraz wstęp do programowania obiektowego (class, __init__).</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/pp_1tp.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/pp_1tp.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_PP_1TP_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 1 · INF.02 · 40h (10 tyg.)</span>
+          <span class="course-tag">Klasa 1 · INF.02 · 64h (kody U101–U134)</span>
           <h2>Urządzenia techniki komputerowej (UTK) — Klasa 1</h2>
-          <p>Kompletny 10-tygodniowy kurs przygotowujący do egzaminu zawodowego CKE INF.02 (26 lekcji, 40h): BHP i ESD, systemy liczbowe i jednostki SI/IEC, elektrotechnika i pomiary ATX, algebra Boole&#x27;a i bramki logiczne, architektura i dobór podzespołów PC, praktyczny montaż jednostki centralnej, konfiguracja UEFI, partycjonowanie MBR/GPT, instalacja i konfiguracja Windows 10/11 oraz Linux Ubuntu/Debian.</p>
+          <p>Kompletny 16-tygodniowy kurs całoroczny przygotowujący do egzaminu zawodowego CKE INF.02 (34 lekcje, 64h; Semestr 1: T1–T7, Semestr 2: T8–T16): BHP i ESD, systemy liczbowe i jednostki SI/IEC, elektrotechnika (prąd AC/DC, prawo Ohma) i pomiary ATX, algebra Boole&#x27;a i bramki logiczne, architektura, podzespoły i dobór zestawu PC, dwuczęściowy praktyczny montaż jednostki centralnej, konfiguracja UEFI/CMOS, partycjonowanie MBR/GPT i nośniki USB, instalacja i administracja Windows 10/11 (diskpart, CMD/PowerShell) oraz Linux Ubuntu/Debian (FHS, Bash, diagnostyka sprzętu), kopie zapasowe 3-2-1 i podstawy sieci.</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/utk_1tia.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/utk_1tia.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 2 · INF.02 · 10h (10 tyg.)</span>
+          <span class="course-tag">Klasa 2 · INF.02 · 16h (kody U201–U216)</span>
           <h2>Urządzenia techniki komputerowej (UTK) — Klasa 2</h2>
-          <p>Skondensowany 10-tygodniowy kurs (10h) przygotowujący do kwalifikacji INF.02: monitory i projektory, drukarki i skanery, interfejsy zewnętrzne i udostępnianie w LAN, diagnostyka POST i S.M.A.R.T., Sprawdzian 1 i serwis laptopów, zasilacze awaryjne UPS, normy/WEEE, modernizacja PC, kosztorysowanie w standardzie CKE oraz Sprawdzian 2 z obroną kosztorysów.</p>
+          <p>Całoroczny 16-tygodniowy kurs (16 lekcji, 16h: T1–T7 Semestr 1, T8–T16 Semestr 2) przygotowujący klasę klasy 2 do kwalifikacji CKE INF.02: monitory i projektory, drukarki, skanery i udostępnianie w LAN, interfejsy USB/Thunderbolt/audio, diagnostyka POST i S.M.A.R.T., Sprawdzian 1, laptopy i zasilacze, zasilacze awaryjne UPS i dobór akumulatorów, normy/WEEE, modernizacja PC, kosztorysowanie w standardzie CKE, warsztat audytorski, Sprawdzian 2 oraz obrona kosztorysów.</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/utk_2tia.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/utk_2tia.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 1 · INF.03 · 40h (10 tyg.)</span>
+          <span class="course-tag">Klasa 1 · INF.03 · 64h (kody W101–W133)</span>
           <h2>Witryny i aplikacje internetowe (WiAI) — Klasa 1</h2>
-          <p>Intensywny 10-tygodniowy kurs od podstaw (40 godzin, 24 lekcje) przygotowujący klasę 1 do kwalifikacji INF.03: protokoły WWW, semantyczny HTML5, tabele i formularze, grafika webowa w GIMP/SVG, CSS3 (selektory, Box Model, Flexbox, CSS Grid, pozycjonowanie, RWD Mobile First), walidacja W3C, dostępność WCAG 2.1 oraz wprowadzenie do JavaScript i modelu DOM.</p>
+          <p>Kompletny całoroczny 16-tygodniowy kurs od podstaw (64 godziny, 33 lekcje; Semestr 1: T1–T7, Semestr 2: T8–T16) przygotowujący klasę 1 do kwalifikacji INF.03: protokoły WWW (HTTP/HTTPS, DNS, URL), semantyczny HTML5, tabele i formularze, grafika webowa w GIMP/SVG, CSS3 (selektory, Box Model, typografia, Flexbox, pozycjonowanie, CSS Grid, RWD Mobile First, animacje i zmienne CSS), walidacja W3C, SEO, dostępność WCAG 2.1, JavaScript z modelem DOM, mini-projekt całoroczny oraz publikacja strony statycznej (GitHub Pages / FTP / SSL).</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/wiai_1tpb.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/wiai_1tpb.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_WiAI_1TPb_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 4 · INF.03 · 40h (10 tyg.)</span>
+          <span class="course-tag">Klasa 4 · INF.03 · 64h (kody W401–W433)</span>
           <h2>Witryny i aplikacje internetowe (WiAI) — Klasa 4</h2>
-          <p>10-tygodniowy kurs przygotowujący klasę 4 do egzaminu zawodowego CKE INF.03 (23 lekcje, 40h): HTML5 i Flexbox, JavaScript ES6+ i model DOM, zdarzenia i walidacja RegExp, serwer XAMPP, PHP 8, formularze, cookies i sesje, pliki, bazy danych w phpMyAdmin, mysqli (proceduralnie i OOP), CRUD + PRG, bezpieczeństwo (SQLi, XSS, CSRF, password_hash), CMS WordPress, publikacja witryny (DNS/SFTP/SSL) oraz 2 sprawdziany i próbny mini-test INF.03.</p>
+          <p>16-tygodniowy całoroczny kurs przygotowujący klasę 4 do egzaminu zawodowego CKE INF.03 (33 lekcje, 64h; Semestr 1: T1–T7, Semestr 2: T8–T16): HTML5 i Flexbox, JavaScript ES6+ i model DOM, zdarzenia i walidacja RegExp, serwer XAMPP, PHP 8, formularze, cookies, sesje i pliki, bazy danych w phpMyAdmin i SQL, mysqli (proceduralnie i OOP), filtrowanie i CRUD + PRG, bezpieczeństwo (SQLi, XSS, CSRF, password_hash), CMS WordPress, publikacja witryny (DNS/SFTP/SSL), optymalizacja Lighthouse, 2 sprawdziany, pełny próbny egzamin 40 pytań CKE oraz konsultacje końcowe.</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/wiai_4tia.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/wiai_4tia.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
       <article class="course-card">
         <div>
-          <span class="course-tag">Klasa 4 · INF.03 (pracownia) · 50h (10 tyg.)</span>
+          <span class="course-tag">Klasa 4 · INF.03 (pracownia) · 80h (kody TS01–TS48)</span>
           <h2>Tworzenie stron i aplikacji internetowych (TSiAI) — Klasa 4</h2>
-          <p>Pracownia praktyczna przygotowująca klasę 4 do części praktycznej egzaminu zawodowego INF.03 (150 minut, próg zdawalności 75%). Kurs obejmuje 10 tygodni intensywnych warsztatów (50h, 30 lekcji): środowisko XAMPP i folder PESEL, GIMP, HTML5/CSS3 Flexbox, JavaScript DOM, bazy danych MySQL/phpMyAdmin i kwerendy.txt, PHP 8 mysqli z wzorcem PRG, sesje i ciasteczka, CMS WordPress, trzy pełne symulacje arkuszy CKE (Portal Wędkarski, Salon Kosmetyczny, Biuro Podróży), dwa sprawdziany oraz egzamin wewnętrzny.</p>
+          <p>Całoroczna pracownia praktyczna przygotowująca klasę 4 do części praktycznej egzaminu zawodowego INF.03 (150 minut, próg zdawalności 75%). Kurs obejmuje 16 tygodni intensywnych warsztatów (80h, 48 lekcji: T1–T7 Semestr 1 oraz T8–T16 Semestr 2): środowisko XAMPP i folder PESEL, GIMP, HTML5/CSS3 Flexbox i Grid, JavaScript DOM i debugowanie, bazy danych MySQL/phpMyAdmin i kwerendy.txt, PHP 8 mysqli z wzorcem PRG, sesje i ciasteczka, pięć symulacji arkuszy (Portal Wędkarski, Salon Kosmetyczny, Biuro Podróży oraz arkusze treningowe 4–5), CMS WordPress (instalacja i migracja), treningi szybkościowe, sesje naprawcze, dwa sprawdziany oraz egzamin wewnętrzny z indywidualną prognozą gotowości.</p>
         </div>
         <div class="course-actions">
-          <a class="btn-primary" href="kursy/tsiai_4tia.html">Lekcje i zadania →</a>
+          <a class="btn-primary" href="kursy/tsiai_4tia.html">Lekcje i paczki →</a>
           <a class="btn-secondary" href="prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html">Prezentacja (slajdy)</a>
         </div>
       </article>
@@ -116,6 +122,7 @@
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · Materiały dla uczniów</footer>
+  <script src="assets/codes.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Poligon pułapek JS DOM — TSiAI L06</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 720px; margin: 2rem auto; line-height: 1.5; }
+    section { border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    label { display: inline-block; min-width: 110px; }
+    .wynik { font-weight: bold; color: #1d4ed8; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Poligon pułapek JS DOM (Otwórz F12 → Console)</h1>
+
+  <section>
+    <h2>Blok 1 (Ćw. 1): Wartość pobrana za wcześnie</h2>
+    <label for="z1">Liczba:</label>
+    <input type="number" id="z1" value="5">
+    <button type="button" id="b1">Policz kwadrat</button>
+    <p id="w1" class="wynik"></p>
+  </section>
+
+  <section>
+    <h2>Blok 2 (Ćw. 1): Konkatenacja zamiast dodawania</h2>
+    <label for="z2a">A:</label><input type="number" id="z2a" value="10"><br>
+    <label for="z2b">B:</label><input type="number" id="z2b" value="5">
+    <button type="button" id="b2">Dodaj A + B</button>
+    <p id="w2" class="wynik"></p>
+  </section>
+
+  <section>
+    <h2>Blok 3 (Ćw. 1): Formularz przeładowujący stronę</h2>
+    <form id="f3">
+      <label for="z3">Miasto:</label><input type="text" id="z3" value="Gdańsk">
+      <button id="b3">Zatwierdź (brak type="button"!)</button>
+    </form>
+    <p id="w3" class="wynik"></p>
+  </section>
+
+  <section>
+    <h2>Blok 4 (Ćw. 1): Literówka w nazwach metod DOM</h2>
+    <button type="button" id="b4">Pokaż OK</button>
+    <p id="w4" class="wynik"></p>
+  </section>
+
+  <section>
+    <h2>Blok 5 (Ćw. 2): Kalkulator z 6 błędami JS</h2>
+    <label for="metry">Metry (m²):</label><input type="number" id="metry" value="20"><br>
+    <label><input type="checkbox" id="rabat"> Mam rabat 10%</label><br>
+    <button type="button" id="przycisk">Oblicz koszt</button>
+    <p id="wynik" class="wynik"></p>
+  </section>
+
+  <script src="zepsuty_skrypt.js"></script>
+</body>
+</html>

@@ -23,129 +23,248 @@
   <main class="container">
     <section class="hero">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
-        <span class="meta-chip">Klasa 2 · INF.02 · 10h (10 tyg.)</span>
+        <span class="meta-chip">Klasa 2 · INF.02 · 16h (16 tyg.)</span>
+        <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
         <span class="meta-chip">★ = kluczowy temat CKE</span>
       </div>
       <h1>Urządzenia techniki komputerowej (UTK) — Klasa 2</h1>
-      <p>Skondensowany 10-tygodniowy kurs (10h) przygotowujący do kwalifikacji INF.02: monitory i projektory, drukarki i skanery, interfejsy zewnętrzne i udostępnianie w LAN, diagnostyka POST i S.M.A.R.T., Sprawdzian 1 i serwis laptopów, zasilacze awaryjne UPS, normy/WEEE, modernizacja PC, kosztorysowanie w standardzie CKE oraz Sprawdzian 2 z obroną kosztorysów.</p>
+      <p>Całoroczny 16-tygodniowy kurs (16 lekcji, 16h: T1–T7 Semestr 1, T8–T16 Semestr 2) przygotowujący klasę klasy 2 do kwalifikacji CKE INF.02: monitory i projektory, drukarki, skanery i udostępnianie w LAN, interfejsy USB/Thunderbolt/audio, diagnostyka POST i S.M.A.R.T., Sprawdzian 1, laptopy i zasilacze, zasilacze awaryjne UPS i dobór akumulatorów, normy/WEEE, modernizacja PC, kosztorysowanie w standardzie CKE, warsztat audytorski, Sprawdzian 2 oraz obrona kosztorysów.</p>
       <div class="action-row">
         <a class="btn-primary" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki startowe</a>
+        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj lekcji lub zadania..." aria-label="Szukaj zadań">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form" autocomplete="off">
+          <input type="text" class="code-jump-input compact" placeholder="Kod np. U207" maxlength="6" aria-label="Kod lekcji">
+          <button type="submit" class="btn-secondary">Skocz</button>
+          <span class="code-jump-msg" role="alert"></span>
+        </form>
         <div style="display:flex;gap:8px;">
           <button type="button" id="expandAllBtn" class="btn-secondary">Rozwiń wszystkie</button>
           <button type="button" id="collapseAllBtn" class="btn-secondary">Zwiń wszystkie</button>
         </div>
       </div>
       <div class="week-pills">
-        <a class="week-pill" href="#l1">L1 ★</a>
-<a class="week-pill" href="#l2">L2 ★</a>
-<a class="week-pill" href="#l3">L3 ★</a>
-<a class="week-pill" href="#l4">L4 ★</a>
-<a class="week-pill" href="#l5">L5 ★</a>
-<a class="week-pill" href="#l6">L6 ★</a>
-<a class="week-pill" href="#l7">L7</a>
-<a class="week-pill" href="#l8">L8 ★</a>
-<a class="week-pill" href="#l9">L9 ★</a>
-<a class="week-pill" href="#l10">L10 ★</a>
+        <a class="week-pill" href="#L01">U201 ★</a>
+<a class="week-pill" href="#L02">U202 ★</a>
+<a class="week-pill" href="#L03">U203 ★</a>
+<a class="week-pill" href="#L04">U204 ★</a>
+<a class="week-pill" href="#L05">U205 ★</a>
+<a class="week-pill" href="#L06">U206 ★</a>
+<a class="week-pill" href="#L07">U207 ★</a>
+<a class="week-pill" href="#L08">U208 ★</a>
+<a class="week-pill" href="#L09">U209 ★</a>
+<a class="week-pill" href="#L10">U210 ★</a>
+<a class="week-pill" href="#L11">U211</a>
+<a class="week-pill" href="#L12">U212 ★</a>
+<a class="week-pill" href="#L13">U213 ★</a>
+<a class="week-pill" href="#L14">U214</a>
+<a class="week-pill" href="#L15">U215 ★</a>
+<a class="week-pill" href="#L16">U216</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
 <a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
-    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (10 lekcji · 10 tygodni)</h2>
-    <article class="week-card" id="l1">
+    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (16 lekcji · cały rok 16 tyg.)</h2>
+    <article class="week-card" id="L01" data-code="U201">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L1 (T1 · 1h): Monitory i projektory — matryce (TN, IPS, VA, OLED), parametry obrazu i złącza wideo (HDMI, DP, USB-C)</h3>
-    <button type="button" class="week-toggle">Zwiń ▲</button>
+    <h3><span class="code-badge">U201</span><span class="star-badge">★ CKE</span> L1 (T1 · 1h): Monitory i projektory – matryce (TN, IPS, VA, OLED), parametry obrazu i złącza wideo (HDMI, DP, USB-C)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Zwiń ▲</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Porównanie technologii matryc TN, IPS, VA i OLED pod kątem kątów widzenia, kontrastu, odwzorowania barw i czasu reakcji. Parametry obrazu (rozdzielczość, PPI, odświeżanie Hz, VRR), standardy złączy cyfrowych i analogowych (VGA, DVI-D/I, HDMI, DisplayPort/MST, USB-C DP Alt Mode) oraz dobór projektorów DLP i 3LCD. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L1">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Porównanie technologii matryc TN, IPS, VA i OLED pod kątem kątów widzenia, kontrastu, odwzorowania barw i czasu reakcji. Parametry obrazu (rozdzielczość, PPI, odświeżanie Hz, VRR), standardy złączy cyfrowych i analogowych (VGA, DVI-D/I, HDMI, DisplayPort/MST, USB-C DP Alt Mode) oraz dobór projektorów DLP i 3LCD.</p>
+    
+    
     <h4>Zadanie 1 — Dobór matrycy, parametrów obrazu i złącza wideo do 4 stanowisk</h4>
 <p>Dobierz typ matrycy (<code>TN</code>, <code>IPS</code>, <code>VA</code>, <code>OLED</code>), optymalną rozdzielczość/odświeżanie oraz rekomendowane złącze dla czterech stanowisk:</p>
 <ol><li><strong>Grafik DTP</strong> (retusz zdjęć do druku, wymagane wierne kolory <code>99–100% sRGB/AdobeRGB</code> i kąty <code>178°/178°</code>, praca <code>8h</code> dziennie bez ryzyka wypaleń): matryca, przekątna/rozdzielczość i złącze.</li><li><strong>Gracz e-sportowy FPS</strong> (priorytet: <code>240 Hz</code>, czas <code>1 ms</code> przy ograniczonym budżecie): matryca, odświeżanie i złącze.</li><li><strong>Kino domowe / praca wieczorem w ciemnym pokoju</strong> (priorytet: bardzo wysoki kontrast statyczny i głęboka czerń w rozsądnej cenie): matryca i typowy zakres kontrastu.</li><li><strong>Stanowisko z ultrabookiem na jednym kablu</strong> (obraz <code>4K</code> + ładowanie <code>65 W</code> + hub USB w monitorze): jaki interfejs i jakie dwa tryby musi obsługiwać port?</li></ol>
 <h4>Zadanie 2 — Złącza wideo, konwertery i projektory do sali wykładowej</h4>
 <p>Odpowiedz na 4 krótkie pytania serwisowo-egzaminacyjne:</p>
 <ol><li>W biurze są dwa monitory z wejściem/wyjściem <code>DisplayPort 1.4</code>, a laptop ma tylko jedno wyjście <code>DP</code>. Jaką funkcję standardu DisplayPort wykorzystasz, aby połączyć monitory <strong>szeregowo jednym kablem z laptopa</strong>? Na co uważać przy wypinaniu wtyku DP?</li><li>Która wersja złącza <code>DVI</code> (<code>DVI-D</code> czy <code>DVI-I</code>) współpracuje z tanią <strong>pasywną</strong> przejściówką na <code>VGA</code> i jak rozpoznać ją wizualnie po pinach?</li><li>Nowy laptop ma wyłącznie wyjście <code>HDMI</code>, a w sali wisi stary projektor ze złączem <code>VGA (D-Sub)</code>. Jaki typ przejściówki (pasywna czy aktywna) jest konieczny i dlaczego?</li><li>Do jasnej sali lekcyjnej z dużymi oknami bez rolet wybierasz projektor. Wyjaśnij różnicę między <strong><code>DLP</code></strong> a <strong><code>3LCD</code></strong> (w tym kwestię efektu tęczy) oraz wskaż minimalną wymaganą jasność w <strong>lumenach ANSI</strong>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Obliczanie PPI i Throw Ratio projektora</h4>
+<ol><li>Oblicz zagęszczenie pikseli <strong><code>PPI</code></strong> (<code>PPI = √(W² + H²) / przekątna</code>) dla monitora <strong><code>24&quot; Full HD (1920×1080)</code></strong> oraz <strong><code>27&quot; QHD (2560×1440)</code></strong> i porównaj oba wyniki z <strong><code>27&quot; Full HD</code></strong> (<code>~81,6 PPI</code>).</li><li>W pracowni ekran projekcyjny ma szerokość <strong><code>2,4 m</code></strong>, a projektor krótkoogniskowy zawieszono w odległości <strong><code>1,8 m</code></strong> od ściany. Oblicz współczynnik rzutu <strong><code>Throw Ratio (TR)</code></strong> i wskaż kategorię projektora.</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l2">
+<article class="week-card collapsed" id="L02" data-code="U202">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L2 (T2 · 1h): Drukarki (atramentowe, laserowe, termiczne, igłowe), skanery (CIS/CCD) i plotery</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U202</span><span class="star-badge">★ CKE</span> L2 (T2 · 1h): Drukarki atramentowe, laserowe, termiczne i igłowe – zasada działania, materiały i dobór</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Zasada działania czterech technologii druku (w tym 6 etapów elektrofotografii w drukarce laserowej), diagnozowanie defektów wydruku (fuser, bęben OPC, zaschnięte dysze) i kalkulacja TCO. Budowa i parametry skanerów (CIS vs CCD, DPI, głębia bitowa, obliczanie rozmiaru skanu, ADF/DADF, OCR) oraz rodzaje ploterów. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L2">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Zadanie 1 — Diagnostyka drukarek, skanerów i ploterów</h4>
-<p>Dopasuj technologię lub wskaż uszkodzony element:</p>
-<ol><li>W aptece i magazynie spedycyjnym trzeba drukować dokumenty na papierze <strong>dwuwarstwowym samokopiującym</strong>. Którą technologię druku wybierasz?</li><li>Drukarka laserowa drukuje wyraźny tekst, ale toner rozmazuje się przy dotknięciu palcem. Który zespół uległ awarii?</li><li>Na każdej kartce z drukarki laserowej co dokładnie <strong><code>9,4 cm</code></strong> pojawia się identyczna czarna kropka. Co trzeba wyczyścić lub wymienić?</li><li>Do archiwizacji starych, grubych ksiąg w twardej oprawie wybierasz skaner: <strong><code>CIS</code></strong> czy <strong><code>CCD</code></strong>? Uzasadnij w 1 zdaniu.</li><li>Biuro architektoniczne potrzebuje wydruków planów budowlanych na roli papieru formatu <strong><code>A0</code></strong> oraz dwustronnego skanowania stosu faktur za jednym przebiegiem kartki. Jakie urządzenie i jaki typ podajnika wybierasz?</li></ol>
-<h4>Zadanie 2 — Kalkulacja TCO druku (10 000 stron) oraz rozmiaru skanu DPI</h4>
-<p>Wykonaj dwa obliczenia egzaminacyjne (użyj kalkulatora):</p>
-<ul><li><strong>Część A (TCO dla <code>10 000</code> stron w skali roku):</strong></li><li><strong>Drukarka A (atramentowa na kartridże):</strong> cena zakupu <code>350 zł</code>, startowy tusz na <code>200 stron</code>, każdy kolejny kartridż kosztuje <code>95 zł</code> i wystarcza na <code>200 stron</code>.</li><li><strong>Drukarka B (laserowa):</strong> cena zakupu <code>850 zł</code>, startowy toner na <code>1000 stron</code>, każdy kolejny toner kosztuje <code>140 zł</code> i wystarcza na <code>3000 stron</code>.</li></ul>
-<p>Oblicz łączny koszt TCO oraz koszt <code>1</code> strony dla obu drukarek i wskaż oszczędność.</p>
-<ul><li><strong>Część B (Rozmiar skanu):</strong></li></ul>
-<p>Skanujemy arkusz o wymiarach <strong><code>8 × 12 cali</code></strong> w rozdzielczości optycznej <strong><code>300 × 300 DPI</code></strong> i <strong><code>24-bitowej</code></strong> głębi koloru bez kompresji. Oblicz liczbę pikseli oraz rozmiar pliku wynikowego w <strong><code>MB</code> (<code>10⁶ B</code>)</strong> i <strong><code>MiB</code> (<code>1 048 576 B</code>)</strong>.</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Szczegółowa zasada działania czterech technologii druku (atramentowa termo/piezo i CISS, laserowa z 6-etapowym procesem elektrofotografii, termiczna bezpośrednia i termotransferowa, igłowa 9/24-igłowa), diagnostyka defektów wydruku (fuser, bęben OPC, zaschnięte dysze, odwrócona rolka) oraz obliczanie całkowitego kosztu posiadania TCO z uwzględnieniem wkładów startowych.</p>
+    
+    
+    <h4>Zadanie 1 — Dobór technologii druku i diagnostyka defektów wydruku</h4>
+<p>Dopasuj technologię druku lub wskaż uszkodzony element w 5 sytuacjach serwisowych:</p>
+<ol><li>W aptece i magazynie spedycyjnym trzeba drukować dokumenty na papierze <strong>dwuwarstwowym samokopiującym</strong>. Którą technologię wybierasz?</li><li>Drukarka laserowa drukuje wyraźny tekst, ale toner rozmazuje się przy dotknięciu palcem. Który zespół uległ awarii?</li><li>Na każdej kartce z drukarki laserowej co dokładnie <strong><code>9,4 cm</code></strong> pojawia się identyczna czarna kropka. Co trzeba wyczyścić lub wymienić?</li><li>Kasa fiskalna wypuszcza z drukarki termicznej zupełnie białe paragony mimo sprawnej listwy grzejnej. Jaka jest najczęstsza przyczyna?</li><li>Fotograf potrzebuje domowej drukarki dającej najlepsze przejścia tonalne zdjęć w niskim koszcie atramentu. Jaki typ drukarki i system zasilania tuszem polecisz?</li></ol>
+<h4>Zadanie 2 — Kalkulacja TCO druku (10 000 stron) z wkładem startowym</h4>
+<p>Porównaj całkowity koszt posiadania (<strong>TCO</strong>) dla <strong><code>10 000</code> stron</strong> w skali roku:</p>
+<ul><li><strong>Drukarka A (atramentowa na kartridże):</strong> cena zakupu <code>350 zł</code>, startowy tusz na <code>200 stron</code>, każdy kolejny kartridż kosztuje <code>95 zł</code> i wystarcza na <code>200 stron</code>.</li><li><strong>Drukarka B (laserowa mono):</strong> cena zakupu <code>850 zł</code>, startowy toner na <code>1000 stron</code>, każdy kolejny toner kosztuje <code>140 zł</code> i wystarcza na <code>3000 stron</code>.</li></ul>
+<p>Oblicz: liczbę dokupionych wkładów, łączny koszt <strong>TCO</strong>, koszt <strong>1 strony</strong> dla obu urządzeń oraz roczną <strong>oszczędność</strong> przy wyborze drukarki B.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Obwód bębna OPC i TCO z zaokrągleniem w górę</h4>
+<ol><li>Na wydrukach z drukarki laserowej pojawia się smuga dokładnie co <strong><code>11,0 cm</code></strong>. Oblicz przybliżoną średnicę <code>d</code> uszkodzonego wałka <code>OPC</code> (<code>Obwód = π × d</code>, przyjmij <code>π ≈ 3,14</code>).</li><li>Firma drukuje <strong><code>20 000</code> stron</strong> rocznie. Drukarka laserowa kosztuje <code>900 zł</code> (toner startowy <code>1500 str.</code>), a toner sklepowy na <code>2500 str.</code> kosztuje <code>120 zł</code>. Oblicz TCO (pamiętaj o zakupie pełnych sztuk tonera!) oraz o ile ryz papieru (<code>1 ryza = 500 arkuszy</code>) rocznie zaoszczędzi włączenie automatycznego <strong>dupleksu</strong>.</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l3">
+<article class="week-card collapsed" id="L03" data-code="U203">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L3 (T3 · 1h): Interfejsy zewnętrzne komputera (USB 2.0–USB4, Thunderbolt, Bluetooth, audio) i udostępnianie urządzeń w LAN</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U203</span><span class="star-badge">★ CKE</span> L3 (T3 · 1h): Skanery (CIS vs CCD, DPI, OCR), plotery i sieciowe udostępnianie urządzeń w LAN (IPP, RAW, SMB)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Zestawienie standardów USB 2.0–USB4 i Thunderbolt 3/4/5 (przepustowości, kolory wtyków, typy Type-A/B/Micro-B 3.0/Type-C, USB-PD do 240 W), interfejsy bezprzewodowe (Bluetooth Classic/BLE, NFC, Wi-Fi Direct), złącza audio (Jack TS/TRS/TRRS CTIA/OMTP, S/PDIF TOSLINK) oraz profesjonalne sieciowe udostępnianie drukarek/MFP w LAN (RJ-45, IPP, TCP/IP RAW, SMB). <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L3">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Zadanie 1 — Standardy USB, interfejsy bezprzewodowe, Audio i obliczenia transferu</h4>
-<p>Rozwiąż cztery zadania:</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Porównanie matryc skanerów CIS i CCD (optyka, głębia ostrości, zasilanie), rozdzielczość optyczna vs interpolowana, obliczanie rozmiaru nieskompresowanego skanu w MB (SI) i MiB (IEC), podajniki ADF/DADF i technologia OCR, rodzaje ploterów (CAD/GIS vs tnące) oraz profesjonalne wdrażanie urządzeń wielofunkcyjnych MFP w sieci LAN (RJ-45, stałe IP/DHCP, TCP/IP RAW 9100, IPP 631, SMB 445 zamiast WSD i USB).</p>
+    
+    
+    <h4>Zadanie 1 — Skanery (CIS/CCD), podajniki, plotery i obliczenia DPI</h4>
+<ol><li>Do archiwizacji starych, grubych ksiąg w twardej oprawie wybierasz skaner: <strong><code>CIS</code></strong> czy <strong><code>CCD</code></strong>? Uzasadnij w 1 zdaniu.</li><li>Biuro architektoniczne potrzebuje wydruków planów budowlanych na roli papieru formatu <strong><code>A0</code></strong> oraz dwustronnego skanowania stosu faktur za jednym przebiegiem kartki z możliwością edycji tekstu. Jakie urządzenie, podajnik i technologię programową dobierasz?</li><li><strong>Oblicz rozmiar skanu:</strong> Skanujemy arkusz o wymiarach <strong><code>8 × 12 cali</code></strong> w rozdzielczości optycznej <strong><code>300 × 300 DPI</code></strong> i <strong><code>24-bitowej</code></strong> głębi koloru bez kompresji. Oblicz liczbę pikseli oraz rozmiar pliku w <strong><code>MB</code> (<code>10⁶ B</code>)</strong> i <strong><code>MiB</code> (<code>1 048 576 B</code>)</strong>.</li></ol>
+<h4>Zadanie 2 — Udostępnianie urządzenia wielofunkcyjnego (MFP) w sieci biurowej LAN</h4>
+<p>W 12-osobowym biurze pracownik podłączył urządzenie wielofunkcyjne (MFP) kablem <strong>USB Type-B</strong> do swojego komputera stacjonarnego i włączył w Windows <em>Udostępnij tę drukarkę</em>.</p>
+<ol><li>Podaj <strong>dwie główne wady</strong> takiego rozwiązania w pracy zespołowej.</li><li>Opisz profesjonalny sposób podłączenia i konfiguracji tego MFP w sieci biurowej (wskaż: złącze fizyczne, sposób adresacji IP, typ portu w Windows zamiast <code>WSD</code>, protokół druku z numerem portu oraz protokół skanowania do folderu sieciowego z numerem portu).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Skan w 600 DPI (8-bit szarości) oraz awaria „Offline” po WSD</h4>
+<ol><li>Zeskanowano dokument <strong><code>8 × 10 cali</code></strong> w <strong><code>600 × 600 DPI</code></strong> w <strong><code>8-bitowej</code> skali szarości</strong> bez kompresji. Oblicz rozmiar pliku w <strong><code>MB</code></strong> oraz <strong><code>MiB</code></strong>.</li><li>W firmie po restarcie routera drukarka sieciowa podpięta pod port <strong>WSD</strong> przestała drukować i wyświetla status <em>Offline</em>. Wskaż dwie przyczyny i dwie czynności naprawcze.</li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L04" data-code="U204">
+  <div class="week-header">
+    <h3><span class="code-badge">U204</span><span class="star-badge">★ CKE</span> L4 (T4 · 1h): Interfejsy zewnętrzne komputera (USB 2.0–USB4, Thunderbolt, Bluetooth, NFC, audio)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zestawienie standardów USB 2.0–USB4 i Thunderbolt 3/4/5 (przepustowości teoretyczne i realne, kolory wtyków, wtyki Type-A/B/Micro-B 3.0/Type-C, USB-PD z chipem e-Marker do 240 W), obliczanie czasu transferu danych, interfejsy bezprzewodowe (Bluetooth Classic, BLE, NFC, Wi-Fi Direct) oraz złącza audio (Jack TS/TRS/TRRS CTIA vs OMTP, cyfrowy optyczny S/PDIF TOSLINK).</p>
+    
+    
+    <h4>Zadanie 1 — Standardy USB, interfejsy bezprzewodowe i złącza audio</h4>
 <ol><li>Dopasuj maksymalną przepustowość i kolor wkładki Type-A (lub wyłączny wtyk):</li></ol>
 <ul><li><code>USB 2.0</code> | <code>USB 3.2 Gen 1</code> | <code>USB 3.2 Gen 2</code> | <code>USB 3.2 Gen 2×2</code> | <code>USB4 / Thunderbolt 4</code></li></ul>
 <ol><li>Rozpoznaj właściwy interfejs lub złącze:</li></ol>
 <ul><li>a) Kwadratowa wtyczka USB z tyłu drukarki/skanera: <code>...</code></li><li>b) Interfejs o zasięgu ok. <code>4 cm</code> do płatności zbliżeniowych i parowania: <code>...</code></li><li>c) Czteropolowe złącze minijack <code>3,5 mm</code> (3 czarne paski) w laptopie do słuchawek z mikrofonem: <code>...</code></li><li>d) Cyfrowe złącze audio przesyłające sygnał światłowodem (brak pętli masy): <code>...</code></li></ul>
-<ol><li>Ile minut i sekund zajmie kopiowanie folderu <strong><code>20 GB</code> (<code>20 000 MB</code>)</strong> przy realnym transferze <strong>USB 2.0 (<code>40 MB/s</code>)</strong> w porównaniu z <strong>USB 3.2 Gen 1 (<code>400 MB/s</code>)</strong>?</li><li>Dlaczego podpięcie monitora <code>4K</code> tanim kabelkiem <code>USB-C</code> z ładowarki smartfona nie daje obrazu?</li></ol>
-<h4>Zadanie 2 — Udostępnianie urządzenia wielofunkcyjnego (MFP) w sieci biurowej LAN</h4>
-<p>W 12-osobowym biurze pracownik podłączył urządzenie wielofunkcyjne (MFP) kablem <strong>USB Type-B</strong> do swojego komputera stacjonarnego i włączył w Windows <em>Udostępnij tę drukarkę</em>.</p>
-<ol><li>Podaj <strong>dwie główne wady</strong> takiego rozwiązania w pracy zespołowej.</li><li>Opisz profesjonalny sposób podłączenia i konfiguracji tego MFP w sieci biurowej (wskaż: złącze fizyczne, sposób adresacji IP, typ portu w Windows zamiast <code>WSD</code>, protokół druku oraz protokół skanowania do folderu sieciowego).</li></ol>
+<ol><li>Dlaczego podpięcie monitora <code>4K</code> tanim kabelkiem <code>USB-C</code> z ładowarki smartfona nie daje obrazu?</li></ol>
+<h4>Zadanie 2 — Czas kopiowania plików i diagnostyka interfejsów</h4>
+<ol><li>Ile minut i sekund zajmie kopiowanie folderu <strong><code>20 GB</code> (<code>20 000 MB</code>)</strong> przy realnym transferze <strong>USB 2.0 (<code>40 MB/s</code>)</strong> w porównaniu z <strong>USB 3.2 Gen 1 (<code>400 MB/s</code>)</strong>?</li><li>Po podpięciu starszego zestawu słuchawkowego do gniazda combo <code>TRRS</code> w nowym laptopie dźwięk brzmi cicho, a mikrofon nie działa. Nazwij prawdopodobną niezgodność standardów.</li><li>Klient chce ładować stację roboczą mocą <strong><code>140 W</code></strong> jednym przewodem <code>USB-C</code>. Jaki standard zasilania musi wspierać ładowarka i jaki element musi posiadać sam przewód?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Transfer 40 GB po USB 3.2 Gen 2 oraz dobór Bluetooth/Wi-Fi Direct</h4>
+<ol><li>Oblicz czas kopiowania archiwum <strong><code>40 GB</code> (<code>40 000 MB</code>)</strong> przez <strong>USB 2.0 (<code>40 MB/s</code>)</strong> oraz przez <strong>USB 3.2 Gen 2 (<code>1000 MB/s</code>)</strong> i wskaż przyspieszenie.</li><li>Jaką technologię bezprzewodową wybierzesz do: (a) myszki biurowej pracującej 12 miesięcy na jednej baterii AA; (b) szybkiego przesłania zdjęcia <code>25 MB</code> z telefonu na drukarkę w pokoju bez routera Wi-Fi?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l4">
+<article class="week-card collapsed" id="L05" data-code="U205">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L4 (T4 · 1h): Diagnostyka sprzętowa i programowa — procedura POST, kody dźwiękowe, CPU-Z i atrybuty S.M.A.R.T.</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U205</span><span class="star-badge">★ CKE</span> L5 (T5 · 1h): Diagnostyka sprzętowa – procedura POST, kody dźwiękowe (AMI/Award) i diody diagnostyczne</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Przebieg procedury POST, interpretacja kodów dźwiękowych AMI/Award/Phoenix, diod EZ Debug LED i kodów HEX oraz metoda minimalnej konfiguracji. Diagnostyka programowa (CPU-Z, HWiNFO64, MemTest86, OCCT, CrystalDiskInfo) oraz przeliczanie wartości RAW systemu S.M.A.R.T. (HEX → DEC) dla atrybutów 01, 05, 09, 0C, C2, C5, C6, C7 i parametrów SSD. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L4">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Zadanie 1 — Zgłoszenia POST, sygnały dźwiękowe i diody EZ Debug LED</h4>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U205.zip" download>📦 Pobierz paczkę U205.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Szczegółowy przebieg procedury POST (Power-On Self Test) od wciśnięcia PWR_SW i sygnału PWR_OK przez inicjalizację UEFI, RAM (trening DDR5) i VGA aż po bootloader, interpretacja kodów dźwiękowych BIOS AMI, Award i Phoenix, odczyt 4 diod EZ Debug LED i 2-znakowych kodów HEX POST oraz metoda minimalnej konfiguracji z zachowaniem BHP/ESD.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U205.zip</code> (wypakuj przed pracą):</strong><ul><li><code>logi_diagnostyczne_smart_post.txt</code> — Przykładowe odczyty S.M.A.R.T. (HEX) oraz zgłoszenia kodów POST do analizy</li></ul></div>
+    
+    <h4>Zadanie 1 — Zgłoszenia POST, kody dźwiękowe i diody EZ Debug LED</h4>
 <p>Postaw diagnozę i podaj 2 pierwsze bezpieczne kroki serwisowe (z zachowaniem BHP/ESD):</p>
 <ol><li>Po transporcie kurierskim PC z <strong>AMI BIOS</strong> kręci wentylatorami, na monitorze ciemno, buzzer piszczy <strong><code>1 długi, 3 krótkie</code></strong>.</li><li>Nowy PC z diodami <strong>EZ Debug LED</strong> zatrzymuje się i stale świeci czerwona dioda <strong><code>CPU</code></strong>, głośniczek milczy.</li><li>Komputer z <strong>Award BIOS</strong> wydaje <strong><code>1 krótki sygnał</code></strong>, dioda dysku mruga, ale na ekranie widać napis <strong><code>No Signal</code></strong>.</li><li>Po odpięciu listwy na noc PC pokazuje komunikat <strong><code>CMOS Checksum Bad</code></strong> i datę <code>01/01/2018</code>.</li></ol>
-<h4>Zadanie 2 — Analiza S.M.A.R.T. (HEX → DEC) i dobór narzędzi diagnostycznych</h4>
-<ul><li><strong>Część A (CrystalDiskInfo):</strong> Przelicz wartości <code>RAW (HEX)</code> na <code>DEC</code>, oceń stan i podaj zalecenie:</li></ul>
-<ol><li><strong>Dysk A (HDD 1 TB):</strong> <code>05 = 000000000018</code>, <code>C5 = 000000000004</code>, <code>C6 = 000000000000</code>, <code>01 = 00000000000A</code> (dysk WD), <code>C2 = 42 °C</code>.</li><li><strong>Dysk B (SSD SATA 512 GB):</strong> <code>05 = 000000000000</code>, <code>C5 = 000000000000</code>, <code>C7 = 0000000001A4</code> (<code>420</code> DEC).</li></ol>
-<ul><li><strong>Część B (Dobór narzędzia z: <code>CPU-Z</code>, <code>HWiNFO64</code>, <code>MemTest86</code>, <code>OCCT</code>):</strong></li></ul>
-<ol><li>Testowanie kości RAM z pendrive&#x27;a poza Windows przy losowych BSOD: <code>...</code></li><li>Sprawdzenie trybu <code>Dual Channel</code> i taktowania RAM bez otwierania obudowy: <code>...</code></li><li>Wykrycie flagi <code>Thermal Throttling: Yes</code> na rdzeniach CPU: <code>...</code></li><li>Jednoczesne obciążenie CPU + GPU testem <code>Power</code> w celu sprawdzenia zasilacza: <code>...</code></li></ol>
+<h4>Zadanie 2 — Metoda minimalnej konfiguracji oraz dioda BOOT</h4>
+<ol><li>Wypisz dokładnie <strong>6 elementów</strong>, które zostawiasz na stole w metodzie minimalnej konfiguracji, gdy komputer z nowym sprzętem nie daje obrazu i podejrzewasz zwarcie któregoś z peryferiów.</li><li>Płyta główna przeszła przez diody <code>CPU</code>, <code>DRAM</code> i <code>VGA</code>, a zatrzymała się na białej diodzie <strong><code>BOOT</code></strong>, wyświetlając na ekranie <code>Reboot and Select proper Boot device</code>. Czy uszkodzony jest procesor lub RAM? Co sprawdzisz w pierwszej kolejności?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Kody HEX POST i sygnał dwutonowy Award</h4>
+<p>Zdiagnozuj trzy zaawansowane zgłoszenia serwisowe:</p>
+<ol><li>Wyświetlacz diagnostyczny na płycie głównej zatrzymuje się na kodzie HEX <strong><code>55</code></strong>.</li><li>Komputer ze starszym <strong>Award BIOS</strong> po 10 sekundach zaczyna wydawać <strong>ciągły dwutonowy sygnał „wysoki-niski”</strong> (jak syrena).</li><li>Zestaw z nową pamięcią <strong>DDR5</strong> po włączeniu przez <code>35 sekund</code> kręci wentylatorami przy czarnym ekranie i świecącej diodzie <code>DRAM</code>, po czym sam się uruchamia i działa idealnie. Czy to awaria?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l5">
+<article class="week-card collapsed" id="L06" data-code="U206">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L5 (T5 · 1h): Sprawdzian 1 (L1–L4) oraz budowa, zasilanie i konserwacja laptopów</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U206</span><span class="star-badge">★ CKE</span> L6 (T6 · 1h): Diagnostyka programowa – CPU-Z, HWiNFO64, MemTest86 i atrybuty S.M.A.R.T. (HEX → DEC)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Weryfikacja wiedzy z lekcji L1–L4 w formie Sprawdzianu 1 (20 min) oraz omówienie budowy laptopów (BGA, SO-DIMM vs wlutowany LPDDR, M.2 NVMe, heatpipe/turbina i Thermal Throttling), doboru zamienników zasilaczy, diagnostyki i BHP baterii Li-Ion/Li-Po oraz bezpiecznej 7-krokowej procedury konserwacji. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L5">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Zadanie 1 — Sprawdzian 1 (zakres L1–L4, 14 pkt)</h4>
-<p><strong>Część I. Zadania zamknięte (8 × 1 pkt = 8 pkt):</strong></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U206.zip" download>📦 Pobierz paczkę U206.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zastosowanie 5 kluczowych narzędzi diagnostyki programowej (CPU-Z z weryfikacją Dual Channel i mnożnikiem DDR × 2, HWiNFO64 Sensors-only z wykrywaniem Thermal Throttling, bootowalny MemTest86 z USB, testy obciążeniowe OCCT CPU/GPU/Power oraz CrystalDiskInfo), odczyt parametrów S.M.A.R.T. (01, 05, 09, 0C, C2, C5, C6, C7, E7/TBW) i ręczna konwersja wartości RAW z HEX na DEC.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U206.zip</code> (wypakuj przed pracą):</strong><ul><li><code>logi_diagnostyczne_smart_post.txt</code> — Przykładowe odczyty S.M.A.R.T. (HEX) oraz zgłoszenia kodów POST do analizy</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon raportu diagnostycznego stanowiska (CPU / RAM / Dysk) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>RAPORT DIAGNOSTYCZNY STANOWISKA — UTK
+Data: [RRRR-MM-DD] | Stanowisko: [nr]
+
+[1. CPU i płyta główna — CPU-Z / HWiNFO64]
+- Model CPU: [...]
+- Płyta główna / wersja BIOS: [...]
+- Temp. spoczynek / obciążenie: [...] °C | Thermal Throttling: [Tak/Nie]
+
+[2. Pamięć RAM — CPU-Z / MemTest86]
+- Pojemność i tryb kanałów (Single/Dual): [...]
+- DRAM Frequency (CPU-Z) × 2 = efektywne MT/s: [...] × 2 = [...]
+- Profil XMP/EXPO: [...] | MemTest86 Errors: [...]
+
+[3. Dysk i S.M.A.R.T. — CrystalDiskInfo]
+- Model i interfejs (SATA / NVMe): [...]
+- Stan zdrowia / Temperatura (C2): [...]
+- Atrybuty RAW (DEC): 05=[...] | C5=[...] | C6=[...] | C7=[...]
+- Wniosek i zalecenie serwisowe: [...]</code></pre></div></div>
+    <h4>Zadanie 1 — Analiza S.M.A.R.T. (HEX → DEC) i pułapka atrybutu C7</h4>
+<p>Przelicz wartości <code>RAW (HEX)</code> na <code>DEC</code>, oceń stan obu dysków i podaj konkretne zalecenie:</p>
+<ol><li><strong>Dysk A (HDD WD 1 TB):</strong> <code>05 = 000000000018</code>, <code>C5 = 000000000004</code>, <code>C6 = 000000000000</code>, <code>01 = 00000000000A</code>, <code>C2 = 42 °C</code>.</li><li><strong>Dysk B (SSD SATA 512 GB):</strong> <code>05 = 000000000000</code>, <code>C5 = 000000000000</code>, <code>C6 = 000000000000</code>, <code>C7 = 0000000001A4</code>.</li></ol>
+<h4>Zadanie 2 — Dobór narzędzi diagnostyki programowej</h4>
+<p>Dobierz odpowiednie narzędzie (<code>CPU-Z</code>, <code>HWiNFO64</code>, <code>MemTest86</code>, <code>OCCT</code>, <code>CrystalDiskInfo</code>) i wskaż kluczową zakładkę lub tryb:</p>
+<ol><li>Testowanie kości RAM z pendrive&#x27;a poza systemem Windows przy losowych BSOD: <code>...</code></li><li>Sprawdzenie trybu <code>Dual Channel</code> i taktowania RAM bez otwierania obudowy (pamięć w CPU-Z pokazuje <code>1600 MHz</code> — jaki to realnie standard DDR4?): <code>...</code></li><li>Wykrycie flagi <code>Thermal Throttling: Yes</code> na rdzeniach CPU pod obciążeniem: <code>...</code></li><li>Jednoczesne <code>100%</code> obciążenie CPU + GPU w celu sprawdzenia stabilności zasilacza ATX: <code>...</code></li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Zaawansowane przeliczenia HEX → DEC oraz limit TBW w SSD</h4>
+<ol><li>Przelicz na system dziesiętny (<code>DEC</code>) trzy szesnastkowe odczyty z kolumny <code>RAW</code>:</li></ol>
+<ul><li>a) <code>00000000001F</code> · b) <code>0000000000C8</code> · c) <code>0000000002B4</code></li></ul>
+<ol><li>Dysk <code>SSD NVMe 512 GB</code> ma w karcie katalogowej limit gwarancyjny <strong><code>TBW = 300 TB</code></strong>. W CrystalDiskInfo odczytano <code>Total Host Writes = 345 TB</code>, <code>Stan zdrowia = Zły (0%)</code>. Czy dysk może jeszcze działać i co powinien zrobić serwisant?</li></ol></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>raport_diagnostyczny_utk.txt</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L07" data-code="U207">
+  <div class="week-header">
+    <h3><span class="code-badge">U207</span><span class="star-badge">★ CKE</span> L7 (T7 · 1h): Sprawdzian 1 (L1–L6) i omówienie klucza odpowiedzi</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Zamknięcie Semestru 1: kompleksowa weryfikacja wiedzy i umiejętności obliczeniowo-diagnostycznych z lekcji L1–L6 w formie Sprawdzianu 1 (25 minut, 10 zadań zamkniętych i 2 otwarte = 16 pkt) oraz wspólne, szczegółowe omówienie klucza odpowiedzi z analizą pułapek CKE przed rozpoczęciem Semestru 2.</p>
+    
+    
+    <h4>Zadanie 1 — Sprawdzian 1: Część I zamknięta (10 × 1 pkt = 10 pkt)</h4>
 <ol><li>Która matryca LCD zapewnia najwierniejsze odwzorowanie barw (<code>sRGB/AdobeRGB</code>) i szerokie kąty <code>178°/178°</code> dla grafika DTP?</li></ol>
 <p><code>A. TN</code> · <code>B. IPS</code> · <code>C. CSTN</code> · <code>D. Monochrome</code></p>
 <ol><li>Które złącze wideo obsługuje szeregowe łączenie monitorów (<code>MST / Daisy Chain</code>) jednym kablem z laptopa?</li></ol>
 <p><code>A. VGA</code> · <code>B. DisplayPort 1.4</code> · <code>C. S-Video</code> · <code>D. DVI-D</code></p>
+<ol><li>Która wersja złącza <code>DVI</code> przenosi również sygnał analogowy (4 piny wokół płaskiego pinu) i działa z pasywną przelotką na <code>VGA</code>?</li></ol>
+<p><code>A. DVI-D</code> · <code>B. DVI-I</code> · <code>C. HDMI 1.4</code> · <code>D. TOSLINK</code></p>
 <ol><li>Drukarka laserowa drukuje ostry tekst, ale toner ściera się palcem. Uszkodzony jest:</li></ol>
 <p><code>A. Bęben OPC</code> · <code>B. Zespół utrwalacza (fuser)</code> · <code>C. Podajnik ADF</code> · <code>D. Taśma barwiąca</code></p>
 <ol><li>Do skanowania grubych książek w twardej oprawie zalecana jest matryca skanera:</li></ol>
 <p><code>A. CIS</code> · <code>B. CCD</code> · <code>C. DLP</code> · <code>D. TN</code></p>
+<ol><li>Do niezawodnego drukowania w sieci LAN w Windows zamiast portu <code>WSD</code> wybieramy port <code>Standard TCP/IP</code> z protokołem:</li></ol>
+<p><code>A. RAW (9100) lub IPP (631)</code> · <code>B. POP3 (110)</code> · <code>C. NTP (123)</code> · <code>D. DHCP (67)</code></p>
 <ol><li>Teoretyczna przepustowość standardu <code>USB 3.2 Gen 2</code> (turkusowe/czerwone gniazdo) wynosi:</li></ol>
 <p><code>A. 480 Mb/s</code> · <code>B. 5 Gb/s</code> · <code>C. 10 Gb/s</code> · <code>D. 40 Gb/s</code></p>
 <ol><li>Czteropolowy wtyk <code>Jack 3,5 mm TRRS</code> w laptopie obsługuje:</li></ol>
@@ -154,85 +273,198 @@
 <p><code>A. Karty graficznej (VGA)</code> · <code>B. Zegara RTC</code> · <code>C. Dysku NVMe</code> · <code>D. Wentylatora obudowy</code></p>
 <ol><li>W <strong>CrystalDiskInfo</strong> wyłącznie atrybut <strong><code>C7 (UltraDMA CRC)</code></strong> ma wysoką wartość przy <code>05 = 0</code> i <code>C5 = 0</code>. Najbardziej prawdopodobną przyczyną jest:</li></ol>
 <p><code>A. Zużycie talerzy dysku</code> · <code>B. Uszkodzony lub luźny kabel SATA</code> · <code>C. Bateria CR2032</code> · <code>D. Brak XMP</code></p>
-<p><strong>Część II. Zadania krótkie otwarte (6 pkt):</strong></p>
+<h4>Zadanie 2 — Sprawdzian 1: Część II otwarta (2 × 3 pkt = 6 pkt)</h4>
 <ol><li><strong>(3 pkt)</strong> W biurze trzeba drukować <code>4000</code> stron czarno-białych umów miesięcznie (z automatycznym dupleksem i dostępem z <code>10</code> komputerów w sieci) oraz faktury na papierze samokopiującym. Dobierz: a) technologię drukarki do umów i sposób jej podłączenia w LAN (zamiast USB przez 1 PC); b) technologię drukarki do papieru samokopiującego.</li><li><strong>(3 pkt)</strong> Na dysku HDD w CrystalDiskInfo odczytano: <code>05 (Reallocated Sectors) = 00000000001A</code> oraz <code>C5 (Pending) = 000000000003</code>. Przelicz <code>1A</code> (HEX) na <code>DEC</code>, oceń stan dysku i podaj zalecenie dla użytkownika.</li></ol>
-<h4>Zadanie 2 — Serwis laptopów: zasilacz, kolejność procedury i Thermal Throttling</h4>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Szybki audyt łączony dla kończących przed czasem</h4>
+<p>Nowy laptop ma tylko wyjście <code>HDMI</code>, stary projektor tylko <code>VGA</code>, a w sali bez rolet światło słoneczne jest bardzo silne. Wskaż: (a) typ przejściówki; (b) typ matrycy projektora bez efektu tęczy i minimalną jasność w <code>ANSI lm</code>; (c) czy <code>1 krótki sygnał</code> podczas startu PC oznacza uszkodzenie płyty głównej.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L08" data-code="U208">
+  <div class="week-header">
+    <h3><span class="code-badge">U208</span><span class="star-badge">★ CKE</span> L8 (T8 · 1h): Urządzenia mobilne i laptopy – budowa (SO-DIMM, M.2), zasilacze, baterie Li-Ion i konserwacja</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Otwarcie Semestru 2: różnice konstrukcyjne między PC a laptopem (lutowane BGA vs wymienne SO-DIMM i M.2 NVMe, moduły WLAN E/A+E, chłodzenie heatpipe z wentylatorem turbinowym i zjawisko Thermal Throttling), diagnostyka baterii Li-Ion/Li-Po poleceniem powercfg /batteryreport, rygorystyczne BHP przy spuchniętych ogniwach, 3 zasady doboru zamiennego zasilacza (P = U × I) oraz 7 kroków bezpiecznego serwisu laptopa.</p>
+    
+    
+    <h4>Zadanie 1 — Dobór zamiennika zasilacza i diagnostyka baterii Li-Po</h4>
 <ol><li>Na spodzie laptopa widnieje napis: <code>INPUT: 20 V == 3,25 A</code>. W sklepie dostępne są cztery zasilacze o zgodnym wtyku i polaryzacji:</li></ol>
 <ul><li><code>A: 19 V / 3,42 A</code> · <code>B: 20 V / 2,25 A</code> · <code>C: 20 V / 4,50 A</code> · <code>D: 24 V / 3,25 A</code></li></ul>
 <p>Wskaż <strong>jedyny bezpieczny zamiennik</strong>, oblicz moc wymaganą przez laptopa i moc dobranego zasilacza <code>[W]</code> oraz wyjaśnij, dlaczego odrzucasz pozostałe trzy.</p>
-<ol><li>Podaj dwie najważniejsze zasady bezpieczeństwa po zdjęciu dolnej pokrywy laptopa (przed wymianą SSD <code>M.2</code> i przedmuchaniem wentylatora sprężonym powietrzem).</li><li>W laptopie po 4 minutach gry płynność spada ze <code>120 FPS</code> do <code>25 FPS</code>, a wentylator pracuje na maksimum. Nazwij zjawisko i podaj najczęstszą przyczynę fizyczną.</li></ol>
+<ol><li>Touchpad w laptopie wyraźnie uniósł się ku górze i ciężko się klika. Co jest najprawdopodobniejszą przyczyną i jakich <strong>dwóch czynności</strong> kategorycznie nie wolno wykonać?</li></ol>
+<h4>Zadanie 2 — Procedura konserwacji laptopa i Thermal Throttling</h4>
+<ol><li>Podaj <strong>dwie najważniejsze zasady bezpieczeństwa</strong> po zdjęciu dolnej pokrywy laptopa (przed wymianą SSD <code>M.2</code> i przedmuchaniem wentylatora sprężonym powietrzem).</li><li>W laptopie po 4 minutach gry płynność spada ze <code>120 FPS</code> do <code>25 FPS</code>, a wentylator pracuje na maksimum. Nazwij zjawisko i podaj najczęstszą przyczynę fizyczną.</li><li>Jakim poleceniem w terminalu Windows wygenerujesz raport kondycji baterii i jakie dwie pojemności w nim porównujesz?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Ocena baterii z batteryreport oraz dobór RAM w ultrabooku</h4>
+<ol><li>Z raportu <code>powercfg /batteryreport</code> odczytano: <code>DESIGN CAPACITY: 54 000 mWh</code>, <code>FULL CHARGE CAPACITY: 35 100 mWh</code>, <code>CYCLE COUNT: 620</code>. Oblicz obecną kondycję (procent pierwotnej pojemności) oraz procent zużycia baterii.</li><li>Klient przyniósł cienki ultrabook z <code>8 GB LPDDR5</code> i chce dokupić drugą kość <code>SO-DIMM 8 GB</code>, żeby mieć <code>16 GB</code>. Co musisz mu wyjaśnić przed przyjęciem zaliczki?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l6">
+<article class="week-card collapsed" id="L09" data-code="U209">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L6 (T6 · 1h): Zasilanie awaryjne UPS (Offline, Line-Interactive, Online), moc pozorna VA a czynna W i czas podtrzymania</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U209</span><span class="star-badge">★ CKE</span> L9 (T9 · 1h): Zasilanie awaryjne UPS (Offline, Line-Interactive, Online), listwy MOV i moc pozorna VA vs czynna W</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Ochrona przeciwprzepięciowa (warystory MOV, dżule [J]), szczegółowe porównanie topologii UPS (Offline/Standby, Line-Interactive z AVR, Online Double Conversion 0 ms), przeliczanie mocy pozornej [VA] na czynną [W] przez współczynnik mocy cos φ (PF), wyznaczanie czasu podtrzymania bateryjnego z pojemności akumulatorów, efekt Peukerta oraz zakaz podpinania drukarki laserowej pod UPS. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L6">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Ochrona przeciwprzepięciowa bez baterii (listwy z warystorami MOV i energią w dżulach [J]), szczegółowe porównanie trzech topologii zasilaczy awaryjnych UPS (Offline/Standby, Line-Interactive z układem AVR, Online Double Conversion 0 ms), kształt napięcia na wyjściu (czysta vs aproksymowana sinusoida i zasilacze z Active PFC), zakaz podłączania drukarek laserowych pod UPS oraz przeliczanie mocy pozornej [VA] na moc czynną [W] przez współczynnik mocy cos φ (PF).</p>
+    
+    
     <h4>Zadanie 1 — Dobór topologii UPS oraz listwy przeciwprzepięciowej</h4>
-<p>Dobierz odpowiednią topologię UPS (<code>Offline/Standby</code>, <code>Line-Interactive</code>, <code>Online Double Conversion</code>) do poniższych trzech zastosowań oraz wskaż parametr listwy przeciwprzepięciowej:</p>
+<p>Dobierz odpowiednią topologię UPS (<code>Offline/Standby</code>, <code>Line-Interactive</code>, <code>Online Double Conversion</code>) do poniższych trzech zastosowań oraz wskaż parametry listwy przeciwprzepięciowej:</p>
 <ol><li>Szpitalny serwer bazodanowy i aparatura krytyczna wymagająca <strong><code>0 ms</code></strong> czasu przełączania oraz idealnej czystej sinusoidy: <code>...</code></li><li>Biuro rachunkowe z serwerem plików NAS w budynku, w którym często występują spadki i wahania napięcia w sieci (potrzebna stabilizacja AVR bez ciągłego zużywania baterii): <code>...</code></li><li>Prosty domowy komputer do nauki (ochrona budżetowa na 5 minut do zapisania dokumentu): <code>...</code></li><li>Na jaki główny parametr wyrażony w <strong>dżulach <code>[J]</code></strong> oraz jaki element ochronny w środku zwracasz uwagę przy zakupie listwy przeciwprzepięciowej?</li></ol>
-<h4>Zadanie 2 — Moc pozorna VA a czynna W oraz czas podtrzymania bateryjnego</h4>
-<p>Rozwiąż zadania obliczeniowe (pamiętaj o zaokrągleniu do <code>0,1</code> minuty):</p>
+<h4>Zadanie 2 — Moc pozorna VA a moc czynna W i przeciążenie laserówką</h4>
+<p>Rozwiąż trzy zadania egzaminacyjne:</p>
 <ol><li>Zasilacz UPS ma na tabliczce moc pozorną <strong><code>1200 VA</code></strong> oraz współczynnik mocy <strong><code>cos φ (PF) = 0,65</code></strong>.</li></ol>
 <ul><li>a) Oblicz maksymalną moc czynną <code>[W]</code> tego zasilacza oraz bezpieczne obciążenie ciągłe z <strong>20% zapasem</strong> (<code>0,80 × P_max</code>).</li><li>b) Czy do tego UPS-a wolno podłączyć drukarkę laserową o chwilowym poborze grzałki <strong><code>1100 W</code></strong>? Uzasadnij.</li></ul>
-<ol><li>Stanowisko robocze pobiera stale <strong><code>250 W</code></strong>. Podłączono je do UPS-a z <strong>dwoma</strong> akumulatorami <strong><code>12 V / 7 Ah</code></strong> o sprawności falownika <strong><code>η = 0,85</code></strong>. Oblicz przybliżony czas podtrzymania w <strong>godzinach</strong> oraz w <strong>minutach</strong>.</li><li><em>(Kontrola CKE)</em> Zasilacz UPS ma parametry <code>800 VA</code> oraz <code>480 W</code>. Ile wynosi jego współczynnik mocy <code>cos φ (PF)</code>?</li></ol>
+<ol><li>Zasilacz UPS ma parametry <strong><code>800 VA</code></strong> oraz <strong><code>480 W</code></strong>. Ile wynosi jego współczynnik mocy <code>cos φ (PF)</code>?</li><li>Dlaczego nowoczesne PC z zasilaczami <strong>Active PFC</strong> mogą wyłączyć się na tanim UPS o schodkowym przebiegu napięcia?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Dobór minimalnego UPS [VA] pod znane obciążenie i awaria MOV</h4>
+<ol><li>Mały serwer firmowy pobiera stale <strong><code>520 W</code></strong> mocy czynnej. Dobierz minimalną moc pozorną <strong><code>S [VA]</code></strong> zasilacza UPS o współczynniku <strong><code>cos φ = 0,80</code></strong>, zachowując <strong>20% zapasu mocy</strong> (tzn. <code>520 W ≤ 0,80 × P_max</code>). Jaki typowy model z katalogu (<code>650 VA</code>, <code>800 VA</code>, <code>1000 VA</code>) wybierzesz?</li><li>Po burzy zgasła zielona dioda <code>Protected</code> na listwie przeciwprzepięciowej, choć gniazdka nadal dają prąd. Co się stało z listwą i czy nadal chroni komputer?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l7">
+<article class="week-card collapsed" id="L10" data-code="U210">
   <div class="week-header">
-    <h3>L7 (T7 · 1h): Normy, certyfikaty zgodności (CE, RoHS, Energy Star, ISO) oraz gospodarka elektroodpadami WEEE</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U210</span><span class="star-badge">★ CKE</span> L10 (T10 · 1h): Obliczanie czasu podtrzymania zasilacza UPS i dobór akumulatorów pod obciążenie</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Oznaczenia i certyfikaty na sprzęcie komputerowym (CE vs China Export, RoHS i lista substancji zakazanych, Energy Star, TCO Certified, normy ISO 9001/14001/27001/45001), zasady gospodarowania elektroodpadami WEEE/ZSEE (PSZOK, zasada 1 za 1 i 0 za 0, rejestr BDO i KPO) oraz procedury BHP przy rozsypanym tonerze i zużytych akumulatorach. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L7">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Wyznaczanie energii użytecznej akumulatorów VRLA AGM (E_uż [Wh] = N_aku × 12 V × Q [Ah] × η), obliczanie czasu podtrzymania bateryjnego w godzinach i minutach pod konkretne obciążenie P_obc [W] oraz przy pełnej mocy VA × cos φ, dobór wymaganej liczby i pojemności akumulatorów pod zadany czas pracy, prąd rozładowania po stronie DC (I = P / (U × η)), łączenie szeregowe vs równoległe oraz nieliniowy efekt Peukerta.</p>
+    
+    
+    <h4>Zadanie 1 — Obliczanie czasu podtrzymania bateryjnego (w godzinach i minutach)</h4>
+<p>Wykonaj dwa obliczenia egzaminacyjne (zaokrąglij do <code>0,1</code> minuty):</p>
+<ol><li>Stanowisko robocze pobiera stale <strong><code>250 W</code></strong>. Podłączono je do UPS-a z <strong>dwoma</strong> akumulatorami <strong><code>12 V / 7 Ah</code></strong> o sprawności falownika <strong><code>η = 0,85</code></strong>. Oblicz teoretyczny czas podtrzymania w <strong>godzinach</strong> i <strong>minutach</strong>, a następnie oszacuj realny czas po uwzględnieniu <strong>20% spadku z efektu Peukerta</strong>.</li><li>Zasilacz UPS o parametrach <strong><code>1000 VA</code></strong>, <strong><code>cos φ = 0,70</code></strong> oraz <strong><code>η = 0,80</code></strong> ma <strong>jeden</strong> akumulator <strong><code>12 V / 9 Ah</code></strong>. Ile minut wytrzyma przy <strong>pełnym obciążeniu znamionowym</strong> (<code>1000 VA × 0,70</code>)?</li></ol>
+<h4>Zadanie 2 — Dobór liczby akumulatorów i łączenie szeregowe vs równoległe</h4>
+<ol><li>Dwa akumulatory <strong><code>12 V / 7 Ah</code></strong> połączono <strong>szeregowo</strong> wewnątrz UPS. Podaj wypadkowe napięcie <code>[V]</code>, pojemność <code>[Ah]</code> oraz całkowitą energię nominalną <code>[Wh]</code> takiego pakietu.</li><li>Zestaw serwerowy pobiera <strong><code>360 W</code></strong>. Wymagamy <strong>minimum <code>30 minut</code> (<code>0,5 h</code>)</strong> teoretycznego podtrzymania przy sprawności falownika <strong><code>η = 0,85</code></strong>. Ile minimalnie akumulatorów <strong><code>12 V / 9 Ah</code></strong> musi posiadać UPS?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Dobór baterii na 45 minut oraz prąd rozładowania DC</h4>
+<p>Stanowisko monitoringu i serwera NAS pobiera <strong><code>300 W</code></strong> i ma wytrzymać co najmniej <strong><code>45 minut</code> (<code>0,75 h</code>)</strong> bez prądu (sprawność <code>η = 0,85</code>).</p>
+<ol><li>Ile minimalnie akumulatorów <strong><code>12 V / 9 Ah</code></strong> potrzeba do osiągnięcia teoretycznych <code>45 minut</code>? Jeśli UPS używa pary akumulatorów w szybkiej szynie <code>24 V</code> lub <code>48 V</code> (wielokrotność <code>2</code>), ile sztuk zamontujesz z zapasem na efekt Peukerta?</li><li>Oblicz prąd rozładowania <strong><code>I_DC [A]</code></strong> po stronie pakietu <strong><code>24 V</code></strong> przy obciążeniu <code>300 W</code> i <code>η = 0,85</code>.</li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L11" data-code="U211">
+  <div class="week-header">
+    <h3><span class="code-badge">U211</span>L11 (T11 · 1h): Normy i certyfikaty zgodności (CE, RoHS, Energy Star, ISO) oraz gospodarka elektroodpadami WEEE</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Oznaczenia i certyfikaty na sprzęcie komputerowym (CE vs China Export, RoHS i lista substancji zakazanych, Energy Star, TCO Certified, normy ISO 9001/14001/27001/45001), zasady gospodarowania elektroodpadami WEEE/ZSEE (PSZOK, zasada 1 za 1 i 0 za 0, rejestr BDO i KPO) oraz procedury BHP przy rozsypanym tonerze i zużytych akumulatorach.</p>
+    
+    
     <h4>Zadanie 1 — Rozpoznawanie norm i certyfikatów IT</h4>
 <p>Dopasuj właściwą normę lub oznaczenie (<code>CE</code>, <code>RoHS</code>, <code>Energy Star</code>, <code>TCO Certified</code>, <code>ISO 27001</code>, <code>WEEE</code>) do podanych opisów:</p>
 <ol><li>Ograniczenie stosowania ołowiu (<code>Pb</code>), rtęci (<code>Hg</code>) i kadmu (<code>Cd</code>) w produkcji elektroniki: <code>...</code></li><li>Symbol przekreślonego kosza na śmieci — zakaz wyrzucania sprzętu do odpadów zmieszanych: <code>...</code></li><li>Międzynarodowa norma systemu zarządzania bezpieczeństwem informacji w firmie: <code>...</code></li><li>Certyfikat energooszczędności sprzętu IT (niski pobór mocy w trybie pracy i uśpienia): <code>...</code></li><li>Obowiązkowa deklaracja zgodności produktu z wymaganiami bezpieczeństwa i dyrektywami UE: <code>...</code></li><li>Surowy certyfikat ergonomii, niskiej emisji i ekologii dla monitorów biurowych: <code>...</code></li></ol>
 <h4>Zadanie 2 — Audyt naruszeń BHP i WEEE w serwisie komputerowym</h4>
 <p>Wskaż błędy oraz opisz prawidłową procedurę postępowania w trzech sytuacjach z serwisu:</p>
 <ol><li>Praktykant rozbił kasetę z czarnym tonerem w biurze i chwycił za zwykły domowy odkurzacz workowy, żeby wciągnąć proszek z podłogi.</li><li>Firma wymieniła <code>10</code> zużytych akumulatorów ołowiowo-kwasowych z zasilaczy UPS i wyrzuciła je nocą do kontenera na odpady zmieszane.</li><li>Na partii tanich zasilaczy USB z importu znaczek <code>CE</code> ma bardzo ściśnięte litery blisko siebie, a w dokumentacji brak deklaracji zgodności UE i danych importera.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Zasada „0 za 0” / „1 za 1” oraz niszczenie dysków wg ISO 27001</h4>
+<ol><li>Klient kupuje w dużym markecie elektronicznym (<code>pow. 800 m²</code>) nowy laptop i chce przy okazji zostawić zepsutą myszkę oraz stary czajnik (do <code>25 cm</code>) bez kupowania nowego czajnika. Czy sklep ma obowiązek przyjąć ten sprzęt i na mocy jakiej zasady?</li><li>Firma księgowa likwiduje <code>5</code> starych komputerów z dyskami HDD, na których były dane osobowe klientów. Jaka norma ISO zobowiązuje firmę do trwałego zniszczenia danych przed oddaniem komputerów do recyklingu WEEE?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l8">
+<article class="week-card collapsed" id="L12" data-code="U212">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L8 (T8 · 1h): Modernizacja (upgrade) stanowiska komputerowego i analiza wąskich gardeł (bottleneck)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U212</span><span class="star-badge">★ CKE</span> L12 (T12 · 1h): Modernizacja (upgrade) stanowiska komputerowego i analiza wąskich gardeł (bottleneck)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Metodyka wykrywania wąskich gardeł (CPU, GPU, RAM, I/O dysku) w Menedżerze zadań i HWiNFO64, zasada wymiany całej platformy („trójca CPU + płyta + RAM”), bariery sprzętowe Windows 11 (TPM 2.0) i zasilacza/obudowy oraz dobór optymalnych podzespołów dla 4 profili klientów INF.02 (Biuro, Gracz, Grafik 3D/Wideo, Serwer NAS/AD). <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L8">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Metodyka wykrywania wąskich gardeł (CPU, GPU, RAM, I/O dysku) w Menedżerze zadań Windows i HWiNFO64, zasada wymiany całej platformy („trójca CPU + płyta + RAM”), bariery sprzętowe Windows 11 (TPM 2.0, UEFI Secure Boot) i zasilacza/obudowy oraz dobór optymalnych podzespołów dla 4 profili klientów INF.02 (Biuro, Gracz, Grafik 3D/Wideo, Serwer NAS/AD z dyskami CMR w RAID).</p>
+    
+    
     <h4>Zadanie 1 — Audyt opłacalności modernizacji 3 komputerów klientów</h4>
 <p>Przeanalizuj trzy zlecenia modernizacji i zaproponuj optymalne działanie:</p>
 <ol><li><strong>Przypadek A — Biurowy PC z 2018 r. (budżet <code>450 zł</code>):</strong> Intel Core i3-8100 (4 rdzenie, wspiera Windows 11 i TPM 2.0), płyta H310, <code>1 × 8 GB DDR4-2400</code>, dysk <strong><code>HDD 1 TB 5400 RPM</code></strong>, markowy zasilacz <code>400 W</code>. <em>Skarga:</em> Windows ładuje się 3 minuty, Excel zacina. Co wymieniasz/dokładasz w budżecie <code>450 zł</code>?</li><li><strong>Przypadek B — PC gracza z 2020 r. (budżet <code>1600 zł</code>):</strong> Ryzen 5 3600 (AM4), płyta B450, <code>2 × 8 GB DDR4-3200</code>, SSD NVMe <code>500 GB</code>, <strong>GTX 1650 <code>4 GB</code></strong>, markowy zasilacz <strong><code>550 W 80 PLUS Bronze</code></strong>, obudowa Mesh (max GPU <code>330 mm</code>). <em>Skarga:</em> nowe gry tną w Full HD. Jakie jest wąskie gardło i co kupujesz?</li><li><strong>Przypadek C — 12-letni PC (budżet <code>1200 zł</code> pod nowe gry i Windows 11):</strong> Core i3-3220 (LGA1155, brak TPM 2.0), <code>4 GB DDR3</code>, zasilacz <strong><code>No-Name 300 W</code></strong> (brak wtyczek PCIe 6/8-pin). Czy warto dokupić tu nową kartę graficzną za <code>1200 zł</code>? Podaj <strong>3 bariery techniczne</strong>.</li></ol>
 <h4>Zadanie 2 — Dobór podzespołów pod 4 profile klientów INF.02</h4>
 <p>Wskaż, dla którego profilu (<code>Biuro</code>, <code>Gracz</code>, <code>Grafik 3D/Wideo</code>, <code>Serwer NAS</code>) najważniejsze są opisane cechy i uzasadnij krótko dlaczego:</p>
 <ol><li>Dyski <strong>HDD CMR</strong> w macierzy <strong>RAID 1/5/10</strong>, pamięć <strong>ECC</strong> (opcjonalnie), brak karty gamingowej i obowiązkowy <strong>UPS Line-Interactive</strong>.</li><li>Procesor z wbudowanym <strong>iGPU</strong>, <code>16 GB</code> RAM Dual Channel, cichy zasilacz <code>350–450 W Bronze</code> i monitor <strong>IPS</strong> z certyfikatem TCO.</li><li>Dwa dyski <strong>SSD NVMe z buforem DRAM</strong> (OS + scratch), <code>32–64 GB</code> RAM, karta z <code>12–24 GB</code> VRAM i kalibrowany monitor IPS <code>QHD/4K</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Interpretacja wykresów Menedżera zadań i dyski CMR vs SMR</h4>
+<ol><li>Podczas gry w rozdzielczości <code>1080p</code> w Menedżerze zadań obserwujesz: <code>GPU = 48%</code>, <code>RAM = 65%</code>, <code>Dysk = 4%</code>, <code>CPU = 98%</code> (dwa wątki na <code>100%</code>). Który podzespół jest wąskim gardłem i czy obniżenie rozdzielczości na <code>720p</code> przyspieszy grę?</li><li>Dlaczego do domowego/firmowego serwera NAS w macierzy <strong>RAID 5</strong> kupujemy droższe dyski <strong>CMR</strong>, a unikamy tańszych dysków <strong>SMR</strong>?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l9">
+<article class="week-card collapsed" id="L13" data-code="U213">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L9 (T9 · 1h): Sporządzanie kosztorysu stanowiska komputerowego w standardzie egzaminu CKE INF.02</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U213</span><span class="star-badge">★ CKE</span> L13 (T13 · 1h): Sporządzanie kosztorysu stanowiska komputerowego w standardzie egzaminu CKE INF.02</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Budowa wzorcowej tabeli kosztorysu egzaminacyjnego CKE INF.02 (część praktyczna), 4 sekcje kompletności zestawu, przeliczanie podatku VAT 23% (netto ↔ brutto z zaokrągleniem do pełnych groszy), audyt 7 najczęstszych błędów zerujących punkty na egzaminie oraz zadanie zaliczeniowego kosztorysu PD2 na bazie cennika hurtowni. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L9">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Anatomia wzorcowej tabeli kosztorysu w części praktycznej CKE INF.02 (8 kolumn), 4 obowiązkowe sekcje kompletności zestawu (PC, peryferia i brakujące kable, licencja OS, usługi serwisowe), przeliczanie podatku VAT 23% w arkuszu kalkulacyjnym (netto ↔ brutto z zaokrągleniem =ZAOKR(..., 2)), kontrola zapasu budżetu oraz lista 7 błędów zerujących punkty na egzaminie.</p>
+    
+    
     <h4>Zadanie 1 — Audyt wadliwego kosztorysu w standardzie CKE INF.02</h4>
 <p><em>Wymagania zlecenia:</em> Przygotuj kompletne stanowisko biurowo-graficzne gotowe do pracy w budżecie <strong>max <code>3800,00 zł brutto</code></strong> (VAT <code>23%</code>): szybki NVMe <code>1 TB</code>, <code>16 GB</code> RAM, system <strong>Windows 11 Pro PL</strong> oraz <strong>usługa montażu i instalacji systemu</strong> (<code>250,00 zł brutto</code>).</p>
 <p>Poniżej znajduje się <strong>wadliwy kosztorys kandydata</strong>. Wypisz <strong>6 błędów</strong> (technicznych, kompletnościowych, budżetowych i rachunkowych) oraz oblicz prawidłową sumę podanych wierszy:</p>
 <div class="table-wrap"><table><thead><tr><th>Lp.</th><th>Nazwa pozycji</th><th>Specyfikacja</th><th>Ilość</th><th>Cena jedn. netto [zł]</th><th>Wartość brutto [zł]</th></tr></thead><tbody><tr><td>1</td><td>Procesor</td><td>Intel Core i5-12400 (LGA1700, iGPU, box)</td><td>1</td><td>500,00</td><td>615,00</td></tr><tr><td>2</td><td>Płyta główna</td><td>Płyta B760M mATX (LGA1700, <strong>DDR5</strong>)</td><td>1</td><td>400,00</td><td>492,00</td></tr><tr><td>3</td><td>Pamięć RAM</td><td>2×8 GB <strong>DDR4-3200</strong> CL16</td><td>1</td><td>150,00</td><td>184,50</td></tr><tr><td>4</td><td>Dysk SSD</td><td>1 TB M.2 NVMe</td><td>1</td><td>250,00</td><td>307,50</td></tr><tr><td>5</td><td>Obudowa + Zasilacz</td><td>Obudowa ATX + Zasilacz 500 W Bronze</td><td>1</td><td>350,00</td><td>430,50</td></tr><tr><td>6</td><td>Monitor 24&quot;</td><td>IPS Full HD</td><td><strong>2</strong></td><td>500,00</td><td><strong>500,00</strong></td></tr><tr><td>7</td><td>System OS</td><td><em>Pominięto (zainstaluję bez klucza)</em></td><td>0</td><td>0,00</td><td>0,00</td></tr><tr><td></td><td><strong>RAZEM BRUTTO:</strong></td><td></td><td></td><td></td><td><strong>3829,50 zł</strong></td></tr></tbody></table></div>
-<h4>Zadanie 2 — Szybkie przeliczenia VAT 23% i eliminacja pułapek cennika</h4>
+<h4>Zadanie 2 — Przeliczenia VAT 23% i pułapka procesora bez iGPU</h4>
 <ol><li>Pozycja z cennika kosztuje <strong><code>400,00 zł netto</code></strong>, zamawiasz <strong><code>2 sztuki</code></strong>, stawka VAT = <strong><code>23%</code></strong>. Oblicz wartość netto, kwotę VAT oraz wartość brutto.</li><li>Klient zamówił komputer bez osobnej karty graficznej, a w cenniku widzisz procesor <code>Intel Core i5-12400F</code> (<code>450 zł</code>) oraz <code>AMD Ryzen 5 7600</code> z iGPU (<code>700 zł</code>). Dlaczego wybór tańszego <code>i5-12400F</code> spowoduje błąd krytyczny?</li><li>Cena końcowa zestawu z cennika brutto wynosi <strong><code>3444,00 zł brutto</code></strong> (VAT <code>23%</code>). Ile wynosi łączna wartość <strong>netto</strong>?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — VAT w obie strony i ukryta pułapka kabla DP</h4>
+<ol><li>Zestaw komputerowy dla klienta indywidualnego wyceniono łącznie na <strong><code>6150,00 zł brutto</code></strong> (stawka VAT <code>23%</code>). Oblicz łączną wartość <strong>netto</strong> oraz <strong>kwotę podatku VAT</strong> zawartą w tej cenie.</li><li>W cenniku widnieje monitor <code>27&quot; IPS QHD</code> z uwagą: <em>„Złącza: DP, HDMI; zawartość opakowania: monitor, podstawka, przewód zasilający”</em>. Klient życzy sobie podłączenia kablem cyfrowym DisplayPort. Co musisz dopisać w kosztorysie?</li></ol></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l10">
+<article class="week-card collapsed" id="L14" data-code="U214">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L10 (T10 · 1h): Sprawdzian 2 (L5, L6, L8, L9), odbiór kosztorysów i wystawienie ocen semestralnych</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">U214</span>L14 (T14 · 1h): Warsztat praktyczny: audyt błędnych kosztorysów i dobór podzespołów z cennika hurtowni</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Podsumowanie wiedzy z drugiej części kursu (L5, L6, L8, L9) w formie Sprawdzianu 2, indywidualny odbiór i obrona ustna zaliczeniowych kosztorysów stanowiska komputerowego PD2 w standardzie CKE INF.02 (16 pkt), samoocena gotowości do egzaminu państwowego oraz wystawienie ocen semestralnych. <a class="inline-slide-link" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L10">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Zadanie 1 — Sprawdzian 2 (zakres L5, L6, L8, L9, 14 pkt)</h4>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Praktyczny warsztat na bazie prawdziwych plików kursowych (cennik_hurtowni_it_inf02.csv oraz szablon_kosztorysu_inf02.html): weryfikacja krzyżowa 6 par zgodności sprzętowej (CPU–Płyta–RAM–Chłodzenie–GPU–Obudowa–Zasilacz), wykrywanie pułapek ukrytych w cenniku hurtowni (CPU-2 bez iGPU, MB-2/RAM-2 DDR4, SSD-2 SATA, PSU-2 bez certyfikatu, MON-2 TN), formatowanie arkusza kalkulacyjnego oraz zadanie zaliczeniowego kosztorysu PD2 (4800,00 zł brutto) do obrony na L16.</p>
+    
+    
+    <h4>Zadanie 1 — Warsztat audytorski: wykryj 5 pułapek w cenniku hurtowni</h4>
+<p>Dla zlecenia z <code>PD2</code> (stanowisko projektowe 2D/CAD, <code>32 GB DDR5</code>, <code>1 TB NVMe</code>, <code>iGPU</code>, <code>80 PLUS Bronze</code>, <code>27&quot; IPS QHD</code> po DisplayPort, Windows 11 Pro + montaż/OS, budżet <code>4800,00 zł brutto</code>) uczeń złożył wstępny koszyk z cennika: <code>CPU-2</code>, <code>MB-1</code>, <code>RAM-2</code>, <code>SSD-2</code>, <code>PSU-2</code>, <code>OB-1</code>, <code>MON-2</code>, <code>PER-1</code>, <code>LIS-1</code>, <code>OS-1</code>. Wypisz <strong>5 błędów merytorycznych i kompletnościowych</strong> tego koszyka i podaj poprawne kody z cennika.</p>
+<h4>Zadanie 2 — Kontrola budżetu PD2 i formuły arkusza kalkulacyjnego</h4>
+<ol><li>Zapisz dokładną formułę arkusza LibreOffice Calc / Excel, która dla wartości netto w komórce <code>F5</code> wyliczy wartość brutto zaokrągloną do <code>2</code> miejsc po przecinku (<code>23%</code> VAT).</li><li>Po wybraniu wszystkich <code>13</code> poprawnych pozycji z <code>cennik_hurtowni_it_inf02.csv</code> (<code>CPU-1, MB-1, RAM-1, SSD-1, PSU-1, OB-1, MON-1, KAB-1, PER-1, LIS-1, OS-1, USL-1, USL-2</code>) oblicz sumę <strong>netto</strong>, <strong>brutto</strong> oraz dokładny <strong>zapas budżetu</strong> względem limitu <strong><code>4800,00 zł brutto</code></strong>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Audyt stacji gracza/grafika: długość GPU, chłodzenie i linia +12 V</h4>
+<p>W drugim wariancie cennika hurtowni klient zamawia stację 3D z budżetem <code>7500 zł brutto</code>. W koszyku znalazły się:</p>
+<ul><li><code>Płyta ATX</code> + <code>Obudowa mATX (max GPU 300 mm, max chłodz. 155 mm)</code></li><li><code>Karta GPU RTX 4070 Ti Super (długość 332 mm, zalecany PSU 700 W, wtyk 16-pin / 2×8-pin)</code></li><li><code>Chłodzenie wieżowe 162 mm</code></li><li><code>Zasilacz 650 W (naklejka 650 W, ale linia +12 V = 420 W, 1× 6+2 pin)</code></li></ul>
+<p>Wskaż <strong>4 krytyczne niezgodności fizyczno-elektryczne</strong>, przez które tego zestawu nie da się złożyć ani bezpiecznie uruchomić.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L15" data-code="U215">
+  <div class="week-header">
+    <h3><span class="code-badge">U215</span><span class="star-badge">★ CKE</span> L15 (T15 · 1h): Sprawdzian 2 (L8–L13 bez L11) oraz analiza pytań-pułapek z części pisemnej INF.02</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Weryfikacja wiedzy z Semestru 2 (zakres L8–L13 z wyłączeniem L11: laptopy i zasilacze, zasilacze awaryjne UPS VA/W i czas podtrzymania, modernizacja PC i wąskie gardła, kosztorysowanie CKE INF.02 i VAT 23%) w formie Sprawdzianu 2 (22 min, 14 pkt), a następnie praktyczna analiza 6 typowych pułapek części pisemnej CKE INF.02 (przeczenia NIE, bity vs bajty, SI vs IEC, MBR/FAT32, M.2 SATA vs NVMe, kontrola fizyczna wyników).</p>
+    
+    
+    <h4>Zadanie 1 — Sprawdzian 2 (zakres L8–L13 bez L11, 14 pkt)</h4>
 <p><strong>Część I. Zadania zamknięte (8 × 1 pkt = 8 pkt):</strong></p>
 <ol><li>Bezpieczny zamiennik zasilacza dla laptopa wymagającego <code>19 V == 3,42 A</code> to:</li></ol>
 <p><code>A. 12 V / 5,0 A</code> · <code>B. 19 V / 2,1 A</code> · <code>C. 19 V / 4,74 A</code> · <code>D. 24 V / 3,42 A</code></p>
@@ -252,16 +484,45 @@
 <p><code>A. Błąd kompletności zestawu (utrata punktów CKE)</code> · <code>B. Poprawną oszczędność</code> · <code>C. Błąd VAT</code> · <code>D. Brak wpływu na ocenę</code></p>
 <p><strong>Część II. Zadania obliczeniowo-analityczne (6 pkt):</strong></p>
 <ol><li><strong>(3 pkt)</strong> Stanowisko robocze pobiera <strong><code>200 W</code></strong>. Podłączono je do UPS-a z <strong>dwoma</strong> akumulatorami <strong><code>12 V / 9 Ah</code></strong> o sprawności falownika <strong><code>η = 0,85</code></strong>. Oblicz przybliżony czas podtrzymania bateryjnego w <strong>minutach</strong>.</li><li><strong>(3 pkt)</strong> W kosztorysie CKE kandydat wybrał płytę główną <code>B650M AM5 (DDR5)</code>, procesor <code>Intel Core i5-12400F</code> oraz pamięć <code>DDR4-3200</code>. Wskaż <strong>3 błędy techniczne</strong> tej konfiguracji.</li></ol>
-<h4>Zadanie 2 — Karta obrony kosztorysu PD2 i samoocena INF.02</h4>
-<p>Podczas indywidualnej obrony kosztorysu <strong><code>PD2</code></strong> przygotuj odpowiedzi na poniższe pytania weryfikujące oraz oceń swoją gotowość do egzaminu INF.02 w skali <code>1–5</code>:</p>
-<ol><li>Jaką łączną kwotę <strong>netto</strong> i <strong>brutto</strong> osiągnął Twój kosztorys <code>PD2</code> oraz ile dokładnie wynosi pozostały zapas budżetu względem limitu <code>4800,00 zł</code>?</li><li>Dlaczego w kosztorysie znalazła się osobna pozycja kabla <strong><code>KAB-1</code> (<code>DisplayPort 1.4</code>)</strong> oraz dlaczego odrzuciłeś pozycje <strong><code>CPU-2</code></strong>, <strong><code>MB-2</code>/<code>RAM-2</code></strong>, <strong><code>SSD-2</code></strong>, <strong><code>PSU-2</code></strong> i <strong><code>MON-2</code></strong>?</li><li><em>Samoocena (<code>1–5</code>):</em> Dobór peryferiów i złączy · Diagnostyka POST i S.M.A.R.T. · Obliczenia UPS (VA/W) i normy WEEE · Kosztorysowanie w standardzie CKE INF.02.</li></ol>
+<h4>Zadanie 2 — Trening rozbrajania pytań-pułapek CKE INF.02</h4>
+<p>Oceń każde ze zdań i wskaż, na którą z <strong>6 pułapek CKE</strong> trzeba uważać:</p>
+<ol><li><em>„Który dysk NIE obsługuje partycji większych niż 2 TiB?”</em> → <code>GPT</code> czy <code>MBR</code>?</li><li><em>„Na pendrive sformatowanym w FAT32 można zapisać pojedynczy obraz ISO o rozmiarze 5,4 GiB.”</em> → Prawda czy Fałsz?</li><li><em>„Każdy dysk w formacie M.2 osiąga powyżej 3000 MB/s, ponieważ korzysta z protokołu NVMe.”</em> → Prawda czy Fałsz?</li><li><em>„Zmierzone napięcie na linii +12 V zasilacza ATX pod obciążeniem wynosi 11,05 V.”</em> → Czy mieści się w normie ATX (<code>±5%</code>)?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Szybka kontrola fizyczna wyników (cos φ, DDR, łącze)</h4>
+<p>Wykryj błędy logiczne lub policz poprawną wartość w trzech pytaniach typu CKE:</p>
+<ol><li>Kolega wyliczył, że zasilacz UPS <code>600 VA</code> ma współczynnik mocy <code>cos φ = 1,25</code>. Dlaczego wiesz w 1 sekundę, że ten wynik jest niemożliwy?</li><li>W programie <code>CPU-Z</code> zakładka <em>Memory</em> wskazuje <code>DRAM Frequency: 2400 MHz</code>. Jakie efektywne taktowanie w <code>MT/s</code> ma ta pamięć DDR5?</li><li>Przez łącze internetowe <code>100 Mb/s</code> pobierasz plik <code>100 MB</code>. Czy pobierze się on w dokładnie <code>1</code> sekundę?</li></ol></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L16" data-code="U216">
+  <div class="week-header">
+    <h3><span class="code-badge">U216</span>L16 (T16 · 1h): Obrona kosztorysów, podsumowanie całego roku i wystawienie ocen rocznych</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Finał całorocznego kursu UTK 2TIa: indywidualny odbiór i 90-sekundowa obrona ustna zaliczeniowych kosztorysów stanowiska komputerowego PD2 (16 pkt), weryfikacja znajomości pułapek cennika hurtowni, równoległa samoocena gotowości uczniów do egzaminu państwowego CKE INF.02 oraz podsumowanie wszystkich 16 lekcji i wystawienie ocen rocznych.</p>
+    
+    
+    <h4>Zadanie 1 — Karta obrony kosztorysu PD2 (pula pytań kontrolnych przy biurku)</h4>
+<p>Podczas indywidualnej obrony kosztorysu <strong><code>PD2</code></strong> przygotuj pewne odpowiedzi na poniższe pytania weryfikujące:</p>
+<ol><li>Jaką łączną kwotę <strong>netto</strong> i <strong>brutto</strong> osiągnął Twój kosztorys <code>PD2</code> oraz ile dokładnie wynosi pozostały zapas budżetu względem limitu <code>4800,00 zł</code>?</li><li>Dlaczego w kosztorysie znalazła się osobna pozycja kabla <strong><code>KAB-1</code> (<code>DisplayPort 1.4</code>)</strong>, skoro w koszyku był już monitor <code>MON-1</code>?</li><li>Dlaczego odrzuciłeś pozycje <strong><code>CPU-2</code></strong>, <strong><code>MB-2</code>/<code>RAM-2</code></strong>, <strong><code>SSD-2</code></strong>, <strong><code>PSU-2</code></strong> oraz <strong><code>MON-2</code></strong>?</li><li>Jak w arkuszu kalkulacyjnym policzyłeś wartość brutto, żeby uniknąć błędu zaokrąglenia o 1 grosz?</li></ol>
+<h4>Zadanie 2 — Arkusz samooceny gotowości do egzaminu państwowego CKE INF.02</h4>
+<p>Oceń swoją gotowość do egzaminu INF.02 w skali <strong><code>1–5</code></strong> (wypełniasz w ławce podczas obron kolegów) oraz wskaż po jednym obszarze do powtórki przed egzaminem:</p>
+<ol><li>Dobór peryferiów (monitory, projektory, drukarki, skanery, USB/audio, sieciowe MFP): <code>[ 1–5 ]</code></li><li>Diagnostyka sprzętowa i programowa (POST AMI/Award/LED, CPU-Z, MemTest86, S.M.A.R.T. HEX→DEC): <code>[ 1–5 ]</code></li><li>Urządzenia mobilne, obliczenia UPS (<code>VA/W</code>, czas podtrzymania) oraz normy WEEE/BDO: <code>[ 1–5 ]</code></li><li>Modernizacja PC (bottleneck) oraz kosztorysowanie w standardzie CKE INF.02: <code>[ 1–5 ]</code></li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐ — Symulator 3 pytań komisji (przekrojówka całego roku L1–L15)</h4>
+<p>Odpowiedz zwięźle na 3 przekrojowe pytania serwisowe (w ławce podczas oczekiwania na obronę):</p>
+<ol><li><em>(Semestr 1)</em> W firmowym MFP podłączonym przez RJ-45 drukarka po restarcie routera gubi połączenie na porcie WSD, a na innym dysku CrystalDiskInfo pokazuje wyłącznie <code>C7 = 000000000032</code> (<code>05=0</code>, <code>C5=0</code>). Co naprawiasz w obu przypadkach?</li><li><em>(Semestr 2)</em> Biurowy zasilacz UPS <code>1000 VA</code> ma <code>cos φ = 0,70</code> i <code>2</code> akumulatory <code>12 V / 7 Ah</code> (<code>η = 0,85</code>). Ile wynosi bezpieczne obciążenie ciągłe (<code>80%</code>) i ile minut wytrzyma przy poborze <code>250 W</code>?</li><li><em>(Praktyka CKE)</em> Ile kosztuje brutto pozycja z cennika o cenie jednostkowej <code>120,00 zł netto</code> przy zamówieniu <code>3</code> sztuk (VAT <code>23%</code>)?</li></ol></div>
+    
   </div>
 </article>
 
     <h2 class="section-title" id="prace-domowe">Prace domowe na ocenę (2)</h2>
     <article class="week-card">
   <div class="week-header">
-    <h3>PD1: Analiza zrzutów S.M.A.R.T. i kodów POST <span class="hw-when">(Zadana po Lekcji 4 (T4) · Termin oddania: Lekcja 6 (T6))</span></h3>
+    <h3>PD1: Analiza zrzutów S.M.A.R.T. i kodów POST <span class="hw-when">(Zadana po Lekcji 6 (T6) · Termin oddania: Lekcja 8 (T8))</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -284,7 +545,7 @@
 </article>
 <article class="week-card">
   <div class="week-header">
-    <h3>PD2: Zaliczeniowy kosztorys stanowiska komputerowego w formacie CKE INF.02 <span class="hw-when">(Zadana po Lekcji 9 (T9) · Termin oddania i obrona: Lekcja 10 (T10))</span></h3>
+    <h3>PD2: Zaliczeniowy kosztorys stanowiska komputerowego w formacie CKE INF.02 <span class="hw-when">(Zadana po Lekcji 14 (T14) · Termin oddania i obrona: Lekcja 16 (T16))</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -295,25 +556,26 @@
 <ul><li>Płynna praca biurowo-projektowa 2D/CAD na zintegrowanym układzie graficznym nowej generacji (<code>32 GB RAM Dual Channel</code>, dysk <code>SSD 1 TB M.2 NVMe</code>, platforma <code>DDR5</code>).</li><li>Zasilacz markowy o sprawności <strong>minimum <code>80 PLUS Bronze</code></strong> oraz przewiewna obudowa.</li><li>Monitor <strong><code>27&quot;</code> z matrycą IPS QHD</strong> (podłączony kablem cyfrowym <strong>DisplayPort</strong> — sprawdź w cenniku, czy kabel jest w pudełku!).</li><li>Zestaw przewodowy <strong>klawiatura + mysz</strong> oraz <strong>listwa przeciwprzepięciowa</strong> (min. <code>1000 J</code>).</li><li>Legalna licencja komercyjna <strong>Windows 11 Pro PL</strong> oraz usługi: <strong>montaż podzespołów z testami</strong> i <strong>instalacja systemu ze sterownikami</strong>.</li></ul>
 <p><strong>Cennik hurtowni (ceny NETTO — dolicz podatek VAT <code>23%</code> do każdej pozycji; zawiera pułapki!):</strong></p>
 <ul><li><code>CPU-1</code>: AMD Ryzen 5 7600 (AM5, ma iGPU Radeon, box) — <code>700,00 zł</code></li><li><code>CPU-2</code>: Intel Core i5-12400F (LGA1700, brak iGPU, box) — <code>450,00 zł</code></li><li><code>MB-1</code>: Płyta główna B650M mATX (AM5, DDR5, 2× M.2 NVMe, DP+HDMI) — <code>450,00 zł</code></li><li><code>MB-2</code>: Płyta główna B760M mATX (LGA1700, DDR4, 2× M.2 NVMe, DP+HDMI) — <code>400,00 zł</code></li><li><code>RAM-1</code>: Pamięć RAM <code>32 GB (2×16 GB) DDR5-6000 CL30</code> — <code>400,00 zł</code></li><li><code>RAM-2</code>: Pamięć RAM <code>32 GB (2×16 GB) DDR4-3200 CL16</code> — <code>250,00 zł</code></li><li><code>SSD-1</code>: Dysk SSD <code>1 TB M.2 2280 NVMe PCIe 4.0</code> — <code>300,00 zł</code></li><li><code>SSD-2</code>: Dysk SSD <code>500 GB 2,5&quot; SATA III</code> — <code>150,00 zł</code></li><li><code>PSU-1</code>: Zasilacz ATX <code>550 W 80 PLUS Bronze</code> (linia +12 V: <code>540 W</code>) — <code>220,00 zł</code></li><li><code>PSU-2</code>: Zasilacz ATX <code>600 W</code> bez certyfikatu 80 PLUS (linia +12 V: <code>300 W</code>) — <code>120,00 zł</code></li><li><code>OB-1</code>: Obudowa mATX Mesh (max chłodz. <code>160 mm</code>, max GPU <code>320 mm</code>) — <code>200,00 zł</code></li><li><code>MON-1</code>: Monitor <code>27&quot; IPS QHD 2560×1440</code> (DP+HDMI; <strong>w pudełku tylko kabel zasilający!</strong>) — <code>750,00 zł</code></li><li><code>MON-2</code>: Monitor <code>24&quot; TN Full HD 1920×1080</code> (VGA+HDMI) — <code>400,00 zł</code></li><li><code>KAB-1</code>: Kabel <code>DisplayPort 1.4</code> <code>1,8 m</code> — <code>30,00 zł</code></li><li><code>PER-1</code>: Zestaw przewodowy klawiatura + mysz USB — <code>80,00 zł</code></li><li><code>LIS-1</code>: Listwa przeciwprzepięciowa 5 gniazd (<code>1050 J</code>) — <code>70,00 zł</code></li><li><code>OS-1</code>: Microsoft Windows 11 Pro PL (licencja komercyjna) — <code>500,00 zł</code></li><li><code>USL-1</code>: Usługa serwisowa: montaż podzespołów i testy diagnostyczne — <code>100,00 zł</code></li><li><code>USL-2</code>: Usługa serwisowa: instalacja i konfiguracja OS + sterowników — <code>100,00 zł</code></li></ul>
-<p><strong>Do oddania na Lekcję 10 (obrona ustna przy biurku):</strong></p>
+<p><strong>Do oddania na Lekcję 16 (obrona ustna przy biurku):</strong></p>
 <ol><li>Pełna tabela kosztorysu (<code>Lp. | Nazwa i kod | Specyfikacja | Ilość | Cena jedn. netto | Wartość netto | VAT | Wartość brutto</code>), podsumowanie <code>RAZEM NETTO</code> / <code>RAZEM BRUTTO</code> oraz obliczenie zapasu budżetu względem <code>4800,00 zł</code>.</li><li>Krótka notatka (<code>3–4</code> zdania): dlaczego odrzuciłeś pozycje <code>CPU-2</code>, <code>MB-2</code>, <code>RAM-2</code>, <code>SSD-2</code>, <code>PSU-2</code>, <code>MON-2</code>.</li></ol>
 <p><em>(Maksymalnie: <strong>16 pkt</strong>)</em></p>
     <h4>Wymagania na ocenę (2–6)</h4>
-    <div class="table-wrap"><table><thead><tr><th>Ocena</th><th>Próg pkt</th><th>Wymagania szczegółowe</th></tr></thead><tbody><tr><td><strong>6 (celujący)</strong></td><td><strong>16 pkt</strong></td><td>Wszystkie <code>13</code> wymaganych pozycji dobranych bezbłędnie bez żadnej pułapki, bezbłędne obliczenia netto i brutto (<code>3900,00 zł netto</code> = <code>4797,00 zł brutto</code>, zapas <code>3,00 zł</code>), kompletna tabela i bezbłędna obrona na 2 pytania kontrolne w Lekcji 10.</td></tr><tr><td><strong>5 (bardzo dobry)</strong></td><td><strong>14–15 pkt</strong></td><td>Kompletny zestaw w budżecie <code>4797,00 zł</code>, drobne niedopatrzenie w opisie uzasadnienia lub jedno zawahanie przy pytaniu weryfikującym.</td></tr><tr><td><strong>4 (dobry)</strong></td><td><strong>12–13 pkt</strong></td><td>Prawidłowe podzespoły główne i usługi; drobne potknięcie rachunkowe w pojedynczym wierszu lub pominięcie kabla DisplayPort <code>KAB-1</code>.</td></tr><tr><td><strong>3 (dostateczny)</strong></td><td><strong>8–11 pkt</strong></td><td>Poprawna struktura tabeli kosztorysu i główna platforma AM5/DDR5, ale pominięcie listwy/usługi lub drobny błąd VAT niepowodujący niekompatybilności sprzętu.</td></tr><tr><td><strong>2 (dopuszczający)</strong></td><td><strong>6–7 pkt</strong></td><td>Niepełny kosztorys z brakami pozycji wymaganych przez klienta lub błędną sumą brutto, ale wykazujący znajomość podstawowych części.</td></tr><tr><td><em>1 (niedostateczny)</em></td><td><em>0–5 pkt</em></td><td><em>Przekroczony budżet &gt; 4800 zł, wybrana niekompatybilna para (np. <code>CPU-2</code> bez GPU lub <code>RAM-2</code> na <code>MB-1</code>), brak usług/systemu lub brak obrony.</em></td></tr></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Ocena</th><th>Próg pkt</th><th>Wymagania szczegółowe</th></tr></thead><tbody><tr><td><strong>6 (celujący)</strong></td><td><strong>16 pkt</strong></td><td>Wszystkie <code>13</code> wymaganych pozycji dobranych bezbłędnie bez żadnej pułapki, bezbłędne obliczenia netto i brutto (<code>3900,00 zł netto</code> = <code>4797,00 zł brutto</code>, zapas <code>3,00 zł</code>), kompletna tabela i bezbłędna obrona na 2 pytania kontrolne w Lekcji 16.</td></tr><tr><td><strong>5 (bardzo dobry)</strong></td><td><strong>14–15 pkt</strong></td><td>Kompletny zestaw w budżecie <code>4797,00 zł</code>, drobne niedopatrzenie w opisie uzasadnienia lub jedno zawahanie przy pytaniu weryfikującym.</td></tr><tr><td><strong>4 (dobry)</strong></td><td><strong>12–13 pkt</strong></td><td>Prawidłowe podzespoły główne i usługi; drobne potknięcie rachunkowe w pojedynczym wierszu lub pominięcie kabla DisplayPort <code>KAB-1</code>.</td></tr><tr><td><strong>3 (dostateczny)</strong></td><td><strong>8–11 pkt</strong></td><td>Poprawna struktura tabeli kosztorysu i główna platforma AM5/DDR5, ale pominięcie listwy/usługi lub drobny błąd VAT niepowodujący niekompatybilności sprzętu.</td></tr><tr><td><strong>2 (dopuszczający)</strong></td><td><strong>6–7 pkt</strong></td><td>Niepełny kosztorys z brakami pozycji wymaganych przez klienta lub błędną sumą brutto, ale wykazujący znajomość podstawowych części.</td></tr><tr><td><em>1 (niedostateczny)</em></td><td><em>0–5 pkt</em></td><td><em>Przekroczony budżet &gt; 4800 zł, wybrana niekompatybilna para (np. <code>CPU-2</code> bez GPU lub <code>RAM-2</code> na <code>MB-1</code>), brak usług/systemu lub brak obrony.</em></td></tr></tbody></table></div>
   </div>
 </article>
 
     <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i startowe</h2>
+      <h2>Pliki pomocnicze i ściągi kursowe</h2>
       <ul>
-        <li><a href="../pliki/utk_2tia/cennik_hurtowni_it_inf02.csv" download>Cennik hurtowni IT i usług serwisowych (CKE INF.02)</a> — Ceny netto podzespołów i usług (wraz z pozycjami-pułapkami) do kosztorysu w L9 i pracy domowej PD2.</li>
-<li><a href="../pliki/utk_2tia/logi_diagnostyczne_smart_post.txt" download>Logi diagnostyczne S.M.A.R.T. i przypadki POST</a> — Odczyty CrystalDiskInfo (RAW w HEX) oraz zgłoszenia kodów POST do ćwiczeń w L4 i pracy domowej PD1.</li>
-<li><a href="../pliki/utk_2tia/szablon_kosztorysu_inf02.html" download>Szablon kosztorysu CKE INF.02</a> — Wzór tabeli kosztorysowej (Netto / VAT 23% / Brutto) do skopiowania do arkusza kalkulacyjnego.</li>
+        <li><a href="../pliki/utk_2tia/cennik_hurtowni_it_inf02.csv" download>Cennik hurtowni IT i usług serwisowych (CKE INF.02)</a> — Ceny netto podzespołów i usług (wraz z pozycjami-pułapkami) do kosztorysu w L13/L14 i pracy domowej PD2.</li>
+<li><a href="../pliki/utk_2tia/logi_diagnostyczne_smart_post.txt" download>Logi diagnostyczne S.M.A.R.T. i przypadki POST</a> — Odczyty CrystalDiskInfo (RAW w HEX) oraz zgłoszenia kodów POST do ćwiczeń w L5/L6 i pracy domowej PD1.</li>
+<li><a href="../pliki/utk_2tia/szablon_kosztorysu_inf02.html" download>Szablon kosztorysu CKE INF.02</a> — Wzór tabeli kosztorysowej (Netto / VAT 23% / Brutto) do skopiowania do arkusza kalkulacyjnego w L13/L14.</li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · UTK (kl. 2)</footer>
+  <script src="../assets/codes.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>

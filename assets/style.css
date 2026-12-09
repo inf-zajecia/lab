@@ -460,9 +460,19 @@ tr:nth-child(even) td { background: rgba(148, 163, 184, 0.04); }
 }
 
 @media print {
-  .site-header, .toolbar, .copy-btn, .week-toggle { display: none !important; }
+  .site-header, .toolbar, .copy-btn, .week-toggle, .print-card-btn, .code-jump-form, .lesson-actions-bar { display: none !important; }
   body { background: #fff; color: #000; }
   .week-card.collapsed .week-body { display: block !important; }
+  body.print-single .hero,
+  body.print-single .section-title,
+  body.print-single .info-panel,
+  body.print-single .site-footer,
+  body.print-single .week-card:not(.print-target) { display: none !important; }
+  body.print-single .week-card.print-target {
+    border: none;
+    box-shadow: none;
+    margin: 0;
+  }
 }
 
 /* --- ulepszenia 10-tyg --- */
@@ -495,4 +505,143 @@ tr:nth-child(even) td { background: rgba(148, 163, 184, 0.04); }
   color: var(--muted);
   font-weight: 500;
   font-size: 0.88em;
+}
+
+/* --- ulepszenia 16-tyg --- */
+.extra-tasks {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border: 1.5px dashed var(--warn);
+  border-radius: 10px;
+  background: rgba(251, 191, 36, 0.08);
+}
+.extra-tasks h4 { margin-top: 6px; color: var(--warn); }
+
+/* --- ulepszenia v2 (kody lekcji, paczki ZIP, kody startowe) --- */
+.code-jump-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.code-jump-form.hero-jump {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  max-width: 560px;
+}
+.code-jump-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.code-jump-input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 145px;
+}
+.code-jump-input.compact {
+  padding: 6px 10px;
+  width: 112px;
+  font-size: 0.84rem;
+}
+.code-jump-input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+.code-jump-msg {
+  display: none;
+  width: 100%;
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+.code-jump-msg.visible { display: block; }
+.code-badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.week-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.lesson-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.btn-zip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #059669, #0d9488);
+  color: #fff !important;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none !important;
+}
+.btn-zip:hover { filter: brightness(1.08); }
+.btn-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-alt);
+  color: var(--text) !important;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.btn-mini:hover { border-color: var(--accent); color: var(--accent) !important; }
+.starter-files-box {
+  background: rgba(5, 150, 105, 0.08);
+  border: 1px solid rgba(5, 150, 105, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+.starter-files-box ul { margin: 6px 0 0; }
+.snippets-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.05);
+}
+.snippets-box h4 { margin-top: 0; }
+.output-files-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.live-board-pill {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.highlight-pulse {
+  outline: 2.5px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
 }

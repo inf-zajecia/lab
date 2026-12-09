@@ -23,226 +23,571 @@
   <main class="container">
     <section class="hero">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
-        <span class="meta-chip">Klasa 1 · INF.04 · 10h (10 tyg.)</span>
+        <span class="meta-chip">Klasa 1 · INF.04 · 16h (16 tyg.)</span>
+        <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
         <span class="meta-chip">★ = kluczowy temat CKE</span>
       </div>
       <h1>Podstawy programowania (PP) — Klasa 1</h1>
-      <p>Skondensowany 10-tygodniowy kurs podstaw programowania dla klasy 1 pod kwalifikację INF.04 (Technik programista 351406). Obejmuje drogę od BHP pracowni, schematów blokowych ISO 5807 i zmiennych w Pythonie 3 (z porównaniami do C++) aż po pętle, kolekcje (list, str, dict, tuple), funkcje, klasyczne algorytmy liczbowe (NWD, liczby pierwsze), pliki, wyjątki i testy assert.</p>
+      <p>Całoroczny 16-tygodniowy kurs (16 lekcji, 16h: Semestr 1 T1–T7 oraz Semestr 2 T8–T16) podstaw programowania dla klasy 1 pod kwalifikację INF.04 (Technik programista 351406). Obejmuje drogę od BHP pracowni, schematów blokowych ISO 5807, zmiennych, operatorów, warunków i pętli w Pythonie 3 aż po kolekcje (list, str, dict, tuple), funkcje, klasyczne algorytmy liczbowe (dzielniki, NWD Euklidesa, liczby pierwsze), pliki tekstowe, wyjątki, testy assert, podstawy C++ oraz wstęp do programowania obiektowego (class, __init__).</p>
       <div class="action-row">
         <a class="btn-primary" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki startowe</a>
+        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj lekcji lub zadania..." aria-label="Szukaj zadań">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form" autocomplete="off">
+          <input type="text" class="code-jump-input compact" placeholder="Kod np. PP07" maxlength="6" aria-label="Kod lekcji">
+          <button type="submit" class="btn-secondary">Skocz</button>
+          <span class="code-jump-msg" role="alert"></span>
+        </form>
         <div style="display:flex;gap:8px;">
           <button type="button" id="expandAllBtn" class="btn-secondary">Rozwiń wszystkie</button>
           <button type="button" id="collapseAllBtn" class="btn-secondary">Zwiń wszystkie</button>
         </div>
       </div>
       <div class="week-pills">
-        <a class="week-pill" href="#l1">L1 ★</a>
-<a class="week-pill" href="#l2">L2 ★</a>
-<a class="week-pill" href="#l3">L3 ★</a>
-<a class="week-pill" href="#l4">L4 ★</a>
-<a class="week-pill" href="#l5">L5 ★</a>
-<a class="week-pill" href="#l6">L6 ★</a>
-<a class="week-pill" href="#l7">L7 ★</a>
-<a class="week-pill" href="#l8">L8 ★</a>
-<a class="week-pill" href="#l9">L9</a>
-<a class="week-pill" href="#l10">L10 ★</a>
+        <a class="week-pill" href="#L01">PP01 ★</a>
+<a class="week-pill" href="#L02">PP02 ★</a>
+<a class="week-pill" href="#L03">PP03 ★</a>
+<a class="week-pill" href="#L04">PP04 ★</a>
+<a class="week-pill" href="#L05">PP05 ★</a>
+<a class="week-pill" href="#L06">PP06 ★</a>
+<a class="week-pill" href="#L07">PP07 ★</a>
+<a class="week-pill" href="#L08">PP08 ★</a>
+<a class="week-pill" href="#L09">PP09 ★</a>
+<a class="week-pill" href="#L10">PP10 ★</a>
+<a class="week-pill" href="#L11">PP11 ★</a>
+<a class="week-pill" href="#L12">PP12 ★</a>
+<a class="week-pill" href="#L13">PP13</a>
+<a class="week-pill" href="#L14">PP14</a>
+<a class="week-pill" href="#L15">PP15</a>
+<a class="week-pill" href="#L16">PP16 ★</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
 <a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
-    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (10 lekcji · 10 tygodni)</h2>
-    <article class="week-card" id="l1">
+    <h2 class="section-title" id="zadania-lekcyjne">Lekcje i zadania (16 lekcji · cały rok 16 tyg.)</h2>
+    <article class="week-card" id="L01" data-code="PP01">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L1 (T1 · 1h): BHP stanowiska IT, środowisko IDE, interpreter a kompilator oraz funkcja print()</h3>
-    <button type="button" class="week-toggle">Zwiń ▲</button>
+    <h3><span class="code-badge">PP01</span><span class="star-badge">★ CKE</span> L1 (T1 · 1h): BHP stanowiska IT, środowisko IDE, interpreter a kompilator oraz funkcja print()</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Zwiń ▲</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznajemy zasady BHP i ergonomii stanowiska komputerowego pod egzamin INF.04.1 oraz sposób działania programu komputerowego. Porównujemy interpreter Pythona z kompilatorem C++ i konfigurujemy środowisko IDE (VS Code / IDLE). Piszemy pierwsze skrypty z użyciem funkcji print(), komentarzy #, parametrów sep/end i znaków specjalnych. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L1">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/PP01.zip" download>📦 Pobierz paczkę PP01.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznajemy zasady BHP i ergonomii stanowiska komputerowego pod egzamin INF.04.1 oraz sposób działania programu komputerowego. Porównujemy interpreter Pythona z kompilatorem C++ i konfigurujemy środowisko IDE (VS Code / IDLE). Piszemy pierwsze skrypty z użyciem funkcji print(), komentarzy #, parametrów sep/end i znaków specjalnych.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>PP01.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_python_inf04.html</code> — Podręczna ściągawka składni Pythona 3, operatorów, symboli ISO 5807 i porównania z C++.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 1.1: Szablon startowy wizytówki (L01_zad1.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Wpisz swoje imię, nazwisko i klasę (1TPa lub 1TPb)
+
+# TODO: Wypisz w osobnych liniach: imię, nazwę zawodu i jedną zasadę BHP
+
+# TODO: Wypisz &quot;Python&quot;, &quot;INF.04&quot;, &quot;1TP&quot; jednym wywołaniem print(..., sep=&quot; | &quot;)
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 1.2: Szkielet ramki banera (L01_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Górna krawędź (42 znaki &#x27;=&#x27;)
+print(&quot;==========================================&quot;)
+# TODO: Dopisz 3 środkowe linie ramki w formacie &quot;|  ...  |&quot; (każda dokładnie 42 znaki)
+
+# TODO: Dolna krawędź (42 znaki &#x27;=&#x27;)
+</code></pre></div></div>
     <h4>Ćw. 1.1: Wizytówka w konsoli, komentarz oraz sep/end</h4>
 <p>Utwórz plik <code>L01_zad1.py</code>. Na samej górze wpisz komentarz <code>#</code> ze swoim imieniem i klasą (<code>1TPa</code> lub <code>1TPb</code>). Następnie za pomocą funkcji <code>print()</code> wypisz:</p>
 <ol><li>W osobnych liniach: swoje imię, nazwę zawodu (<code>Technik programista 351406</code>) oraz jedną zasadę BHP z pracowni.</li><li>W czwartej linii połącz słowa <code>Python</code>, <code>INF.04</code> i <code>1TP</code> jednym wywołaniem <code>print(..., sep=&quot; | &quot;)</code>.</li></ol>
 <h4>Ćw. 1.2: Równy baner pracowni z wywołań print()</h4>
 <p>Utwórz plik <code>L01_zad2.py</code>. Za pomocą pięciu wywołań <code>print()</code> narysuj w terminalu równą ramkę ze znaków <code>=</code> oraz <code>|</code>:</p>
-<ul><li>wiersz 1 i 5: linia z 42 znaków <code>=</code>,</li><li>wiersze 2–4: nazwa szkoły (<code>TECHNIKUM COSINUS GDAŃSK</code>), nazwa przedmiotu (<code>Podstawy programowania</code>) i kwalifikacja (<code>Cel: Kwalifikacja INF.04</code>).</li></ul>
+<ul><li>wiersz 1 i 5: linia z 42 znaków <code>=</code>,</li><li>wiersze 2–4: nazwa szkoły (<code>TECHNIKUM COSINUS GDAŃSK - PRACOWNIA</code>), nazwa przedmiotu (<code>Podstawy programowania</code>) i kwalifikacja (<code>Cel: Kwalifikacja INF.04</code>).</li></ul>
 <p>Zadbaj, aby prawe kreski <code>|</code> stały dokładnie w jednej kolumnie.</p>
-<h4>Ćw. 1.3 ⭐: Mini-tabela Python vs C++ w jednym print()</h4>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 1.3 ⭐: Mini-tabela Python vs C++ w jednym print()</h4>
 <p>Utwórz plik <code>L01_zad3.py</code>. Wykorzystaj <strong>dokładnie jedno</strong> wywołanie <code>print()</code>, aby przy pomocy <code>\n</code> (nowa linia) oraz <code>\t</code> (tabulator) wyświetlić 3-wierszową mini-tabelę:</p>
 <ul><li>Nagłówek: <code>Język</code>, <code>Typ</code>, <code>Przykład wypisania</code></li><li>Wiersz 1: <code>Python</code>, <code>Interpreter</code>, <code>print(&quot;Hej&quot;)</code></li><li>Wiersz 2: <code>C++</code>, <code>Kompilator</code>, <code>cout &lt;&lt; &quot;Hej&quot;;</code></li></ul>
+<h4>⭐ Zadanie dodatkowe: Ćw. 1.4 ⭐: Pasek ładowania bez nowej linii (end)</h4>
+<p>Utwórz plik <code>L01_zad4.py</code>. Za pomocą <strong>trzech osobnych</strong> wywołań <code>print()</code> wypisz komunikat w <strong>jednej linii</strong>: <code>Pobieranie [###] 100% — Gotowe!</code>, używając parametru <code>end=&quot;&quot;</code> lub <code>end=&quot; &quot;</code> w pierwszych dwóch wywołaniach.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L01_zad1.py</code>, <code>L01_zad2.py</code>, <code>L01_zad3.py</code>, <code>L01_zad4.py</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l2">
+<article class="week-card collapsed" id="L02" data-code="PP02">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L2 (T2 · 1h): Algorytmy, specyfikacja problemu, schematy blokowe (ISO 5807) i pseudokod</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP02</span><span class="star-badge">★ CKE</span> L2 (T2 · 1h): Algorytmy, specyfikacja problemu i schematy blokowe (ISO 5807)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Uczymy się projektować rozwiązanie problemu przed napisaniem kodu: od określenia danych wejściowych, wyjściowych i warunków brzegowych po schemat blokowy i pseudokod. Poznajemy 5 podstawowych symboli schematów blokowych wg normy ISO 5807 oraz typowe pułapki (brak etykiet TAK/NIE, pomylenie równoległoboku z prostokątem). Ćwiczymy też wzorzec szukania maksimum z trzech liczb i ręczne śledzenie algorytmu. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L2">🎞️ Slajdy tej lekcji →</a></p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Uczymy się projektować rozwiązanie problemu przed napisaniem kodu: od określenia danych wejściowych, wyjściowych i warunków brzegowych po schemat blokowy i pseudokod. Poznajemy 5 podstawowych symboli schematów blokowych wg normy ISO 5807 oraz typowe pułapki (brak etykiet TAK/NIE, pomylenie równoległoboku z prostokątem). Ćwiczymy też wzorzec szukania maksimum z trzech liczb i ręczne śledzenie algorytmu.</p>
+    
+    
     <h4>Ćw. 2.1: Specyfikacja i lista kroków – prostokąt</h4>
 <p>Napisz pełną specyfikację problemu (Dane wejściowe, Dane wyjściowe, Założenia) oraz listę kroków dla algorytmu obliczającego <strong>pole</strong> i <strong>obwód prostokąta</strong> o bokach <code>a</code> i <code>b</code>. Wykonaj test ręczny: jakie wartości wypisze algorytm dla <code>a = 5</code> oraz <code>b = 3</code>?</p>
 <h4>Ćw. 2.2: Schemat blokowy i pseudokod – automat biletowy SKM</h4>
 <p>Zaprojektuj <strong>schemat blokowy</strong> (ISO 5807) oraz <strong>pseudokod</strong> dla automatu biletowego:</p>
 <ol><li>Wczytuje od pasażera kwotę <code>kasa</code> (w zł).</li><li>Bilet kosztuje <code>4.80</code> zł.</li><li>Jeśli środków wystarczy na zakup biletu, oblicza resztę i wypisuje komunikat o wydaniu biletu i reszcie.</li><li>W przeciwnym razie oblicza, ile brakuje, i wypisuje odpowiedni komunikat.</li></ol>
-<h4>Ćw. 2.3 ⭐: Największa z trzech liczb i śledzenie ręczne</h4>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 2.3 ⭐: Największa z trzech liczb i śledzenie ręczne</h4>
 <p>Narysuj schemat blokowy oraz napisz pseudokod algorytmu wczytującego trzy liczby całkowite <code>a</code>, <code>b</code>, <code>c</code> i wypisującego <strong>największą</strong> z nich. Przeprowadź śledzenie ręczne dla zestawu testowego <code>a = 12</code>, <code>b = 27</code>, <code>c = 19</code>.</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 2.4 ⭐: Wartość bezwzględna |x| w schemacie blokowym</h4>
+<p>Zaprojektuj pseudokod i schemat blokowy obliczający wartość bezwzględną <code>|x|</code> dla wczytanej liczby <code>x</code>, a następnie przetestuj go ręcznie dla <code>x = -14</code> oraz <code>x = 0</code>.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l3">
+<article class="week-card collapsed" id="L03" data-code="PP03">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L3 (T3 · 1h): Zmienne, typy danych (int, float, str, bool), konwersja (input()) oraz operatory arytmetyczne i logiczne (Python vs C++)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP03</span><span class="star-badge">★ CKE</span> L3 (T3 · 1h): Zmienne, typy danych (int, float, str, bool), konwersja (input()) i f-stringi</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Poznajemy zmienne w pamięci RAM, konwencję snake_case oraz cztery podstawowe typy danych (int, float, str, bool) w Pythonie i C++. Omawiamy złotą zasadę funkcji input() (zawsze zwraca str), jawną konwersję typów oraz formatowanie wyników f-stringami. Opanowujemy wszystkie operatory arytmetyczne (w tym //, %, **), porównania (== vs =) oraz operatory logiczne (and/or/not vs &amp;&amp;/||/!). <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L3">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 3.1: Typy proste i przelicznik czasu filmu</h4>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznajemy zmienne w pamięci RAM, konwencję snake_case oraz cztery podstawowe typy danych (int, float, str, bool) wraz z typowaniem dynamicznym Pythona. Omawiamy złotą zasadę funkcji input() (zawsze zwraca str), jawną konwersję typów int()/float()/str() oraz czytelne formatowanie wyników f-stringami (w tym :.1f i :.2f).</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 3.1: Szablon typów i kalkulatora wieku (L03_zad1.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Utwórz zmienne imie (str), klasa (str), srednia_ocen (float), czy_zdal (bool)
+# TODO: Wypisz wartości oraz ich typy funkcją type(...)
+
+# TODO: Wczytaj rok_urodzenia używając int(input(...))
+# TODO: Oblicz wiek w 2026 roku i wypisz wynik f-stringiem
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 3.2: Szablon wejścia i formatowania float (L03_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Wczytaj dystans_km i predkosc_kmh jako float(input(...))
+# TODO: Oblicz czas_min i wypisz z dokładnością :.1f
+
+# TODO: Wczytaj cena_netto (float), oblicz cena_brutto (VAT 23%) i wypisz z :.2f
+</code></pre></div></div>
+    <h4>Ćw. 3.1: Typy proste (type()) i przelicznik wieku</h4>
 <p>Utwórz plik <code>L03_zad1.py</code>:</p>
-<ol><li>Utwórz zmienne <code>tytul_filmu</code> (<code>str</code>) i <code>czy_obejrzany</code> (<code>bool</code>), a następnie wypisz ich wartości oraz typy za pomocą <code>type()</code>.</li><li>Wczytaj z klawiatury całkowitą liczbę minut (<code>int(input(...))</code>), np. <code>145</code>.</li><li>Za pomocą <code>//</code> i <code>%</code> oblicz liczbę pełnych godzin i pozostałych minut oraz kwadrat liczby minut (<code>**</code>), wypisując wynik f-stringiem (np. <code>145 min to 2 godz. i 25 min.</code>).</li></ol>
-<h4>Ćw. 3.2: Czas dojazdu (float, f-string) i detektyw liczb (bool)</h4>
+<ol><li>Utwórz zmienne <code>imie</code> (<code>str</code>), <code>klasa</code> (<code>str</code>), <code>srednia_ocen</code> (<code>float</code>) i <code>czy_zdal</code> (<code>bool</code>), a następnie wypisz ich wartości oraz typy za pomocą <code>type()</code>.</li><li>Wczytaj <code>rok_urodzenia = int(input(...))</code>, oblicz wiek w roku <code>2026</code> i wypisz wynik f-stringiem: <code>Cześć &lt;imie&gt;! W 2026 r. kończysz &lt;wiek&gt; lat.</code></li></ol>
+<h4>Ćw. 3.2: Kalkulator czasu dojazdu i ceny brutto (float + f-string)</h4>
 <p>Napisz program <code>L03_zad2.py</code>:</p>
-<ol><li>Pobierz <code>imie</code> (<code>str</code>), <code>dystans</code> w km (<code>float</code>) i <code>predkosc</code> w km/h (<code>float</code>). Oblicz czas przejazdu w minutach <code>(dystans / predkosc) * 60</code> i wypisz f-stringiem z dokładnością <code>:.1f</code>.</li><li>Następnie wczytaj liczbę całkowitą <code>n</code> i bez użycia <code>if</code> wypisz wartości <code>True</code>/<code>False</code> dla 3 zdań: czy <code>n</code> jest parzysta, czy dzieli się przez <code>3</code> i <code>5</code> jednocześnie, oraz czy leży <strong>poza</strong> przedziałem <code>[10, 50]</code>.</li></ol>
-<h4>Ćw. 3.3 ⭐: Bankomat wydający resztę + odpowiednik C++</h4>
-<p>Napisz program <code>L03_zad3.py</code>, który wczyta całkowitą kwotę do wypłaty (np. <code>88</code>) i używając <code>//</code> oraz <code>%</code> obliczy minimalną liczbę banknotów <code>50 zł</code>, <code>20 zł</code>, <code>10 zł</code> i monet <code>1 zł</code>. Na końcu pliku w komentarzu <code>#</code> zapisz, jak w języku <strong>C++</strong> zapisałbyś zmienną logiczną sprawdzającą podzielność liczby <code>n</code> jednocześnie przez <code>3</code> i <code>5</code>.</p>
+<ol><li>Pobierz od użytkownika <code>dystans_km</code> (<code>float</code>) oraz <code>predkosc_kmh</code> (<code>float</code>), oblicz czas przejazdu w minutach <code>(dystans_km / predkosc_kmh) * 60</code> i wypisz f-stringiem z dokładnością do 1 miejsca po kropce (<code>:.1f</code>).</li><li>Pobierz <code>cena_netto</code> (<code>float</code>), oblicz <code>cena_brutto = cena_netto * 1.23</code> (VAT 23%) i wypisz wynik w formacie <code>Netto: X.XX zł | Brutto: Y.YY zł</code> (<code>:.2f</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 3.3 ⭐: Zamiana wartości dwóch zmiennych i konwersja typów</h4>
+<p>Napisz program <code>L03_zad3.py</code>, który wczyta dwa napisy <code>a</code> i <code>b</code>, wypisze je przed zamianą, zamieni ich wartości miejscami <strong>w jednej linii</strong> (<code>a, b = b, a</code>) bez zmiennej pomocniczej, a następnie wypisze je po zamianie oraz sprawdzi długość połączonego napisu <code>a + b</code> przez <code>len()</code>.</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 3.4 ⭐: Kalkulator kosztu paliwa na trasę</h4>
+<p>Napisz program <code>L03_zad4.py</code>, który wczyta <code>trasa_km</code> (<code>float</code>), <code>spalanie_na_100</code> (<code>float</code>) i <code>cena_litra</code> (<code>float</code>), a następnie wypisze jednym f-stringiem zużycie paliwa (<code>:.2f</code> l) i całkowity koszt przejazdu (<code>:.2f</code> zł).</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L03_zad1.py</code>, <code>L03_zad2.py</code>, <code>L03_zad3.py</code>, <code>L03_zad4.py</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l4">
+<article class="week-card collapsed" id="L04" data-code="PP04">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L4 (T4 · 1h): Instrukcje warunkowe if, elif, else oraz zagnieżdżanie warunków</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP04</span><span class="star-badge">★ CKE</span> L4 (T4 · 1h): Operatory arytmetyczne (//, %, **), porównania i logiczne (Python vs C++)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Wprowadzamy instrukcje sterujące przepływem programu: if, elif oraz else wraz z rygorem wcięć (4 spacje) i dwukropków. Wyjaśniamy krytyczną różnicę między pojedynczym łańcuchem if/elif/else a kilkoma niezależnymi instrukcjami if oraz znaczenie kolejności warunków. Ćwiczymy zagnieżdżanie warunków i odporne porównywanie tekstów przez .strip().lower(). <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L4">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 4.1: Badanie znaku i parzystości liczby</h4>
-<p>Napisz program <code>L04_zad1.py</code>, który wczyta liczbę całkowitą <code>x</code>:</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Opanowujemy wszystkie 7 operatorów arytmetycznych Pythona ze szczególnym naciskiem na dzielenie całkowite (//), resztę modulo (%) oraz potęgowanie (**). Wyjaśniamy różnicę między dzieleniem / w Pythonie a C++, operatory porównania (== vs =) oraz złożone wyrażenia logiczne (and, or, not vs &amp;&amp;, ||, !).</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 4.1: Szablon przelicznika minut i cyfr (L04_zad1.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>minuty = int(input(&quot;Podaj liczbę minut: &quot;))
+# TODO: Oblicz pełne godziny (// 60) i resztę minut (% 60), wypisz f-stringiem
+
+k = int(input(&quot;Podaj liczbę całkowitą k: &quot;))
+# TODO: Wypisz sześcian (k ** 3) oraz ostatnią cyfrę (abs(k) % 10)
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 4.2: Szablon detektywa liczb bez if (L04_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>n = int(input(&quot;Podaj liczbę całkowitą n: &quot;))
+# TODO: Wypisz True/False bez użycia instrukcji if dla 4 warunków:
+# 1) parzystość (% 2 == 0)
+# 2) podzielność przez 3 i 5 jednocześnie
+# 3) liczba wewnątrz przedziału [10, 50]
+# 4) liczba poza przedziałem [10, 50]
+</code></pre></div></div>
+    <h4>Ćw. 4.1: Przelicznik minut, potęga i ostatnia cyfra (//, %, **)</h4>
+<p>Utwórz plik <code>L04_zad1.py</code>:</p>
+<ol><li>Wczytaj całkowitą liczbę minut (<code>int(input(...))</code>), np. <code>145</code>.</li><li>Za pomocą <code>//</code> i <code>%</code> oblicz liczbę pełnych godzin i pozostałych minut oraz wypisz f-stringiem (np. <code>145 min to 2 godz. i 25 min.</code>).</li><li>Wczytaj liczbę całkowitą <code>k</code> i bez zamiany na napis wypisz jej <strong>sześcian</strong> (<code>k ** 3</code>) oraz <strong>ostatnią cyfrę</strong> (<code>abs(k) % 10</code>).</li></ol>
+<h4>Ćw. 4.2: Detektyw liczb (operatory porównania i logiczne)</h4>
+<p>Napisz program <code>L04_zad2.py</code>, który wczyta liczbę całkowitą <code>n</code> i <strong>bez użycia <code>if</code></strong> wypisze wartości <code>True</code>/<code>False</code> dla czterech zdań:</p>
+<ol><li>Czy <code>n</code> jest liczbą parzystą?</li><li>Czy <code>n</code> dzieli się jednocześnie przez <code>3</code> i <code>5</code>?</li><li>Czy <code>n</code> leży <strong>wewnątrz</strong> przedziału <code>[10, 50]</code>?</li><li>Czy <code>n</code> leży <strong>poza</strong> przedziałem <code>[10, 50]</code>?</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 4.3 ⭐: Bankomat wydający resztę + odpowiednik C++</h4>
+<p>Napisz program <code>L04_zad3.py</code>, który wczyta całkowitą kwotę do wypłaty (np. <code>88</code>) i używając <code>//</code> oraz <code>%</code> obliczy minimalną liczbę banknotów <code>50 zł</code>, <code>20 zł</code>, <code>10 zł</code> i monet <code>1 zł</code>. Na końcu pliku w komentarzu <code>#</code> zapisz, jak w języku <strong>C++</strong> zadeklarowałbyś zmienną <code>bool</code>, która sprawdza podzielność <code>n</code> przez <code>3</code> i <code>5</code> jednocześnie.</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 4.4 ⭐: Rok przestępny jako wyrażenie logiczne</h4>
+<p>Napisz plik <code>L04_zad4.py</code>, który wczyta <code>rok</code> (<code>int</code>) i wypisze <code>True</code>/<code>False</code>, czy jest przestępny (reguła: dzieli się przez <code>4</code> i nie dzieli się przez <code>100</code>, <strong>lub</strong> dzieli się przez <code>400</code>). Przetestuj dla <code>2000</code>, <code>1900</code> i <code>2024</code>.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L04_zad1.py</code>, <code>L04_zad2.py</code>, <code>L04_zad3.py</code>, <code>L04_zad4.py</code></p>
+  </div>
+</article>
+<article class="week-card collapsed" id="L05" data-code="PP05">
+  <div class="week-header">
+    <h3><span class="code-badge">PP05</span><span class="star-badge">★ CKE</span> L5 (T5 · 1h): Instrukcje warunkowe if, elif, else i zagnieżdżanie warunków</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Wprowadzamy instrukcje sterujące przepływem programu: if, elif oraz else wraz z rygorem wcięć (4 spacje) i dwukropków. Wyjaśniamy krytyczną różnicę między pojedynczym łańcuchem if/elif/else a kilkoma niezależnymi instrukcjami if oraz znaczenie kolejności warunków. Ćwiczymy zagnieżdżanie warunków i odporne porównywanie tekstów przez .strip().lower().</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 5.1: Szkielet dwóch niezależnych instrukcji if (L05_zad1.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>x = int(input(&quot;Podaj liczbę całkowitą x: &quot;))
+
+# TODO: Blok 1 (if / elif / else) — sprawdź, czy x jest dodatnia, ujemna czy równa zero
+
+# TODO: Blok 2 (osobny if / else) — sprawdź parzystość liczby x (x % 2 == 0)
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 5.2: Szkielet kasy biletowej z .strip().lower() (L05_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>wiek = int(input(&quot;Podaj wiek klienta: &quot;))
+legitymacja = input(&quot;Czy masz ważną legitymację? (tak/nie): &quot;).strip().lower()
+
+# TODO: Napisz łańcuch if / elif / else w kolejności od błędnego wieku i dziecka &lt; 7 lat
+</code></pre></div></div>
+    <h4>Ćw. 5.1: Badanie znaku i parzystości liczby</h4>
+<p>Napisz program <code>L05_zad1.py</code>, który wczyta liczbę całkowitą <code>x</code>:</p>
 <ol><li>Za pomocą jednego bloku <code>if / elif / else</code> wypisz, czy liczba jest <strong>dodatnia</strong>, <strong>ujemna</strong>, czy <strong>równa zero</strong>.</li><li>Drugą, niezależną instrukcją <code>if / else</code> wypisz, czy liczba jest <strong>parzysta</strong>, czy <strong>nieparzysta</strong>.</li></ol>
-<h4>Ćw. 4.2: Kasa biletowa kina w Gdańsku</h4>
-<p>Napisz program <code>L04_zad2.py</code> wyliczający cenę biletu (cena bazowa <code>32 zł</code>). Pobierz <code>wiek</code> (<code>int</code>) oraz odpowiedź o ważną legitymację (<code>&quot;tak&quot;</code>/<code>&quot;nie&quot;</code>, użyj <code>.strip().lower()</code>). Zastosuj reguły:</p>
+<h4>Ćw. 5.2: Kasa biletowa kina w Gdańsku</h4>
+<p>Napisz program <code>L05_zad2.py</code> wyliczający cenę biletu (cena bazowa <code>32 zł</code>). Pobierz <code>wiek</code> (<code>int</code>) oraz odpowiedź o ważną legitymację (<code>&quot;tak&quot;</code>/<code>&quot;nie&quot;</code>, użyj <code>.strip().lower()</code>). Zastosuj reguły:</p>
 <ul><li>wiek <code>&lt; 0</code> lub <code>&gt; 120</code> → wypisz <code>&quot;Błędny wiek!&quot;</code>,</li><li>dziecko poniżej <code>7</code> lat → <code>0 zł</code>,</li><li>osoba do <code>26</code> lat <strong>z ważną legitymacją</strong> → <code>19 zł</code>,</li><li>senior od <code>65</code> lat wzwyż → <code>21 zł</code>,</li><li>pozostali → <code>32 zł</code>.</li></ul>
-<h4>Ćw. 4.3 ⭐: Czy powstanie trójkąt? (zagnieżdżone if)</h4>
-<p>Napisz program <code>L04_zad3.py</code>, który wczyta trzy długości boków <code>a</code>, <code>b</code>, <code>c</code> (<code>float</code>):</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 5.3 ⭐: Czy powstanie trójkąt? (zagnieżdżone if)</h4>
+<p>Napisz program <code>L05_zad3.py</code>, który wczyta trzy długości boków <code>a</code>, <code>b</code>, <code>c</code> (<code>float</code>):</p>
 <ol><li>Najpierw sprawdź, czy wszystkie boki są dodatnie (<code>&gt; 0</code>). Jeśli nie — wypisz błąd.</li><li>W przeciwnym razie (zagnieżdżony <code>if</code>) sprawdź warunek istnienia trójkąta (<code>a + b &gt; c and a + c &gt; b and b + c &gt; a</code>).</li><li>Jeśli trójkąt może powstać, określ jego rodzaj: <strong>równoboczny</strong>, <strong>równoramienny</strong> czy <strong>różnoboczny</strong>.</li></ol>
+<h4>⭐ Zadanie dodatkowe: Ćw. 5.4 ⭐: Bezpieczne dzielenie z ochroną przed zerem</h4>
+<p>Napisz program <code>L05_zad4.py</code>, który wczyta dwie liczby rzeczywiste <code>a</code> i <code>b</code> oraz znak działania (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>) oczyszczony <code>.strip()</code>. Obsłuż wszystkie 4 działania w <code>if/elif/else</code>, zabezpieczając <code>/</code> przed <code>b == 0</code> oraz nieznany znak w <code>else</code>.</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L05_zad1.py</code>, <code>L05_zad2.py</code>, <code>L05_zad3.py</code>, <code>L05_zad4.py</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l5">
+<article class="week-card collapsed" id="L06" data-code="PP06">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L5 (T5 · 1h): Pętle for (range()), while, break i continue – sumowanie i walidacja danych</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP06</span><span class="star-badge">★ CKE</span> L6 (T6 · 1h): Pętla for (range()) oraz pętla while, break i continue</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Automatyzujemy powtarzalne obliczenia za pomocą pętli iteracyjnej for i funkcji range() w wariantach 1-, 2- i 3-argumentowych. Poznajemy wzorce akumulatora (sumowanie) i licznika oraz pętlę warunkową while do zadań o nieznanej liczbie kroków i walidacji danych. Uczymy się bezpiecznie sterować pętlą przez instrukcje break i continue. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L5">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 5.1: Trzy serie range() oraz sumator liczb</h4>
-<p>Napisz program <code>L05_zad1.py</code>:</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Automatyzujemy powtarzalne obliczenia za pomocą pętli iteracyjnej for i funkcji range() w wariantach 1-, 2- i 3-argumentowych. Poznajemy wzorce akumulatora (sumowanie) i licznika oraz pętlę warunkową while do zadań o nieznanej liczbie kroków i walidacji danych. Uczymy się bezpiecznie sterować pętlą przez instrukcje break i continue oraz wycinać cyfry liczby przez % 10 i // 10.</p>
+    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 6.1: Szkielet serii range() i sumatora (L06_zad1.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Wypisz 3 serie liczb pętlami for z range(..., end=&quot; &quot;)
+
+n = int(input(&quot;Ile liczb chcesz wprowadzić? &quot;))
+if n &lt;= 0:
+    print(&quot;Brak liczb do obliczeń.&quot;)
+else:
+    # TODO: Wyzeruj akumulator suma oraz licznik dodatnie PRZED pętlą
+    # TODO: W pętli for wczytaj n liczb i zaktualizuj zmienne
+    # TODO: Wypisz sumę, średnią (:.2f) i liczbę dodatnich
+    pass
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 6.2: Szkielet dziennika ocen (L06_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>suma = 0
+ile = 0
+
+while True:
+    ocena = int(input(&quot;Podaj ocenę (1-6, 0 kończy): &quot;))
+    # TODO: Najpierw obsłuż zakończenie (0 -&gt; break)
+    # TODO: Odrzuć błędne oceny spoza 1..6 (komunikat + continue)
+    # TODO: Dodaj poprawną ocenę do suma i zwiększ ile
+
+# TODO: Zabezpiecz średnią przed dzieleniem przez zero (ile == 0)
+</code></pre></div></div>
+    <h4>Ćw. 6.1: Trzy serie range() oraz sumator liczb</h4>
+<p>Napisz program <code>L06_zad1.py</code>:</p>
 <ol><li>Trzema pętlami <code>for</code> wypisz w trzech osobnych liniach (<code>end=&quot; &quot;</code>): liczby <code>1..12</code>, parzyste <code>2..20</code> oraz odliczanie <code>10..1</code> zakończone napisem <code>START!</code>.</li><li>Następnie pobierz <code>n</code> (<code>int</code>), wczytaj dokładnie <code>n</code> liczb całkowitych i wypisz ich <strong>sumę</strong>, <strong>średnią</strong> oraz <strong>liczbę wartości dodatnich (<code>&gt; 0</code>)</strong> (dla <code>n &lt;= 0</code> wypisz komunikat o braku danych).</li></ol>
-<h4>Ćw. 5.2: Inteligentny dziennik ocen (while, break, continue)</h4>
-<p>Napisz program <code>L05_zad2.py</code> działający w pętli <code>while True:</code>:</p>
+<h4>Ćw. 6.2: Inteligentny dziennik ocen (while, break, continue)</h4>
+<p>Napisz program <code>L06_zad2.py</code> działający w pętli <code>while True:</code>:</p>
 <ul><li>Wpisanie <code>0</code> kończy wprowadzanie (<code>break</code>).</li><li>Wpisanie liczby spoza zakresu <code>1..6</code> wypisuje ostrzeżenie i pomija krok instrukcją <code>continue</code> (nie dolicza do sumy ani licznika!).</li><li>Poprawne oceny (<code>1..6</code>) zlicza i sumuje.</li><li>Po pętli wypisuje liczbę ocen i średnią (<code>:.2f</code>), a przy 0 ocen komunikat o braku danych (bez dzielenia przez zero!).</li></ul>
-<h4>Ćw. 5.3 ⭐: Suma cyfr liczby z walidacją wejścia</h4>
-<p>Napisz program <code>L05_zad3.py</code>, który wczyta od użytkownika dodatnią liczbę całkowitą <code>n</code> (jeśli <code>n &lt;= 0</code>, proś w pętli <code>while</code> ponownie aż do skutku). Następnie pętlą <code>while n &gt; 0:</code>, wykorzystując <code>% 10</code> i <code>// 10</code>, oblicz i wypisz sumę wszystkich cyfr podanej liczby (np. dla <code>582</code> wynik to <code>15</code>).</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 6.3 ⭐: Suma cyfr liczby z walidacją wejścia</h4>
+<p>Napisz program <code>L06_zad3.py</code>, który wczyta od użytkownika dodatnią liczbę całkowitą <code>n</code> (jeśli <code>n &lt;= 0</code>, proś w pętli <code>while</code> ponownie aż do skutku). Następnie pętlą <code>while n &gt; 0:</code>, wykorzystując <code>% 10</code> i <code>// 10</code>, oblicz i wypisz sumę wszystkich cyfr podanej liczby (np. dla <code>582</code> wynik to <code>15</code>).</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 6.4 ⭐: Tabliczka mnożenia dla wybranej liczby + silnia</h4>
+<p>Napisz plik <code>L06_zad4.py</code>, który wczyta <code>n</code> (<code>1..10</code>), wypisze dla niego tabliczkę mnożenia <code>n × 1 .. n × 10</code> w pętli <code>for</code>, a następnie policzy silnię <code>n!</code> (iloczyn <code>1 * 2 * ... * n</code>, pamiętaj, że akumulator mnożenia startuje od <code>1</code>, nie od <code>0</code>!).</p></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L06_zad1.py</code>, <code>L06_zad2.py</code>, <code>L06_zad3.py</code>, <code>L06_zad4.py</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l6">
+<article class="week-card collapsed" id="L07" data-code="PP07">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L6 (T6 · 1h): Sprawdzian 1 (L1–L5) oraz listy (list) – indeksowanie, metody i iteracja</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP07</span><span class="star-badge">★ CKE</span> L7 (T7 · 1h): Sprawdzian 1 (L1–L6) i warsztat debugowania błędów</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Przeprowadzamy praktyczny Sprawdzian 1 z zakresu L1–L5: diagnozowanie błędów terminala oraz napisanie programu z warunkami i pętlami. W drugiej części lekcji poznajemy pierwszą kolekcję danych — listy (list): indeksowanie dodatnie i ujemne, wycinki (slicing) oraz kluczowe metody. Zwracamy szczególną uwagę na pułapkę metod działających w miejscu (.sort() → None vs sorted()) oraz iterację po elementach. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L6">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 6.1 (Sprawdzian 1 – Debugowanie): Napraw 5 błędów</h4>
-<p>Skopiuj poniższy kod do pliku <code>L06_zad1.py</code> i napraw <strong>5 błędów</strong> (składniowych, typów i logicznych), tak aby wczytał liczbę całkowitą <code>n</code> i wypisał sumę wszystkich liczb parzystych od <code>1</code> do <code>n</code> włącznie (dla <code>n = 6</code> wynik to <code>12</code>):</p>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/PP07.zip" download>📦 Pobierz paczkę PP07.zip</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przeprowadzamy praktyczny Sprawdzian 1 z zakresu L1–L6 (zmienne, typy, operatory, instrukcje warunkowe i pętle) oraz warsztat systematycznego debugowania błędów składniowych, typów i błędów logicznych. Uczniowie uczą się czytać komunikaty traceback od ostatniej linii, śledzić wartości zmiennych krok po kroku oraz stosować wzorzec maks = None przy szukaniu maksimum.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>PP07.zip</code> (wypakuj przed pracą):</strong><ul><li><code>L07_zad1.py</code> — Gotowy plik startowy do Ćw. 7.1 (zawiera 5 błędów do naprawienia na Sprawdzianie 1).</li>
+<li><code>L07_zad3.py</code> — Gotowy plik startowy do Ćw. 7.3 (zawiera 3 ciche błędy logiczne do wykrycia i naprawy).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Ćw. 7.1: Kod startowy do naprawy (L07_zad1.py z PP07.zip) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># Ćw. 7.1 — Napraw 5 błędów (dla n = 6 wynik ma wynosić 12)
+n = input(&quot;Podaj górny zakres n: &quot;)
+suma = 0
+for i in range(1, n)
+    if i % 2 = 0:
+    suma = suma + i
+print(&quot;Suma parzystych:&quot;, suma)</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 7.2: Szkielet analizatora temperatur (L07_zad2.py) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># TODO: Zainicjuj zmienne przed pętlą: suma, licznik dni mroźnych i maksimum
+
+for dzien in range(1, 6):
+    # TODO: Wczytaj temperaturę jako float
+    # TODO: Zwaliduj pętlą while zakres od -45.0 do +45.0
+    # TODO: Zaktualizuj sumę, dni mroźne (&lt; 0) oraz maksimum
+    pass
+
+# TODO: Wypisz średnią (:.1f), liczbę dni mroźnych oraz najwyższą temperaturę
+</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Ćw. 7.3: Kod startowy z błędami logicznymi (L07_zad3.py z PP07.zip) (python)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># Ćw. 7.3 — Wykryj i napraw 3 ciche błędy logiczne
+ile = 0
+while True:
+    suma = 0
+    x = int(input(&quot;Liczba (0 kończy): &quot;))
+    if x &lt; 0:
+        continue
+    if x == 0:
+        break
+    suma += x
+    ile += 1
+print(&quot;Średnia:&quot;, suma / ile)</code></pre></div></div>
+    <h4>Ćw. 7.1 (Sprawdzian 1 – Debugowanie): Napraw 5 błędów</h4>
+<p>Otwórz gotowy plik <code>L07_zad1.py</code> z paczki <code>PP07.zip</code> (nie przepisuj go ręcznie!) i napraw <strong>5 błędów</strong> (składniowych, typów i logicznych), tak aby wczytał liczbę całkowitą <code>n</code> i wypisał sumę wszystkich liczb parzystych od <code>1</code> do <code>n</code> włącznie (dla <code>n = 6</code> wynik to <code>12</code>):</p>
 <div class="code-wrap"><div class="code-bar"><span>python</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>n = input(&quot;Podaj górny zakres n: &quot;)
 suma = 0
 for i in range(1, n)
     if i % 2 = 0:
     suma = suma + i
 print(&quot;Suma parzystych:&quot;, suma)</code></pre></div>
-<h4>Ćw. 6.2 (Sprawdzian 1 – Program): Analizator temperatur tygodnia</h4>
-<p>Napisz samodzielnie program <code>L06_zad2.py</code>:</p>
+<h4>Ćw. 7.2 (Sprawdzian 1 – Program): Analizator temperatur tygodnia</h4>
+<p>Napisz samodzielnie program <code>L07_zad2.py</code>:</p>
 <ol><li>W pętli <code>for</code> dla <code>5</code> dni roboczych (Dzień 1 do 5) pobierz temperaturę (<code>float</code>).</li><li>Każdą wartość zwaliduj pętlą <code>while</code> — akceptujemy wyłącznie zakres od <code>-45.0</code> do <code>+45.0</code>°C.</li><li>Oblicz i wypisz średnią temperaturę (<code>:.1f</code>), liczbę dni mroźnych (<code>&lt; 0</code>) oraz <strong>najwyższą</strong> temperaturę (zadbaj, by działało też dla samych temperatur ujemnych!).</li></ol>
-<h4>Ćw. 6.3: Listy – metody, wycinki i filtr zdawalności INF.04</h4>
-<p>Napisz program <code>L06_zad3.py</code>:</p>
-<ol><li>Utwórz listę <code>gry = [&quot;Minecraft&quot;, &quot;CS2&quot;, &quot;Wiedźmin 3&quot;, &quot;Cyberpunk&quot;]</code>, dodaj na koniec <code>&quot;Valorant&quot;</code> (<code>.append()</code>), usuń element pod indeksem <code>1</code> (<code>.pop(1)</code>), a następnie wypisz pierwszy element, ostatni (<code>[-1]</code>) i wycinek dwóch środkowych (<code>[1:3]</code>).</li><li>Dla listy <code>procenty = [42, 88, 15, 73, 50, 91, 30, 64]</code> utwórz nową listę <code>zdane</code> z wynikami <code>&gt;= 50</code>, posortuj ją <strong>malejąco</strong> (<code>.sort(reverse=True)</code>) i wypisz ją wraz z liczbą osób, które zdały.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 7.3 ⭐ (Warsztat): Wykryj 3 ciche błędy logiczne</h4>
+<p>Otwórz gotowy plik <code>L07_zad3.py</code> z paczki <code>PP07.zip</code> (bez ręcznego przepisywania). Program nie zgłasza żadnego błędu w terminalu, ale działa źle — znajdź i napraw <strong>3 błędy logiczne</strong> (program ma policzyć średnią liczb dodatnich podawanych aż do wpisania <code>0</code>):</p>
+<div class="code-wrap"><div class="code-bar"><span>python</span><button type="button" class="copy-btn">Kopiuj</button></div><pre><code>ile = 0
+while True:
+    suma = 0
+    x = int(input(&quot;Liczba (0 kończy): &quot;))
+    if x &lt; 0:
+        continue
+    if x == 0:
+        break
+    suma += x
+    ile += 1
+print(&quot;Średnia:&quot;, suma / ile)</code></pre></div></div>
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>L07_zad2.py</code></p>
   </div>
 </article>
-<article class="week-card collapsed" id="l7">
+<article class="week-card collapsed" id="L08" data-code="PP08">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L7 (T7 · 1h): Napisy (str), słowniki (dict) i krotki (tuple) – przetwarzanie danych tekstowych i rekordów</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP08</span><span class="star-badge">★ CKE</span> L8 (T8 · 1h): Listy (list) – indeksowanie, wycinki (slicing), metody i iteracja</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Przetwarzamy napisy (str) jako niemutowalne sekwencje znaków, wykorzystując indeksowanie, wycinki ([::-1]) oraz metody tekstowe do czyszczenia i parsowania danych CSV. Poznajemy niemutowalne krotki (tuple) wraz z rozpakowywaniem oraz asocjacyjne słowniki (dict) w układzie klucz–wartość. Uczymy się bezpiecznego odczytu (.get(), operator in), iteracji przez .items() oraz budowania listy słowników jako mini-bazy rekordów. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L7">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 7.1: Detektor palindromów i parser CSV</h4>
-<p>Napisz program <code>L07_zad1.py</code>:</p>
-<ol><li>Wczytaj słowo, oczyść <code>.strip().lower()</code>, wypisz jego długość, napis od tyłu (<code>[::-1]</code>) i sprawdź, czy jest <strong>palindromem</strong>.</li><li>Sparsuj surowy wpis <code>wiersz = &quot;   jan ; kowalski ; 1tpa ; 4, 5, 3, 5, 4   &quot;</code>: wyciągnij <code>imie</code> i <code>nazwisko</code> (<code>.strip().capitalize()</code>), <code>klasa</code> (<code>.upper()</code>), rozbij oceny po <code>&quot;,&quot;</code>, policz średnią i wypisz raport <code>Uczeń: Jan Kowalski (klasa 1TPA) | Średnia: 4.20</code>.</li></ol>
-<h4>Ćw. 7.2: Krotka z rozpakowaniem i kasa sklepiku (dict)</h4>
-<p>Napisz program <code>L07_zad2.py</code>:</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">W Semestrze 2 wchodzimy w struktury danych. Poznajemy pierwszą kolekcję — listy (list): tworzenie, indeksowanie dodatnie od 0 i ujemne od -1, wycinki (slicing) oraz kluczowe metody. Zwracamy szczególną uwagę na pułapkę metod działających w miejscu (.sort() → None vs sorted()) oraz iterację po elementach pętlą for.</p>
+    
+    
+    <h4>Ćw. 8.1: Metody list, indeksowanie i wycinki (gry)</h4>
+<p>Napisz program <code>L08_zad1.py</code>:</p>
+<ol><li>Utwórz listę <code>gry = [&quot;Minecraft&quot;, &quot;CS2&quot;, &quot;Wiedźmin 3&quot;, &quot;Cyberpunk&quot;]</code>.</li><li>Dodaj na koniec <code>&quot;Valorant&quot;</code> (<code>.append()</code>), wstaw <code>&quot;Terraria&quot;</code> na indeks <code>1</code> (<code>.insert()</code>), a następnie usuń element spod indeksu <code>2</code> (<code>.pop(2)</code>).</li><li>Wypisz całą listę, pierwszy element (<code>[0]</code>), ostatni (<code>[-1]</code>), wycinek dwóch środkowych (<code>[1:3]</code>) oraz listę odwróconą (<code>[::-1]</code>).</li></ol>
+<h4>Ćw. 8.2: Filtr zdawalności INF.04 i sortowanie</h4>
+<p>Napisz program <code>L08_zad2.py</code>: Dla listy <code>procenty = [42, 88, 15, 73, 50, 91, 30, 64]</code>:</p>
+<ol><li>Utwórz nową pustą listę <code>zdane</code> i w pętli <code>for</code> dodaj do niej wszystkie wyniki <code>&gt;= 50</code>.</li><li>Posortuj listę <code>zdane</code> <strong>malejąco</strong> (<code>.sort(reverse=True)</code> — bez przypisania <code>=</code>).</li><li>Wypisz listę <code>zdane</code>, liczbę osób które zdały (<code>len</code>), najwyższy wynik (<code>max</code>) oraz średnią zdanych (<code>:.1f</code>).</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 8.3 ⭐: Usuwanie duplikatów z zachowaniem kolejności</h4>
+<p>Napisz program <code>L08_zad3.py</code>, który dla listy <code>tagi = [&quot;python&quot;, &quot;cpp&quot;, &quot;python&quot;, &quot;inf04&quot;, &quot;cpp&quot;, &quot;sql&quot;]</code> zbuduje nową listę <code>unikalne</code> bez powtórzeń (użyj pętli <code>for</code> oraz warunku <code>if t not in unikalne:</code>), zachowując pierwotną kolejność.</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 8.4 ⭐: Wczytywanie listy do wartownika i ręczne min/max</h4>
+<p>Napisz program <code>L08_zad4.py</code>, który w pętli <code>while True:</code> wczytuje liczby całkowite aż do wpisania <code>0</code> (<code>0</code> nie trafia na listę!) i zapisuje je na liście <code>pomiary</code>. Jeśli lista jest niepusta, znajdź jej minimum i maksimum <strong>w pętli <code>for</code></strong> (bez <code>min()</code>/<code>max()</code>).</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L09" data-code="PP09">
+  <div class="week-header">
+    <h3><span class="code-badge">PP09</span><span class="star-badge">★ CKE</span> L9 (T9 · 1h): Napisy (str) jako ciągi znaków i parsowanie danych tekstowych</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przetwarzamy napisy (str) jako niemutowalne sekwencje znaków, wykorzystując indeksowanie, wycinki ([::-1]), operator in oraz metody tekstowe do czyszczenia i parsowania surowych danych CSV. Wyjaśniamy niemutowalność str (dlaczego każda metoda wymaga przypisania =) oraz różnicę między .split(sep) a sep.join(lista).</p>
+    
+    
+    <h4>Ćw. 9.1: Detektor palindromów i parser brudnego CSV</h4>
+<p>Napisz program <code>L09_zad1.py</code>:</p>
+<ol><li>Wczytaj słowo (lub frazę bez spacji — użyj <code>.replace(&quot; &quot;, &quot;&quot;)</code>), oczyść <code>.strip().lower()</code>, wypisz długość, napis od tyłu (<code>[::-1]</code>) i sprawdź, czy jest <strong>palindromem</strong>.</li><li>Sparsuj surowy wpis <code>wiersz = &quot;   jan ; kowalski ; 1tpa ; 4, 5, 3, 5, 4   &quot;</code>: wyciągnij <code>imie</code> i <code>nazwisko</code> (<code>.strip().capitalize()</code>), <code>klasa</code> (<code>.upper()</code>), rozbij oceny po <code>&quot;,&quot;</code>, policz średnią i wypisz raport <code>Uczeń: Jan Kowalski (klasa 1TPA) | Średnia: 4.20</code>.</li></ol>
+<h4>Ćw. 9.2: Analizator logów i walidator danych tekstowych</h4>
+<p>Napisz program <code>L09_zad2.py</code>:</p>
+<ol><li>Zlicz za pomocą pętli <code>for ch in zdanie.lower():</code>, ile <strong>samogłosek</strong> (<code>a, e, i, o, u, y, ą, ę, ó</code>) oraz ile <strong>cyfr</strong> (<code>.isdigit()</code>) zawiera wczytane zdanie.</li><li>Wczytaj numer telefonu lub cenę z polskim przecinkiem (np. <code>&quot; 19,99 zł &quot;</code>), usuń jednostkę <code>&quot;zł&quot;</code> (<code>.replace</code>), zamień <code>,</code> na <code>.</code>, usuń spacje i skonwertuj bezpiecznie na <code>float</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 9.3 ⭐: Generator inicjałów i maskowanie e-maila</h4>
+<p>Napisz program <code>L09_zad3.py</code>, który wczyta <code>imie_nazwisko</code> (np. <code>&quot;  anna   maria   nowak  &quot;</code>), rozbije słowa przez <code>.split()</code> i wypisze inicjały z kropkami (np. <code>A.M.N.</code>) za pomocą <code>.join()</code>. Następnie wczytaj adres e-mail i sprawdź, czy zawiera dokładnie jedną <code>@</code> (<code>.count(&quot;@&quot;) == 1</code>) oraz kropkę po <code>@</code>.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L10" data-code="PP10">
+  <div class="week-header">
+    <h3><span class="code-badge">PP10</span><span class="star-badge">★ CKE</span> L10 (T10 · 1h): Słowniki (dict) i krotki (tuple) – modelowanie rekordów</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Poznajemy niemutowalne krotki (tuple) wraz z rozpakowywaniem oraz asocjacyjne słowniki (dict) w układzie klucz–wartość o czasie dostępu O(1). Uczymy się bezpiecznego odczytu (.get(), operator in), dodawania i aktualizacji wpisów, iteracji po parach przez .items() oraz budowania listy słowników jako mini-bazy rekordów.</p>
+    
+    
+    <h4>Ćw. 10.1: Krotka z rozpakowaniem i kasa sklepiku szkolnego (dict)</h4>
+<p>Napisz program <code>L10_zad1.py</code>:</p>
 <ol><li>Utwórz krotkę <code>szkola = (&quot;Technikum Cosinus&quot;, &quot;Heweliusza 11&quot;, 7)</code>, rozpakuj ją na trzy zmienne i wypisz w zdaniu.</li><li>Utwórz słownik <code>cennik = {&quot;kanapka&quot;: 8.50, &quot;woda&quot;: 3.50, &quot;sok&quot;: 5.00, &quot;kawa&quot;: 6.00}</code>, wyświetl pozycje przez <code>.items()</code>, a następnie w pętli <code>while True:</code> sumuj ceny wpisanych produktów (koniec po <code>&quot;koniec&quot;</code>), chroniąc program przed <code>KeyError</code> przy nieznanym produkcie.</li></ol>
-<h4>Ćw. 7.3 ⭐: Ranking turnieju (lista słowników)</h4>
-<p>Utwórz w pliku <code>L07_zad3.py</code> listę trzech słowników <code>turniej</code> z kluczami <code>&quot;nick&quot;</code> i <code>&quot;punkty&quot;</code> (<code>Kuba99</code>: <code>140</code>, <code>Ala_Code</code>: <code>215</code>, <code>OskarPL</code>: <code>180</code>). Dodaj czwartego gracza przez <code>.append(...)</code>, a następnie przeiteruj po liście i wypisz nick <strong>zwycięzcy</strong> oraz <strong>średnią punktów</strong> wszystkich graczy.</p>
+<h4>Ćw. 10.2: Ranking turnieju (lista słowników)</h4>
+<p>Utwórz w pliku <code>L10_zad2.py</code> listę trzech słowników <code>turniej</code> z kluczami <code>&quot;nick&quot;</code> i <code>&quot;punkty&quot;</code> (<code>Kuba99</code>: <code>140</code>, <code>Ala_Code</code>: <code>215</code>, <code>OskarPL</code>: <code>180</code>). Dodaj czwartego gracza przez <code>.append(...)</code>, a następnie przeiteruj po liście i wypisz nick <strong>zwycięzcy</strong> oraz <strong>średnią punktów</strong> wszystkich graczy.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 10.3 ⭐: Histogram częstości słów w zdaniu (dict)</h4>
+<p>Napisz program <code>L10_zad3.py</code>, który wczyta zdanie, rozbije je na małe słowa (<code>zdanie.lower().split()</code>) i z użyciem słownika <code>licznik = {}</code> oraz metody <code>.get(s, 0)</code> policzy, ile razy wystąpiło każde słowo.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l8">
+<article class="week-card collapsed" id="L11" data-code="PP11">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L8 (T8 · 1h): Funkcje (def, parametry, return) oraz klasyczne algorytmy liczbowe (NWD Euklidesa, liczba pierwsza)</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP11</span><span class="star-badge">★ CKE</span> L11 (T11 · 1h): Funkcje (def), parametry domyślne, return i zasięg zmiennych</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Wprowadzamy dekompozycję programów na funkcje (def) zgodnie z zasadą DRY, omawiając parametry pozycyjne, wartości domyślne, zasięg zmiennych oraz zwracanie wartości przez return. Wyjaśniamy najczęstszą pułapkę na egzaminie: różnicę między print() wewnątrz funkcji (zwraca None) a return. Implementujemy klasyczne algorytmy liczbowe INF.04: NWD Euklidesa (z NWW) oraz optymalny test liczby pierwszej do √n. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L8">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 8.1: Funkcje z parametrem domyślnym, return i krotką</h4>
-<p>Napisz w pliku <code>L08_zad1.py</code> dwie funkcje (zwracające wynik przez <code>return</code>, bez <code>print()</code> w środku):</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Wprowadzamy dekompozycję programów na małe funkcje (def) zgodnie z zasadą DRY (Don&#x27;t Repeat Yourself). Omawiamy parametry pozycyjne, wartości domyślne, argumenty nazwane, zasięg lokalny i globalny zmiennych oraz zwracanie wartości przez return (w tym krotki wyników). Wyjaśniamy najważniejszą pułapkę egzaminu INF.04: różnicę między print() w funkcji (zwraca None) a return.</p>
+    
+    
+    <h4>Ćw. 11.1: Funkcje z parametrem domyślnym, return i krotką</h4>
+<p>Napisz w pliku <code>L11_zad1.py</code> dwie funkcje (zwracające wynik przez <code>return</code>, bez <code>print()</code> w środku):</p>
 <ol><li><code>czy_pelnoletni(wiek, prog=18)</code> – zwraca <code>True</code>, jeśli <code>wiek &gt;= prog</code>, w przeciwnym razie <code>False</code>.</li><li><code>analizuj_oceny(lista_ocen)</code> – dla pustej listy zwraca <code>(0, 0, 0)</code>, a dla niepustej krotkę <code>(min, max, srednia_zaokrąglona_do_2)</code>.</li></ol>
 <p>Przetestuj obie funkcje i rozpakuj wynik dla listy <code>[3, 5, 4, 6, 4]</code>.</p>
-<h4>Ćw. 8.2: NWD Euklidesa, NWW i skracanie ułamka</h4>
-<p>Napisz plik <code>L08_zad2.py</code>:</p>
+<h4>Ćw. 11.2: Kalkulator cen z rabatem i walidacją</h4>
+<p>Napisz w pliku <code>L11_zad2.py</code> funkcję <code>oblicz_rabat(cena, procent=10)</code>, która zwraca <code>None</code>, jeśli <code>cena &lt; 0</code> lub <code>procent &lt; 0</code> lub <code>procent &gt; 100</code>, a w przeciwnym razie cenę po rabacie zaokrągloną do 2 miejsc (<code>round(..., 2)</code>). W części głównej programu wczytaj dane od użytkownika, wywołaj funkcję i obsłuż przypadek <code>None</code> komunikatem o błędzie.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 11.3 ⭐: Modularne wyszukiwanie w liście słowników</h4>
+<p>Napisz plik <code>L11_zad3.py</code> zawierający funkcję <code>znajdz_produkt(katalog, szukana_nazwa)</code>, która przeszuka listę słowników <code>[{&quot;nazwa&quot;: &quot;Mysz&quot;, &quot;cena&quot;: 49.90}, {&quot;nazwa&quot;: &quot;Klawiatura&quot;, &quot;cena&quot;: 119.00}]</code> (niewrażliwie na wielkość liter i spacje) i zwróci znaleziony słownik lub <code>None</code>, jeśli produktu nie ma.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L12" data-code="PP12">
+  <div class="week-header">
+    <h3><span class="code-badge">PP12</span><span class="star-badge">★ CKE</span> L12 (T12 · 1h): Klasyczne algorytmy na liczbach – dzielniki, NWD Euklidesa i liczba pierwsza</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Implementujemy trzy żelazne algorytmy liczbowe z egzaminu zawodowego INF.04: wyznaczanie wszystkich dzielników liczby (oraz liczb doskonałych), algorytm Euklidesa dla NWD w wersji modulo (wraz z NWW i skracaniem ułamków) oraz optymalny test liczby pierwszej do √n (d * d &lt;= n). Śledzimy wykonanie krok po kroku i eliminujemy klasyczne pułapki egzaminacyjne.</p>
+    
+    
+    <h4>Ćw. 12.1: Dzielniki liczby i test liczby doskonałej</h4>
+<p>Napisz plik <code>L12_zad1.py</code>:</p>
+<ol><li>Zdefiniuj funkcję <code>dzielniki_wlasciwe(n)</code>, która zwróci listę wszystkich dzielników liczby <code>n</code> mniejszych od <code>n</code> (np. dla <code>12</code> → <code>[1, 2, 3, 4, 6]</code>).</li><li>Zdefiniuj funkcję <code>czy_doskonala(n)</code>, która zwraca <code>True</code>, jeśli <code>n &gt; 0</code> i suma jego dzielników właściwych jest równa <code>n</code>.</li><li>Znajdź wszystkie liczby doskonałe w zakresie <code>1..1000</code> (powinny wyjść: <code>6</code>, <code>28</code>, <code>496</code>).</li></ol>
+<h4>Ćw. 12.2: NWD Euklidesa, NWW i skracanie ułamka</h4>
+<p>Napisz plik <code>L12_zad2.py</code>:</p>
 <ol><li>Funkcję <code>nwd(a, b)</code> realizującą algorytm Euklidesa z resztą <code>%</code>.</li><li>Funkcję <code>nww(a, b)</code> obliczającą najmniejszą wspólną wielokrotność ze wzoru <code>abs(a * b) // nwd(a, b)</code>.</li><li>Wczytaj licznik i mianownik ułamka (np. <code>48</code> i <code>18</code>), sprawdź czy mianownik ≠ <code>0</code>, wypisz ułamek skrócony (<code>8 / 3</code>) oraz <code>NWW</code>.</li></ol>
-<h4>Ćw. 8.3 ⭐: Test liczby pierwszej do √n i zakres 2..100</h4>
-<p>Napisz w pliku <code>L08_zad3.py</code> funkcję <code>czy_pierwsza(n)</code> (pamiętaj o <code>n &lt; 2</code> oraz pętli <code>d * d &lt;= n</code>). Następnie w pętli <code>for</code> zbierz do listy wszystkie liczby pierwsze z przedziału od <code>2</code> do <code>100</code> włącznie i wypisz je wraz z ich liczbą (powinno wyjść dokładnie <code>25</code>).</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 12.3 ⭐: Test liczby pierwszej do √n i zakres 2..100</h4>
+<p>Napisz w pliku <code>L12_zad3.py</code> funkcję <code>czy_pierwsza(n)</code> (pamiętaj o <code>n &lt; 2</code> oraz pętli <code>d * d &lt;= n</code>). Następnie w pętli <code>for</code> zbierz do listy wszystkie liczby pierwsze z przedziału od <code>2</code> do <code>100</code> włącznie i wypisz je wraz z ich liczbą (powinno wyjść dokładnie <code>25</code>).</p>
+<h4>⭐ Zadanie dodatkowe: Ćw. 12.4 ⭐: Rozkład liczby na czynniki pierwsze</h4>
+<p>Napisz w pliku <code>L12_zad4.py</code> funkcję <code>rozloz_na_czynniki(n)</code>, która dla <code>n &gt;= 2</code> zwróci listę czynników pierwszych (np. dla <code>60</code> → <code>[2, 2, 3, 5]</code>).</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l9">
+<article class="week-card collapsed" id="L13" data-code="PP13">
   <div class="week-header">
-    <h3>L9 (T9 · 1h): Obsługa plików tekstowych (with open), wyjątki (try/except), asercje (assert) i porównanie pętli z C++</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP13</span>L13 (T13 · 1h): Obsługa plików tekstowych (with open), wyjątki (try/except) i testy assert</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Uczymy się trwałego zapisu i odczytu danych w plikach tekstowych za pomocą menedżera kontekstu with open(..., encoding=&quot;utf-8&quot;) oraz trybów &quot;r&quot;, &quot;w&quot; i &quot;a&quot;. Zabezpieczamy programy przed błędami wykonania (ValueError, FileNotFoundError) blokiem try/except oraz piszemy testy jednostkowe i brzegowe z instrukcją assert. Na koniec zestawiamy pętle for i while w Pythonie z ich odpowiednikami w języku C++. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L9">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 9.1: Dziennik tematów i odporny rejestr wydatków</h4>
-<p>Napisz program <code>L09_zad1.py</code>:</p>
-<ol><li>Zapisz listę 4 tematów semestru do pliku <code>tematy_1TP.txt</code> w trybie <code>&quot;w&quot;</code> (<code>utf-8</code>, każdy w nowej linii <code>\n</code>), a potem odczytaj plik w trybie <code>&quot;r&quot;</code> i wypisz linie ponumerowane od <code>1.</code> (<code>enumerate</code> i <code>.strip()</code>).</li><li>Pobierz od użytkownika nową kwotę wydatku (<code>float</code>) wewnątrz <code>try / except ValueError:</code>, dopisz poprawną kwotę do pliku <code>wydatki.txt</code> w trybie <code>&quot;a&quot;</code>, a następnie w <code>try / except FileNotFoundError:</code> policz i wypisz sumę wszystkich kwot z <code>wydatki.txt</code>.</li></ol>
-<h4>Ćw. 9.2: Testy jednostkowe i brzegowe (assert)</h4>
-<p>Napisz w pliku <code>L09_zad2.py</code> funkcję <code>oblicz_rabat(cena, procent)</code>, która zwraca <code>None</code>, gdy <code>cena &lt; 0</code> lub <code>procent &lt; 0</code> lub <code>procent &gt; 100</code>, a w przeciwnym razie cenę po rabacie zaokrągloną do 2 miejsc. Pod funkcją napisz <strong>5 testów <code>assert</code></strong> pokrywających: przypadek typowy (<code>100, 20 → 80.0</code>), brzegowy <code>0%</code>, brzegowy <code>100%</code>, błędną cenę <code>-10</code> i błędny rabat <code>120%</code>.</p>
-<h4>Ćw. 9.3 ⭐: Odczyt dane.txt + porównanie pętli z C++</h4>
-<p>Napisz program <code>L09_zad3.py</code>, który odczyta liczby całkowite z pliku <code>dane.txt</code> (z obsługą <code>FileNotFoundError</code> i pomijaniem błędnych linii przez <code>try / except ValueError:</code>), obliczy ich sumę i policzy, ile było liczb dodatnich. Na dole pliku w komentarzu blokowym <code>&quot;&quot;&quot;...&quot;&quot;&quot;</code> zapisz odpowiednik pętli <code>for</code> i <code>while</code> w języku <strong>C++</strong> sumujący liczby od <code>1</code> do <code>n</code>.</p>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Uczymy się trwałego zapisu i odczytu danych w plikach tekstowych za pomocą menedżera kontekstu with open(..., encoding=&quot;utf-8&quot;) oraz trybów &quot;r&quot;, &quot;w&quot; i &quot;a&quot;. Zabezpieczamy programy przed błędami wykonania (ValueError, FileNotFoundError) blokiem try/except oraz piszemy testy jednostkowe i brzegowe z instrukcją assert.</p>
+    
+    
+    <h4>Ćw. 13.1: Dziennik tematów i odporny rejestr wydatków</h4>
+<p>Napisz program <code>L13_zad1.py</code>:</p>
+<ol><li>Zapisz listę 4 tematów kursu do pliku <code>tematy_1TP.txt</code> w trybie <code>&quot;w&quot;</code> (<code>utf-8</code>, każdy w nowej linii <code>\n</code>), a potem odczytaj plik w trybie <code>&quot;r&quot;</code> i wypisz linie ponumerowane od <code>1.</code> (<code>enumerate</code> i <code>.strip()</code>).</li><li>Pobierz od użytkownika nową kwotę wydatku (<code>float</code>) wewnątrz <code>try / except ValueError:</code>, dopisz poprawną kwotę do pliku <code>wydatki.txt</code> w trybie <code>&quot;a&quot;</code>, a następnie w <code>try / except FileNotFoundError:</code> policz i wypisz sumę wszystkich kwot z <code>wydatki.txt</code>.</li></ol>
+<h4>Ćw. 13.2: Testy jednostkowe i brzegowe (assert)</h4>
+<p>Napisz w pliku <code>L13_zad2.py</code> funkcję <code>oblicz_rabat(cena, procent)</code>, która zwraca <code>None</code>, gdy <code>cena &lt; 0</code> lub <code>procent &lt; 0</code> lub <code>procent &gt; 100</code>, a w przeciwnym razie cenę po rabacie zaokrągloną do 2 miejsc. Pod funkcją napisz <strong>5 testów <code>assert</code></strong> pokrywających: przypadek typowy (<code>100, 20 → 80.0</code>), brzegowy <code>0%</code>, brzegowy <code>100%</code>, błędną cenę <code>-10</code> i błędny rabat <code>120%</code>.</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 13.3 ⭐: Odporny odczyt dane.txt z pomijaniem błędnych wierszy</h4>
+<p>Napisz program <code>L13_zad3.py</code>, który utworzy (lub odczyta) plik <code>dane.txt</code> z mieszanką liczb całkowitych, pustych linii i błędnych wpisów tekstowych, a następnie w bloku <code>try / except FileNotFoundError:</code> odczyta plik i w pętli z wewnętrznym <code>try / except ValueError:</code> policzy sumę oraz liczbę wartości dodatnich, pomijając błędne wiersze.</p></div>
+    
   </div>
 </article>
-<article class="week-card collapsed" id="l10">
+<article class="week-card collapsed" id="L14" data-code="PP14">
   <div class="week-header">
-    <h3><span class="star-badge">★ CKE</span> L10 (T10 · 1h): Sprawdzian 2 (L6–L8), podsumowanie semestru i wystawienie ocen</h3>
-    <button type="button" class="week-toggle">Rozwiń ▼</button>
+    <h3><span class="code-badge">PP14</span>L14 (T14 · 1h): Podstawy C++ (typy statyczne, cin/cout, pętle for/while) – porównanie z Pythonem</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
   </div>
   <div class="week-body">
-    <p class="lesson-summary">Przeprowadzamy Sprawdzian 2 obejmujący materiał L6–L8 (listy, napisy, słowniki, krotki, funkcje i algorytmy liczbowe) wraz z przekrojowym mini-testem w formule pisemnej egzaminu INF.04. Odbieramy i weryfikujemy Prace Domowe PD2 przy stanowiskach, łącząc je w podsumowanie całego semestru. Na koniec utrwalamy ściągawkę semestralną Python 3 + C++ i wystawiamy oceny końcowe. <a class="inline-slide-link" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L10">🎞️ Slajdy tej lekcji →</a></p>
-    <h4>Ćw. 10.1 (Sprawdzian 2 – Mini-test CKE INF.04)</h4>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przekładamy umiejętności z Pythona na język C++, będący drugim kluczowym językiem egzaminu INF.04. Poznajemy szkielet programu C++ (#include &lt;iostream&gt;, int main()), kompilację kompilatorem g++, typowanie statyczne (int, double, bool, string), strumienie cin/cout oraz konstrukcję warunków i pętli for/while z klamrami { } i średnikami ;.</p>
+    
+    
+    <h4>Ćw. 14.1: Pierwszy program C++ – typy, cin/cout i dzielenie</h4>
+<p>Utwórz plik <code>L14_zad1.cpp</code>, skompiluj go (<code>g++</code>) i uruchom:</p>
+<ol><li>Zadeklaruj zmienną <code>string imie;</code>, <code>int a, b;</code>.</li><li>Wczytaj imię oraz dwie liczby całkowite przez <code>cin &gt;&gt;</code>.</li><li>Wypisz przez <code>cout &lt;&lt;</code> powitanie, sumę <code>a + b</code>, resztę z dzielenia <code>a % b</code>, wynik dzielenia całkowitego <code>a / b</code> oraz rzeczywistego <code>(double)a / b</code>.</li></ol>
+<h4>Ćw. 14.2: Pętle for i while w C++ – sumator i parzyste</h4>
+<p>Napisz program <code>L14_zad2.cpp</code>, który wczyta liczbę całkowitą <code>n</code> (<code>n &gt; 0</code> z walidacją pętlą <code>while (n &lt;= 0)</code>), a następnie pętlą <code>for (int i = 1; i &lt;= n; i++)</code>:</p>
+<ol><li>Wypisze w jednej linii wszystkie liczby <strong>parzyste</strong> od <code>1</code> do <code>n</code>.</li><li>Obliczy i wypisze sumę wszystkich liczb od <code>1</code> do <code>n</code>.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 14.3 ⭐: Algorytm Euklidesa (NWD) jako funkcja w C++</h4>
+<p>Napisz plik <code>L14_zad3.cpp</code> z funkcją <code>int nwd(int a, int b)</code> realizującą algorytm Euklidesa z resztą <code>%</code> (pamiętaj, że w C++ nie ma równoczesnego przypisania <code>a, b = b, a % b</code>, więc użyj zmiennej tymczasowej <code>int temp = a % b;</code>!). Przetestuj dla <code>48</code> i <code>18</code>.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L15" data-code="PP15">
+  <div class="week-header">
+    <h3><span class="code-badge">PP15</span>L15 (T15 · 1h): Wstęp do programowania obiektowego (klasy class, obiekty, __init__ pod INF.04)</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Wprowadzamy fundamenty programowania obiektowego (OOP), które stanowią trzon części praktycznej egzaminu INF.04 w klasach starszych. Poznajemy pojęcie klasy (class) i obiektu (instancji), konstruktor __init__, parametr self, atrybuty przechowujące stan oraz metody zmieniające lub wyświetlające dane obiektu.</p>
+    
+    
+    <h4>Ćw. 15.1: Pierwsza klasa Uczen i dwa niezależne obiekty</h4>
+<p>Napisz plik <code>L15_zad1.py</code>:</p>
+<ol><li>Zdefiniuj klasę <code>Uczen</code> z konstruktorem <code>__init__(self, imie, klasa)</code>, który ustawia atrybuty <code>self.imie</code>, <code>self.klasa</code> oraz pustą listę <code>self.oceny = []</code>.</li><li>Dodaj metody <code>dodaj_ocene(self, ocena)</code> (dopisuje tylko gdy <code>1 &lt;= ocena &lt;= 6</code>) oraz <code>srednia(self)</code> (zwraca <code>0.0</code> dla braku ocen lub średnią zaokrągloną do 2 miejsc).</li><li>Utwórz dwóch uczniów (<code>u1</code>, <code>u2</code>), dodaj im różne oceny i wypisz ich średnie.</li></ol>
+<h4>Ćw. 15.2: Klasa KontoBankowe z walidacją wypłaty i assert</h4>
+<p>Napisz plik <code>L15_zad2.py</code>:</p>
+<ol><li>Utwórz klasę <code>KontoBankowe</code> z <code>__init__(self, wlasciciel, saldo=0.0)</code>.</li><li>Dodaj metodę <code>wplac(self, kwota)</code> (zwiększa <code>self.saldo</code> gdy <code>kwota &gt; 0</code> i zwraca <code>True</code>, inaczej <code>False</code>).</li><li>Dodaj metodę <code>wyplac(self, kwota)</code> (zmniejsza <code>self.saldo</code> tylko gdy <code>0 &lt; kwota &lt;= self.saldo</code> i zwraca <code>True</code>, inaczej <code>False</code>).</li><li>Dopisz 3 testy <code>assert</code> sprawdzające wpłatę, udaną wypłatę i próbę wypłaty powyżej salda.</li></ol>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 15.3 ⭐: Lista obiektów Produkt – wartość magazynu</h4>
+<p>Napisz plik <code>L15_zad3.py</code> z klasą <code>Produkt(nazwa, cena, ilosc)</code> posiadającą metodę <code>wartosc(self)</code> zwracającą <code>cena * ilosc</code>. Utwórz listę 3 obiektów <code>Produkt</code> i pętlą <code>for</code> policz łączną wartość całego magazynu.</p></div>
+    
+  </div>
+</article>
+<article class="week-card collapsed" id="L16" data-code="PP16">
+  <div class="week-header">
+    <h3><span class="code-badge">PP16</span><span class="star-badge">★ CKE</span> L16 (T16 · 1h): Sprawdzian 2 (L8–L12), podsumowanie roku i wystawienie ocen</h3>
+    <div class="week-header-actions">
+      <button type="button" class="week-toggle">Rozwiń ▼</button>
+    </div>
+  </div>
+  <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_PP_1TP_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+<button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
+    <p class="lesson-summary">Przeprowadzamy Sprawdzian 2 obejmujący materiał L8–L12 (listy, napisy, słowniki, krotki, funkcje i algorytmy liczbowe) wraz z przekrojowym mini-testem w formule pisemnej egzaminu INF.04. Odbieramy i weryfikujemy Prace Domowe PD3 przy stanowiskach, utrwalamy całoroczną ściągawkę Python 3 + C++ + OOP i wystawiamy oceny końcowe.</p>
+    
+    
+    <h4>Ćw. 16.1 (Sprawdzian 2 – Mini-test CKE INF.04)</h4>
 <p>Wskaż jedną poprawną odpowiedź (A, B, C lub D) dla każdego z 8 pytań:</p>
-<ol><li>Która zasada ergonomii (INF.04.1) jest poprawna? A) Monitor 30 cm nad oczami | B) Górna krawędź na linii oczu, łokcie ~90° | C) Monitor pod oknem | D) Odległość &lt; 20 cm.</li><li>Romb na schemacie blokowym oznacza: A) START/STOP | B) Wejście/Wyjście | C) Decyzję (TAK/NIE) | D) Przypisanie.</li><li>Co wypisze <code>print(17 // 5, 17 % 5)</code>? A) <code>3.4 2</code> | B) <code>3 2</code> | C) <code>2 3</code> | D) <code>3 0</code>.</li><li>Co wypisze <code>x = 85; if x &gt;= 50: print(&quot;A&quot;) elif x &gt;= 80: print(&quot;B&quot;)</code>? A) <code>A</code> | B) <code>A B</code> | C) <code>B</code> | D) Błąd.</li><li>Jakie liczby da <code>range(2, 9, 3)</code>? A) <code>2, 5, 8</code> | B) <code>2, 5, 8, 9</code> | C) <code>2..8</code> | D) <code>3, 6, 9</code>.</li><li>Bezpieczny odczyt klucza <code>&quot;email&quot;</code> ze słownika <code>d</code> bez <code>KeyError</code>: A) <code>d[&quot;email&quot;]</code> | B) <code>d.pop(&quot;email&quot;)</code> | C) <code>d.get(&quot;email&quot;, &quot;brak&quot;)</code> | D) <code>d.append(&quot;email&quot;)</code>.</li><li>Wartość <code>w</code> po <code>def f(a, b=5): print(a + b)</code> i <code>w = f(10)</code>: A) <code>15</code> | B) <code>10</code> | C) <code>None</code> | D) <code>TypeError</code>.</li><li>W C++ deklaracja liczby całkowitej i logiczne „I” to: A) <code>var x = 5;</code> i <code>and</code> | B) <code>int x = 5;</code> i <code>&amp;&amp;</code> | C) <code>x: int = 5</code> i <code>||</code> | D) <code>int x = 5</code> i <code>AND</code>.</li></ol>
-<h4>Ćw. 10.2 (Sprawdzian 2 – Zadanie praktyczne): Analizator rekordów i NWD</h4>
-<p>Napisz samodzielnie plik <code>L10_spr2.py</code>:</p>
+<ol><li>Która zasada ergonomii (INF.04.1) jest poprawna? A) Monitor 30 cm nad oczami | B) Górna krawędź na linii oczu, łokcie ~90° | C) Monitor pod oknem | D) Odległość &lt; 20 cm.</li><li>Romb na schemacie blokowym oznacza: A) START/STOP | B) Wejście/Wyjście | C) Decyzję (TAK/NIE) | D) Przypisanie.</li><li>Co wypisze <code>print(17 // 5, 17 % 5)</code>? A) <code>3.4 2</code> | B) <code>3 2</code> | C) <code>2 3</code> | D) <code>3 0</code>.</li><li>Co wypisze <code>x = 85; if x &gt;= 50: print(&quot;A&quot;) elif x &gt;= 80: print(&quot;B&quot;)</code>? A) <code>A</code> | B) <code>A B</code> | C) <code>B</code> | D) Błąd.</li><li>Co robi <code>lista = lista.sort()</code>? A) Sortuje i zapisuje | B) Zwraca nową listę | C) Zamienia zmienną w <code>None</code> | D) Rzuca <code>ValueError</code>.</li><li>Bezpieczny odczyt klucza <code>&quot;email&quot;</code> ze słownika <code>d</code> bez <code>KeyError</code>: A) <code>d[&quot;email&quot;]</code> | B) <code>d.pop(&quot;email&quot;)</code> | C) <code>d.get(&quot;email&quot;, &quot;brak&quot;)</code> | D) <code>d.append(&quot;email&quot;)</code>.</li><li>Wartość <code>w</code> po <code>def f(a, b=5): print(a + b)</code> i <code>w = f(10)</code>: A) <code>15</code> | B) <code>10</code> | C) <code>None</code> | D) <code>TypeError</code>.</li><li>W C++ deklaracja liczby całkowitej i logiczne „I” to: A) <code>var x = 5;</code> i <code>and</code> | B) <code>int x = 5;</code> i <code>&amp;&amp;</code> | C) <code>x: int = 5</code> i <code>||</code> | D) <code>int x = 5</code> i <code>AND</code>.</li></ol>
+<h4>Ćw. 16.2 (Sprawdzian 2 – Zadanie praktyczne): Analizator rekordów i NWD</h4>
+<p>Napisz samodzielnie plik <code>L16_spr2.py</code>:</p>
 <ol><li>Mając listę surowych wpisów <code>wpisy = [&quot;  Mysz USB ; 49.90 ; 12 &quot;, &quot;Klawiatura;119.00;7&quot;, &quot;Pendrive;39.50;20&quot;]</code>, napisz funkcję <code>parsuj_produkty(lista)</code>, która sparsuje napisy (<code>.strip()</code>, <code>.split(&quot;;&quot;)</code>) i zwróci listę słowników z kluczami <code>&quot;nazwa&quot;</code>, <code>&quot;cena&quot;</code> (<code>float</code>), <code>&quot;ilosc&quot;</code> (<code>int</code>).</li><li>Napisz funkcję <code>statystyki_magazynu(produkty)</code> zwracającą krotkę <code>(laczna_liczba_sztuk, laczna_wartosc)</code>.</li><li>Wypisz podsumowanie dla powyższej listy oraz wynik <code>nwd(48, 18)</code> z własnej funkcji Euklidesa.</li></ol>
-<h4>Ćw. 10.3 ⭐: Eksport raportu do pliku i asercje</h4>
-<p>Rozszerz program <code>L10_spr2.py</code> o funkcję <code>zapisz_raport(sztuki, wartosc, plik=&quot;raport_semestr1.txt&quot;)</code>, która zapisze podsumowanie przez <code>with open(..., &quot;w&quot;, encoding=&quot;utf-8&quot;)</code>, oraz dodaj 2 testy <code>assert</code> sprawdzające funkcję <code>statystyki_magazynu</code> (przypadek pustej listy <code>[]</code> i typowy).</p>
+    <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćw. 16.3 ⭐: Eksport raportu do pliku i asercje</h4>
+<p>Rozszerz program <code>L16_spr2.py</code> o funkcję <code>zapisz_raport(sztuki, wartosc, plik=&quot;raport_roczny.txt&quot;)</code>, która zapisze podsumowanie przez <code>with open(..., &quot;w&quot;, encoding=&quot;utf-8&quot;)</code>, oraz dodaj 2 testy <code>assert</code> sprawdzające funkcję <code>statystyki_magazynu</code> (przypadek pustej listy <code>[]</code> i typowy).</p></div>
+    
   </div>
 </article>
 
-    <h2 class="section-title" id="prace-domowe">Prace domowe na ocenę (2)</h2>
+    <h2 class="section-title" id="prace-domowe">Prace domowe na ocenę (3)</h2>
     <article class="week-card">
   <div class="week-header">
-    <h3>PD1: Gra logiczna „Zgadnij kod sejfu” (warunki, pętle i walidacja) <span class="hw-when">(Zadane po L5 · Termin: T7)</span></h3>
+    <h3>PD1: Gra logiczna „Zgadnij kod sejfu” (warunki, pętle i walidacja) <span class="hw-when">(Zadane po L6 · Termin: T8)</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -254,7 +599,7 @@ print(&quot;Suma parzystych:&quot;, suma)</code></pre></div>
 </article>
 <article class="week-card">
   <div class="week-header">
-    <h3>PD2: Mini-system katalogu produktów (listy, słowniki, krotki i funkcje) <span class="hw-when">(Zadane po L8 · Termin: T10)</span></h3>
+    <h3>PD2: Mini-system katalogu produktów (listy, słowniki, krotki i funkcje) <span class="hw-when">(Zadane po L12 · Termin: T14)</span></h3>
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
@@ -266,22 +611,35 @@ print(&quot;Suma parzystych:&quot;, suma)</code></pre></div>
     <ul><li><strong>Ocena 2 (dop.):</strong> Istnieje lista słowników i działające menu w pętli <code>while</code>, lecz brakuje wyraźnego podziału na 4 funkcje.</li><li><strong>Ocena 3 (dst.):</strong> Poprawna lista słowników oraz zdefiniowane i wywoływane wymagane 4 funkcje (<code>wyswietl</code>, <code>dodaj</code>, <code>znajdz</code>, <code>oblicz_wartosc</code>).</li><li><strong>Ocena 4 (db.):</strong> Jak na 3 + poprawne <code>return</code> (krotka w <code>oblicz_wartosc</code>, słownik/<code>None</code> w <code>znajdz_pozycje</code>), argument domyślny <code>ilosc=1</code> oraz brak błędów przy braku produktu.</li><li><strong>Ocena 5 (bdb.):</strong> Jak na 4 + wyszukiwanie niewrażliwe na wielkość liter (<code>.strip().lower()</code>), estetyczny wydruk oraz rozpakowanie krotki w podsumowaniu.</li><li><strong>Ocena 6 (cel.):</strong> Jak na 5 + walidacja ujemnych wartości przy dodawaniu oraz opcja <code>5</code> (sprzedaż 1 sztuki z kontrolą stanu <code>&gt; 0</code>).</li><li><strong>Weryfikacja:</strong> 2 krótkie pytania ustne o działanie <code>return</code> vs <code>print()</code> oraz odczyt kluczy słownika.</li></ul>
   </div>
 </article>
+<article class="week-card">
+  <div class="week-header">
+    <h3>PD3: Dziennik zadań / wydatków (klasa, plik TXT, try/except i testy assert) <span class="hw-when">(Zadane po L15 · Termin: T16)</span></h3>
+    <button type="button" class="week-toggle">Zwiń ▲</button>
+  </div>
+  <div class="week-body">
+    <p>Utwórz plik <code>KLASA_Nazwisko_Imie_PD3.py</code> (z komentarzem <code># Imię Nazwisko, klasa, PD3</code>). Połącz wiedzę z lekcji L13 i L15 w małym projekcie <strong>„Rejestr wydatków / zadań”</strong>:</p>
+<ol><li>Utwórz klasę <code>Wpis</code> (lub <code>Zadanie</code>) z konstruktorem <code>__init__(self, opis, kwota)</code> oraz metodą <code>do_linii(self)</code> zwracającą tekst w formacie <code>opis;kwota</code>.</li><li>Napisz funkcję <code>zapisz_wpis(sciezka, wpis)</code> dopisującą wpis do pliku TXT przez <code>with open(..., &quot;a&quot;, encoding=&quot;utf-8&quot;)</code>.</li><li>Napisz funkcję <code>wczytaj_sume(sciezka)</code>, która odczyta plik (obsługując <code>FileNotFoundError</code> i błędne wiersze przez <code>try / except ValueError:</code>) i zwróci sumę kwot (<code>float</code>).</li><li>Dodaj min. <strong>3 testy <code>assert</code></strong> sprawdzające metodę <code>do_linii()</code>, błędną kwotę oraz brak pliku.</li></ol>
+    <h4>Wymagania na ocenę (2–6)</h4>
+    <ul><li><strong>Ocena 2 (dop.):</strong> Program zapisuje i odczytuje dane z pliku TXT przez <code>with open</code>, lecz bez wyraźnej klasy lub testów <code>assert</code>.</li><li><strong>Ocena 3 (dst.):</strong> Poprawna klasa z <code>__init__</code> oraz funkcje zapisu (<code>&quot;a&quot;</code>, <code>utf-8</code>) i odczytu z obsługą <code>FileNotFoundError</code>.</li><li><strong>Ocena 4 (db.):</strong> Jak na 3 + obsługa <code>ValueError</code> dla błędnych linii/wejścia oraz min. 2 poprawne testy <code>assert</code>.</li><li><strong>Ocena 5 (bdb.):</strong> Jak na 4 + czytelna metoda <code>do_linii()</code>, 3+ testy <code>assert</code> (typowy, brzegowy, brak pliku) oraz walidacja kwoty <code>&gt;= 0</code>.</li><li><strong>Ocena 6 (cel.):</strong> Jak na 5 + interaktywne menu pozwalające dodawać wpisy i wyświetlać podsumowanie z pliku bez utraty danych po restarcie.</li><li><strong>Weryfikacja:</strong> 2 krótkie pytania ustne o znaczenie <code>self</code> w <code>__init__</code> oraz różnicę między trybem <code>&quot;w&quot;</code> i <code>&quot;a&quot;</code>.</li></ul>
+  </div>
+</article>
 
     <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i startowe</h2>
+      <h2>Pliki pomocnicze i ściągi kursowe</h2>
       <ul>
-        <li><a href="../pliki/pp_1tp/sciaga_python_inf04.html" download>Ściąga Python 3 i schematy blokowe INF.04</a> — Podręczna ściągawka składni Pythona, operatorów, symboli ISO 5807 i porównania z C++.</li>
-<li><a href="../pliki/pp_1tp/tematy_1TP.txt" download>tematy_1TP.txt</a> — Przykładowy plik tekstowy z listą tematów do ćwiczeń odczytu i zapisu (L9).</li>
-<li><a href="../pliki/pp_1tp/wydatki.txt" download>wydatki.txt</a> — Plik z kwotami wydatków do ćwiczeń dopisywania (&quot;a&quot;) i obsługi wyjątków (L9).</li>
-<li><a href="../pliki/pp_1tp/dane.txt" download>dane.txt</a> — Liczby całkowite testowe do odczytu pliku z walidacją ValueError (L9).</li>
+        <li><a href="../pliki/pp_1tp/sciaga_python_inf04.html" download>Ściąga Python 3 i schematy blokowe INF.04</a> — Podręczna ściągawka składni Pythona, operatorów, symboli ISO 5807, OOP i porównania z C++.</li>
+<li><a href="../pliki/pp_1tp/tematy_1TP.txt" download>tematy_1TP.txt</a> — Przykładowy plik tekstowy z listą tematów do ćwiczeń odczytu i zapisu (L13).</li>
+<li><a href="../pliki/pp_1tp/wydatki.txt" download>wydatki.txt</a> — Plik z kwotami wydatków do ćwiczeń dopisywania (&quot;a&quot;) i obsługi wyjątków (L13, PD3).</li>
+<li><a href="../pliki/pp_1tp/dane.txt" download>dane.txt</a> — Liczby całkowite testowe do odczytu pliku z walidacją ValueError (L13).</li>
 <li><a href="../pliki/pp_1tp/pomiary_temperatury.txt" download>pomiary_temperatury.txt</a> — Plik pomiarów (data;temperatura) do ćwiczeń parsowania napisów i analizy danych.</li>
-<li><a href="../pliki/pp_1tp/produkty_sklep.csv" download>produkty_sklep.csv</a> — Plik CSV (nazwa;kategoria;cena;ilosc) do ćwiczeń ze słownikami, funkcjami i plikami.</li>
+<li><a href="../pliki/pp_1tp/produkty_sklep.csv" download>produkty_sklep.csv</a> — Plik CSV (nazwa;kategoria;cena;ilosc) do ćwiczeń ze słownikami, funkcjami, klasami i plikami.</li>
 <li><a href="../pliki/pp_1tp/logi_serwera.txt" download>logi_serwera.txt</a> — Przykładowe logi tekstowe [INFO]/[WARN]/[ERROR] do ćwiczeń analizy tekstu.</li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · PP (kl. 1)</footer>
+  <script src="../assets/codes.js"></script>
   <script src="../assets/app.js"></script>
 </body>
 </html>
