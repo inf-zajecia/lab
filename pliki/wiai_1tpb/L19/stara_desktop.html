@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Stara strona desktopowa (do przeróbki na RWD)</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; }
+    .strona { width: 1080px; margin: 0 auto; background: #f8fafc; }
+    header { background: #1e293b; color: #fff; padding: 24px; }
+    nav { display: flex; background: #334155; }
+    nav a { color: #fff; text-decoration: none; padding: 14px 28px; white-space: nowrap; }
+    .uklad { display: flex; }
+    aside { width: 300px; background: #e2e8f0; padding: 20px; }
+    main { width: 780px; padding: 20px; background: #ffffff; }
+    img { width: 900px; height: auto; }
+    footer { background: #1e293b; color: #fff; text-align: center; padding: 14px; }
+  </style>
+</head>
+<body>
+  <div class="strona">
+    <header><h1>Serwis Techniczny Gdańsk</h1></header>
+    <nav>
+      <a href="#">Start</a>
+      <a href="#">Usługi IT</a>
+      <a href="#">Cennik prac</a>
+      <a href="#">Galeria sprzętu</a>
+      <a href="#">Kontakt i dojazd</a>
+    </nav>
+    <div class="uklad">
+      <aside>
+        <h2>Godziny pracy</h2>
+        <p>Pon–Pt: 08:00–17:00</p>
+        <p>Sobota: 09:00–13:00</p>
+      </aside>
+      <main>
+        <h2>Naprawa laptopów i sieci</h2>
+        <img src="../img/baner.jpg" alt="Baner serwisu technicznego">
+        <p>Przerób tę stronę na elastyczny układ RWD (viewport, max-width, flex-wrap, max-width: 100% na img oraz media query @media (max-width: 768px)).</p>
+      </main>
+    </div>
+    <footer>Technikum Cosinus Gdańsk</footer>
+  </div>
+</body>
+</html>

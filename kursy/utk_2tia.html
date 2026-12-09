@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urządzenia techniki komputerowej (UTK) — Klasa 2 — przedmiotyzawodowecos</title>
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <style>body:not(.dark) { --accent: #0D9488; --accent-2: #0284C7; --bg-soft: #F0FDFA; }</style>
 </head>
-<body>
+<body data-root="../" data-course-prefix="U2">
   <header class="site-header">
     <div class="nav-inner">
       <a href="../index.html" class="brand">
@@ -15,13 +16,13 @@
       </a>
       <nav class="nav-links" aria-label="Przedmioty">
         <a class="nav-pill" href="../kursy/pp_1tp.html">PP (kl. 1)</a><a class="nav-pill" href="../kursy/utk_1tia.html">UTK (kl. 1)</a><a class="nav-pill active" href="../kursy/utk_2tia.html">UTK (kl. 2)</a><a class="nav-pill" href="../kursy/wiai_1tpb.html">WiAI (kl. 1)</a><a class="nav-pill" href="../kursy/wiai_4tia.html">WiAI (kl. 4)</a><a class="nav-pill" href="../kursy/tsiai_4tia.html">TSiAI (kl. 4)</a>
-        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+        <button type="button" id="themeToggle" class="btn-theme">🌙 Tryb ciemny</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero keynote-banner">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
         <span class="meta-chip">Klasa 2 · INF.02 · 16h (16 tyg.)</span>
         <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
@@ -30,18 +31,17 @@
       <h1>Urządzenia techniki komputerowej (UTK) — Klasa 2</h1>
       <p>Całoroczny 16-tygodniowy kurs (16 lekcji, 16h: T1–T7 Semestr 1, T8–T16 Semestr 2) przygotowujący klasę klasy 2 do kwalifikacji CKE INF.02: monitory i projektory, drukarki, skanery i udostępnianie w LAN, interfejsy USB/Thunderbolt/audio, diagnostyka POST i S.M.A.R.T., Sprawdzian 1, laptopy i zasilacze, zasilacze awaryjne UPS i dobór akumulatorów, normy/WEEE, modernizacja PC, kosztorysowanie w standardzie CKE, warsztat audytorski, Sprawdzian 2 oraz obrona kosztorysów.</p>
       <div class="action-row">
-        <a class="btn-primary" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
+        <a class="btn-secondary" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
-        <form class="code-jump-form" autocomplete="off">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. U207), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form inline-compact" action="javascript:void(0)" onsubmit="return false;" novalidate autocomplete="off">
           <input type="text" class="code-jump-input compact" placeholder="Kod np. U207" maxlength="6" aria-label="Kod lekcji">
-          <button type="submit" class="btn-secondary">Skocz</button>
+          <button type="button" class="btn-secondary code-jump-btn">Otwórz</button>
           <span class="code-jump-msg" role="alert"></span>
         </form>
         <div style="display:flex;gap:8px;">
@@ -67,7 +67,6 @@
 <a class="week-pill" href="#L15">U215 ★</a>
 <a class="week-pill" href="#L16">U216</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
-<a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
@@ -80,7 +79,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U201">🔎 Widok skupienia (U201)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Porównanie technologii matryc TN, IPS, VA i OLED pod kątem kątów widzenia, kontrastu, odwzorowania barw i czasu reakcji. Parametry obrazu (rozdzielczość, PPI, odświeżanie Hz, VRR), standardy złączy cyfrowych i analogowych (VGA, DVI-D/I, HDMI, DisplayPort/MST, USB-C DP Alt Mode) oraz dobór projektorów DLP i 3LCD.</p>
     
@@ -104,7 +104,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U202">🔎 Widok skupienia (U202)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Szczegółowa zasada działania czterech technologii druku (atramentowa termo/piezo i CISS, laserowa z 6-etapowym procesem elektrofotografii, termiczna bezpośrednia i termotransferowa, igłowa 9/24-igłowa), diagnostyka defektów wydruku (fuser, bęben OPC, zaschnięte dysze, odwrócona rolka) oraz obliczanie całkowitego kosztu posiadania TCO z uwzględnieniem wkładów startowych.</p>
     
@@ -129,7 +130,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U203">🔎 Widok skupienia (U203)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Porównanie matryc skanerów CIS i CCD (optyka, głębia ostrości, zasilanie), rozdzielczość optyczna vs interpolowana, obliczanie rozmiaru nieskompresowanego skanu w MB (SI) i MiB (IEC), podajniki ADF/DADF i technologia OCR, rodzaje ploterów (CAD/GIS vs tnące) oraz profesjonalne wdrażanie urządzeń wielofunkcyjnych MFP w sieci LAN (RJ-45, stałe IP/DHCP, TCP/IP RAW 9100, IPP 631, SMB 445 zamiast WSD i USB).</p>
     
@@ -152,7 +154,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U204">🔎 Widok skupienia (U204)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zestawienie standardów USB 2.0–USB4 i Thunderbolt 3/4/5 (przepustowości teoretyczne i realne, kolory wtyków, wtyki Type-A/B/Micro-B 3.0/Type-C, USB-PD z chipem e-Marker do 240 W), obliczanie czasu transferu danych, interfejsy bezprzewodowe (Bluetooth Classic, BLE, NFC, Wi-Fi Direct) oraz złącza audio (Jack TS/TRS/TRRS CTIA vs OMTP, cyfrowy optyczny S/PDIF TOSLINK).</p>
     
@@ -179,6 +182,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U205.zip" download>📦 Pobierz paczkę U205.zip</a>
+<a class="btn-mini" href="../lekcja.html#U205">🔎 Widok skupienia (U205)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Szczegółowy przebieg procedury POST (Power-On Self Test) od wciśnięcia PWR_SW i sygnału PWR_OK przez inicjalizację UEFI, RAM (trening DDR5) i VGA aż po bootloader, interpretacja kodów dźwiękowych BIOS AMI, Award i Phoenix, odczyt 4 diod EZ Debug LED i 2-znakowych kodów HEX POST oraz metoda minimalnej konfiguracji z zachowaniem BHP/ESD.</p>
@@ -204,6 +208,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U206.zip" download>📦 Pobierz paczkę U206.zip</a>
+<a class="btn-mini" href="../lekcja.html#U206">🔎 Widok skupienia (U206)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zastosowanie 5 kluczowych narzędzi diagnostyki programowej (CPU-Z z weryfikacją Dual Channel i mnożnikiem DDR × 2, HWiNFO64 Sensors-only z wykrywaniem Thermal Throttling, bootowalny MemTest86 z USB, testy obciążeniowe OCCT CPU/GPU/Power oraz CrystalDiskInfo), odczyt parametrów S.M.A.R.T. (01, 05, 09, 0C, C2, C5, C6, C7, E7/TBW) i ręczna konwersja wartości RAW z HEX na DEC.</p>
@@ -247,7 +252,8 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U207">🔎 Widok skupienia (U207)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zamknięcie Semestru 1: kompleksowa weryfikacja wiedzy i umiejętności obliczeniowo-diagnostycznych z lekcji L1–L6 w formie Sprawdzianu 1 (25 minut, 10 zadań zamkniętych i 2 otwarte = 16 pkt) oraz wspólne, szczegółowe omówienie klucza odpowiedzi z analizą pułapek CKE przed rozpoczęciem Semestru 2.</p>
     
@@ -288,11 +294,29 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U208">🔎 Widok skupienia (U208)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Otwarcie Semestru 2: różnice konstrukcyjne między PC a laptopem (lutowane BGA vs wymienne SO-DIMM i M.2 NVMe, moduły WLAN E/A+E, chłodzenie heatpipe z wentylatorem turbinowym i zjawisko Thermal Throttling), diagnostyka baterii Li-Ion/Li-Po poleceniem powercfg /batteryreport, rygorystyczne BHP przy spuchniętych ogniwach, 3 zasady doboru zamiennego zasilacza (P = U × I) oraz 7 kroków bezpiecznego serwisu laptopa.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon protokołu przyjęcia i konserwacji laptopa (BGA/SO-DIMM/Bateria) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>PROTOKÓŁ SERWISOWY LAPTOPA — UTK 2TIa
+Model laptopa: [...] | Data: [RRRR-MM-DD]
+
+[1. Zasilacz — kontrola tabliczki znamionowej]
+- Wymagane z obudowy laptopa (INPUT): [...] V / [...] A = [...] W
+- Dobrany zasilacz (OUTPUT): [...] V / [...] A = [...] W | Polaryzacja: [-(o+ / ...]
+
+[2. Diagnostyka baterii — powercfg /batteryreport]
+- DESIGN CAPACITY: [...] mWh | FULL CHARGE CAPACITY: [...] mWh
+- Kondycja (%): [...]% | CYCLE COUNT: [...]
+- Ocena wizualna ogniwa (brak spuchnięcia / wypychania touchpada): [TAK/NIE]
+
+[3. Checklista konserwacji i rozbudowy (7 kroków)]
+- [ ] Wyłączony OS, odpięty zasilacz 230 V, założona opaska ESD
+- [ ] Odłączona taśma baterii wewnętrznej PRZED dotykaniem płyty
+- [ ] Zablokowane łopatki wentylatora przed przedmuchaniem radiatora
+- [ ] Zmyta stara pasta (IPA 99%), nowa pasta / montaż [SO-DIMM / M.2]
+- [ ] Podpięta bateria, test temperatur w HWiNFO64: max [...] °C</code></pre></div></div>
     <h4>Zadanie 1 — Dobór zamiennika zasilacza i diagnostyka baterii Li-Po</h4>
 <ol><li>Na spodzie laptopa widnieje napis: <code>INPUT: 20 V == 3,25 A</code>. W sklepie dostępne są cztery zasilacze o zgodnym wtyku i polaryzacji:</li></ol>
 <ul><li><code>A: 19 V / 3,42 A</code> · <code>B: 20 V / 2,25 A</code> · <code>C: 20 V / 4,50 A</code> · <code>D: 24 V / 3,25 A</code></li></ul>
@@ -313,7 +337,8 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U209">🔎 Widok skupienia (U209)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Ochrona przeciwprzepięciowa bez baterii (listwy z warystorami MOV i energią w dżulach [J]), szczegółowe porównanie trzech topologii zasilaczy awaryjnych UPS (Offline/Standby, Line-Interactive z układem AVR, Online Double Conversion 0 ms), kształt napięcia na wyjściu (czysta vs aproksymowana sinusoida i zasilacze z Active PFC), zakaz podłączania drukarek laserowych pod UPS oraz przeliczanie mocy pozornej [VA] na moc czynną [W] przez współczynnik mocy cos φ (PF).</p>
     
@@ -339,7 +364,8 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U210">🔎 Widok skupienia (U210)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Wyznaczanie energii użytecznej akumulatorów VRLA AGM (E_uż [Wh] = N_aku × 12 V × Q [Ah] × η), obliczanie czasu podtrzymania bateryjnego w godzinach i minutach pod konkretne obciążenie P_obc [W] oraz przy pełnej mocy VA × cos φ, dobór wymaganej liczby i pojemności akumulatorów pod zadany czas pracy, prąd rozładowania po stronie DC (I = P / (U × η)), łączenie szeregowe vs równoległe oraz nieliniowy efekt Peukerta.</p>
     
@@ -363,7 +389,8 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U211">🔎 Widok skupienia (U211)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Oznaczenia i certyfikaty na sprzęcie komputerowym (CE vs China Export, RoHS i lista substancji zakazanych, Energy Star, TCO Certified, normy ISO 9001/14001/27001/45001), zasady gospodarowania elektroodpadami WEEE/ZSEE (PSZOK, zasada 1 za 1 i 0 za 0, rejestr BDO i KPO) oraz procedury BHP przy rozsypanym tonerze i zużytych akumulatorach.</p>
     
@@ -387,11 +414,22 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U212">🔎 Widok skupienia (U212)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Metodyka wykrywania wąskich gardeł (CPU, GPU, RAM, I/O dysku) w Menedżerze zadań Windows i HWiNFO64, zasada wymiany całej platformy („trójca CPU + płyta + RAM”), bariery sprzętowe Windows 11 (TPM 2.0, UEFI Secure Boot) i zasilacza/obudowy oraz dobór optymalnych podzespołów dla 4 profili klientów INF.02 (Biuro, Gracz, Grafik 3D/Wideo, Serwer NAS/AD z dyskami CMR w RAID).</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon karty audytu modernizacji stanowiska PC (Bottleneck) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>KARTA AUDYTU MODERNIZACJI STANOWISKA PC — UTK 2TIa
+Przypadek / Klient: [...] | Budżet: [...] zł
+
+1. Zgłaszany objaw i odczyt (Menedżer zadań): [...]
+2. Zidentyfikowane wąskie gardło: [HDD I/O / RAM / GPU / CPU / cała platforma]
+3. Kontrola barier technicznych:
+   - Wsparcie Windows 11 (CPU / TPM 2.0 / Secure Boot): [TAK/NIE]
+   - Zasilacz (realna linia +12 V, wtyki 6+2 pin): [...]
+   - Płyta główna / format / max długość GPU w obudowie: [...]
+4. Czy modernizacja pojedynczej części ma sens? [TAK/NIE — zasada trójcy platformowej]
+5. Rekomendacja zakupu i uzasadnienie: [...]</code></pre></div></div>
     <h4>Zadanie 1 — Audyt opłacalności modernizacji 3 komputerów klientów</h4>
 <p>Przeanalizuj trzy zlecenia modernizacji i zaproponuj optymalne działanie:</p>
 <ol><li><strong>Przypadek A — Biurowy PC z 2018 r. (budżet <code>450 zł</code>):</strong> Intel Core i3-8100 (4 rdzenie, wspiera Windows 11 i TPM 2.0), płyta H310, <code>1 × 8 GB DDR4-2400</code>, dysk <strong><code>HDD 1 TB 5400 RPM</code></strong>, markowy zasilacz <code>400 W</code>. <em>Skarga:</em> Windows ładuje się 3 minuty, Excel zacina. Co wymieniasz/dokładasz w budżecie <code>450 zł</code>?</li><li><strong>Przypadek B — PC gracza z 2020 r. (budżet <code>1600 zł</code>):</strong> Ryzen 5 3600 (AM4), płyta B450, <code>2 × 8 GB DDR4-3200</code>, SSD NVMe <code>500 GB</code>, <strong>GTX 1650 <code>4 GB</code></strong>, markowy zasilacz <strong><code>550 W 80 PLUS Bronze</code></strong>, obudowa Mesh (max GPU <code>330 mm</code>). <em>Skarga:</em> nowe gry tną w Full HD. Jakie jest wąskie gardło i co kupujesz?</li><li><strong>Przypadek C — 12-letni PC (budżet <code>1200 zł</code> pod nowe gry i Windows 11):</strong> Core i3-3220 (LGA1155, brak TPM 2.0), <code>4 GB DDR3</code>, zasilacz <strong><code>No-Name 300 W</code></strong> (brak wtyczek PCIe 6/8-pin). Czy warto dokupić tu nową kartę graficzną za <code>1200 zł</code>? Podaj <strong>3 bariery techniczne</strong>.</li></ol>
@@ -411,11 +449,20 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U213.zip" download>📦 Pobierz paczkę U213.zip</a>
+<a class="btn-mini" href="../lekcja.html#U213">🔎 Widok skupienia (U213)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Anatomia wzorcowej tabeli kosztorysu w części praktycznej CKE INF.02 (8 kolumn), 4 obowiązkowe sekcje kompletności zestawu (PC, peryferia i brakujące kable, licencja OS, usługi serwisowe), przeliczanie podatku VAT 23% w arkuszu kalkulacyjnym (netto ↔ brutto z zaokrągleniem =ZAOKR(..., 2)), kontrola zapasu budżetu oraz lista 7 błędów zerujących punkty na egzaminie.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U213.zip</code> (wypakuj przed pracą):</strong><ul><li><code>cennik_hurtowni_it_inf02.csv</code> — Cennik hurtowni IT i usług serwisowych (ceny netto + pozycje-pułapki) do ćwiczeń kosztorysowych</li>
+<li><code>szablon_kosztorysu_inf02.html</code> — Wzór 8-kolumnowej tabeli kosztorysu CKE INF.02 (Netto / VAT 23% / Brutto)</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon 8-kolumnowej tabeli kosztorysu CKE INF.02 (Calc / Excel) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>Lp. | Nazwa pozycji i kod | Specyfikacja techniczna (dlaczego wybrano) | Ilość | Cena jedn. netto [zł] | Wartość netto [zł] | Stawka VAT | Wartość brutto [zł]
+1   | [Sekcja 1: PC — ...]  | [socket / typ RAM / parametry...]          | 1     | 0,00                  | =D2*E2             | 23%        | =ZAOKR(F2*1,23; 2)
+2   | [Sekcja 2: Peryferia] | [złącza / kable w pudełku...]              | 1     | 0,00                  | =D3*E3             | 23%        | =ZAOKR(F3*1,23; 2)
+3   | [Sekcja 3: Licencja]  | [Windows 11 Pro PL — komercyjna]           | 1     | 0,00                  | =D4*E4             | 23%        | =ZAOKR(F4*1,23; 2)
+4   | [Sekcja 4: Usługi]    | [montaż / instalacja OS i sterowników]     | 1     | 0,00                  | =D5*E5             | 23%        | =ZAOKR(F5*1,23; 2)
+--- | RAZEM                 |                                            |       |                       | =SUMA(F2:F5)       | 23%        | =SUMA(H2:H5)
+--- | ZAPAS BUDŻETU         | [Budżet_max − RAZEM BRUTTO ≥ 0,00 zł]      |       |                       |                    |            | =[Budżet_max]-H6</code></pre></div></div>
     <h4>Zadanie 1 — Audyt wadliwego kosztorysu w standardzie CKE INF.02</h4>
 <p><em>Wymagania zlecenia:</em> Przygotuj kompletne stanowisko biurowo-graficzne gotowe do pracy w budżecie <strong>max <code>3800,00 zł brutto</code></strong> (VAT <code>23%</code>): szybki NVMe <code>1 TB</code>, <code>16 GB</code> RAM, system <strong>Windows 11 Pro PL</strong> oraz <strong>usługa montażu i instalacji systemu</strong> (<code>250,00 zł brutto</code>).</p>
 <p>Poniżej znajduje się <strong>wadliwy kosztorys kandydata</strong>. Wypisz <strong>6 błędów</strong> (technicznych, kompletnościowych, budżetowych i rachunkowych) oraz oblicz prawidłową sumę podanych wierszy:</p>
@@ -435,11 +482,26 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U214.zip" download>📦 Pobierz paczkę U214.zip</a>
+<a class="btn-mini" href="../lekcja.html#U214">🔎 Widok skupienia (U214)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczny warsztat na bazie prawdziwych plików kursowych (cennik_hurtowni_it_inf02.csv oraz szablon_kosztorysu_inf02.html): weryfikacja krzyżowa 6 par zgodności sprzętowej (CPU–Płyta–RAM–Chłodzenie–GPU–Obudowa–Zasilacz), wykrywanie pułapek ukrytych w cenniku hurtowni (CPU-2 bez iGPU, MB-2/RAM-2 DDR4, SSD-2 SATA, PSU-2 bez certyfikatu, MON-2 TN), formatowanie arkusza kalkulacyjnego oraz zadanie zaliczeniowego kosztorysu PD2 (4800,00 zł brutto) do obrony na L16.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U214.zip</code> (wypakuj przed pracą):</strong><ul><li><code>cennik_hurtowni_it_inf02.csv</code> — Cennik hurtowni IT (19 pozycji: 13 prawidłowych + 6 pułapek) do warsztatu i pracy PD2</li>
+<li><code>szablon_kosztorysu_inf02.html</code> — Szablon tabeli kosztorysowej CKE INF.02 do skopiowania do LibreOffice Calc lub Excela</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon arkusza kosztorysu PD2 (Calc / Excel — puste wiersze do uzupełnienia) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>Lp. | Nazwa pozycji i kod | Specyfikacja techniczna | Ilość | Cena jedn. netto [zł] | Wartość netto [zł] | Stawka VAT | Wartość brutto [zł]
+1   | [Kod: ...]          | [uzasadnienie doboru]   | 1     | 0,00                  | =D2*E2             | 23%        | =ZAOKR(F2*1,23; 2)
+... | [kolejne pozycje]   | [...]                   | 1     | 0,00                  | =D3*E3             | 23%        | =ZAOKR(F3*1,23; 2)
+13  | [Kod: ...]          | [usługa / licencja...]  | 1     | 0,00                  | =D14*E14           | 23%        | =ZAOKR(F14*1,23; 2)
+    | RAZEM               |                         |       |                       | =SUMA(F2:F14)      | 23%        | =SUMA(H2:H14)
+    | ZAPAS BUDŻETU       | Limit max: 4800,00 zł   |       |                       |                    |            | =4800-H15</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>Szablon notatki uzasadnienia odrzuconych pułapek (uzasadnienie_pulapek_pd2.txt) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>UZASADNIENIE ODRZUCENIA POZYCJI Z CENNIKA CSV — PD2
+1. [Kod pozycji 1]: odrzucono, ponieważ [...]
+2. [Kod pozycji 2]: odrzucono, ponieważ [...]
+3. [Kod pozycji 3]: odrzucono, ponieważ [...]
+4. [Kod pozycji 4]: odrzucono, ponieważ [...]
+5. [Kod pozycji 5]: odrzucono, ponieważ [...]
+6. [Kod pozycji 6]: odrzucono, ponieważ [...]</code></pre></div></div>
     <h4>Zadanie 1 — Warsztat audytorski: wykryj 5 pułapek w cenniku hurtowni</h4>
 <p>Dla zlecenia z <code>PD2</code> (stanowisko projektowe 2D/CAD, <code>32 GB DDR5</code>, <code>1 TB NVMe</code>, <code>iGPU</code>, <code>80 PLUS Bronze</code>, <code>27&quot; IPS QHD</code> po DisplayPort, Windows 11 Pro + montaż/OS, budżet <code>4800,00 zł brutto</code>) uczeń złożył wstępny koszyk z cennika: <code>CPU-2</code>, <code>MB-1</code>, <code>RAM-2</code>, <code>SSD-2</code>, <code>PSU-2</code>, <code>OB-1</code>, <code>MON-2</code>, <code>PER-1</code>, <code>LIS-1</code>, <code>OS-1</code>. Wypisz <strong>5 błędów merytorycznych i kompletnościowych</strong> tego koszyka i podaj poprawne kody z cennika.</p>
 <h4>Zadanie 2 — Kontrola budżetu PD2 i formuły arkusza kalkulacyjnego</h4>
@@ -448,7 +510,7 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
 <p>W drugim wariancie cennika hurtowni klient zamawia stację 3D z budżetem <code>7500 zł brutto</code>. W koszyku znalazły się:</p>
 <ul><li><code>Płyta ATX</code> + <code>Obudowa mATX (max GPU 300 mm, max chłodz. 155 mm)</code></li><li><code>Karta GPU RTX 4070 Ti Super (długość 332 mm, zalecany PSU 700 W, wtyk 16-pin / 2×8-pin)</code></li><li><code>Chłodzenie wieżowe 162 mm</code></li><li><code>Zasilacz 650 W (naklejka 650 W, ale linia +12 V = 420 W, 1× 6+2 pin)</code></li></ul>
 <p>Wskaż <strong>4 krytyczne niezgodności fizyczno-elektryczne</strong>, przez które tego zestawu nie da się złożyć ani bezpiecznie uruchomić.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>kosztorys_pd2_inf02.ods</code>, <code>uzasadnienie_pulapek_pd2.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L15" data-code="U215">
@@ -459,7 +521,8 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U215">🔎 Widok skupienia (U215)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Weryfikacja wiedzy z Semestru 2 (zakres L8–L13 z wyłączeniem L11: laptopy i zasilacze, zasilacze awaryjne UPS VA/W i czas podtrzymania, modernizacja PC i wąskie gardła, kosztorysowanie CKE INF.02 i VAT 23%) w formie Sprawdzianu 2 (22 min, 14 pkt), a następnie praktyczna analiza 6 typowych pułapek części pisemnej CKE INF.02 (przeczenia NIE, bity vs bajty, SI vs IEC, MBR/FAT32, M.2 SATA vs NVMe, kontrola fizyczna wyników).</p>
     
@@ -501,11 +564,23 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U216">🔎 Widok skupienia (U216)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_2TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Finał całorocznego kursu UTK 2TIa: indywidualny odbiór i 90-sekundowa obrona ustna zaliczeniowych kosztorysów stanowiska komputerowego PD2 (16 pkt), weryfikacja znajomości pułapek cennika hurtowni, równoległa samoocena gotowości uczniów do egzaminu państwowego CKE INF.02 oraz podsumowanie wszystkich 16 lekcji i wystawienie ocen rocznych.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta samooceny gotowości do egzaminu państwowego CKE INF.02 (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>SAMOOCENA GOTOWOŚCI DO EGZAMINU CKE INF.02 — UTK 2TIa
+Imię i nazwisko: [...] | Data: [RRRR-MM-DD]
+
+Oceń swoją pewność w skali 1–5 oraz wpisz 1 temat do szybkiej powtórki:
+1. Peryferia (monitory, projektory, drukarki/TCO, skanery, MFP LAN, USB/audio): [1–5] | Do powtórki: [...]
+2. Diagnostyka (POST AMI/Award/LED, CPU-Z, MemTest86, S.M.A.R.T. HEX→DEC):      [1–5] | Do powtórki: [...]
+3. Laptopy/Li-Po, obliczenia UPS (VA/W, czas podtrzymania) i normy WEEE/BDO:     [1–5] | Do powtórki: [...]
+4. Modernizacja PC (bottleneck) oraz kosztorysowanie CKE INF.02 (VAT 23%):       [1–5] | Do powtórki: [...]
+
+[Kontrola przed podejściem do obrony PD2 przy biurku]
+- [ ] Liczba pozycji = 13 (w tym KAB-1, LIS-1, PER-1, OS-1, USL-1, USL-2)
+- [ ] Sprawdzone uzasadnienie odrzucenia 6 pułapek z cennika CSV</code></pre></div></div>
     <h4>Zadanie 1 — Karta obrony kosztorysu PD2 (pula pytań kontrolnych przy biurku)</h4>
 <p>Podczas indywidualnej obrony kosztorysu <strong><code>PD2</code></strong> przygotuj pewne odpowiedzi na poniższe pytania weryfikujące:</p>
 <ol><li>Jaką łączną kwotę <strong>netto</strong> i <strong>brutto</strong> osiągnął Twój kosztorys <code>PD2</code> oraz ile dokładnie wynosi pozostały zapas budżetu względem limitu <code>4800,00 zł</code>?</li><li>Dlaczego w kosztorysie znalazła się osobna pozycja kabla <strong><code>KAB-1</code> (<code>DisplayPort 1.4</code>)</strong>, skoro w koszyku był już monitor <code>MON-1</code>?</li><li>Dlaczego odrzuciłeś pozycje <strong><code>CPU-2</code></strong>, <strong><code>MB-2</code>/<code>RAM-2</code></strong>, <strong><code>SSD-2</code></strong>, <strong><code>PSU-2</code></strong> oraz <strong><code>MON-2</code></strong>?</li><li>Jak w arkuszu kalkulacyjnym policzyłeś wartość brutto, żeby uniknąć błędu zaokrąglenia o 1 grosz?</li></ol>
@@ -526,6 +601,7 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U2_PD1.zip" download>📦 Pobierz pliki do pracy domowej (U2_PD1.zip)</a></div>
     <p>Skorzystaj z pliku pomocniczego <code>pliki/utk_2tia/logi_diagnostyczne_smart_post.txt</code> i wykonaj oba zadania:</p>
 <h5>Część A. Analiza zrzutów S.M.A.R.T. (CrystalDiskInfo)</h5>
 <p>Przelicz podane szesnastkowe (<code>HEX</code>) wartości kolumny <code>RAW</code> na dziesiętne (<code>DEC</code>), oceń kondycję nośnika i wpisz konkretne zalecenie dla użytkownika:</p>
@@ -549,6 +625,7 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U2_PD2.zip" download>📦 Pobierz pliki do pracy domowej (U2_PD2.zip)</a></div>
     <p>Skorzystaj z plików <code>pliki/utk_2tia/cennik_hurtowni_it_inf02.csv</code> oraz <code>pliki/utk_2tia/szablon_kosztorysu_inf02.html</code>.</p>
 <h5>Polecenie egzaminacyjne (symulacja arkusza praktycznego CKE INF.02)</h5>
 <p>Firma architektoniczno-biurowa zleciła przygotowanie <strong>kosztorysu kompletnego, gotowego do pracy stanowiska komputerowego</strong> w budżecie <strong>maksymalnie <code>4800,00 zł brutto</code></strong> (przekroczenie budżetu choćby o grosz dyskwalifikuje projekt!).</p>
@@ -563,19 +640,10 @@ Data: [RRRR-MM-DD] | Stanowisko: [nr]
     <div class="table-wrap"><table><thead><tr><th>Ocena</th><th>Próg pkt</th><th>Wymagania szczegółowe</th></tr></thead><tbody><tr><td><strong>6 (celujący)</strong></td><td><strong>16 pkt</strong></td><td>Wszystkie <code>13</code> wymaganych pozycji dobranych bezbłędnie bez żadnej pułapki, bezbłędne obliczenia netto i brutto (<code>3900,00 zł netto</code> = <code>4797,00 zł brutto</code>, zapas <code>3,00 zł</code>), kompletna tabela i bezbłędna obrona na 2 pytania kontrolne w Lekcji 16.</td></tr><tr><td><strong>5 (bardzo dobry)</strong></td><td><strong>14–15 pkt</strong></td><td>Kompletny zestaw w budżecie <code>4797,00 zł</code>, drobne niedopatrzenie w opisie uzasadnienia lub jedno zawahanie przy pytaniu weryfikującym.</td></tr><tr><td><strong>4 (dobry)</strong></td><td><strong>12–13 pkt</strong></td><td>Prawidłowe podzespoły główne i usługi; drobne potknięcie rachunkowe w pojedynczym wierszu lub pominięcie kabla DisplayPort <code>KAB-1</code>.</td></tr><tr><td><strong>3 (dostateczny)</strong></td><td><strong>8–11 pkt</strong></td><td>Poprawna struktura tabeli kosztorysu i główna platforma AM5/DDR5, ale pominięcie listwy/usługi lub drobny błąd VAT niepowodujący niekompatybilności sprzętu.</td></tr><tr><td><strong>2 (dopuszczający)</strong></td><td><strong>6–7 pkt</strong></td><td>Niepełny kosztorys z brakami pozycji wymaganych przez klienta lub błędną sumą brutto, ale wykazujący znajomość podstawowych części.</td></tr><tr><td><em>1 (niedostateczny)</em></td><td><em>0–5 pkt</em></td><td><em>Przekroczony budżet &gt; 4800 zł, wybrana niekompatybilna para (np. <code>CPU-2</code> bez GPU lub <code>RAM-2</code> na <code>MB-1</code>), brak usług/systemu lub brak obrony.</em></td></tr></tbody></table></div>
   </div>
 </article>
-
-    <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i ściągi kursowe</h2>
-      <ul>
-        <li><a href="../pliki/utk_2tia/cennik_hurtowni_it_inf02.csv" download>Cennik hurtowni IT i usług serwisowych (CKE INF.02)</a> — Ceny netto podzespołów i usług (wraz z pozycjami-pułapkami) do kosztorysu w L13/L14 i pracy domowej PD2.</li>
-<li><a href="../pliki/utk_2tia/logi_diagnostyczne_smart_post.txt" download>Logi diagnostyczne S.M.A.R.T. i przypadki POST</a> — Odczyty CrystalDiskInfo (RAW w HEX) oraz zgłoszenia kodów POST do ćwiczeń w L5/L6 i pracy domowej PD1.</li>
-<li><a href="../pliki/utk_2tia/szablon_kosztorysu_inf02.html" download>Szablon kosztorysu CKE INF.02</a> — Wzór tabeli kosztorysowej (Netto / VAT 23% / Brutto) do skopiowania do arkusza kalkulacyjnego w L13/L14.</li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · UTK (kl. 2)</footer>
-  <script src="../assets/codes.js"></script>
-  <script src="../assets/app.js"></script>
+  <script src="../assets/codes.js?v=3"></script>
+  <script src="../assets/app.js?v=3"></script>
 </body>
 </html>

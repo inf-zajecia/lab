@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lekcja — przedmiotyzawodowecos</title>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+</head>
+<body data-root="">
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">COSINUS IT</span>
+        <span>← Start (wpisz inny kod)</span>
+      </a>
+      <nav class="nav-links" aria-label="Nawigacja lekcji">
+        <a id="courseIndexLink" class="nav-pill" href="index.html">📋 Wszystkie lekcje</a>
+        <form class="code-jump-form inline-compact" action="javascript:void(0)" onsubmit="return false;" novalidate autocomplete="off">
+          <input type="text" class="code-jump-input compact" placeholder="Kod..." maxlength="6" aria-label="Zmień kod lekcji">
+          <button type="button" class="btn-secondary code-jump-btn">Idź</button>
+          <span class="code-jump-msg" role="alert"></span>
+        </form>
+        <button type="button" id="themeToggle" class="btn-theme">🌙 Tryb ciemny</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="focusLessonMount">
+    <section class="hero"><p>Wczytywanie lekcji...</p></section>
+  </main>
+
+  <footer class="site-footer">Technikum Cosinus Gdańsk · Materiały dla uczniów</footer>
+  <script src="assets/codes.js?v=3"></script>
+  <script src="assets/lessons_data.js?v=3"></script>
+  <script src="assets/app.js?v=3"></script>
+</body>
+</html>

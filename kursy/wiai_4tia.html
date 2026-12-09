@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Witryny i aplikacje internetowe (WiAI) — Klasa 4 — przedmiotyzawodowecos</title>
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <style>body:not(.dark) { --accent: #EA580C; --accent-2: #D97706; --bg-soft: #FFF7ED; }</style>
 </head>
-<body>
+<body data-root="../" data-course-prefix="W4">
   <header class="site-header">
     <div class="nav-inner">
       <a href="../index.html" class="brand">
@@ -15,13 +16,13 @@
       </a>
       <nav class="nav-links" aria-label="Przedmioty">
         <a class="nav-pill" href="../kursy/pp_1tp.html">PP (kl. 1)</a><a class="nav-pill" href="../kursy/utk_1tia.html">UTK (kl. 1)</a><a class="nav-pill" href="../kursy/utk_2tia.html">UTK (kl. 2)</a><a class="nav-pill" href="../kursy/wiai_1tpb.html">WiAI (kl. 1)</a><a class="nav-pill active" href="../kursy/wiai_4tia.html">WiAI (kl. 4)</a><a class="nav-pill" href="../kursy/tsiai_4tia.html">TSiAI (kl. 4)</a>
-        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+        <button type="button" id="themeToggle" class="btn-theme">🌙 Tryb ciemny</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero keynote-banner">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
         <span class="meta-chip">Klasa 4 · INF.03 · 64h (16 tyg.)</span>
         <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
@@ -30,18 +31,17 @@
       <h1>Witryny i aplikacje internetowe (WiAI) — Klasa 4</h1>
       <p>16-tygodniowy całoroczny kurs przygotowujący klasę 4 do egzaminu zawodowego CKE INF.03 (33 lekcje, 64h; Semestr 1: T1–T7, Semestr 2: T8–T16): HTML5 i Flexbox, JavaScript ES6+ i model DOM, zdarzenia i walidacja RegExp, serwer XAMPP, PHP 8, formularze, cookies, sesje i pliki, bazy danych w phpMyAdmin i SQL, mysqli (proceduralnie i OOP), filtrowanie i CRUD + PRG, bezpieczeństwo (SQLi, XSS, CSRF, password_hash), CMS WordPress, publikacja witryny (DNS/SFTP/SSL), optymalizacja Lighthouse, 2 sprawdziany, pełny próbny egzamin 40 pytań CKE oraz konsultacje końcowe.</p>
       <div class="action-row">
-        <a class="btn-primary" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
+        <a class="btn-secondary" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
-        <form class="code-jump-form" autocomplete="off">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. W407), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form inline-compact" action="javascript:void(0)" onsubmit="return false;" novalidate autocomplete="off">
           <input type="text" class="code-jump-input compact" placeholder="Kod np. W407" maxlength="6" aria-label="Kod lekcji">
-          <button type="submit" class="btn-secondary">Skocz</button>
+          <button type="button" class="btn-secondary code-jump-btn">Otwórz</button>
           <span class="code-jump-msg" role="alert"></span>
         </form>
         <div style="display:flex;gap:8px;">
@@ -84,7 +84,6 @@
 <a class="week-pill" href="#L32">W432</a>
 <a class="week-pill" href="#L33">W433</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
-<a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
@@ -98,6 +97,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W401.zip" download>📦 Pobierz paczkę W401.zip</a>
+<a class="btn-mini" href="../lekcja.html#W401">🔎 Widok skupienia (W401)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zasady i progi zdawalności egzaminu INF.03 (50% test pisemny, 75% część praktyczna), ocena zero-jedynkowa kryteriów rezultatu oraz szybki sprint kodowania makiety HTML5 + Flexbox.</p>
@@ -138,6 +138,7 @@ td { border-collapse: collapse; }
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W402.zip" download>📦 Pobierz paczkę W402.zip</a>
+<a class="btn-mini" href="../lekcja.html#W402">🔎 Widok skupienia (W402)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zasięg blokowy let/const vs funkcyjny var, ścisłe porównanie ===, pułapki konkatenacji i NaN, jawne konwersje liczbowe, instrukcje warunkowe oraz pętle for, while i do...while.</p>
@@ -180,6 +181,7 @@ console.log(suma, k);</code></pre></div></div>
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W403.zip" download>📦 Pobierz paczkę W403.zip</a>
+<a class="btn-mini" href="../lekcja.html#W403">🔎 Widok skupienia (W403)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Deklaracje i wyrażenia funkcyjne, funkcje strzałkowe (niejawny vs jawny return), metody tablic ES6+ (push/pop, filter, map, reduce, join/split) oraz obiekty Math i String.</p>
@@ -224,6 +226,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W404.zip" download>📦 Pobierz paczkę W404.zip</a>
+<a class="btn-mini" href="../lekcja.html#W404">🔎 Widok skupienia (W404)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Drzewo DOM, selektory getElementById/querySelector/querySelectorAll, rozróżnienie .value vs .textContent vs .innerHTML oraz .checked, stylowanie przez .style (camelCase + jednostki) i .classList.</p>
@@ -291,6 +294,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W405.zip" download>📦 Pobierz paczkę W405.zip</a>
+<a class="btn-mini" href="../lekcja.html#W405">🔎 Widok skupienia (W405)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zdarzenia click, input, change i submit; różnica onclick vs addEventListener (bez nawiasów!), blokada przeładowania przez event.preventDefault() i type=&quot;button&quot; oraz 5-krokowy wzorzec kalkulatora CKE.</p>
@@ -370,6 +374,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W406.zip" download>📦 Pobierz paczkę W406.zip</a>
+<a class="btn-mini" href="../lekcja.html#W406">🔎 Widok skupienia (W406)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Walidacja formularzy z użyciem novalidate, .trim(), tablicy błędów i wyrażeń regularnych RegExp (kotwice ^ i $); dynamiczna galeria zdjęć ze strzałkami, zapętlaniem indeksu i miniaturami oraz przeliczniki jednostek.</p>
@@ -474,6 +479,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W407.zip" download>📦 Pobierz paczkę W407.zip</a>
+<a class="btn-mini" href="../lekcja.html#W407">🔎 Widok skupienia (W407)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przejście z przeglądarki na serwer: uruchomienie XAMPP (Apache + MySQL) i folderu htdocs, zakaz file:/// i Live Servera, protokół HTTP GET vs POST oraz podstawy składni PHP 8 ($zmienne, obowiązkowy średnik, konkatenacja kropką, cudzysłowy &#x27;...&#x27; vs &quot;...&quot;, zasięg lokalny w funkcjach).</p>
@@ -522,6 +528,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W408.zip" download>📦 Pobierz paczkę W408.zip</a>
+<a class="btn-mini" href="../lekcja.html#W408">🔎 Widok skupienia (W408)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Tworzenie i przetwarzanie tablic indeksowanych, asocjacyjnych (klucz =&gt; wartość) oraz dwuwymiarowych w PHP 8, pętla foreach ($tab as $klucz =&gt; $wartosc), definiowanie funkcji własnych z typowaniem i wartościami domyślnymi, zasięg zmiennych w funkcjach oraz funkcje wbudowane (count, explode/implode, sort/asort/ksort, number_format, mb_strlen, date).</p>
@@ -572,6 +579,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W409.zip" download>📦 Pobierz paczkę W409.zip</a>
+<a class="btn-mini" href="../lekcja.html#W409">🔎 Widok skupienia (W409)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Powiązanie atrybutu name z $_POST/$_GET, unikanie ostrzeżeń Undefined array key w PHP 8, tabela prawdy isset() vs empty() vs ??, wielokrotne checkboxy name=&quot;opcje[]&quot;, sticky forms, alternatywna składnia oraz ochrona XSS przez htmlspecialchars().</p>
@@ -652,6 +660,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W410.zip" download>📦 Pobierz paczkę W410.zip</a>
+<a class="btn-mini" href="../lekcja.html#W410">🔎 Widok skupienia (W410)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Bezstanowość HTTP, ciasteczka po stronie klienta (setcookie przed HTML, opóźnienie o 1 żądanie, usuwanie time() - 3600) oraz sesje po stronie serwera (session_start, PHPSESSID, strażnik dostępu z exit, wylogowanie).</p>
@@ -710,6 +719,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W411.zip" download>📦 Pobierz paczkę W411.zip</a>
+<a class="btn-mini" href="../lekcja.html#W411">🔎 Widok skupienia (W411)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Strumieniowa obsługa plików (fopen, fwrite, fgets, feof, fclose), tryby otwarcia (r, w, a, x), funkcje pomocnicze file_exists, file_get_contents, file_put_contents, file oraz budowa rejestru zgłoszeń na pliku tekstowym.</p>
@@ -774,6 +784,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W412.zip" download>📦 Pobierz paczkę W412.zip</a>
+<a class="btn-mini" href="../lekcja.html#W412">🔎 Widok skupienia (W412)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przekrojowy trening czytania i naprawiania kodu przed Sprawdzianem 1 (zakres L1–L10): śledzenie wyrażeń JS linia po linii (konkatenacja, NaN, x++, do...while, zasięg let), pułapki DOM (.value vs .checked, RegExp z ^...$, preventDefault), oraz pułapki PHP 8 (&#x27;...&#x27; vs &quot;...&quot;, zasięg lokalny w funkcji, empty(&#x27;0&#x27;), name=&#x27;opcje[]&#x27;, setcookie/session_start przed HTML).</p>
@@ -799,6 +810,7 @@ const magazyn = [
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W413.zip" download>📦 Pobierz paczkę W413.zip</a>
+<a class="btn-mini" href="../lekcja.html#W413">🔎 Widok skupienia (W413)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praca z phpMyAdmin w pakiecie XAMPP: zakładanie bazy z kodowaniem utf8mb4_polish_ci / utf8_polish_ci, bezbłędny import pliku .sql (unikanie błędu #1046 No database selected), silnik InnoDB vs MyISAM, projektowanie tabel i typów kolumn (INT AUTO_INCREMENT PK, DECIMAL(10,2) zamiast FLOAT, VARCHAR(255)), relacje kluczy obcych (FOREIGN KEY, ON DELETE CASCADE), zakładka Projektant oraz eksport .sql.</p>
@@ -826,7 +838,8 @@ const magazyn = [
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W414">🔎 Widok skupienia (W414)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Podsumowanie wiedzy z zakresu L1–L10 (HTML5/CSS Flexbox, JS ES6+ i DOM, zdarzenia, RegExp, XAMPP, HTTP GET/POST, PHP 8, formularze, cookies i sesje) w formie sprawdzianu 1 oraz omówienie klucza odpowiedzi.</p>
     
@@ -865,6 +878,7 @@ echo &quot;Witaj &quot; + $nick;
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W415.zip" download>📦 Pobierz paczkę W415.zip</a>
+<a class="btn-mini" href="../lekcja.html#W415">🔎 Widok skupienia (W415)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Kompletna składnia zapytań SQL wymaganych w plikach kwerendy.txt na egzaminie CKE INF.03: kolejność klauzul SELECT -&gt; FROM -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; ORDER BY -&gt; LIMIT, złączenia INNER JOIN vs LEFT JOIN, funkcje agregujące COUNT/SUM/AVG/MIN/MAX, pułapka WHERE vs HAVING, modyfikacje INSERT/UPDATE/DELETE/TRUNCATE/DROP oraz uprawnienia CREATE USER/GRANT.</p>
@@ -900,11 +914,44 @@ echo &quot;Witaj &quot; + $nick;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W416.zip" download>📦 Pobierz paczkę W416.zip</a>
+<a class="btn-mini" href="../lekcja.html#W416">🔎 Widok skupienia (W416)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">5 kroków proceduralnego mysqli w arkuszach CKE INF.03, kolejność argumentów mysqli_connect, ustawianie kodowania utf8mb4, porównanie mysqli_fetch_row vs mysqli_fetch_assoc vs mysqli_fetch_array oraz zamykanie połączenia.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W416.zip</code> (wypakuj przed pracą):</strong><ul><li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteka_4tia (autorzy, ksiazki, wypozyczenia) do zaimportowania w phpMyAdmin.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga egzaminacyjna INF.03 z 5 kroków mysqli proceduralnego i funkcji fetch_*.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>biblioteka_proc.php — Szkielet HTML5 z układem &lt;aside&gt; i &lt;main&gt; (bez kodu PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Biblioteka – mysqli proceduralne&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; display: flex; gap: 2rem; padding: 1.5rem; }
+        aside { width: 30%; background: #f1f5f9; padding: 1rem; }
+        main { width: 70%; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;aside&gt;
+        &lt;h2&gt;Skrypt 1: Autorzy&lt;/h2&gt;
+        &lt;ul&gt;
+            &lt;!-- Miejsce na listę autorów (Skrypt 1) --&gt;
+        &lt;/ul&gt;
+    &lt;/aside&gt;
+    &lt;main&gt;
+        &lt;h2&gt;Skrypt 2: Katalog książek&lt;/h2&gt;
+        &lt;table&gt;
+            &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Tytuł&lt;/th&gt;&lt;th&gt;Rok&lt;/th&gt;&lt;th&gt;Autor&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+            &lt;tbody&gt;
+                &lt;!-- Miejsce na wiersze książek (Skrypt 2) --&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Analiza funkcji `mysqli_fetch_*` i błędów połączenia</h4>
 <p>Odpowiedz i popraw błędy w poniższych 3 fragmentach:</p>
 <ol><li>Podaj dokładną kolejność 4 parametrów funkcji <code>mysqli_connect(...)</code>.</li><li>Skrypt wykonuje <code>SELECT id, tytul FROM ksiazki</code>, pobiera <code>$w = mysqli_fetch_row($wynik);</code> i wyświetla <code>echo $w[&#x27;tytul&#x27;];</code>. Co się stanie w PHP 8 i na 2 sposoby jak to naprawić?</li><li>Co jest nie tak w poniższej pętli?</li></ol>
@@ -917,7 +964,7 @@ echo &quot;Witaj &quot; + $nick;
 <ol><li><strong>Skrypt 1</strong> (w <code>&lt;aside&gt;</code>): łączy się z bazą, ustawia <code>utf8mb4</code>, pobiera autorów (<code>SELECT id, imie, nazwisko FROM autorzy ORDER BY nazwisko</code>) przez <strong><code>mysqli_fetch_row()</code></strong>, generuje <code>&lt;ul&gt;&lt;li&gt;...&lt;/li&gt;&lt;/ul&gt;</code> i zamyka połączenie.</li><li><strong>Skrypt 2</strong> (w <code>&lt;main&gt;</code>): otwiera połączenie, ustawia <code>utf8mb4</code>, pobiera książki z autorem (<code>INNER JOIN</code>) przez <strong><code>mysqli_fetch_assoc()</code></strong>, generuje tabelę HTML (z <code>htmlspecialchars()</code>) i wywołuje <code>mysqli_close($conn2)</code>.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Licznik wyników (`mysqli_num_rows`) i obsługa `mysqli_fetch_array`</h4>
 <ol><li>Czym różni się <code>mysqli_fetch_assoc($res)</code> od <code>mysqli_fetch_row($res)</code> oraz <code>mysqli_fetch_array($res)</code> pod względem zwracanej tablicy?</li><li>Dopisz do Skryptu 2 sprawdzenie <code>mysqli_num_rows($res2)</code> — przed tabelą wyświetl akapit <code>Liczba znalezionych książek: X</code>.</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>biblioteka_proc.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L17" data-code="W417">
@@ -928,11 +975,67 @@ echo &quot;Witaj &quot; + $nick;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W417.zip" download>📦 Pobierz paczkę W417.zip</a>
+<a class="btn-mini" href="../lekcja.html#W417">🔎 Widok skupienia (W417)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Generowanie dynamicznych siatek kart produktów, tabel i list &lt;select&gt; bezpośrednio z MySQL w PHP 8: rozwiązywanie kolizji nazw kolumn w JOIN przez aliasy (AS), ścieżki obrazków z prefiksem folderu (img/), obsługa 0 wyników (mysqli_num_rows), formatowanie polskich kwot (number_format) i dat (strtotime + date).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W417.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sklep_4tia.sql</code> — Skrypt SQL tworzący tabele kategorie, produkty i zamowienia (wymaga wcześniejszego utworzenia bazy sklep_4tia).</li>
+<li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteka_4tia do Ćwiczenia 2 (tabela_wyp.php).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 z konstrukcji PHP, mysqli i ochrony XSS.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>katalog.php — Szkielet HTML5 z formularzem wyboru kategorii i siatką CSS Grid (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Katalog sklepu IT&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; background: #f8fafc; }
+        .siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .karta { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; }
+        .karta img { width: 100%; height: 150px; object-fit: cover; border-radius: 4px; background: #e2e8f0; }
+        .cena { font-size: 1.15rem; font-weight: bold; color: #1d4ed8; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Katalog sprzętu komputerowego&lt;/h1&gt;
+    &lt;form method=&quot;get&quot; action=&quot;&quot;&gt;
+        &lt;label&gt;Kategoria:
+            &lt;select name=&quot;kat_id&quot;&gt;
+                &lt;option value=&quot;0&quot;&gt;-- Wszystkie --&lt;/option&gt;
+                &lt;!-- Wygeneruj opcje z tabeli kategorie --&gt;
+            &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;button type=&quot;submit&quot;&gt;Filtruj&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;div class=&quot;siatka&quot;&gt;
+        &lt;!-- Wygeneruj karty produktów z bazy --&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>tabela_wyp.php — Szkielet HTML5 z listą autorów i tabelą wypożyczeń (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Rejestr wypożyczeń&lt;/title&gt;
+    &lt;style&gt;
+        table { border-collapse: collapse; width: 700px; }
+        th, td { border: 1px solid #94a3b8; padding: 8px; text-align: left; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h2&gt;Autorzy w bazie&lt;/h2&gt;
+    &lt;ul&gt;
+        &lt;!-- Wygeneruj listę autorów --&gt;
+    &lt;/ul&gt;
+    &lt;h2&gt;Rejestr wypożyczeń&lt;/h2&gt;
+    &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Czytelnik&lt;/th&gt;&lt;th&gt;Książka&lt;/th&gt;&lt;th&gt;Autor&lt;/th&gt;&lt;th&gt;Data&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;!-- Wygeneruj wiersze wypożyczeń --&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Katalog produktów ze zdjęciami i dynamicznym `&lt;select&gt;` (`katalog.php`)</h4>
 <p>Na bazie <code>sklep_4tia.sql</code> (tabele <code>kategorie</code> i <code>produkty(id, nazwa, cena, zdjecie, kategoria_id)</code>) utwórz w <code>C:\xampp\htdocs\4t_t8\</code> plik <code>katalog.php</code>:</p>
 <ol><li>Pobierz kategorie i wygeneruj dynamiczny <code>&lt;select name=&quot;kat_id&quot;&gt;</code>.</li><li>Pobierz produkty przez <code>INNER JOIN</code> z aliasem <code>k.nazwa AS kategoria_nazwa</code>.</li><li>Wyświetl produkty w siatce CSS Grid jako karty z <code>&lt;img src=&quot;img/...&quot;&gt;</code>, nazwą, kategorią i sformatowaną ceną (<code>number_format</code>), zamykając połączenie na końcu.</li></ol>
@@ -946,7 +1049,7 @@ while ($w = mysqli_fetch_assoc($res)) {
     echo &quot;&lt;img src=&#x27;&quot; . $w[&#x27;zdjecie&#x27;] . &quot;&#x27;&gt;&quot;;
     echo &quot;&lt;h3&gt;&quot; . $w[&#x27;nazwa&#x27;] . &quot;&lt;/h3&gt;&quot;;
 }</code></pre></div></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>katalog.php</code>, <code>tabela_wyp.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L18" data-code="W418">
@@ -957,11 +1060,68 @@ while ($w = mysqli_fetch_assoc($res)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W418.zip" download>📦 Pobierz paczkę W418.zip</a>
+<a class="btn-mini" href="../lekcja.html#W418">🔎 Widok skupienia (W418)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Budowa wyszukiwarek i filtrów GET w PHP 8 + MySQL: konstrukcja WHERE 1=1 do łączenia opcjonalnych warunków AND, wyszukiwanie fragmentu napisu przez LIKE + mysqli_real_escape_string, biała lista sortowania ORDER BY (match/switch), utrzymanie wartości filtrów w formularzu (Sticky Form) oraz elegancka obsługa pustego wyniku (num_rows === 0).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W418.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklep_4tia do budowy wyszukiwarki produktów (wyszukiwarka.php).</li>
+<li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteka_4tia do wyszukiwarki książek (biblioteka_szukaj.php).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 z konstrukcji PHP, mysqli i Sticky Form.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>wyszukiwarka.php — Szkielet HTML5 formularza filtrów GET i siatki wyników (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Wyszukiwarka produktów – PHP + MySQL&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; background: #f8fafc; }
+        form.filtry { display: flex; flex-wrap: wrap; gap: 0.75rem; background: #fff; padding: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; align-items: end; }
+        .siatka { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .karta { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1rem; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Wyszukiwarka sprzętu IT&lt;/h1&gt;
+    &lt;form method=&quot;get&quot; action=&quot;&quot; class=&quot;filtry&quot;&gt;
+        &lt;label&gt;Nazwa:&lt;br&gt;&lt;input type=&quot;text&quot; name=&quot;szukaj&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;Kategoria:&lt;br&gt;
+            &lt;select name=&quot;kat_id&quot;&gt;
+                &lt;option value=&quot;0&quot;&gt;-- Wszystkie --&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;label&gt;Cena max:&lt;br&gt;&lt;input type=&quot;number&quot; step=&quot;10&quot; min=&quot;0&quot; name=&quot;cena_max&quot;&gt;&lt;/label&gt;
+        &lt;label&gt;Sortuj:&lt;br&gt;
+            &lt;select name=&quot;sort&quot;&gt;
+                &lt;option value=&quot;nazwa_asc&quot;&gt;Nazwa A–Z&lt;/option&gt;
+                &lt;option value=&quot;cena_asc&quot;&gt;Cena rosnąco&lt;/option&gt;
+                &lt;option value=&quot;cena_desc&quot;&gt;Cena malejąco&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/label&gt;
+        &lt;button type=&quot;submit&quot;&gt;Szukaj&lt;/button&gt;
+        &lt;a href=&quot;wyszukiwarka.php&quot;&gt;Resetuj&lt;/a&gt;
+    &lt;/form&gt;
+    &lt;div class=&quot;siatka&quot;&gt;
+        &lt;!-- Wyniki filtrowania --&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>biblioteka_szukaj.php — Szkielet HTML5 wyszukiwarki książek (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Wyszukiwarka książek&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Szukaj książek w bibliotece&lt;/h1&gt;
+    &lt;form method=&quot;get&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;text&quot; name=&quot;fraza&quot; placeholder=&quot;Tytuł lub nazwisko autora&quot;&gt;
+        &lt;input type=&quot;number&quot; name=&quot;rok_od&quot; placeholder=&quot;Rok wydania od&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Szukaj&lt;/button&gt;
+        &lt;a href=&quot;biblioteka_szukaj.php&quot;&gt;Reset&lt;/a&gt;
+    &lt;/form&gt;
+    &lt;!-- Licznik i lista znalezionych książek --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 2: Wyszukiwarka `GET` z filtrami `WHERE`, `LIKE`, ceną i sortowaniem (`wyszukiwarka.php`)</h4>
 <p>Rozbuduj <code>katalog.php</code> do pliku <code>C:\xampp\htdocs\4t_t9\wyszukiwarka.php</code> obsługującego metodą <code>GET</code>:</p>
 <ol><li>Wyszukiwanie fragmentu nazwy produktu (<code>szukaj</code>, <code>LIKE</code> + <code>mysqli_real_escape_string</code>).</li><li>Filtr kategorii (<code>kat_id &gt; 0</code>) i ceny maksymalnej (<code>cena_max &gt; 0</code>).</li><li>Sortowanie z listy <code>&lt;select name=&quot;sort&quot;&gt;</code> przez białą listę <code>match</code> (<code>nazwa_asc</code>, <code>cena_asc</code>, <code>cena_desc</code>).</li><li>Utrzymanie wartości w kontrolkach, licznik znalezionych pozycji oraz komunikat przy <code>0</code> wynikach.</li></ol>
@@ -970,7 +1130,7 @@ while ($w = mysqli_fetch_assoc($res)) {
 <ol><li>Pole <code>fraza</code> szuka dopasowań <code>LIKE</code> w tytule książki <strong>LUB</strong> w nazwisku autora (<code>(k.tytul LIKE &#x27;%...%&#x27; OR a.nazwisko LIKE &#x27;%...%&#x27;)</code>).</li><li>Pole <code>rok_od</code> filtruje książki wydane od podanego roku (<code>k.rok_wydania &gt;= $rokOd</code>).</li><li>Wyświetl liczbę znalezionych książek, obsługę pustego wyniku (<code>0</code> pozycji) oraz przycisk resetu.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Pułapka priorytetu `AND` nad `OR` w wyszukiwarce SQL</h4>
 <p>Dlaczego zapis <code>WHERE 1=1 AND k.rok_wydania &gt;= 2000 AND k.tytul LIKE &#x27;%Pan%&#x27; OR a.nazwisko LIKE &#x27;%Pan%&#x27;</code> zwróci błędne wyniki (również książki sprzed 2000 roku)? Jak to poprawić?</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wyszukiwarka.php</code>, <code>biblioteka_szukaj.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L19" data-code="W419">
@@ -981,11 +1141,72 @@ while ($w = mysqli_fetch_assoc($res)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W419.zip" download>📦 Pobierz paczkę W419.zip</a>
+<a class="btn-mini" href="../lekcja.html#W419">🔎 Widok skupienia (W419)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pełny cykl CRUD (Create, Read, Update, Delete), składnia INSERT INTO, obsługa polskiej ceny z przecinkiem, kolejność POST -&gt; SELECT -&gt; HTML, wzorzec PRG przeciw duplikatom po F5, bezpieczne usuwanie przez POST z confirm() oraz dwuetapowa edycja UPDATE z ukrytym polem id.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W419.zip</code> (wypakuj przed pracą):</strong><ul><li><code>ogloszenia_4tia.sql</code> — Skrypt SQL tworzący bazę ogloszenia_4tia (tabele ogloszenia i uzytkownicy) pod CRUD i PRG.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 z obsługą POST, PRG i zapytań SQL.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>index.php — Szkielet HTML5 tablicy ogłoszeń z formularzem dodawania i tabelą (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Tablica ogłoszeń – CRUD&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; }
+        th { background: #1e293b; color: #fff; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Tablica ogłoszeń 4TIa&lt;/h1&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;akcja&quot; value=&quot;dodaj&quot;&gt;
+        &lt;p&gt;&lt;label&gt;Tytuł: &lt;input type=&quot;text&quot; name=&quot;tytul&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Kategoria:
+            &lt;select name=&quot;kategoria&quot;&gt;
+                &lt;option value=&quot;Elektronika&quot;&gt;Elektronika&lt;/option&gt;
+                &lt;option value=&quot;Edukacja&quot;&gt;Edukacja&lt;/option&gt;
+                &lt;option value=&quot;Sport&quot;&gt;Sport&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Cena (zł): &lt;input type=&quot;text&quot; name=&quot;cena&quot; placeholder=&quot;np. 99.99&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot;&gt;Dodaj ogłoszenie&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Tytuł&lt;/th&gt;&lt;th&gt;Kategoria&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;th&gt;Data&lt;/th&gt;&lt;th&gt;Akcje&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;!-- Wygeneruj wiersze ogłoszeń oraz przyciski Edytuj / Usuń (POST) --&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>edytuj.php — Szkielet HTML5 formularza edycji ogłoszenia (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Edycja ogłoszenia&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Edytuj ogłoszenie&lt;/h1&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;!-- Pamiętaj o ukrytym polu id --&gt;
+        &lt;p&gt;&lt;label&gt;Tytuł: &lt;input type=&quot;text&quot; name=&quot;tytul&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Kategoria:
+            &lt;select name=&quot;kategoria&quot;&gt;
+                &lt;option value=&quot;Elektronika&quot;&gt;Elektronika&lt;/option&gt;
+                &lt;option value=&quot;Edukacja&quot;&gt;Edukacja&lt;/option&gt;
+                &lt;option value=&quot;Sport&quot;&gt;Sport&lt;/option&gt;
+            &lt;/select&gt;
+        &lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Cena (zł): &lt;input type=&quot;text&quot; name=&quot;cena&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot;&gt;Zapisz zmiany&lt;/button&gt;
+        &lt;a href=&quot;index.php&quot;&gt;Anuluj&lt;/a&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Dodawanie i lista ogłoszeń z PRG (`index.php` na bazie `ogloszenia_4tia.sql`)</h4>
 <p>Zaimportuj <code>ogloszenia_4tia.sql</code> (tabela <code>ogloszenia(id, tytul, kategoria, cena, data_dodania)</code>). W <code>C:\xampp\htdocs\4t_t9\index.php</code>:</p>
 <ol><li>Dodaj formularz <code>POST</code> (<code>tytul</code>, <code>kategoria</code>, <code>cena</code>).</li><li>Na górze pliku obsłuż <code>POST</code> (<code>str_replace(&quot;,&quot;, &quot;.&quot;, $cena)</code>, walidacja niepustych danych i <code>cena &gt; 0</code>, <code>INSERT INTO</code>, przekierowanie PRG <code>header(&quot;Location: index.php?komunikat=dodano&quot;); exit;</code>).</li><li>Poniżej wyświetl tabelę ogłoszeń z bazy oraz przyciski <code>Edytuj</code> (link do <code>edytuj.php?id=...</code>) i <code>Usuń</code> (formularz <code>POST</code> z <code>confirm()</code> i <code>DELETE ... WHERE id = ... LIMIT 1</code>).</li></ol>
@@ -994,7 +1215,7 @@ while ($w = mysqli_fetch_assoc($res)) {
 <ol><li>W trybie <code>GET</code> pobiera <code>id</code>, wczytuje rekord z tabeli <code>ogloszenia</code> (gdy nie istnieje — wyświetla komunikat błędu i link powrotu) i wypełnia formularz aktualnymi wartościami oraz ukrytym <code>&lt;input type=&quot;hidden&quot; name=&quot;id&quot; ...&gt;</code>.</li><li>W trybie <code>POST</code> waliduje dane, wykonuje <code>UPDATE ogloszenia SET ... WHERE id = $id</code> i przekierowuje PRG na <code>index.php?komunikat=zaktualizowano</code>.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Licznik ogłoszeń i blokada pustej edycji</h4>
 <ol><li>Co stanie się w MySQL po wykonaniu <code>UPDATE ogloszenia SET cena = 0;</code> (bez klauzuli <code>WHERE</code>)?</li><li>Dopisz do <code>index.php</code> z Ćwiczenia 1 podsumowanie liczby ogłoszeń oraz ich łącznej wartości (<code>SELECT COUNT(*) AS ile, SUM(cena) AS suma FROM ogloszenia</code>).</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>index.php</code>, <code>edytuj.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L20" data-code="W420">
@@ -1005,11 +1226,33 @@ while ($w = mysqli_fetch_assoc($res)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W420.zip" download>📦 Pobierz paczkę W420.zip</a>
+<a class="btn-mini" href="../lekcja.html#W420">🔎 Widok skupienia (W420)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Mapowanie 1:1 mysqli proceduralnego na obiektowe new mysqli (operator -&gt;, właściwość num_rows, affected_rows, insert_id), wydzielenie db.php, porównanie include vs require_once, raportowanie wyjątków try/catch oraz diagnoza typowych błędów PHP 8 i SQL.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W420.zip</code> (wypakuj przed pracą):</strong><ul><li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteka_4tia do Ćwiczenia 1 (wypozyczenia_oop.php).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 ze składnią mysqli OOP i obsługą wyjątków.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>wypozyczenia_oop.php — Szkielet HTML5 tabeli rejestru wypożyczeń do Ćwiczenia 1 (bez kodu PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Wypożyczenia – podejście obiektowe&lt;/title&gt;
+    &lt;style&gt;
+        table { border-collapse: collapse; width: 700px; }
+        th, td { border: 1px solid #64748b; padding: 8px; text-align: left; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Rejestr wypożyczeń&lt;/h1&gt;
+    &lt;table&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Czytelnik&lt;/th&gt;&lt;th&gt;Książka&lt;/th&gt;&lt;th&gt;Data&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;!-- Miejsce na wiersze rejestru wypożyczeń --&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Wydzielony `db.php` i rejestr wypożyczeń w `new mysqli` (`wypozyczenia_oop.php`)</h4>
 <p>Na bazie <code>biblioteka_4tia</code> utwórz w <code>C:\xampp\htdocs\4t_t10\</code> dwa pliki:</p>
 <ol><li><strong><code>db.php</code></strong>: włącza <code>MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT</code>, tworzy <code>$conn = new mysqli(...)</code> w <code>try/catch</code> i ustawia kodowanie <code>utf8mb4</code>.</li><li><strong><code>wypozyczenia_oop.php</code></strong>: ładuje <code>db.php</code> przez <code>require_once</code>, pobiera wypożyczenia z tytułem książki (<code>INNER JOIN</code>), wyświetla licznik <code>$wynik-&gt;num_rows</code> (lub komunikat przy <code>0</code> danych), formatuje datę <code>date(&quot;d.m.Y&quot;, strtotime(...))</code> oraz zamyka <code>$conn-&gt;close()</code>.</li></ol>
@@ -1022,7 +1265,7 @@ while ($w = mysqli_fetch_assoc($res)) {
 <ol><li><code>Fatal error: Uncaught mysqli_sql_exception: Unknown column &#x27;tytul_ksiazki&#x27; in &#x27;field list&#x27;</code> przy zapytaniu do tabeli <code>ksiazki</code> (<code>id, tytul, rok_wydania, autor_id</code>).</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Odczyt `$conn-&gt;insert_id` i `$conn-&gt;affected_rows` w `new mysqli`</h4>
 <p>W stylu obiektowym <code>new mysqli</code> po wykonaniu <code>$conn-&gt;query(&quot;INSERT INTO autorzy (imie, nazwisko) VALUES (&#x27;Stanisław&#x27;, &#x27;Lem&#x27;)&quot;)</code> jaką właściwością obiektu <code>$conn</code> odczytasz nadane przez <code>AUTO_INCREMENT</code> ID nowego autora, a jaką liczbę zmodyfikowanych wierszy po <code>UPDATE</code>?</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>db.php</code>, <code>wypozyczenia_oop.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L21" data-code="W421">
@@ -1033,11 +1276,38 @@ while ($w = mysqli_fetch_assoc($res)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W421.zip" download>📦 Pobierz paczkę W421.zip</a>
+<a class="btn-mini" href="../lekcja.html#W421">🔎 Widok skupienia (W421)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Mechanizm ataku SQL Injection (&#x27; OR &#x27;1&#x27;=&#x27;1&#x27; -- ) w zapytaniach sklejanych konkatenacją oraz 100% skuteczna obrona przez instrukcje przygotowane (Prepared Statements): $conn-&gt;prepare() / mysqli_prepare(), bind_param (typy s/i/d/b), execute(), get_result(), close() oraz prawidłowe użycie znaku % w zapytaniach LIKE ?.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W421.zip</code> (wypakuj przed pracą):</strong><ul><li><code>ogloszenia_4tia.sql</code> — Skrypt SQL bazy ogloszenia_4tia (tabele ogloszenia i uzytkownicy) do testów SQLi i prepare().</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 ze wzorcami mysqli_prepare() i $conn-&gt;prepare().</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>bezpieczny_crud.php — Szkielet HTML5 wyszukiwarki i formularza dodawania ogłoszeń (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Ochrona przed SQL Injection&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Bezpieczny CRUD z prepare()&lt;/h1&gt;
+    &lt;h2&gt;Szukaj ogłoszenia&lt;/h2&gt;
+    &lt;form method=&quot;get&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;text&quot; name=&quot;szukaj&quot; placeholder=&quot;Szukaj lub testuj SQLi...&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Szukaj&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;h2&gt;Dodaj ogłoszenie&lt;/h2&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;p&gt;&lt;label&gt;Tytuł: &lt;input type=&quot;text&quot; name=&quot;tytul&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Kategoria: &lt;input type=&quot;text&quot; name=&quot;kategoria&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Cena: &lt;input type=&quot;text&quot; name=&quot;cena&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot;&gt;Dodaj&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;ul&gt;
+        &lt;!-- Miejsce na listę ogłoszeń z bazy --&gt;
+    &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Wyeliminowanie SQL Injection instrukcjami przygotowanymi (`bezpieczny_crud.php`)</h4>
 <p>W pliku <code>C:\xampp\htdocs\4t_t10\bezpieczny_crud.php</code> na bazie <code>ogloszenia_4tia</code> zaimplementuj:</p>
 <ol><li>Dodawanie ogłoszenia (<code>POST</code>) przez <code>$conn-&gt;prepare(&quot;INSERT INTO ogloszenia (tytul, kategoria, cena) VALUES (?, ?, ?)&quot;)</code> i <code>bind_param(&quot;ssd&quot;, ...)</code>.</li><li>Wyszukiwarkę <code>GET</code> przez <code>WHERE tytul LIKE ?</code> (procenty <code>%</code> doklejone w PHP do zmiennej <code>$fraza</code>, nie w SQL!).</li><li>Przetestuj wpisanie <code>&#x27; OR &#x27;1&#x27;=&#x27;1</code> w pole wyszukiwarki i upewnij się, że zapytanie traktuje to jako zwykły tekst.</li></ol>
@@ -1046,7 +1316,7 @@ while ($w = mysqli_fetch_assoc($res)) {
 <ol><li><code>mysqli_query($conn, &quot;DELETE FROM ogloszenia WHERE id = &quot; . $_POST[&#x27;id&#x27;]);</code></li><li><code>mysqli_query($conn, &quot;UPDATE ogloszenia SET tytul = &#x27;$tytul&#x27;, cena = $cena WHERE id = $id&quot;);</code></li><li><code>mysqli_query($conn, &quot;SELECT id, tytul FROM ogloszenia WHERE kategoria = &#x27;$kat&#x27; AND cena &lt;= $max&quot;);</code> (wraz z pobraniem wyniku przez <code>mysqli_stmt_get_result</code>).</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Dlaczego `mysqli_real_escape_string()` ustępuje `mysqli_prepare()`?</h4>
 <p>Wyjaśnij w 2–3 zdaniach: 1) dlaczego instrukcje przygotowane (<code>prepare</code>) są pewniejsze niż <code>mysqli_real_escape_string()</code>, oraz 2) dlaczego wywołanie <code>$stmt-&gt;bind_param(&quot;i&quot;, 5);</code> rzuci w PHP błąd krytyczny.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>bezpieczny_crud.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L22" data-code="W422">
@@ -1057,11 +1327,43 @@ while ($w = mysqli_fetch_assoc($res)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W422.zip" download>📦 Pobierz paczkę W422.zip</a>
+<a class="btn-mini" href="../lekcja.html#W422">🔎 Widok skupienia (W422)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Mechanizm ataków XSS (Stored i Reflected) i obrona przez htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;) oraz flagę HttpOnly, ochrona formularzy przed CSRF (token z bin2hex(random_bytes(32)) w $_SESSION + weryfikacja hash_equals()), oraz bezpieczne uwierzytelnianie (password_hash z PASSWORD_DEFAULT, kolumna VARCHAR(255), password_verify, session_regenerate_id).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W422.zip</code> (wypakuj przed pracą):</strong><ul><li><code>ogloszenia_4tia.sql</code> — Skrypt SQL z tabelą uzytkownicy (haslo_hash VARCHAR(255)) do Ćwiczenia 1.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga INF.03 z funkcjami htmlspecialchars(), sesjami i password_hash.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>auth_bezpieczne.php — Szkielet HTML5 modułu rejestracji, logowania i profilu (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Bezpieczne uwierzytelnianie PHP&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Moduł Auth + CSRF + XSS&lt;/h1&gt;
+    &lt;h2&gt;Rejestracja&lt;/h2&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;akcja&quot; value=&quot;rejestracja&quot;&gt;
+        &lt;input type=&quot;text&quot; name=&quot;login&quot; placeholder=&quot;Login&quot; required&gt;
+        &lt;input type=&quot;password&quot; name=&quot;haslo&quot; placeholder=&quot;Hasło&quot; required&gt;
+        &lt;button type=&quot;submit&quot;&gt;Utwórz konto&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;h2&gt;Logowanie&lt;/h2&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;akcja&quot; value=&quot;logowanie&quot;&gt;
+        &lt;input type=&quot;text&quot; name=&quot;login&quot; placeholder=&quot;Login&quot; required&gt;
+        &lt;input type=&quot;password&quot; name=&quot;haslo&quot; placeholder=&quot;Hasło&quot; required&gt;
+        &lt;button type=&quot;submit&quot;&gt;Zaloguj&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;h2&gt;Edycja profilu (dla zalogowanych)&lt;/h2&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;input type=&quot;hidden&quot; name=&quot;akcja&quot; value=&quot;zapisz_bio&quot;&gt;
+        &lt;textarea name=&quot;bio&quot; rows=&quot;3&quot; cols=&quot;40&quot;&gt;&lt;/textarea&gt;&lt;br&gt;
+        &lt;button type=&quot;submit&quot;&gt;Zapisz bio&lt;/button&gt;
+    &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 2: Rejestracja, logowanie i profil z `password_hash`, CSRF i XSS (`auth_bezpieczne.php`)</h4>
 <p>W bazie <code>ogloszenia_4tia</code> użyj tabeli <code>uzytkownicy (id PK AI, login VARCHAR(50) UNIQUE, haslo_hash VARCHAR(255), bio TEXT)</code>. W pliku <code>C:\xampp\htdocs\4t_t11\auth_bezpieczne.php</code> zaimplementuj:</p>
 <ol><li>Generowanie tokena anty-CSRF (<code>bin2hex(random_bytes(32))</code> w <code>$_SESSION[&#x27;csrf&#x27;]</code>) i walidację w <code>POST</code> przez <code>hash_equals()</code>.</li><li>Rejestrację z <code>password_hash($haslo, PASSWORD_DEFAULT)</code> + <code>prepare()</code>.</li><li>Logowanie z <code>password_verify($haslo, $user[&#x27;haslo_hash&#x27;])</code> + <code>session_regenerate_id(true)</code>.</li><li>Formularz aktualizacji <code>bio</code> z ochroną przed XSS (<code>htmlspecialchars</code>) przy wyświetlaniu.</li></ol>
@@ -1077,7 +1379,7 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Flaga `HttpOnly` i `SameSite` w `setcookie()` oraz `display_errors`</h4>
 <p>Wyjaśnij rolę trzech parametrów bezpieczeństwa w PHP:</p>
 <ol><li>Flaga <code>httponly =&gt; true</code> przy ciasteczkach sesyjnych.</li><li>Flaga <code>samesite =&gt; &#x27;Lax&#x27;</code> lub <code>&#x27;Strict&#x27;</code>.</li><li>Ustawienie <code>display_errors = Off</code> w pliku <code>php.ini</code> na serwerze produkcyjnym.</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>auth_bezpieczne.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L23" data-code="W423">
@@ -1088,7 +1390,8 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W423">🔎 Widok skupienia (W423)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Rola systemów CMS (WordPress, Joomla!, Drupal, PrestaShop/WooCommerce), struktura plików (wp-config.php, wp-content/themes i plugins) i tabel (*_posts, *_users), Wpis vs Strona, przyjazne linki (permalinks), Motyw vs Wtyczka, pełna macierz 6 ról użytkowników oraz zasady bezpieczeństwa i kopii zapasowej.</p>
     
@@ -1100,7 +1403,7 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Dopasowanie ról WordPressa i zawartości `wp-config.php`</h4>
 <p>Odpowiedz na 3 pytania egzaminacyjne CKE:</p>
 <ol><li>Która rola WordPressa może edytować i publikować <strong>cudze</strong> wpisy oraz zarządzać Stronami, ale nie może instalować wtyczek ani zmieniać motywów?</li><li>Jaką stałą należy dopisać do <code>wp-config.php</code>, aby wyłączyć edytor kodu PHP motywów i wtyczek w kokpicie <code>wp-admin</code>?</li><li>Jakie dwie rzeczy wchodzą w skład <strong>pełnej</strong> kopii zapasowej witryny WordPress?</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>raport_role_wp.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L24" data-code="W424">
@@ -1111,7 +1414,8 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W424">🔎 Widok skupienia (W424)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczna konfiguracja wdrożeniowa WordPressa w XAMPP: ustawienia ogólne i czytania (statyczna strona główna vs lista wpisów), struktura menu nawigacyjnych i widżetów/bloków stopki, bezpieczne instalowanie i całkowite usuwanie wtyczek, utwardzenie wp-config.php (DISALLOW_FILE_EDIT) oraz wykonanie i odtworzenie pełnej kopii zapasowej (pliki + baza .sql).</p>
     
@@ -1124,7 +1428,7 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
 <ol><li>Zrób kopię katalogu <code>wp-content/</code> oraz pliku <code>wp-config.php</code> do folderu <code>C:\xampp\htdocs\backup_wp_4tia\</code>.</li><li>W phpMyAdmin wyeksportuj bazę <code>wp_4tia</code> do pliku <code>wp_4tia_backup.sql</code>.</li><li>W zakładce SQL phpMyAdmin napisz zapytanie wyświetlające <code>option_name</code> i <code>option_value</code> dla kluczy <code>&#x27;siteurl&#x27;</code> oraz <code>&#x27;home&#x27;</code> z tabeli <code>cos_options</code> i wyjaśnij, dlaczego ich aktualizacja jest kluczowa przy przenoszeniu strony na inny adres URL.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Weryfikacja braku utraty treści przy zmianie motywu</h4>
 <p>Przełącz w <em>Wygląd → Motywy</em> aktywny motyw na inny dostępny motyw domyślny i odśwież stronę główną. Wyjaśnij w 2 zdaniach, co zmieniło się na stronie, a co pozostało nietknięte i gdzie fizycznie jest przechowywane.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wp_4tia_backup.sql</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L25" data-code="W425">
@@ -1135,10 +1439,12 @@ echo &quot;&lt;p&gt;&quot; . $komentarz[&#x27;tresc&#x27;] . &quot;&lt;/p&gt;&qu
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W425.zip" download>📦 Pobierz paczkę W425.zip</a>
+<a class="btn-mini" href="../lekcja.html#W425">🔎 Widok skupienia (W425)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Wdrożenie gotowej aplikacji WWW na serwer produkcyjny: rodzaje hostingu (shared, VPS, dedykowany, cloud), rekordy strefy DNS (A, AAAA, CNAME, MX, TXT, NS), porty protokołów (FTP 21/20, SFTP 22, HTTP 80, HTTPS 443, MySQL 3306), certyfikaty SSL/TLS (Let&#x27;s Encrypt) oraz typowe pułapki migracji Windows XAMPP -&gt; Linux (wielkość liter, /public_html/, db.php).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W425.zip</code> (wypakuj przed pracą):</strong><ul><li><code>baner.jpg</code> — Przykładowy plik graficzny baner.jpg (małe litery) do testu pułapki wielkości liter podczas migracji Windows -&gt; Linux.</li></ul></div>
     
     <h4>Ćwiczenie 1: Audyt migracji Windows → Linux (`wdrozenie_ok.php`, `db.example.php`)</h4>
 <p>Poniższy kod działał lokalnie w XAMPP na Windowsie, ale ma 4 błędy migracyjne przed publikacją na serwerze Linux. Napraw oba pliki (<code>wdrozenie_ok.php</code> i <code>db.example.php</code>):</p>
@@ -1152,7 +1458,7 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
 <ol><li>Wskaż wymagane rekordy DNS (<code>A</code>, <code>CNAME</code> dla <code>www</code>, <code>MX</code>).</li><li>Podaj parametry połączenia w FileZilla (szyfrowany protokół, port, katalog docelowy na hostingu).</li><li>Opisz kroki migracji bazy MySQL i włączenia szyfrowania HTTPS.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Diagnoza portów i rekordów `TXT` / `NS`</h4>
 <ol><li>Wyjaśnij, do czego służą rekordy DNS <code>TXT</code> (w tym <code>SPF</code> i <code>DKIM</code>) oraz <code>NS</code>.</li><li>Dlaczego darmowy certyfikat SSL/TLS <strong>Let&#x27;s Encrypt</strong> oraz przekierowanie <code>80 -&gt; 443</code> są standardem przed publikacją strony z formularzem logowania?</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wdrozenie_ok.php</code>, <code>db.example.php</code>, <code>plan_publikacji.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L26" data-code="W426">
@@ -1163,10 +1469,17 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W426.zip" download>📦 Pobierz paczkę W426.zip</a>
+<a class="btn-mini" href="../lekcja.html#W426">🔎 Widok skupienia (W426)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Audyt i przyspieszanie aplikacji webowych zgodnie z Chrome Lighthouse i Core Web Vitals (LCP, INP, CLS): optymalizacja grafiki (WebP/AVIF, rozmiar rzeczywisty vs wyświetlany, GIMP, loading=&#x27;lazy&#x27;, atrybuty width/height przeciw CLS), minifikacja CSS/JS (.min.css), atrybut defer dla skryptów, kompresja HTTP (Gzip/Brotli) oraz pamięć podręczna przeglądarki (Cache-Control).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W426.zip</code> (wypakuj przed pracą):</strong><ul><li><code>opt_przed.html</code> — Plik startowy HTML z 5 problemami wydajnościowymi do audytu i przepisania na opt_po.html.</li>
+<li><code>duza_biblioteka.js</code> — Skrypt JS dołączony w opt_przed.html (demonstracja blokowania renderowania bez defer).</li>
+<li><code>styl.css</code> — Arkusz stylów strony startowej L26.</li>
+<li><code>img/baner_4mb.bmp</code> — Nieskompresowany baner BMP do porównania wagi i konwersji na WebP.</li>
+<li><code>img/foto1.png</code> — Pierwsze zdjęcie galerii poniżej pierwszego ekranu do optymalizacji.</li>
+<li><code>img/foto2.png</code> — Drugie zdjęcie galerii poniżej pierwszego ekranu do optymalizacji.</li></ul></div>
     
     <h4>Ćwiczenie 1: Audyt i optymalizacja kodu HTML/JS pod Core Web Vitals (`opt_przed.html` -&gt; `opt_po.html`)</h4>
 <p>Poniższy dokument HTML ma 5 problemów wydajnościowych (LCP, CLS, blokowanie renderowania, zbyt ciężka grafika). Przepisz go poprawnie jako <code>opt_po.html</code>:</p>
@@ -1188,7 +1501,7 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
 <ol><li>Która metryka Core Web Vitals pogarsza się, gdy obrazek nie ma <code>width</code> i <code>height</code> i po załadowaniu przesuwa tekst w dół?</li><li>Dlaczego główny baner widoczny od razu po wejściu na stronę <strong>nie powinien</strong> mieć atrybutu <code>loading=&quot;lazy&quot;</code>?</li><li>Co oznaczają nagłówki odpowiedzi HTTP <code>Content-Encoding: br</code> oraz <code>Cache-Control: public, max-age=86400</code>?</li><li>W jaki sposób obejść stare pliki CSS zapisane w cache przeglądarki użytkownika po wdrożeniu poprawki na serwerze (<em>cache busting</em>)?</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Reguły kompresji i cache w pliku `.htaccess` (Apache)</h4>
 <p>Jaką rolę pełni plik <code>.htaccess</code> na serwerze Apache (XAMPP/hosting) w kontekście wydajności i przekierowania HTTPS?</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>opt_po.html</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L27" data-code="W427">
@@ -1199,7 +1512,8 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W427">🔎 Widok skupienia (W427)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Kompleksowe powtórzenie 5 obszarów egzaminu INF.03 przed Sprawdzianem 2 i mini-testem próbnym: pułapki HTML5/CSS3/grafiki/WCAG, kolejność klauzul SQL i WHERE vs HAVING, pułapki JS/DOM, PHP/mysqli/plików/stanu oraz bezpieczeństwa/CMS/sieci wraz z maratonem naprawy 6 zepsutych fragmentów CKE.</p>
     
@@ -1224,7 +1538,8 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W428">🔎 Widok skupienia (W428)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pełna symulacja części pisemnej egzaminu zawodowego CKE INF.03 w ścisłym reżimie czasowym: 40 przekrojowych pytań jednokrotnego wyboru (ABCD) w 60 minut (próg zdania 50% = 20/40 pkt) obejmujących BHP, HTML5/CSS3/grafikę/WCAG, bazy MySQL/SQL, JavaScript/DOM, PHP 8/mysqli/pliki, bezpieczeństwo, CMS WordPress i sieci, wraz z kompletnym kluczem odpowiedzi i 30-minutowym omówieniem najtrudniejszych pytań.</p>
     
@@ -1327,7 +1642,8 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W429">🔎 Widok skupienia (W429)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Intensywny trening szybkości i dokładności analizy kodu egzaminacyjnego po próbnym teście L28: 3 rundy sprinterskie pod presją czasu (czytanie złożonych fragmentów JavaScript + DOM, PHP 8 + mysqli/tablice/sesje oraz SQL JOIN/GROUP BY/HAVING) oraz wyłapywanie mikro-błędów CKE zmieniających wynik działania programu.</p>
     
@@ -1351,7 +1667,8 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W430">🔎 Widok skupienia (W430)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Drugi główny sprawdzian semestralny weryfikujący opanowanie warstwy serwerowo-bazodanowej (L15–L23): zapytania SQL (INNER/LEFT JOIN, GROUP BY, HAVING, GRANT), komunikacja PHP + MySQL (mysqli proceduralne i OOP), wyszukiwanie WHERE/LIKE, CRUD i wzorzec PRG, bezpieczeństwo aplikacji (SQLi prepare, XSS htmlspecialchars, CSRF, password_hash) oraz WordPress CMS.</p>
     
@@ -1377,7 +1694,8 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#W431">🔎 Widok skupienia (W431)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Omówienie sprawdzonych prac ze Sprawdzianu 2 (L30) i próby pisemnej (L28): rozbrojenie najczęstszych błędów w SQL, mysqli, PRG i bezpieczeństwie, tabela diagnozy według 5 obszarów INF.03 oraz indywidualny plan naprawczy i przygotowanie do konsultacji (L32).</p>
     
@@ -1401,11 +1719,33 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W432.zip" download>📦 Pobierz paczkę W432.zip</a>
+<a class="btn-mini" href="../lekcja.html#W432">🔎 Widok skupienia (W432)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zajęcia konsultacyjno-warsztatowe w ostatnim tygodniu przed egzaminem państwowym CKE INF.03: praca na 4 stacjach naprawczych dobranych pod indywidualne braki uczniów (Stacja 1: phpMyAdmin i SQL; Stacja 2: Kalkulatory JS DOM i RegExp; Stacja 3: PHP mysqli i CRUD+PRG; Stacja 4: Bezpieczeństwo, WordPress i Sieć) oraz zaliczanie brakujących zadań i konsultacje 1-na-1.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W432.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_js_dom_php_mysqli.html</code> — Kompletna ściąga egzaminacyjna INF.03 do wykorzystania na wszystkich 4 stacjach konsultacyjnych.</li>
+<li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklep_4tia do zadań naprawczych Stacji 1.</li>
+<li><code>ogloszenia_4tia.sql</code> — Skrypt SQL bazy ogloszenia_4tia do zadania konsultacje_php.php na Stacji 3.</li>
+<li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteka_4tia do dodatkowych ćwiczeń 5 kroków mysqli.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>konsultacje_php.php — Szkielet HTML5 formularza i listy ogłoszeń dla Stacji 3 (bez PHP/SQL). (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Stacja 3 – PHP prepare + PRG&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Konsultacje: bezpieczny zapis ogłoszenia&lt;/h1&gt;
+    &lt;form method=&quot;post&quot; action=&quot;&quot;&gt;
+        &lt;p&gt;&lt;label&gt;Tytuł: &lt;input type=&quot;text&quot; name=&quot;tytul&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Kategoria: &lt;input type=&quot;text&quot; name=&quot;kategoria&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;Cena: &lt;input type=&quot;text&quot; name=&quot;cena&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot;&gt;Zapisz ogłoszenie&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;h2&gt;Lista ogłoszeń&lt;/h2&gt;
+    &lt;!-- Wyświetl ogłoszenia z bazy z użyciem htmlspecialchars() --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1 (Stacje 1–2): Szybki trening naprawczy — SQL (`HAVING`/`JOIN`) oraz kalkulator JS DOM</h4>
 <p>Wykonaj zadanie ze swojej wybranej stacji (lub oba dla pełnego powtórzenia):</p>
 <ul><li><strong>Stacja 1 (SQL na <code>sklep_4tia</code>):</strong> Napisz zapytanie wyświetlające nazwę kategorii i sumę wartości produktów (<code>SUM(p.cena)</code>), pokazując wyłącznie kategorie o łącznej wartości <code>&gt; 500</code> zł, oraz utwórz użytkownika <code>sprzedawca</code> z prawem <code>SELECT</code> do <code>sklep_4tia.produkty</code>.</li><li><strong>Stacja 2 (JS DOM):</strong> Zakoduj w 10 minut mini-kalkulator druku: <code>&lt;input id=&quot;strony&quot; type=&quot;number&quot;&gt;</code>, <code>radio</code> (<code>czarno-biały</code> = <code>0.20</code>, <code>kolor</code> = <code>0.80</code>), <code>checkbox</code> <code>oprawa (+12 zł)</code> oraz przycisk <code>button</code> z <code>addEventListener</code>, wypisujący kwotę <code>.toFixed(2)</code> w <code>#wynik</code>.</li></ul>
@@ -1414,7 +1754,7 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
 <ul><li><strong>Stacja 3 (PHP <code>mysqli_prepare</code> + PRG):</strong> W <code>C:\xampp\htdocs\4t_t16\konsultacje_php.php</code> połącz się z <code>ogloszenia_4tia</code>, obsłuż bezpiecznie dodanie ogłoszenia w <code>POST</code> przez <code>prepare()</code> + <code>bind_param(&quot;ssd&quot;, ...)</code> + PRG (<code>header</code> + <code>exit</code>), a poniżej wyświetl listę w tabeli z <code>htmlspecialchars()</code>.</li><li><strong>Stacja 4 (Bezpieczeństwo, WP, Sieć):</strong> Wypisz z pamięci i zweryfikuj ze ściągą: 1) funkcję chroniącą przed XSS, 2) typ kolumny dla <code>password_hash()</code>, 3) uprawnienia roli <code>Autor</code> vs <code>Współpracownik</code>, 4) porty <code>SFTP</code> i <code>HTTPS</code> oraz rekord <code>MX</code>.</li></ul>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: ⭐ Zadanie dodatkowe 1: Korzystanie ze ściągi egzaminacyjnej `sciaga_js_dom_php_mysqli.html`</h4>
 <p>Pobierz z portalu plik pomocniczy <code>sciaga_js_dom_php_mysqli.html</code>, przejrzyj wszystkie sekcje (DOM, <code>mysqli</code>, <code>prepare</code>, PRG) i zaznacz jedną konstrukcję, której wcześniej nie używałeś pewnie.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>konsultacje_php.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L33" data-code="W433">
@@ -1425,10 +1765,12 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W433.zip" download>📦 Pobierz paczkę W433.zip</a>
+<a class="btn-mini" href="../lekcja.html#W433">🔎 Widok skupienia (W433)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_WiAI_4TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zamknięcie 16-tygodniowego całorocznego kursu WiAI klasy 4TIa (33 lekcje, 64h): przegląd całej ścieżki od HTML5/Flexbox i JavaScript ES6+/DOM przez PHP 8, MySQL, CRUD+PRG i bezpieczeństwo aż po CMS WordPress, publikację i optymalizację, finalna checklista 150 minut części praktycznej egzaminu INF.03 oraz indywidualne wystawienie i uzasadnienie ocen końcowych.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>W433.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_js_dom_php_mysqli.html</code> — Całoroczna ściąga egzaminacyjna INF.03 (JS DOM, PHP 8, mysqli, prepare) na ostatnią powtórkę przed egzaminem.</li></ul></div>
     
     <h4>Ćwiczenie 1: Ostatnia checklista 150 minut praktyki CKE (wykryj 5 błędów 0/1)</h4>
 <p>Wskaż 5 błędów zerujących punkty kryteriów rezultatu na części praktycznej INF.03:</p>
@@ -1449,6 +1791,7 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>W folderze <code>pd1_kalkulator_imie_nazwisko</code> utwórz mini-aplikację webową (<code>index.html</code>, <code>style.css</code>, <code>skrypt.js</code> z <code>defer</code>):</p>
 <ol><li>Formularz (<code>&lt;form novalidate&gt;</code>) pobiera minimum <strong>3 typy kontrolek</strong>: pole liczbowe (np. długość kabla w metrach), kod pocztowy klienta (<code>XX-XXX</code>), grupę <code>radio</code> (wybór pakietu/kategorii) oraz min. 2 pola <code>checkbox</code> (usługi dodatkowe).</li><li>Po zdarzeniu <code>submit</code> z <code>event.preventDefault()</code> skrypt sprawdza poprawność liczby (<code>isNaN</code>, <code>&lt;= 0</code>) oraz format kodu pocztowego wyrażeniem regularnym <code>/^\d{2}-\d{3}$/</code>, a błędy wypisuje zbiorczo w DOM.</li><li>Dla poprawnych danych skrypt konwertuje wartości (<code>parseFloat</code>), liczy sumę z zaokrągleniem <code>.toFixed(2)</code>, wypisuje kosztorys w DOM i zmienia klasę/styl karty wyniku (<code>classList</code>).</li></ol>
     <h4>Wymagania na ocenę (2–6)</h4>
@@ -1461,6 +1804,7 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>W folderze <code>C:\xampp\htdocs\pd2_stan_imie_nazwisko\</code> utwórz dwustronicową aplikację PHP 8 (<code>index.php</code> oraz <code>wyloguj.php</code>):</p>
 <ol><li>Na górze <code>index.php</code> (przed <code>&lt;!DOCTYPE html&gt;</code>) uruchom <code>session_start()</code> oraz zliczaj liczbę odwiedzin przeglądarki w ciasteczku <code>wizyty</code> (ważnym 7 dni), obsługując reset ciasteczka (<code>time() - 3600</code> + PRG <code>header(&quot;Location: index.php&quot;); exit;</code>).</li><li>Umieść formularz <code>POST</code> zapamiętujący nick użytkownika w <code>$_SESSION[&quot;nick&quot;]</code> oraz wybór ulubionego motywu (<code>jasny</code>/<code>ciemny</code>) w ciasteczku <code>motyw</code>.</li><li>Zabezpiecz skrypt przed ostrzeżeniami <code>Undefined array key</code> (<code>REQUEST_METHOD</code>, <code>??</code>) i chroń wszystkie dane wypisywane w HTML przez <code>htmlspecialchars(..., ENT_QUOTES, &#x27;UTF-8&#x27;)</code>.</li><li>Plik <code>wyloguj.php</code> niszczy sesję (<code>session_unset()</code>, <code>session_destroy()</code>) i wraca na <code>index.php</code>.</li></ol>
     <h4>Wymagania na ocenę (2–6)</h4>
@@ -1473,26 +1817,17 @@ $conn = new mysqli(&quot;localhost&quot;, &quot;root&quot;, &quot;&quot;, &quot;
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/W4_PD3.zip" download>📦 Pobierz pliki do pracy domowej (W4_PD3.zip)</a></div>
     <p>W folderze <code>C:\xampp\htdocs\pd3_crud_imie_nazwisko\</code> zbuduj na bazie <code>ogloszenia_4tia.sql</code> (lub własnej 2-tabelowej bazy w <code>baza.sql</code>) działającą aplikację PHP + <code>mysqli</code>:</p>
 <ol><li>Wydzielony plik <code>db.php</code> (<code>new mysqli</code> z <code>utf8mb4</code> i <code>try/catch</code>) dołączany przez <code>require_once</code>.</li><li><strong>Read + Filtrowanie (<code>GET</code>):</strong> wyświetlanie ogłoszeń w tabeli/kartach wraz z wyszukiwarką po tytule (<code>LIKE</code>) oraz bezpiecznym sortowaniem (<code>match</code> dla <code>ORDER BY</code>).</li><li><strong>Create + Delete (<code>POST</code> + PRG):</strong> dodawanie nowego ogłoszenia (<code>INSERT INTO</code> z konwersją przecinka w cenie na kropkę) oraz usuwanie wybranego rekordu formularzem <code>POST</code> (<code>DELETE ... WHERE id = ... LIMIT 1</code>) z przekierowaniem PRG (<code>header(&quot;Location: ...&quot;)</code> + <code>exit;</code>).</li><li><strong>Update (<code>edytuj.php</code>):</strong> edycja wybranego rekordu (<code>GET ?id=</code> z obsługą nieistniejącego ID + ukryte pole <code>id</code> + <code>POST UPDATE ... WHERE id = ...</code> + PRG). Wszystkie wyjścia chroń przez <code>htmlspecialchars()</code>.</li></ol>
     <h4>Wymagania na ocenę (2–6)</h4>
     <ul><li><strong>2 (dopuszczający):</strong> Baza <code>.sql</code> działa, strona wyświetla i dodaje rekordy, brak edycji lub filtrowania.</li><li><strong>3 (dostateczny):</strong> Działają podstawowe operacje CRUD (<code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) wyłącznie dla wybranego <code>id</code>.</li><li><strong>4 (dobry):</strong> Pełny CRUD z wydzielonym <code>db.php</code>, wzorcem PRG (<code>header</code> + <code>exit</code>), obsługą nieistniejącego <code>id</code> w <code>edytuj.php</code> oraz filtrowaniem <code>LIKE</code>.</li><li><strong>5 (bardzo dobry):</strong> Wymagania na 4 + biała lista <code>match</code> w <code>ORDER BY</code>, pełne <code>htmlspecialchars()</code>, zamykanie połączeń <code>$conn-&gt;close()</code> oraz estetyczny CSS.</li><li><strong>6 (celujący):</strong> Wykonanie wzorcowe na 5 + użycie <code>prepare()</code>/<code>bind_param()</code> w zapytaniach z danymi użytkownika oraz bezbłędna obrona ustna kodu.</li></ul>
   </div>
 </article>
-
-    <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i ściągi kursowe</h2>
-      <ul>
-        <li><a href="../pliki/wiai_4tia/biblioteka_4tia.sql" download>biblioteka_4tia.sql</a> — Skrypt SQL tworzący bazę biblioteka_4tia (autorzy, ksiazki, wypozyczenia) z relacjami FK i danymi testowymi.</li>
-<li><a href="../pliki/wiai_4tia/ogloszenia_4tia.sql" download>ogloszenia_4tia.sql</a> — Skrypt SQL dla bazy ogloszenia_4tia (tabele ogloszenia oraz uzytkownicy pod CRUD i bezpieczeństwo).</li>
-<li><a href="../pliki/wiai_4tia/sciaga_js_dom_php_mysqli.html" download>sciaga_js_dom_php_mysqli.html</a> — Skondensowana ściąga egzaminacyjna INF.03 z konstrukcji JS DOM, PHP 8, mysqli proceduralnego i mysqli_prepare.</li>
-<li><a href="../pliki/wiai_4tia/sklep_4tia.sql" download>sklep_4tia.sql</a> — Skrypt SQL dla bazy sklep_4tia (kategorie, produkty) pod dynamiczne katalogi i wyszukiwarki WHERE/LIKE.</li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · WiAI (kl. 4)</footer>
-  <script src="../assets/codes.js"></script>
-  <script src="../assets/app.js"></script>
+  <script src="../assets/codes.js?v=3"></script>
+  <script src="../assets/app.js?v=3"></script>
 </body>
 </html>

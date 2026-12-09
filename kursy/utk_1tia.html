@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Urządzenia techniki komputerowej (UTK) — Klasa 1 — przedmiotyzawodowecos</title>
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <style>body:not(.dark) { --accent: #059669; --accent-2: #0D9488; --bg-soft: #ECFDF5; }</style>
 </head>
-<body>
+<body data-root="../" data-course-prefix="U1">
   <header class="site-header">
     <div class="nav-inner">
       <a href="../index.html" class="brand">
@@ -15,13 +16,13 @@
       </a>
       <nav class="nav-links" aria-label="Przedmioty">
         <a class="nav-pill" href="../kursy/pp_1tp.html">PP (kl. 1)</a><a class="nav-pill active" href="../kursy/utk_1tia.html">UTK (kl. 1)</a><a class="nav-pill" href="../kursy/utk_2tia.html">UTK (kl. 2)</a><a class="nav-pill" href="../kursy/wiai_1tpb.html">WiAI (kl. 1)</a><a class="nav-pill" href="../kursy/wiai_4tia.html">WiAI (kl. 4)</a><a class="nav-pill" href="../kursy/tsiai_4tia.html">TSiAI (kl. 4)</a>
-        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+        <button type="button" id="themeToggle" class="btn-theme">🌙 Tryb ciemny</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero keynote-banner">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
         <span class="meta-chip">Klasa 1 · INF.02 · 64h (16 tyg.)</span>
         <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
@@ -30,18 +31,17 @@
       <h1>Urządzenia techniki komputerowej (UTK) — Klasa 1</h1>
       <p>Kompletny 16-tygodniowy kurs całoroczny przygotowujący do egzaminu zawodowego CKE INF.02 (34 lekcje, 64h; Semestr 1: T1–T7, Semestr 2: T8–T16): BHP i ESD, systemy liczbowe i jednostki SI/IEC, elektrotechnika (prąd AC/DC, prawo Ohma) i pomiary ATX, algebra Boole&#x27;a i bramki logiczne, architektura, podzespoły i dobór zestawu PC, dwuczęściowy praktyczny montaż jednostki centralnej, konfiguracja UEFI/CMOS, partycjonowanie MBR/GPT i nośniki USB, instalacja i administracja Windows 10/11 (diskpart, CMD/PowerShell) oraz Linux Ubuntu/Debian (FHS, Bash, diagnostyka sprzętu), kopie zapasowe 3-2-1 i podstawy sieci.</p>
       <div class="action-row">
-        <a class="btn-primary" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
+        <a class="btn-secondary" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
-        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
-        <form class="code-jump-form" autocomplete="off">
+        <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. U107), temacie lub poleceniu..." aria-label="Szukaj zadań">
+        <form class="code-jump-form inline-compact" action="javascript:void(0)" onsubmit="return false;" novalidate autocomplete="off">
           <input type="text" class="code-jump-input compact" placeholder="Kod np. U107" maxlength="6" aria-label="Kod lekcji">
-          <button type="submit" class="btn-secondary">Skocz</button>
+          <button type="button" class="btn-secondary code-jump-btn">Otwórz</button>
           <span class="code-jump-msg" role="alert"></span>
         </form>
         <div style="display:flex;gap:8px;">
@@ -85,7 +85,6 @@
 <a class="week-pill" href="#L33">U133</a>
 <a class="week-pill" href="#L34">U134</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
-<a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
@@ -98,7 +97,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U101">🔎 Widok skupienia (U101)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zasady kwalifikacji INF.02, wymogi ergonomii stanowiska z monitorem (40–75 cm, kąty 90°–100°), procedura bezpiecznego odłączania zasilania 230 V AC, dobór gaśnic (CO₂ vs ABC vs zakaz wody) oraz pierwsza pomoc przy porażeniu prądem.</p>
     
@@ -122,7 +122,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U102">🔎 Widok skupienia (U102)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Fizyka wyładowań elektrostatycznych ESD (próg odczuwalności ~3000 V vs uszkodzenie CMOS 30–100 V), rola rezystora 1 MΩ w opasce antystatycznej oraz dobór i bezpieczne użycie podstawowych narzędzi serwisanta PC.</p>
     
@@ -147,6 +148,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U103.zip" download>📦 Pobierz paczkę U103.zip</a>
+<a class="btn-mini" href="../lekcja.html#U103">🔎 Widok skupienia (U103)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zapis pozycyjny w systemach binarnych, ósemkowych, dziesiętnych i szesnastkowych oraz wszystkie 6 kierunków konwersji bez kalkulatora programisty: metoda wag 128..1, dzielenie przez 2, grupowanie po 4 bity (BIN↔HEX) i 3 bity (BIN↔OCT) oraz mostek binarny (HEX↔OCT).</p>
@@ -179,6 +181,7 @@ HEX &lt;-&gt; OCT: zawsze przez mostek BIN (4 bity &lt;-&gt; 3 bity)</code></pre
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U104.zip" download>📦 Pobierz paczkę U104.zip</a>
+<a class="btn-mini" href="../lekcja.html#U104">🔎 Widok skupienia (U104)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Różnica między przedrostkami dziesiętnymi SI (1000ⁿ: kB, MB, GB, TB) a binarnymi IEC (1024ⁿ: KiB, MiB, GiB, TiB), zagadka dysku 1 TB = 931,32 GiB w Windows, przestrzeń adresowa 2ⁿ (32-bit = 4 GiB), rozróżnienie bitu (b) i bajta (B) oraz obliczanie czasu transmisji pliku.</p>
@@ -212,6 +215,7 @@ Czas transmisji:
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U105.zip" download>📦 Pobierz paczkę U105.zip</a>
+<a class="btn-mini" href="../lekcja.html#U105">🔎 Widok skupienia (U105)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Intuicyjne i praktyczne podstawy prądu elektrycznego w komputerze: różnica między prądem przemiennym AC (230 V / 50 Hz, żyły L, N, PE) a prądem stałym DC w zasilaczu ATX (+12 V, +5 V, +3,3 V), zrozumienie napięcia U, natężenia I i oporu R przez analogię basenu z wodą, prawo Ohma, obwód szeregowy, moc P, energia kWh oraz dobór bezpiecznika.</p>
@@ -245,6 +249,7 @@ Wzory:
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U106.zip" download>📦 Pobierz paczkę U106.zip</a>
+<a class="btn-mini" href="../lekcja.html#U106">🔎 Widok skupienia (U106)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zasady bezpiecznej obsługi multimetru cyfrowego (gniazda COM/VΩmA, zakresy 20 V DC i 200 Ω/brzęczyk), uruchamianie zasilacza ATX bez płyty głównej (pin 16 PS_ON ↔ GND), test baterii CMOS CR2032 oraz weryfikacja norm napięć ATX (±5%).</p>
@@ -283,6 +288,7 @@ Wzory:
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U107.zip" download>📦 Pobierz paczkę U107.zip</a>
+<a class="btn-mini" href="../lekcja.html#U107">🔎 Widok skupienia (U107)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">6 podstawowych bramek logicznych (NOT, AND, OR, NAND, NOR, XOR), ich symbole ANSI/IEEE i IEC, tabele prawdy, uniwersalność bramek NAND i NOR, prawa De Morgana, kolejność działań w algebrze Boole&#x27;a, układy kombinacyjne 2- i 3-wejściowe oraz półsumator binarny (Half Adder).</p>
@@ -325,6 +331,7 @@ Tabela 3-wejściowa (2^3 = 8 wierszy):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U108.zip" download>📦 Pobierz paczkę U108.zip</a>
+<a class="btn-mini" href="../lekcja.html#U108">🔎 Widok skupienia (U108)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">5 bloków modelu von Neumanna (vs architektura harwardzka), formaty płyt głównych (ATX, mATX, Mini-ITX), rola chipsetu PCH i sekcji zasilania VRM, gniazda procesora (LGA vs PGA vs BGA), magistrale PCIe 3.0/4.0/5.0, klucze M.2 (M, B, E) oraz zasady rozróżniania złączy Front Panel, USB 2.0 i HD_AUDIO.</p>
@@ -349,6 +356,7 @@ Tabela 3-wejściowa (2^3 = 8 wierszy):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U109.zip" download>📦 Pobierz paczkę U109.zip</a>
+<a class="btn-mini" href="../lekcja.html#U109">🔎 Widok skupienia (U109)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczne rozpoznawanie złączy zasilania (ATX 24-pin, EPS 4+4 pin), nagłówków Front Panel (PWR_SW, RESET_SW, PWR_LED +/-, HDD_LED +/-), portów USB 2.0 (brak pinu 9), USB 3.0 (19-pin), HD_AUDIO (brak pinu 8), złączy wentylatorów PWM (CPU_FAN vs SYS_FAN), slotów DIMM, PCIe, SATA i M.2 na prawdziwych płytach głównych w reżimie ESD.</p>
@@ -381,7 +389,8 @@ KONTROLA ZŁĄCZY DOLNEJ KRAWĘDZI (wskaż i opisz położenie):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U110">🔎 Widok skupienia (U110)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Budowa wewnętrzna rdzenia CPU i rola IHS, hierarchia pamięci Cache L1/L2/L3 (SRAM) vs RAM, rdzenie fizyczne vs wątki SMT/HT, architektura hybrydowa (P-cores/E-cores), x86-64 (CISC) vs ARM (RISC), dekodowanie liter (K, F, G, X3D), TDP vs MTP oraz układy chłodzenia (heatpipe, wieżowe, AiO) i praktyczna aplikacja pasty termoprzewodzącej.</p>
     
@@ -405,7 +414,8 @@ KONTROLA ZŁĄCZY DOLNEJ KRAWĘDZI (wskaż i opisz położenie):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U111">🔎 Widok skupienia (U111)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Porównanie pamięci ulotnych SRAM, DRAM i nieulotnych ROM/EEPROM/SPI NOR Flash, standardy DDR3/DDR4/DDR5 (piny, wcięcia, napięcia, PMIC, On-Die ECC), wszystkie 3 wzory obliczeniowe DDR (zegar rzeczywisty, przepustowość Dual Channel, czas t_CAS w ns), obsada slotów A2/B2, lista QVL, profile JEDEC vs XMP/EXPO oraz serwerowe ECC (UDIMM vs RDIMM).</p>
     
@@ -440,6 +450,7 @@ PORÓWNANIE ZESTAWÓW (Dual Channel = 2 kanały):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U112.zip" download>📦 Pobierz paczkę U112.zip</a>
+<a class="btn-mini" href="../lekcja.html#U112">🔎 Widok skupienia (U112)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Budowa dysków talerzowych HDD (RPM, sektory 512e/4Kn, czas dostępu, zapis CMR vs SMR), nośniki SSD (komórki SLC/MLC/TLC/QLC, DRAM Cache vs HMB, TBW, SATA III vs M.2 SATA vs M.2 NVMe PCIe 3.0–5.0, S.M.A.R.T.) oraz macierze RAID (0, 1, 5, 6, 10 — pojemność użyteczna, odporność na awarie, zasada nierównych dysków, XOR i RAID ≠ Backup).</p>
@@ -478,6 +489,7 @@ Rekonstrukcja XOR (RAID 5):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U113.zip" download>📦 Pobierz paczkę U113.zip</a>
+<a class="btn-mini" href="../lekcja.html#U113">🔎 Widok skupienia (U113)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Budowa karty graficznej GPU i limity zasilania slotu PCIe x16 (75 W) oraz wtyczek PEG/12V-2x6, inne karty rozszerzeń (NIC, audio, kontrolery RAID), ocena jakości zasilacza ATX po linii +12 V, certyfikaty sprawności 80 PLUS, zabezpieczenia PSU (SCP, OVP, UVP, OCP, OPP, OTP, APFC), zakaz mieszania kabli modularnych oraz obliczanie bilansu mocy z 30% zapasem i poboru z gniazdka 230 V.</p>
@@ -510,6 +522,7 @@ Rekonstrukcja XOR (RAID 5):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U114.zip" download>📦 Pobierz paczkę U114.zip</a>
+<a class="btn-mini" href="../lekcja.html#U114">🔎 Widok skupienia (U114)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przekrojowe powtórzenie całego Semestru 1 (L1–L13: BHP/ESD, systemy liczbowe, SI/IEC, prawo Ohma i ATX ±5%, bramki logiczne, płyta główna i złącza, CPU/chłodzenie, RAM, HDD/SSD/RAID, GPU i zasilacze ATX), przeprowadzenie Sprawdzianu 1 w formacie CKE INF.02 oraz omówienie klucza odpowiedzi.</p>
@@ -535,6 +548,7 @@ Rekonstrukcja XOR (RAID 5):
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U115.zip" download>📦 Pobierz paczkę U115.zip</a>
+<a class="btn-mini" href="../lekcja.html#U115">🔎 Widok skupienia (U115)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">7-punktowa checklista kompatybilności zestawu komputerowego (socket, chipset/BIOS, DDR4 vs DDR5, obecność iGPU przy literze F, limit wysokości chłodzenia i długości GPU w obudowie, M.2/PCIe, bilans mocy linii +12 V zasilacza i wtyczki PEG) oraz projektowanie zestawów w limicie budżetu.</p>
@@ -573,11 +587,27 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U116">🔎 Widok skupienia (U116)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Odbiór prac PD2 oraz część 1 praktycznego montażu jednostki PC w reżimie ESD: przygotowanie stanowiska bez kabla 230 V, montaż „na stole” (CPU ze zgodnością złotego trójkąta, RAM w A2/B2, SSD M.2 pod kątem 25° śrubką M2×3, pasta + chłodzenie na krzyż do CPU_FAN), przygotowanie obudowy (maskownica I/O od wewnątrz, weryfikacja kołków dystansowych), osadzenie płyty śrubami M3 oraz rozróżnianie gwintów M3 vs 6-32 UNC.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Checklista montażu cz. 1 i segregacji śrub (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>ETAP 0 - BHP / ESD:
+  [ ] Kabel 230 V oddany na biurko nauczyciela
+  [ ] Opaska ESD na golej skorze nadgarstka
+  [ ] Plyta lezy na macie ESD lub czystym kartonie (NIE na srebrnym worku!)
+
+ETAP 1 - MONTAZ NA STOLE:
+  [ ] CPU: zloty trojkat dopasowany do znacznika gniazda
+  [ ] RAM: sloty .... i ...., klikniecie obu zatrzaskow
+  [ ] SSD M.2: kat ~25 st., zdjeta folia z termopadu, srubka ......
+  [ ] Pasta: IHS czysty (IPA 99%), kropla 4-5 mm (kontrola nauczyciela!)
+  [ ] Chlodzenie: dokrecone na krzyz, wtyczka w gniezdzie ........
+
+ETAP 2 - OBUDOWA I OSADZENIE PLYTY:
+  [ ] Maskownica I/O wcisnieta od WEWNATRZ (brak blaszek w portach)
+  [ ] Liczba otworow plyty: .... == Liczba kolkow dystansowych: ....
+  [ ] Plyta przykrecona srubami typu: ...... (dysk 2,5&quot; -&gt; .... | PSU/3,5&quot; -&gt; ......)</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczne przygotowanie płyty „na stole” i montaż w obudowie</h4>
 <p>W zespołach na stanowisku montażowym (opaska ESD na skórze, kabel <code>230 V</code> na biurku nauczyciela):</p>
 <ol><li>Posegreguj przygotowane śruby na trzy grupy (<code>M3</code>, <code>6-32 UNC</code>, <code>M2×3</code>).</li><li>Na macie ESD/kartonie zamontuj na płycie: CPU (zgodność złotego trójkąta), RAM w <code>A2/B2</code>, dysk M.2 (<code>M2×3</code>) oraz chłodzenie (po kontroli pasty przez nauczyciela, wtyczka w <code>CPU_FAN</code>).</li><li>Sprawdź maskownicę <code>I/O</code> od wewnątrz obudowy, policz kołki dystansowe względem otworów płyty głównej (usuń zbędne!) i przykręć płytę śrubami <strong><code>M3</code></strong>.</li></ol>
@@ -598,11 +628,22 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U117.zip" download>📦 Pobierz paczkę U117.zip</a>
+<a class="btn-mini" href="../lekcja.html#U117">🔎 Widok skupienia (U117)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Dokończenie samodzielnego montażu PC według 10-punktowej listy kontrolnej: montaż zasilacza PSU (6-32 UNC), podłączenie zasilania ATX 24-pin, EPS 4+4 pin CPU (nie mylić z PCIe 6+2 pin!), dysków SATA, złączy Front Panel (PWR_SW, RESET_SW, HDD_LED +/-, PWR_LED +/-), HD_AUDIO i USB, montaż karty GPU, estetyczne prowadzenie kabli (cable management), obowiązkowy odbiór przed podłączeniem 230 V oraz rozruch procedury POST i wypełnienie protokołu.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U117.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szablon_protokolu_montazu_i_uefi.txt</code> — Gotowy szablon protokołu stanowiska/montażu i UEFI</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Checklista przed podaniem 230 V i karta diagnozy POST (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>KONTROLA KONCOWA PRZED PODLACZENIEM 230 V:
+  [ ] PSU przykrecony srubami 6-32 UNC, przelacznik na 0
+  [ ] ATX 24-pin docisniety do klikniecia zatrzasku
+  [ ] EPS 4+4 (CPU) w gornym rogu plyty | PCIe 6+2 (GPU) w karcie graficznej
+  [ ] Front Panel: PWR_SW, RESET_SW, PWR_LED (+/-), HDD_LED (+/-)
+  [ ] Wentylator w CPU_FAN, zaden kabel nie dotyka lopatek!
+  [ ] Kabel monitora (HDMI/DP) wpiety w GPU (nie w plyte!)
+
+TABELA DIAGNOSTYKI POST (wpisz objaw z wlasnego stanowiska):
+  Objaw: ........................... | Przyczyna: ...........................</code></pre></div></div>
     <h4>Ćwiczenie 1. Wykonanie montażu cz. 2 wg listy kontrolnej i test POST</h4>
 <p>Dokończ montaż swojej jednostki PC z L16 i wypełnij sekcję 1 i 2 szablonu <code>szablon_protokolu_montazu_i_uefi.txt</code>:</p>
 <ol><li>Zamontuj PSU (<code>6-32 UNC</code>), podepnij <code>ATX 24-pin</code> oraz <code>EPS 4+4 pin</code> CPU.</li><li>Zamontuj dyski i podepnij przewody <code>SATA</code>, <code>Front Panel</code> (<code>PWR_SW</code>, <code>RESET_SW</code>, <code>HDD_LED +/-</code>, <code>PWR_LED +/-</code>), <code>HD_AUDIO</code> i <code>USB</code>.</li><li>Zamontuj GPU w <code>PCIe x16</code> (<code>6-32 UNC</code> + <code>PCIe 6+2 pin</code>) i wykonaj <em>cable management</em>.</li><li>Uzyskaj akceptację nauczyciela, podepnij monitor do <strong>GPU</strong>, podłącz <code>230 V</code> i wykonaj test <strong><code>POST</code></strong>.</li></ol>
@@ -622,11 +663,23 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U118">🔎 Widok skupienia (U118)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Porównanie Legacy BIOS vs UEFI, pamięć SPI NOR Flash vs CMOS/NVRAM, klawisze wejścia do UEFI i Boot Menu (oraz komenda shutdown /r /fw /t 0), konfiguracja kluczowych opcji egzaminacyjnych INF.02 (Boot Order, CSM Disabled, Secure Boot, TPM 2.0 / Intel PTT / AMD fTPM, Intel VT-x / AMD SVM, XMP/EXPO, AHCI vs RAID, hasła Supervisor vs User) oraz diagnostyka usterek UEFI.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Arkusz planowania opcji UEFI pod Windows 11 i wirtualizację (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>WEJSCIE DO UEFI / BOOT MENU:
+  PC (ASUS/MSI/Gigabyte/ASRock): UEFI = ..... | Boot Menu = ...........
+  CMD (Admin) przy Ultra Fast Boot: ...................................
+
+ZALECANE USTAWIENIA UEFI (INF.02):
+  CSM (Compatibility Support Module): [Enabled / Disabled] -&gt; ........
+  Secure Boot:                        [Enabled / Disabled] -&gt; ........
+  TPM 2.0 (Intel PTT / AMD fTPM):     [Enabled / Disabled] -&gt; ........
+  Intel VT-x / AMD SVM Mode:          [Enabled / Disabled] -&gt; ........
+  XMP / EXPO:                         [Enabled / Disabled] -&gt; ........
+  SATA Mode (pojedynczy dysk):        [AHCI / RAID]        -&gt; ........
+  Boot Order #1 (po instalacji OS):   ................................</code></pre></div></div>
     <h4>Ćwiczenie 1. Konfiguracja UEFI pod wymagania Windows 11 i wirtualizacji</h4>
 <p>Przygotowujesz nowy komputer z procesorem AMD Ryzen (<code>AM5</code>), pamięcią <code>32 GB DDR5-6000</code> i dyskiem <code>NVMe 1 TB</code> pod system <strong>Windows 11 Pro</strong> oraz maszyny wirtualne w VirtualBox. Wskaż ustawienia UEFI i uzasadnij w 1 zdaniu:</p>
 <ol><li><code>CSM (Compatibility Support Module)</code>: <code>Enabled</code> czy <code>Disabled</code>?</li><li><code>Secure Boot</code>: <code>Enabled</code> czy <code>Disabled</code>?</li><li><code>AMD fTPM (TPM 2.0)</code>: <code>Enabled</code> czy <code>Disabled</code>?</li><li><code>SVM Mode</code> (wirtualizacja): <code>Enabled</code> czy <code>Disabled</code>?</li><li><code>EXPO / XMP</code>: <code>Enabled</code> czy <code>Disabled</code>?</li><li><code>Boot Order</code> po zakończeniu instalacji systemu (pozycja #1): <code>...</code></li></ol>
@@ -645,11 +698,26 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U119.zip" download>📦 Pobierz paczkę U119.zip</a>
+<a class="btn-mini" href="../lekcja.html#U119">🔎 Widok skupienia (U119)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczne wejście do UEFI i Boot Menu na stanowiskach w pracowni, inwentaryzacja wersji firmware i odczyt sensorów (temperatury, obroty CPU_FAN, napięcia ±5%), weryfikacja oraz ustawienie opcji INF.02 (VT-x/SVM, TPM 2.0, CSM Disabled, Secure Boot, Boot Order), wypełnienie sekcji 3 protokołu oraz praktyczna procedura ratunkowa Clear CMOS (zworka CLR_CMOS/JBAT1 i wyjęcie CR2032).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U119.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szablon_protokolu_montazu_i_uefi.txt</code> — Gotowy szablon protokołu stanowiska/montażu i UEFI</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta odczytów sensorów UEFI i checklista Clear CMOS (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>1. INWENTARYZACJA UEFI (do przepisania do szablon_protokolu_montazu_i_uefi.txt):
+   Klawisz UEFI: ...... | Boot Menu: ...... | Wersja BIOS/UEFI: ............
+   CPU: ....................... | RAM (GB / MT/s): ..............
+   Temp. CPU: .... st. C | CPU_FAN: ...... RPM
+   +12 V: ...... V | +5 V: ...... V | +3,3 V: ...... V  (w normie +/-5%? [TAK/NIE])
+
+2. KONFIGURACJA PRZED WYJSCIEM (F10):
+   [ ] VT-x / AMD SVM = Enabled   [ ] TPM 2.0 / CSM / Secure Boot sprawdzone
+   [ ] Test USB wykonany          [ ] Dysk systemowy przywrocony na pozycje #1!
+
+3. PROCEDURA CLEAR CMOS (zestaw treningowy - BEZ 230 V!):
+   1) PSU na 0 -&gt; wyjac 230 V -&gt; POWER 3 s -&gt; opaska ESD
+   2) Zewrzec CLR_CMOS / JBAT1 na .... s (lub CR2032 na .... min)
+   3) ZDJAC zworke / wlozyc CR2032 (+ do gory) PRZED podlaczeniem 230 V!</code></pre></div></div>
     <h4>Ćwiczenie 1. Inwentaryzacja i konfiguracja UEFI na stanowisku</h4>
 <p>Wykonaj na stanowisku (wypełniając również sekcję 3 pliku <code>szablon_protokolu_montazu_i_uefi.txt</code>):</p>
 <ol><li>Zapisz klawisz wejścia do UEFI i Boot Menu, model płyty oraz wersję BIOS/UEFI.</li><li>Odczytaj z zakładki monitoringu: model CPU, ilość i aktualne taktowanie RAM, temperaturę CPU w spoczynku, obroty <code>CPU_FAN [RPM]</code> oraz odczytane napięcia <code>+12 V</code>, <code>+5 V</code>, <code>+3,3 V</code> (sprawdź zgodność z ±5%).</li><li>Zweryfikuj i ustaw zgodnie ze standardem INF.02: <code>VT-x / AMD SVM = Enabled</code>, <code>TPM 2.0 (PTT/fTPM) = Enabled</code>, <code>CSM = Disabled</code>, <code>Secure Boot</code>.</li><li>Włóż testowy pendrive USB, potwierdź jego wpis <code>UEFI: ...</code> na liście rozruchu, po czym przywróć dysk systemowy na pozycję <code>#1</code> (<code>F10</code> — zapisz i uruchom system).</li></ol>
@@ -669,11 +737,25 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U120">🔎 Widok skupienia (U120)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Szczegółowe porównanie tablic partycji MBR vs GPT (adresowanie 32- vs 64-bitowe, limity 2 TiB vs 9,4 ZB, 4 vs 128 partycji, kopia zapasowa nagłówka i sumy CRC32, Legacy BIOS vs UEFI) oraz porównanie systemów plików FAT32 (limit 1 pliku 4 GiB − 1 B), exFAT, NTFS (księgowanie, ACL, EFS) i ext4 (POSIX, i-węzły, księgowanie).</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Siatka porównawcza MBR vs GPT oraz systemów plików (do uzupełnienia) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>TABLICE PARTYCJI:
+  Cecha          | MBR                      | GPT
+  Adresowanie    | ... bit                  | ... bit
+  Limit dysku    | .......                  | .......
+  Max partycji   | ... podstawowych         | ... podstawowych (Win)
+  Kopia / CRC32  | [TAK / NIE]              | [TAK / NIE]
+  Tryb rozruchu  | ............             | ............
+
+SYSTEMY PLIKOW:
+  FS     | Max 1 plik   | Ksiegowanie? | Gdzie stosujemy?
+  FAT32  | ............ | [TAK / NIE]  | ............................
+  exFAT  | ............ | [TAK / NIE]  | ............................
+  NTFS   | ............ | [TAK / NIE]  | ............................
+  ext4   | ............ | [TAK / NIE]  | ............................</code></pre></div></div>
     <h4>Ćwiczenie 1. Diagnostyka pułapek MBR i FAT32 (INF.02)</h4>
 <p>Rozwiąż trzy klasyczne problemy serwisowe:</p>
 <ol><li>Użytkownik kupił nowy dysk HDD <code>4 TB</code> i zainicjował go jako <strong><code>MBR</code></strong>. W Zarządzaniu dyskami Windows założył jedną partycję <code>2 TB</code>, a reszta obszaru jest wyszarzona i nie pozwala utworzyć kolejnej partycji. Wyjaśnij przyczynę i podaj rozwiązanie.</li><li>Użytkownik kopiuje plik obrazu <code>.iso</code> o rozmiarze <code>5,4 GB</code> na pusty pendrive <code>32 GB</code> i otrzymuje błąd <em>„Plik jest za duży dla docelowego systemu plików”</em>. Jaki system plików ma pendrive i na jaki najlepiej go przekonwertować?</li><li>Dlaczego do partycji systemowej Windows używamy <code>NTFS</code>, a nie <code>exFAT</code> (wymień 2 kluczowe powody)?</li></ol>
@@ -693,14 +775,27 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U121.zip" download>📦 Pobierz paczkę U121.zip</a>
+<a class="btn-mini" href="../lekcja.html#U121">🔎 Widok skupienia (U121)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Weryfikacja integralności obrazów ISO za pomocą sumy kontrolnej SHA-256 w PowerShell (Get-FileHash), omówienie problemu pliku install.wim &gt; 4 GiB na partycji FAT32, tworzenie bootowalnego pendrive&#x27;a UEFI/GPT w programie Rufus (UEFI:NTFS) oraz wielosystemowego nośnika Ventoy, inspekcja partycji w diskmgmt.msc, bezpieczny test rozruchu z Boot Menu oraz projektowanie schematu partycji pod Windows i Dual Boot.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U121.zip</code> (wypakuj przed pracą):</strong><ul><li><code>checksums.txt</code> — Wzorcowe sumy kontrolne SHA-256 do weryfikacji obrazów ISO (paczka U121.zip)</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon weryfikacji SHA-256 i projekt tabeli partycji Dual Boot (1 TB) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># 1. Weryfikacja SHA-256 w PowerShell (porownaj z checksums.txt z paczki U121.zip):
+Get-FileHash .\&lt;nazwa_pliku&gt;.iso -Algorithm SHA256
+
+# 2. Projekt tabeli partycji Dual Boot na dysku 1 TB (1000 GB) GPT:
+Lp | Partycja / Punkt montowania | Rozmiar     | System plików | Rola
+ 1 | ESP (/boot/efi)             | ..........  | ............  | Rozruch UEFI
+ 2 | MSR                         | ..........  | surowa        | Techniczna GPT
+ 3 | Windows (C:)                | 300 GB      | ............  | System Windows
+ 4 | Dane (D:)                   | 450 GB      | ............  | Wspolne dane Win+Linux
+ 5 | / (root Linux)              | 60 GB       | ............  | System Linux
+ 6 | swap                        | 8 GB        | ............  | Wymiana RAM
+ 7 | /home                       | ..........  | ............  | Dane uzytkownikow Linux</code></pre></div></div>
     <h4>Ćwiczenie 1. Tworzenie bootowalnego USB (Rufus/Ventoy) i test Boot Menu</h4>
 <p>Wykonaj w parach na stanowisku (z pełną ostrożnością przy wyborze litery pendrive&#x27;a):</p>
-<ol><li>W PowerShell sprawdź sumę <code>SHA-256</code> lokalnego pliku <code>.iso</code> poleceniem <code>Get-FileHash &lt;plik.iso&gt; -Algorithm SHA256</code> i porównaj z wzorcem w <code>checksums.txt</code>.</li><li>W programie <strong>Rufus</strong> wybierz pendrive USB, ustaw: Schemat partycjonowania = <strong><code>GPT</code></strong>, System docelowy = <strong><code>UEFI (bez CSM)</code></strong>, i zapisz obraz.</li><li>Otwórz <code>diskmgmt.msc</code> i zapisz, jakie partycje powstały na pendrive (pojemność i system plików).</li><li>Przetestuj uruchomienie przez <code>Boot Menu</code> (<code>F12/F11/F8</code>) do pierwszego ekranu instalatora, po czym <strong>wyjmij USB bez klikania „Zainstaluj”</strong> i wróć do systemu.</li></ol>
+<ol><li>W PowerShell sprawdź sumę <code>SHA-256</code> lokalnego pliku <code>.iso</code> (lub pliku testowego z folderu zajęć) poleceniem <code>Get-FileHash &lt;plik.iso&gt; -Algorithm SHA256</code> i porównaj ją z wzorcem w pliku <code>checksums.txt</code> z paczki <code>U121.zip</code>.</li><li>W programie <strong>Rufus</strong> wybierz pendrive USB, ustaw: Schemat partycjonowania = <strong><code>GPT</code></strong>, System docelowy = <strong><code>UEFI (bez CSM)</code></strong>, i zapisz obraz.</li><li>Otwórz <code>diskmgmt.msc</code> i zapisz, jakie partycje powstały na pendrive (pojemność i system plików).</li><li>Przetestuj uruchomienie przez <code>Boot Menu</code> (<code>F12/F11/F8</code>) do pierwszego ekranu instalatora, po czym <strong>wyjmij USB bez klikania „Zainstaluj”</strong> i wróć do systemu.</li></ol>
 <h4>Ćwiczenie 2. Projektowanie schematu partycji pod Windows i Dual Boot</h4>
 <p>Zaprojektuj kompletną tabelę partycji (nazwa/punkt montowania, rozmiar, system plików) na nowym dysku <code>SSD NVMe 1 TB</code> (<code>1000 GB</code>, tablica <code>GPT</code>) dla konfiguracji <strong>Dual Boot (Windows 11 + Ubuntu)</strong>, zakładając: <code>Windows C:</code> ok. <code>300 GB</code>, wspólne <code>Dane D:</code> <code>450 GB</code>, Linux <code>/</code> <code>60 GB</code>, <code>swap</code> <code>8 GB</code> oraz <code>/home</code> z reszty dysku.</p>
 <ol><li>W jakim systemie plików sformatujesz wspólną partycję <code>Dane D:</code> i dlaczego NIE w <code>FAT32</code> ani <code>ext4</code>?</li><li>Ile miejsca pozostanie na <code>/home</code> (z uwzględnieniem <code>ESP 512 MB</code> i <code>MSR 16 MB</code>)?</li></ol>
@@ -717,11 +812,28 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U122">🔎 Widok skupienia (U122)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Minimalne wymagania Windows 11 (CPU 64-bit, 4 GB RAM, 64 GB, UEFI + Secure Boot, TPM 2.0), struktura 4 partycji na dysku GPT (ESP FAT32, MSR, System C: NTFS, Recovery WinRE NTFS), otwieranie konsoli Shift + F10 w instalatorze, pełna obsługa diskpart (list disk, select disk, clean, convert gpt, create partition, format, assign, przeliczanie GB → MiB × 1024) oraz zasady bezpiecznego wyboru dysku przed clean.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon skryptu diskpart i przeliczeń MiB (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>PRZELICZENIA GB -&gt; MiB (1 GB = 1024 MiB):
+  60 GB = ...... MiB | 100 GB = ...... MiB | 300 GB = ...... MiB
+
+SEKWENCJA DISKPART (Shift + F10 w instalatorze):
+  diskpart
+  list disk                 REM Sprawdz rozmiar dysku docelowego!
+  select disk ...
+  detail disk               REM Potwierdz model przed clean!
+  clean                     REM Usuwa tablice partycji (MBR/GPT)
+  convert ...               REM Styl wymagany przez UEFI
+  create partition efi size=100
+  format fs=...... quick
+  create partition msr size=16
+  create partition primary size=......   REM 300 GB w MiB
+  format fs=.... quick label=&quot;System&quot;
+  assign letter=C
+  exit</code></pre></div></div>
     <h4>Ćwiczenie 1. Pisanie skryptów diskpart i diagnostyka instalatora (INF.02)</h4>
 <ol><li>Podczas instalacji Windows 11 na komputerze z UEFI pojawił się błąd: <em>„Nie można zainstalować systemu Windows na tym dysku. Wybrany dysk ma styl partycji MBR”</em>. Jaką sekwencją poleceń w konsoli <code>Shift + F10</code> usuniesz ten problem na pustym dysku <code>Disk 0</code>?</li><li>Napisz dokładną sekwencję komend <code>diskpart</code> dzielącą czysty dysk <code>Disk 0</code> (<code>1 TB</code>) na partycje GPT: <code>EFI (100 MiB, FAT32)</code>, <code>MSR (16 MiB)</code>, partycję <code>C:</code> (<code>300 GB</code> w MiB, <code>NTFS</code>, etykieta <code>System</code>) oraz partycję <code>D:</code> (<code>NTFS</code>, etykieta <code>Dane</code>) z pozostałego miejsca.</li><li>Wymień 4 partycje tworzone domyślnie przez instalator Windows na dysku <code>GPT</code> wraz z ich systemami plików.</li></ol>
 <h4>Ćwiczenie 2. Bezpieczeństwo `clean` i wymagania Windows 11</h4>
@@ -739,11 +851,26 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U123.zip" download>📦 Pobierz paczkę U123.zip</a>
+<a class="btn-mini" href="../lekcja.html#U123">🔎 Widok skupienia (U123)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczna instalacja systemu Windows 10/11 w maszynie wirtualnej UEFI (VirtualBox / VMware) lub na wydzielonym stanowisku testowym: konfiguracja VM (EFI/UEFI, 4 GB RAM, dysk ≥ 80 GB, odłączona sieć na czas OOBE), przygotowanie dysku przez Shift + F10 i diskpart (clean → convert gpt, pozostawienie nieprzydzielonej przestrzeni na D:), przejście kreatora OOBE z założeniem lokalnego konta administratora oraz weryfikacja układu partycji.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U123.zip</code> (wypakuj przed pracą):</strong><ul><li><code>karta_wzorow_utk_1tia.html</code> — Karta wzorów i tablic UTK (systemy liczbowe, prawo Ohma, jednostki SI/IEC)</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Checklista praktycznej instalacji Windows Pro w VM UEFI (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>1. KONFIGURACJA VM (VirtualBox / VMware):
+   [ ] System: Windows 10/11 (64-bit) | RAM: &gt;= 4096 MB | vCPU: 2-4
+   [ ] Dysk: 80 GB (dynamiczny) | Karta sieciowa: ODLACZONA na czas OOBE
+   [ ] KRYTYCZNE: Wlaczona opcja EFI / UEFI (+ TPM 2.0 dla Win 11)!
+
+2. INSTALATOR I DISKPART:
+   [ ] Edycja: Pro -&gt; Instalacja niestandardowa
+   [ ] Shift + F10 -&gt; diskpart -&gt; list disk -&gt; select disk 0 -&gt; clean -&gt; convert gpt -&gt; exit
+   [ ] Odswiez -&gt; Nowy -&gt; wpisz ...... MB (60 GB) -&gt; reszte ~20 GB zostaw wolna pod L24!
+
+3. PO RESTARCIE I NA PULPICIE:
+   [ ] NIE naciskaj klawisza przy drugim starcie (nie zaczynaj od nowa!)
+   [ ] OOBE: zaloz konto lokalne Admin_UTK
+   [ ] CMD (Admin): diskpart -&gt; select disk 0 -&gt; list partition (zrob Snapshot VM!)</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczna instalacja Windows 10/11 w VM UEFI</h4>
 <p>Wykonaj samodzielnie lub w parze instalację systemu Windows (edycja Pro) w maszynie wirtualnej:</p>
 <ol><li>Skonfiguruj VM: <code>4096 MB RAM</code>, <code>2–4 vCPU</code>, dysk <code>80 GB</code>, <strong>tryb <code>EFI / UEFI</code></strong>, brak sieci na czas OOBE.</li><li>Na ekranie wyboru dysku otwórz <code>Shift + F10</code> i wykonaj: <code>diskpart → list disk → select disk 0 → clean → convert gpt → exit</code>.</li><li>Kliknij <em>Odśwież</em>, utwórz partycję o rozmiarze <strong><code>61440</code> MB (<code>60 GB</code>)</strong> i zainstaluj na niej system (pozostałe ~<code>20 GB</code> zostaw <strong>nieprzydzielone</strong> pod <code>L24</code>).</li><li>W OOBE utwórz lokalne konto administratora <code>Admin_UTK</code>, zaloguj się na pulpit, otwórz CMD i sprawdź wynik <code>diskpart → select disk 0 → list partition</code>.</li></ol>
@@ -764,11 +891,22 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U124">🔎 Widok skupienia (U124)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Konfiguracja systemu Windows na maszynie VM z L23: tworzenie drugiej partycji D: Dane (NTFS) w diskmgmt.msc, zmiana nazwy hosta w sysdm.cpl, zarządzanie kontami lokalnymi i grupami (zasada najmniejszych uprawnień, lusrmgr.msc, polecenia CMD net user i net localgroup), obowiązkowa kolejność instalacji sterowników (Chipset → GPU → LAN/Wi-Fi/Audio → Peryferia/Windows Update) oraz identyfikacja nieznanego urządzenia w Menedżerze urządzeń (devmgmt.msc) przez PCI\VEN_XXXX&amp;DEV_YYYY.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta pracy: przystawki Win + R, konta CMD i odczyt VEN/DEV (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>1. PRZYSTAWKI WIN + R:
+   Zarządzanie dyskami: ............ | Nazwa hosta: ............
+   Konta i grupy (Pro): ............ | Menedżer urządzeń: ............
+
+2. POLECENIA CMD (Administrator - kazda edycja Windows):
+   Nowe konto:      net user &lt;nazwa&gt; &lt;haslo&gt; /add
+   Do grupy Admin:  net localgroup &lt;grupa&gt; &lt;nazwa&gt; /add
+   Wylaczenie:      net user &lt;nazwa&gt; /active:no
+
+3. KOLEJNOSC STEROWNIKOW: 1. ......... -&gt; 2. ...... -&gt; 3. ............ -&gt; 4. ......
+4. ODCZYT Z DEVMGMT.MSC (karta sieciowa): PCI\VEN_......&amp;DEV_...... (Producent: .........)</code></pre></div></div>
     <h4>Ćwiczenie 1. Konfiguracja poinstalacyjna Windows na VM z L23</h4>
 <p>Na zainstalowanym na lekcji L23 systemie Windows wykonaj kolejno:</p>
 <ol><li>Otwórz <code>diskmgmt.msc</code> i z nieprzydzielonej przestrzeni (~<code>20 GB</code>) utwórz nowy wolumin prosty <code>D:</code> w systemie plików <code>NTFS</code> z etykietą <code>Dane</code>. Zapisz nazwy partycji widocznych w oknie graficznym.</li><li>W <code>sysdm.cpl</code> zmień nazwę komputera na <code>UTK-1TIa-XX</code> (numer stanowiska).</li><li>Uruchom CMD jako Administrator i utwórz lokalne konto standardowe <code>Praktykant</code> z hasłem <code>Start2025!</code> poleceniem <code>net user</code>. Zweryfikuj w <code>lusrmgr.msc</code>, do jakiej grupy należy nowe konto.</li><li>Otwórz Menedżer urządzeń (<code>devmgmt.msc</code>): sprawdź czy występują żółte wykrzykniki oraz odczytaj identyfikator sprzętu (<code>PCI\VEN_...&amp;DEV_...</code>) karty sieciowej.</li></ol>
@@ -787,11 +925,26 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U125">🔎 Widok skupienia (U125)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praca w CMD i PowerShell: nawigacja i pliki (dir, cd, mkdir, copy, xcopy, robocopy, &gt; / &gt;&gt;), diagnostyka systemu i dysków (systeminfo, hostname, whoami, chkdsk, sfc /scannow, tasklist, taskkill), podstawowe cmdlety PowerShell (Get-Process, Get-Service, Get-ComputerInfo) oraz analiza logów awarii w Podglądzie zdarzeń (eventvwr.msc) i Menedżerze zadań / usług (services.msc).</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon raportu stanowiska i ściąga składni CMD/PowerShell (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># 1. CMD (Administrator) - tworzenie folderu i raportu (uwaga na &gt; vs &gt;&gt;):
+D:
+mkdir Raporty
+hostname &gt; D:\Raporty\stanowisko.txt
+whoami &gt;&gt; D:\Raporty\stanowisko.txt
+systeminfo &gt;&gt; D:\Raporty\stanowisko.txt
+
+# 2. Diagnostyka CMD:
+tasklist                          | taskkill /IM &lt;program&gt;.exe /F
+sfc /scannow                      | chkdsk D: /f
+
+# 3. PowerShell (Czasownik-Rzeczownik):
+Get-Process | Sort-Object CPU -Descending | Select-Object -First 5
+Get-Service &lt;nazwa_uslugi&gt;
+Get-WinEvent -LogName System -MaxEvents 10</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczny audyt Windows z CMD, PowerShell i eventvwr.msc</h4>
 <p>Wykonaj na maszynie wirtualnej Windows (uruchom wiersz poleceń oraz PowerShell jako Administrator):</p>
 <ol><li>W <code>CMD</code> przejdź na partycję <code>D:</code>, utwórz katalog <code>Raporty</code> i zapisz do pliku <code>D:\Raporty\stanowisko.txt</code> kolejno (używając <code>&gt;</code> i <code>&gt;&gt;</code>): nazwę hosta (<code>hostname</code>), aktualnego użytkownika (<code>whoami</code>) oraz linię z wersją BIOS z <code>systeminfo</code> (lub cały <code>systeminfo</code>).</li><li>Uruchom Notatnik (<code>notepad</code>), znajdź jego proces poleceniem <code>tasklist</code> i zamknij go z terminala poleceniem <code>taskkill</code>.</li><li>W <code>PowerShell</code> wyświetl 5 procesów zużywających najwięcej czasu CPU (<code>Get-Process | Sort-Object CPU -Descending | Select-Object -First 5</code>) oraz sprawdź stan usługi bufora wydruku (<code>Get-Service Spooler</code>).</li><li>Otwórz <code>eventvwr.msc</code> → <em>Dzienniki systemu Windows → System</em> i użyj opcji <em>Filtruj bieżący dziennik</em>, aby wyświetlić wyłącznie zdarzenia typu <strong>Krytyczne</strong> i <strong>Błąd</strong>.</li></ol>
@@ -799,7 +952,7 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
 <ol><li>W którym dzienniku narzędzia <code>eventvwr.msc</code> znajdziesz informacje o błędzie sterownika dysku lub nagłym wyłączeniu zasilania (<code>Kernel-Power ID 41</code>), a w którym nieudane próby logowania do systemu?</li><li>Które polecenie CMD weryfikuje i naprawia uszkodzone chronione pliki systemu Windows, a które sprawdza błędy logiczne systemu plików <code>NTFS</code> na dysku <code>D:</code>?</li><li>Podaj komendę <code>robocopy</code>, która skopiuje całą zawartość folderu <code>C:\Projekty</code> wraz z pustymi podkatalogami (<code>/E</code>) do folderu <code>D:\Kopia</code>.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐: Potoki PowerShell i wykrywanie awarii w logach</h4>
 <ol><li>Napisz jedno polecenie <code>PowerShell</code>, które z dziennika <code>System</code> pobierze <strong>10 najnowszych zdarzeń</strong> (<code>Get-WinEvent -LogName System -MaxEvents 10</code>) lub wyświetli listę wyłącznie <strong>zatrzymanych</strong> usług (<code>Get-Service | Where-Object ...</code>).</li><li>Użytkownik zgłasza, że drukowanie w ogóle nie działa, a zrestartowanie komputera nie pomogło. Którą usługę sprawdzisz w <code>services.msc</code> jako pierwszą i jakie 3 tryby uruchomienia można ustawić we właściwościach usługi?</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>D:\Raporty\stanowisko.txt</code>, <code>C:\Dane\raport_win.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L26" data-code="U126">
@@ -810,11 +963,23 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U126">🔎 Widok skupienia (U126)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Filozofia jednolitego drzewa katalogów FHS (/, /boot/efi, /etc, /home, /root, /dev, /var/log, /usr, /tmp), nazewnictwo dysków w Linuxie (/dev/sda1 vs /dev/nvme0n1p1), plan 4 partycji na GPT (/boot/efi FAT32, / ext4, swap, /home ext4), żelazna kolejność Dual Boot (najpierw Windows, potem Linux z GRUB2) oraz podstawy powłoki Bash (pwd, ls, cd, mkdir, cat, &gt; / &gt;&gt;, sudo apt, adduser, chmod w systemie ósemkowym OCT).</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Tabela katalogów FHS i przelicznik bitów chmod (do uzupełnienia) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>KATALOGI FHS (uzupelnij role i skojarzenie Windows):
+  /         -&gt; ........................................
+  /boot/efi -&gt; ........................................
+  /etc      -&gt; ........................................
+  /home     -&gt; ........................................
+  /root     -&gt; ........................................
+  /dev      -&gt; ........................................
+  /var/log  -&gt; ........................................
+
+UPRAWNIENIA CHMOD (r=4, w=2, x=1):
+  Kolejnosc grup: [ Wlasciciel | Grupa | Inni ]
+  Przyklad: - r w -  r - -  - - -  -&gt; (4+2) | (4) | (0) -&gt; chmod ....</code></pre></div></div>
     <h4>Ćwiczenie 1. Hierarchia katalogów FHS, Dual Boot i plan partycji</h4>
 <ol><li>Połącz katalogi Linuxa (<code>/etc</code>, <code>/var/log</code>, <code>/dev</code>, <code>/home</code>) z ich rolą:</li></ol>
 <ul><li>Pliki logów systemowych: <code>...</code></li><li>Pliki urządzeń sprzętowych (np. dyski): <code>...</code></li><li>Pliki konfiguracyjne systemu i usług: <code>...</code></li><li>Katalogi prywatne zwykłych użytkowników: <code>...</code></li></ul>
@@ -834,11 +999,25 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U127">🔎 Widok skupienia (U127)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczna instalacja systemu Linux Ubuntu/Debian w maszynie wirtualnej UEFI z ręcznym partycjonowaniem dysku 40 GB (opcja „Coś innego / Ręcznie”: /boot/efi 512 MB FAT32, / 20480 MB ext4, swap 2048 MB linux-swap, /home reszta ext4), wyłączenie pobierania aktualizacji w trakcie instalacji dla oszczędności czasu, pierwsza konfiguracja konta i weryfikacja tabeli partycji po restarcie.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Plan ręcznego podziału dysku 40 GB w VM UEFI (do wpisania) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>1. PARAMETRY VM: Ubuntu/Debian (64-bit) | 4096 MB RAM | 40 GB dysk | [ ] Wlaczone EFI!
+   Trik czasu: ODZNACZ pobieranie aktualizacji podczas instalacji!
+
+2. TABELA 4 PARTYCJI (&quot;Cos innego / Recznie&quot; - ZAWOLAJ NAUCZYCIELA PRZED ZAPISEM!):
+   Nr | Punkt montowania | Rozmiar (MB) | System plików / Typ
+    1 | /boot/efi        | ...... MB    | EFI / FAT32
+    2 | /                | ...... MB    | ...........
+    3 | swap             | ...... MB    | linux-swap
+    4 | /home            | reszta       | ...........
+
+3. WERYFIKACJA PO RESTARCIE (Ctrl + Alt + T):
+   lsblk -f
+   df -h
+   -&gt; Zapisz Snapshot VM na lekcje L28!</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczna ręczna instalacja Linuxa w VM (40 GB)</h4>
 <p>Wykonaj w maszynie wirtualnej UEFI (<code>40 GB</code>):</p>
 <ol><li>Wybierz opcję ręcznego podziału dysku (<em>Coś innego</em> / <em>Ręczne partycjonowanie</em>), utwórz nową tablicę partycji i załóż 4 partycje: <code>/boot/efi</code> (<code>512 MB</code>, EFI/<code>FAT32</code>), <code>/</code> (<code>20480 MB</code>, <code>ext4</code>), <code>swap</code> (<code>2048 MB</code>, <code>linux-swap</code>) oraz <code>/home</code> (reszta miejsca, <code>ext4</code>).</li><li>Uzyskaj akceptację tabeli przez nauczyciela przed kliknięciem <em>Zainstaluj teraz</em> (odznacz pobieranie aktualizacji podczas instalacji).</li><li>Po restarcie i zalogowaniu otwórz terminal (<code>Ctrl + Alt + T</code>), uruchom <code>lsblk -f</code> oraz <code>df -h</code> i potwierdź poprawne zamontowanie <code>/boot/efi</code>, <code>/</code>, <code>[SWAP]</code> i <code>/home</code>.</li></ol>
@@ -857,11 +1036,26 @@ KODY WYBRANEGO ZESTAWU (budżet &lt;= 4200 zł):
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U128">🔎 Widok skupienia (U128)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Kompleksowa diagnostyka sprzętu i systemu operacyjnego Linux z terminala Bash na maszynie z L27: lsblk -f (dyski, partycje, UUID, systemy plików), df -h (zajętość partycji), free -h (RAM i swap), lscpu (architektura i rdzenie CPU), lspci (urządzenia magistrali PCIe), lsusb, uname -a, dmesg / journalctl, zarządzanie pakietami apt, tworzenie konta sudo adduser oraz wygenerowanie raportu sprzętowego ~/raport_utk.txt.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Szablon diagnostyki terminala i raportu ~/raport_utk.txt (bez rozwiązań) (bash)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code># 1. Diagnostyka sprzetu i systemu (zanotuj odczytane parametry):
+lsblk -f      # Dysk: ........ | Partycje: ......
+df -h         # Zajetosc /: ......% | /home: ......%
+free -h       # RAM calkowity: ...... | Swap: ......
+lscpu         # Architektura / CPU: ....................
+lspci         # Karta sieciowa / VGA: ....................
+
+# 2. Pakiety, uzytkownik i raport ~/raport_utk.txt:
+sudo apt update &amp;&amp; sudo apt install -y tree
+sudo adduser student_test
+lsblk -f &gt; ~/raport_utk.txt
+uname -a &gt;&gt; ~/raport_utk.txt
+free -h &gt;&gt; ~/raport_utk.txt
+lscpu &gt;&gt; ~/raport_utk.txt
+cat ~/raport_utk.txt</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczna diagnostyka sprzętu i raport z terminala Linux</h4>
 <p>Na maszynie wirtualnej Ubuntu/Debian z L27 otwórz terminal (<code>Ctrl + Alt + T</code>) i wykonaj kolejno:</p>
 <ol><li>Uruchom <code>lsblk -f</code>, <code>df -h</code>, <code>free -h</code>, <code>lscpu</code>, <code>lspci</code> oraz <code>uname -a</code> (zanotuj nazwę głównego dysku, ilość RAM/swap oraz model wirtualnej karty sieciowej).</li><li>Odśwież repozytoria i zainstaluj pakiet <code>tree</code> (<code>sudo apt update &amp;&amp; sudo apt install -y tree</code>), a następnie sprawdź katalog <code>/home</code> poleceniem <code>tree -L 2 /home</code>.</li><li>Utwórz nowe konto użytkownika <code>student_test</code> poleceniem <code>sudo adduser student_test</code>.</li><li>Zapisz wyjście <code>lsblk -f</code>, <code>uname -a</code>, <code>free -h</code> oraz <code>lscpu</code> do jednego pliku <code>~/raport_utk.txt</code> (pamiętaj o <code>&gt;</code> i <code>&gt;&gt;</code>!) i wyświetl go poleceniem <code>cat ~/raport_utk.txt</code>.</li></ol>
@@ -876,7 +1070,7 @@ sda      8:0    0   40G  0 disk
 <ol><li>Jakiego polecenia użyto do wygenerowania powyższej listy i jaki interfejs reprezentuje urządzenie <code>sda</code> (SATA/wirtualny SCSI czy M.2 NVMe)?</li><li>Która partycja przechowuje katalog domowy nowo utworzonego użytkownika <code>/home/student_test</code> i jaki system plików powinna posiadać?</li><li>Jakim poleceniem sprawdzisz aktualne użycie pamięci RAM i tej samej partycji <code>sda3</code> (<code>[SWAP]</code>)?</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐: Łączenie `lspci` z `grep` i badanie zajętości partycji</h4>
 <ol><li>Wyjście <code>lspci</code> wyświetla kilkanaście urządzeń naraz. Zapisz polecenie z użyciem potoku <code>|</code> i filtra <code>grep -i</code> (ignoruje wielkość liter), które z wyjścia <code>lspci</code> wypisze wyłącznie linie zawierające słowo <code>Ethernet</code> (lub <code>VGA</code>).</li><li>Które polecenie (<code>lsblk</code> czy <code>df -h</code>) pokaże Ci informację, że partycja <code>/</code> jest zapełniona w <strong>87%</strong>, a które pokaże nawet <strong>niezamontowany</strong> pendrive USB podpięty dopiero przed chwilą do portu?</li></ol></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>~/raport_utk.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L29" data-code="U129">
@@ -887,11 +1081,24 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U129.zip" download>📦 Pobierz paczkę U129.zip</a>
+<a class="btn-mini" href="../lekcja.html#U129">🔎 Widok skupienia (U129)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Zasada 3-2-1 tworzenia kopii zapasowych oraz typy backupu (pełny, przyrostowy, różnicowy — wady, zalety i szybkość odtwarzania), klonowanie dysków i obrazy partycji (Clonezilla / Macrium / dd — różnica między obrazem partycji a kopią plików), weryfikacja łączności sieciowej stanowiska PC w Windows i Linuxie (ipconfig /all vs ip a, ping 127.0.0.1, brama domyślna, DNS, tracert / traceroute, arp -a, nslookup).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U129.zip</code> (wypakuj przed pracą):</strong><ul><li><code>karta_wzorow_utk_1tia.html</code> — Karta wzorów i tablic UTK (systemy liczbowe, prawo Ohma, jednostki SI/IEC)</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta diagnostyki sieci (drabina ping) i porównania kopii (bez rozwiązań) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>1. ODCZYT Z IPCONFIG /ALL (Windows) ORAZ IP A / IP ROUTE (Linux):
+   Adres fizyczny MAC: ................... | Adres IPv4: ...................
+   Maska podsieci:     ................... | Brama domyslna: ...............
+   Serwer DNS:         ................... | Czy APIPA (169.254.x.x)? [TAK/NIE]
+
+2. 4-KROKOWA DRABINA PING (w Linuxie uzyj ping -c 4!):
+   Krok 1: ping 127.0.0.1         -&gt; co testuje? ..........................
+   Krok 2: ping &lt;brama_domyslna&gt;  -&gt; co testuje? ..........................
+   Krok 3: ping 8.8.8.8           -&gt; co testuje? ..........................
+   Krok 4: ping/nslookup nazwa.pl -&gt; co testuje? ..........................
+
+3. BACKUP 3-2-1: .... kopie | .... rodzaje nosnikow | .... poza lokalizacja</code></pre></div></div>
     <h4>Ćwiczenie 1. Praktyczna diagnostyka sieci w Windows i Linuxie</h4>
 <p>Wykonaj na stanowisku w pracowni (Windows CMD) oraz porównaj z terminalem VM Linux (jeśli VM jest w trybie NAT/Bridge):</p>
 <ol><li>W Windows CMD uruchom <code>ipconfig /all</code> i odczytaj: nazwę karty sieciowej, adres <strong>MAC</strong> (adres fizyczny), adres <strong>IPv4</strong>, <strong>maskę podsieci</strong>, <strong>bramę domyślną</strong> oraz adres serwera <strong>DNS</strong>.</li><li>Wykonaj 4-etapowy test <code>ping</code>: <code>127.0.0.1</code> → brama domyślna → <code>8.8.8.8</code> → <code>arkusze.pl</code> oraz sprawdź <code>tracert -d 8.8.8.8</code>.</li><li>W terminalu Linuxa uruchom <code>ip a</code>, <code>ip route</code> oraz <code>ping -c 4 127.0.0.1</code> (wyjaśnij po co jest flaga <code>-c 4</code>).</li></ol>
@@ -910,11 +1117,22 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U130">🔎 Widok skupienia (U130)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przekrojowa symulacja części pisemnej egzaminu CKE INF.02 (40 pytań zamkniętych w 60 minut, próg zdawalności 50% = 20 pkt) oraz wspólne przejście przez cały przekrój tematyczny roku (L1–L29): BHP/ESD, systemy liczbowe i SI/IEC, prawo Ohma i ATX ±5%, bramki logiczne, płyta/CPU/RAM/RAID/PSU, montaż, UEFI/Clear CMOS, MBR/GPT, diskpart, Windows i Linux.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta wyniku i analizy 3 trudnych pytań z symulacji 40 pytań CKE (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>WYNIK SYMULACJI CKE INF.02 (prog zdawalnosci &gt;= 50% = 20/40 pkt):
+  Punkty: .... / 40   |   Procent: ...... %   |   Zdane? [TAK / NIE]
+
+3 NAJTRUDNIEJSZE PYTANIA DO POWTORKI PRZED SPRAWDZIANEM 2 (L15-L26):
+  1. Zagadnienie: .......................... | Poprawna zasada: ..........................
+  2. Zagadnienie: .......................... | Poprawna zasada: ..........................
+  3. Zagadnienie: .......................... | Poprawna zasada: ..........................
+
+SZYBKIE WZORY DO PRZYPOMNIENIA NA KALKULATORZE:
+  BW [MB/s] = MT/s * 8 * kanaly  |  t_CAS [ns] = (CL * 2000) / MT/s
+  P_gniazdko = P_wyj / sprawnosc |  diskpart: 1 GB = 1024 MiB</code></pre></div></div>
     <h4>Ćwiczenie 1. Próbna sesja CKE INF.02 (40 pytań w 60 min)</h4>
 <p>Rozwiąż pełny arkusz próbny <code>40 pytań</code> kwalifikacji <strong>INF.02</strong> (w trybie egzaminacyjnym na <code>egzamin-informatyk.pl</code> / <code>ee-informatyk.pl</code> lub na arkuszu próbnym prowadzącego), korzystając wyłącznie z prostego kalkulatora:</p>
 <ol><li>Zapisz swój wynik punktowy (<code>X / 40</code>) oraz procentowy (<code>X × 2,5%</code>).</li><li>Wypisz <code>3</code> pytania z arkusza, które sprawiły Ci największą trudność lub wykraczały poza materiał klasy 1 (np. peryferia z klasy 2), i zapisz przy nich krótkie wyjaśnienie.</li></ol>
@@ -935,10 +1153,12 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U131.zip" download>📦 Pobierz paczkę U131.zip</a>
+<a class="btn-mini" href="../lekcja.html#U131">🔎 Widok skupienia (U131)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przeprowadzenie Sprawdzianu 2 w standardzie CKE INF.02 obejmującego materiał z zakresu L15–L26 (dobór kompatybilnych podzespołów, procedury montażu PC i gwinty śrub, BIOS/UEFI i Clear CMOS, partycjonowanie MBR vs GPT, systemy plików FAT32/exFAT/NTFS/ext4, przygotowanie dysku w diskpart, konfiguracja Windows i sterowników oraz hierarchia FHS, Dual Boot i Bash w Linuxie).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U131.zip</code> (wypakuj przed pracą):</strong><ul><li><code>karta_wzorow_utk_1tia.html</code> — Karta wzorów i tablic UTK (systemy liczbowe, prawo Ohma, jednostki SI/IEC)</li></ul></div>
     
     <h4>Ćwiczenie 1. Sprawdzian 2 (L15–L26) — pytania testowe w stylu CKE INF.02</h4>
 <p>Wybierz jedną poprawną odpowiedź:</p>
@@ -959,11 +1179,20 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U132">🔎 Widok skupienia (U132)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Rozdanie i szczegółowe omówienie ocenionych prac ze Sprawdzianu 2, analiza zadań o najniższej zdawalności, przegląd zestawienia TOP 8 pułapek całego roku szkolnego (od BHP/ESD i jednostek SI/IEC przez normy ATX, płyty, RAM/RAID i montaż po UEFI, GPT, diskpart i Linuxa) oraz pierwsza tura popraw sprawdzianów.</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta korekty własnej błędów po Sprawdzianie 2 (do zeszytu) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>KOREKTA WLASNA - SPRAWDZIAN 2 (wynik: .... pkt / ...... %):
+  Nr zadania | Moja bledna odpowiedz | Poprawna odpowiedz | 1 zdanie wyjasnienia (dlaczego?)
+  ...........| ......................| ...................| ...................................
+  ...........| ......................| ...................| ...................................
+  ...........| ......................| ...................| ...................................
+
+SPRAWDZENIE KLUCZOWYCH RACHUNKOW Z ZADAN OTWARTYCH:
+  diskpart 100 GB -&gt; 100 * 1024 = ........ MiB
+  chmod 640       -&gt; 6 = .... (wlasc.) | 4 = .... (grupa) | 0 = .... (inni)</code></pre></div></div>
     <h4>Ćwiczenie 1. Analiza błędów ze Sprawdzianu 2 (korekta własna)</h4>
 <p>Na podstawie swojego ocenionego arkusza Sprawdzianu 2 wykonaj korektę:</p>
 <ol><li>Dla każdego pytania zamkniętego (<code>1–10</code>), w którym straciłeś punkt, zapisz w zeszycie poprawną odpowiedź wraz z 1-zdaniowym uzasadnieniem technicznym.</li><li>Jeśli straciłeś punkty w zadaniu otwartym z <code>diskpart</code> lub <code>chmod 640</code>, przepisz bezbłędną sekwencję wraz z obliczeniem <code>100 × 1024 = 102400 MiB</code> oraz rozpiską bitów <code>r=4, w=2, x=1</code>.</li></ol>
@@ -984,11 +1213,21 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/U133.zip" download>📦 Pobierz paczkę U133.zip</a>
+<a class="btn-mini" href="../lekcja.html#U133">🔎 Widok skupienia (U133)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Odbiór końcowy i rozliczenie wszystkich praktycznych pracowni oraz protokołów laboratoryjnych z całego roku: karta pomiarowa multimetru i PSU ATX (L6), inwentaryzacja płyty głównej (L9), aplikacja pasty (L10), montaż PC z testem POST (L16–L17), protokół konfiguracji UEFI (L19), bootowalny USB (L21), instalacja i konfiguracja Windows + Linux w VM (L23–L28) oraz weryfikacja samodzielności prac domowych PD1–PD3.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>U133.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szablon_protokolu_montazu_i_uefi.txt</code> — Gotowy szablon protokołu stanowiska/montażu i UEFI</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Checklista odbioru zaliczeń laboratoryjnych i PD1–PD3 (45 min) (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>AUDYT PORTFOLIO ZALICZEN UTK 1TIa:
+  [ ] L6:  Karta pomiarowa multimetru i PSU ATX (+/-5%, PS_ON-GND, CR2032)
+  [ ] L9-10: Zlacza plyty glownej (HD_AUDIO/USB/F_PANEL) + pasta CPU
+  [ ] L16-17: Montaz PC + POST (sekcje 1-2 szablon_protokolu_montazu_i_uefi.txt)
+  [ ] L19: Konfiguracja UEFI + Clear CMOS (sekcja 3 protokolu)
+  [ ] L21: SHA-256 + bootowalny USB (Rufus/Ventoy) + Boot Menu
+  [ ] L23-25: VM Windows UEFI + D: Dane + D:\Raporty\stanowisko.txt
+  [ ] L27-29: VM Linux (4 partycje) + ~/raport_utk.txt + testy ping
+  [ ] PD1, PD2, PD3: oddane i zaliczone (gotowosc na 2 pytania ustne!)</code></pre></div></div>
     <h4>Ćwiczenie 1. Audyt i uzupełnienie własnego portfolio zaliczeń 1TIa</h4>
 <p>Sprawdź swój stan zaliczeń na podstawie tabeli z teorii i wykonaj brakujące elementy (lub przygotuj do odbioru przy biurku):</p>
 <ol><li>Kompletny plik <code>szablon_protokolu_montazu_i_uefi.txt</code> (sekcje 1–3 z montażu i UEFI).</li><li>Działające maszyny wirtualne lub raporty tekstowe (<code>D:\Raporty\stanowisko.txt</code> z Windowsa oraz <code>~/raport_utk.txt</code> z Linuxa).</li><li>Rozliczenie prac domowych <code>PD1</code>, <code>PD2</code>, <code>PD3</code> (gotowość na 2 krótkie pytania ustne z obliczeń).</li></ol>
@@ -997,7 +1236,7 @@ sda      8:0    0   40G  0 disk
 <ol><li>Na płycie testowej wskaż: gniazdo <code>CPU_FAN</code>, zworkę <code>CLR_CMOS</code>, nagłówek <code>HD_AUDIO</code> (brak pinu 8) oraz piny <code>PWR_SW</code>.</li><li>Na zasilaczu ATX wskaż pin <code>16 PS_ON</code> i podaj dopuszczalne widełki <code>±5%</code> dla linii <code>+12 V</code> oraz <code>+5 V</code>.</li><li>W uruchomionym systemie (Windows lub Linux) otwórz terminal i pokaż jednym poleceniem układ partycji dysku.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Zadanie dodatkowe ⭐: Projekt własnej checklisty serwisanta na klasę 2TIa</h4>
 <p>Przygotuj zwięzłą, 8-punktową „kartę kieszonkową technika IT” zawierającą po jednej najważniejszej zasadzie praktycznej z: (1) BHP/ESD, (2) multimetru/ATX, (3) płyty/chłodzenia, (4) montażu PC, (5) UEFI/CMOS, (6) partycji/USB, (7) Windows CMD/devmgmt oraz (8) Linux/sieci.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>D:\Raporty\stanowisko.txt</code>, <code>~/raport_utk.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L34" data-code="U134">
@@ -1008,11 +1247,19 @@ sda      8:0    0   40G  0 disk
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L34">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#U134">🔎 Widok skupienia (U134)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_UTK_1TIa_Uczniowska.html#L34">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Podsumowanie całego 16-tygodniowego kursu UTK 1TIa (64h, 34 lekcje — Semestr 1: T1–T7 i Semestr 2: T8–T16), bilans osiągnięć uczniów w ramach Przedmiotowego Systemu Oceniania (PSO), indywidualne omówienie i oficjalne wystawienie ocen rocznych, samoocena gotowości do klasy 2TIa oraz zapowiedź programu klasy 2 (peryferia INF.02.4, diagnostyka POST i S.M.A.R.T., laptopy, UPS i kosztorysy CKE).</p>
     
-    
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>Karta samooceny gotowości po klasie 1TIa przed UTK 2TIa (text)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>SAMOOCENA GOTOWOSCI DO KLASY 2TIa (Opanowane / Do powtorki):
+  [ ] Filar 1 (L1-L6):   BHP, ESD, BIN/HEX/OCT, SI/IEC, Ohm, multimetr i ATX (+/-5%)
+  [ ] Filar 2 (L7-L14):  Bramki, plyta glowna, CPU, RAM (t_CAS), RAID, bilans mocy PSU
+  [ ] Filar 3 (L15-L19): Dobor PC, montaz (M3/6-32, EPS/PCIe, POST), UEFI i Clear CMOS
+  [ ] Filar 4 (L20-L29): MBR/GPT, FAT32/exFAT/NTFS/ext4, diskpart, Windows, Linux i siec
+
+JEDEN KONKRETNY TEMAT DO POWTORKI PRZED WRZESNIEM: ........................................
+CEL WAKACYJNY: Rozwiazac min. 2-3 testy INF.02 na arkusze.pl / egzamin-informatyk.pl</code></pre></div></div>
     <h4>Ćwiczenie 1. Bilans umiejętności całorocznych i plan przed klasą 2TIa</h4>
 <p>Dokonaj krótkiej samooceny swoich umiejętności z 16 tygodni kursu UTK 1TIa, określając poziom (<code>Opanowane / Do powtórki</code>) w czterech filarach oraz zapisując jeden konkretny temat do powtórzenia przed klasą 2TIa:</p>
 <ol><li>BHP, ESD, systemy liczbowe, SI/IEC, prawo Ohma i pomiary multimetrem (<code>±5%</code> ATX).</li><li>Bramki logiczne, płyta główna, CPU, RAM (<code>t_CAS</code>), dyski/RAID i bilans mocy zasilacza.</li><li>Dobór kompatybilnych podzespołów i praktyczny montaż PC (<code>M3 / 6-32</code>, <code>Front Panel</code>, <code>POST</code>).</li><li>Konfiguracja UEFI (<code>Clear CMOS</code>), partycje <code>MBR/GPT</code> (<code>diskpart</code>), Windows (<code>CMD/PS</code>) oraz Linux (<code>FHS</code>, <code>Bash</code>, sieć).</li></ol>
@@ -1033,6 +1280,7 @@ sda      8:0    0   40G  0 disk
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>Rozwiąż wszystkie zadania <strong>zapisując pełne obliczenia krok po kroku</strong> (same wyniki bez obliczeń nie będą punktowane maksymalnie):</p>
 <ol><li><strong>(4 pkt)</strong> Przelicz liczbę dziesiętną <strong><code>174</code></strong> na system binarny (<code>BIN</code>), szesnastkowy (<code>HEX</code>) oraz ósemkowy (<code>OCT</code>).</li><li><strong>(3 pkt)</strong> Przelicz liczbę binarną <strong><code>11011001</code></strong> na system dziesiętny (<code>DEC</code>), szesnastkowy (<code>HEX</code>) oraz ósemkowy (<code>OCT</code>).</li><li><strong>(3 pkt)</strong> Kupiono dysk zewnętrzny oznaczony jako <strong>4 TB</strong> (<code>1 TB = 1000⁴ B</code>). Oblicz z dokładnością do dwóch miejsc po przecinku, jaką pojemność w <strong>GiB</strong> (<code>1 GiB = 1024³ B</code>) pokaże system Windows.</li><li><strong>(3 pkt)</strong> Plik obrazu systemu ma rozmiar <strong>9,6 GB</strong> (<code>9600 MB</code>). Ile <strong>minut i sekund</strong> potrwa jego pobranie łączem światłowodowym o przepustowości <strong>200 Mb/s</strong> (<code>1 MB = 8 Mb</code>)?</li><li><strong>(3 pkt)</strong> Do zasilacza <code>U = 12 V</code> podłączono szeregowo rezystor <code>R₁ = 18 Ω</code> oraz wentylator <code>R₂ = 42 Ω</code>. Oblicz rezystancję całkowitą <code>R_z</code>, natężenie prądu <code>I</code> (w <code>A</code> i <code>mA</code>), spadek napięcia na wentylatorze <code>U₂</code> oraz moc wydzielaną na wentylatorze <code>P₂</code>.</li><li><strong>(4 pkt)</strong> Dane jest wyrażenie logiczne <code>Y = NOT(A · B) + C</code>. Wypełnij pełną 8-wierszową tabelę prawdy (dodaj kolumnę pomocniczą <code>NOT(A · B)</code>) oraz wskaż, dla której jedynej kombinacji wejść <code>Y = 0</code>.</li></ol>
 <p><em>(Maksymalnie: <strong>20 pkt</strong>)</em></p>
@@ -1047,6 +1295,7 @@ sda      8:0    0   40G  0 disk
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>Rozwiąż zadania projektowo-obliczeniowe (zapisz wzory i jednostki):</p>
 <ol><li><strong>(4 pkt)</strong> Pamięć RAM w konfiguracji <strong>Dual Channel</strong> to <strong>2 × 16 GB DDR5-5600 CL28</strong>. Oblicz:</li></ol>
 <p>a) częstotliwość zegara rzeczywistego <code>[MHz]</code>, b) teoretyczną przepustowość dwukanałową w <code>GB/s</code>, c) rzeczywisty czas opóźnienia CAS Latency <code>t_CAS</code> w nanosekundach (<code>t_CAS = (CL × 2000) / MT/s</code>).</p>
@@ -1065,6 +1314,7 @@ sda      8:0    0   40G  0 disk
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>Przygotuj kompletny plan uruchomienia nowego komputera z procesorem AMD Ryzen (<code>AM5</code>), <code>32 GB DDR5-6000</code> oraz dyskiem SSD <code>NVMe 1 TB</code> pod system <strong>Windows 11 Pro</strong> (z obsługą maszyn wirtualnych VirtualBox) lub <strong>Dual Boot (Windows 11 + Ubuntu)</strong>:</p>
 <ol><li><strong>(5 pkt) Konfiguracja UEFI:</strong> Podaj zalecane ustawienie (<code>Enabled / Disabled / opis</code>) oraz 1-zdaniowe uzasadnienie dla opcji: <code>CSM</code>, <code>Secure Boot</code>, <code>AMD fTPM (TPM 2.0)</code>, <code>SVM Mode</code>, <code>EXPO / XMP</code> oraz <code>Boot Order</code> po zakończeniu instalacji.</li><li><strong>(5 pkt) Schemat partycji GPT (1000 GB) dla Dual Boot (Windows 11 + Ubuntu):</strong> Zaplanuj kompletną tabelę partycji (nazwa/punkt montowania, rozmiar, system plików), uwzględniając <code>Windows 11 (C:)</code> ok. <code>300 GB</code>, wspólną partycję <code>Dane (D:)</code> <code>450 GB</code>, system Linux <code>/</code> (<code>60 GB</code>), <code>swap</code> (<code>8 GB</code>) oraz <code>/home</code> z reszty dysku, a także partycje techniczne UEFI. Wyjaśnij w jakiej kolejności zainstalujesz oba systemy.</li><li><strong>(6 pkt) Skrypt <code>diskpart</code> (wariant Windows 11, dysk <code>1 TB</code>):</strong> Zapisz gotową sekwencję poleceń <code>diskpart</code> (od <code>list disk</code> do <code>exit</code>), która czyści <code>Disk 0</code>, konwertuje go na <code>GPT</code> i zakłada ręcznie partycję <code>EFI (100 MiB, FAT32)</code>, <code>MSR (16 MiB)</code>, partycję <code>C:</code> (<code>300 GB</code> przeliczone na <code>MiB</code>!) o etykiecie <code>System</code> oraz partycję <code>D:</code> (<code>Dane</code>) z reszty dysku, a następnie podaj właściwą kolejność instalacji sterowników po 1. starcie pulpitu.</li></ol>
 <p><em>(Maksymalnie: <strong>16 pkt</strong>)</em></p>
@@ -1072,18 +1322,10 @@ sda      8:0    0   40G  0 disk
     <ul><li><strong>6 (celujący): 15–16 pkt</strong> — bezbłędne ustawienia UEFI z uzasadnieniami, kompletny spójny plan Dual Boot (<code>ESP FAT32</code>, <code>MSR</code>, <code>NTFS</code> dla Win i <code>Dane</code>, <code>ext4</code> dla <code>/</code> i <code>/home</code>, <code>swap</code>), poprawna kolejność <code>Windows → Ubuntu</code> oraz bezbłędny skrypt <code>diskpart</code> z przeliczeniem <code>300 GB = 307200 MiB</code> i kolejnością sterowników.</li><li><strong>5 (bardzo dobry): 13–14 pkt</strong> — drobne pominięcie ukrytej partycji <code>MSR</code> lub pojedynczej flagi formatowania w <code>diskpart</code> przy poprawnym podziale i konfiguracji UEFI.</li><li><strong>4 (dobry): 11–12 pkt</strong> — poprawna konfiguracja UEFI i prawidłowe systemy plików (<code>FAT32, NTFS, ext4, swap</code>), drobny błąd przeliczenia <code>MiB</code> lub sumowania rozmiaru.</li><li><strong>3 (dostateczny): 8–10 pkt</strong> — poprawne kluczowe wymogi Windows 11 (<code>TPM, Secure Boot, CSM Disabled</code>) oraz rozróżnienie <code>NTFS</code> vs <code>ext4</code>; niepełny skrypt <code>diskpart</code>.</li><li><strong>2 (dopuszczający): 6–7 pkt</strong> — fragmentaryczny plan partycji lub brak sekwencji <code>clean → convert gpt</code>.</li><li><strong>1 (niedostateczny): 0–5 pkt</strong> — wybór trybu <code>Legacy/MBR</code> dla Windows 11 lub błędne systemy plików uniemożliwiające start.</li></ul>
   </div>
 </article>
-
-    <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i ściągi kursowe</h2>
-      <ul>
-        <li><a href="../pliki/utk_1tia/karta_wzorow_utk_1tia.html" download>Karta wzorów i tablic UTK 1TIa (INF.02)</a></li>
-<li><a href="../pliki/utk_1tia/szablon_protokolu_montazu_i_uefi.txt" download>Szablon protokołu montażu i konfiguracji UEFI</a></li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · UTK (kl. 1)</footer>
-  <script src="../assets/codes.js"></script>
-  <script src="../assets/app.js"></script>
+  <script src="../assets/codes.js?v=3"></script>
+  <script src="../assets/app.js?v=3"></script>
 </body>
 </html>

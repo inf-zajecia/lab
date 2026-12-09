@@ -1,31 +1,35 @@
 (function () {
+  "use strict";
+
   // Opcjonalny adres publicznego Gista ("Tablica na żywo" tylko do odczytu dla uczniów).
   // Wklej pełny URL np. "https://gist.github.com/twoj-login/..." lub zostaw "", aby ukryć przycisk.
   const LIVE_BOARD_URL = "";
 
-  // Theme persistence (dark / light)
+  const rootPrefix = (document.body && document.body.getAttribute("data-root")) || "";
+
+  // 1. Szata Keynote (jasna domyślnie + przełącznik Tryb ciemny / Tryb jasny)
   const themeBtn = document.getElementById("themeToggle");
   try {
-    if (localStorage.getItem("pzc_theme") === "light") {
-      document.body.classList.add("light");
+    if (localStorage.getItem("pzc_theme") === "dark") {
+      document.body.classList.add("dark");
     }
   } catch (_) {}
 
   if (themeBtn) {
     const syncLabel = () => {
-      themeBtn.textContent = document.body.classList.contains("light") ? "🌙 Tryb ciemny" : "☀️ Tryb jasny";
+      themeBtn.textContent = document.body.classList.contains("dark") ? "☀️ Tryb jasny" : "🌙 Tryb ciemny";
     };
     syncLabel();
     themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
+      document.body.classList.toggle("dark");
       try {
-        localStorage.setItem("pzc_theme", document.body.classList.contains("light") ? "light" : "dark");
+        localStorage.setItem("pzc_theme", document.body.classList.contains("dark") ? "dark" : "light");
       } catch (_) {}
       syncLabel();
     });
   }
 
-  // Optional "Tablica na żywo" link in header
+  // 2. Opcjonalny przycisk "Tablica na żywo"
   if (LIVE_BOARD_URL && LIVE_BOARD_URL.trim()) {
     const nav = document.querySelector(".nav-links");
     if (nav) {
@@ -39,6 +43,263 @@
     }
   }
 
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function normalizeLessonCode(raw) {
+    const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const m = clean.match(/^(PP|U1|U2|W1|W4|TS)(\d{1,2})$/);
+    if (m) return m[1] + m[2].padStart(2, "0");
+    // Jeśli na stronie konkretnego kursu ktoś wpisze np. "L7" lub "7", dopasuj prefiks kursu
+    const pagePrefix = document.body && document.body.getAttribute("data-course-prefix");
+    const mNum = clean.match(/^L?(\d{1,2})$/);
+    if (pagePrefix && mNum) {
+      return pagePrefix + mNum[1].padStart(2, "0");
+    }
+    return clean;
+  }
+
+  function rememberCode(code) {
+    try {
+      const raw = localStorage.getItem("pzc_recent_codes");
+      const list = raw ? JSON.parse(raw) : [];
+      const next = [code].concat(list.filter((c) => c !== code)).slice(0, 6);
+      localStorage.setItem("pzc_recent_codes", JSON.stringify(next));
+    } catch (_) {}
+  }
+
+  function renderRecentCodes() {
+    const wrap = document.getElementById("recentCodes");
+    if (!wrap) return;
+    const map = window.PZC_CODES || {};
+    let list = [];
+    try {
+      const raw = localStorage.getItem("pzc_recent_codes");
+      if (raw) list = JSON.parse(raw);
+    } catch (_) {}
+    const valid = (Array.isArray(list) ? list : []).filter((c) => map[c]);
+    if (!valid.length) {
+      wrap.innerHTML = '<span>Przykłady kodów:</span>' +
+        ["TS07", "W104", "W413", "PP03", "U105", "U206"]
+          .filter((c) => map[c])
+          .map((c) => '<a class="recent-pill" href="' + rootPrefix + "lekcja.html#" + c + '">' + c + "</a>")
+          .join("");
+      return;
+    }
+    wrap.innerHTML = "<span>Ostatnio otwierane:</span>" +
+      valid.map((c) => '<a class="recent-pill" href="' + rootPrefix + "lekcja.html#" + c + '">' + esc(c) + "</a>").join("");
+  }
+
+  // 3. Niezawodny skok po kodzie lekcji (Brave / Edge / Chrome / Firefox / file:///)
+  function handleCodeJump(input, errEl) {
+    const code = normalizeLessonCode(input.value);
+    const map = window.PZC_CODES || {};
+    const entry = map[code];
+    if (!entry) {
+      if (errEl) {
+        errEl.textContent = "Nieznany kod lekcji. Wpisz np. TS07, W104, W413, PP03, U105 lub U206.";
+        errEl.classList.add("visible");
+      }
+      input.focus();
+      return;
+    }
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.classList.remove("visible");
+    }
+    rememberCode(code);
+
+    const isFocusPage = !!document.getElementById("focusLessonMount");
+    if (isFocusPage) {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", "#" + code);
+      } else {
+        window.location.hash = "#" + code;
+      }
+      renderFocusLesson(code);
+      return;
+    }
+    window.location.assign(rootPrefix + "lekcja.html#" + code);
+  }
+
+  document.querySelectorAll(".code-jump-form").forEach((form) => {
+    const input = form.querySelector(".code-jump-input");
+    const errEl = form.querySelector(".code-jump-msg");
+    const submitBtn = form.querySelector(".code-jump-btn, button[type='submit'], button[type='button']");
+    if (!input) return;
+
+    let lastFire = 0;
+    const trigger = (e) => {
+      if (e) e.preventDefault();
+      const now = Date.now();
+      if (now - lastFire < 120) return;
+      lastFire = now;
+      handleCodeJump(input, errEl);
+    };
+
+    form.addEventListener("submit", trigger);
+    if (submitBtn) {
+      submitBtn.addEventListener("click", trigger);
+    }
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        trigger(e);
+      }
+    });
+  });
+
+  // 4. Widok skupienia lekcja.html (1 ekran = 1 lekcja po kodzie)
+  function getCodeFromLocation() {
+    const h = decodeURIComponent((window.location.hash || "").replace(/^#/, "")).trim();
+    if (h) return normalizeLessonCode(h);
+    try {
+      const sp = new URLSearchParams(window.location.search);
+      const q = sp.get("kod") || sp.get("code") || "";
+      if (q) return normalizeLessonCode(q);
+    } catch (_) {}
+    return "";
+  }
+
+  function wireCopyButtons(scope) {
+    (scope || document).querySelectorAll(".copy-btn").forEach((btn) => {
+      if (btn.dataset.wired) return;
+      btn.dataset.wired = "1";
+      const idleText = btn.textContent || "Kopiuj";
+      btn.addEventListener("click", () => {
+        const wrap = btn.closest(".code-wrap");
+        const codeEl = wrap ? wrap.querySelector("pre code") : null;
+        if (!codeEl) return;
+        copyText(codeEl.textContent, btn, idleText);
+      });
+    });
+  }
+
+  function renderFocusLesson(forceCode) {
+    const mount = document.getElementById("focusLessonMount");
+    if (!mount) return;
+    const all = window.PZC_LESSONS || {};
+    const code = forceCode || getCodeFromLocation() || "TS01";
+    const data = all[code];
+
+    const navBack = document.getElementById("courseIndexLink");
+    const codeInp = document.querySelector(".code-jump-input");
+    if (codeInp && data) codeInp.value = data.code;
+
+    if (!data) {
+      mount.innerHTML =
+        '<section class="hero"><h1>Nie znaleziono lekcji o kodzie <code>' + esc(code || "?") + '</code></h1>' +
+        '<p>Sprawdź kod na tablicy lub na Slajdzie 1 prezentacji (np. <code>TS07</code>, <code>W104</code>, <code>PP03</code>) i wpisz go w pasku u góry.</p>' +
+        '<p><a class="btn-primary" href="index.html">← Wróć na stronę główną</a></p></section>';
+      return;
+    }
+
+    rememberCode(data.code);
+    document.body.style.setProperty("--accent", data.accent);
+    document.body.style.setProperty("--accent-2", data.accent2);
+    document.body.style.setProperty("--bg-soft", data.soft);
+    document.title = data.code + " · " + data.topic + " — przedmiotyzawodowecos";
+    if (navBack) {
+      navBack.href = "kursy/" + data.course + ".html#" + data.anchor;
+      navBack.textContent = "📋 Wszystkie lekcje: " + data.course_nav;
+    }
+
+    let actionsHtml = "";
+    if (data.has_zip) {
+      actionsHtml += '<a class="btn-zip" href="paczki/' + esc(data.code) + '.zip" download>📦 Pobierz paczkę ' + esc(data.code) + '.zip</a>';
+    }
+    actionsHtml += '<a class="btn-mini" href="' + esc(data.pres_href) + '">🖥️ Otwórz prezentację (Slajdy)</a>';
+    actionsHtml += '<a class="btn-mini" href="kursy/' + esc(data.course) + ".html#" + esc(data.anchor) + '">📚 Cały kurs i prace domowe</a>';
+    actionsHtml += '<button type="button" class="btn-mini print-focus-btn">🖨️ Drukuj kartę pracy</button>';
+
+    let starterBox = "";
+    if (data.starter_files && data.starter_files.length) {
+      starterBox =
+        '<div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>' + esc(data.code) + '.zip</code> (wypakuj przed pracą):</strong><ul>' +
+        data.starter_files.map((sf) => "<li><code>" + esc(sf.zip_name) + "</code> — " + esc(sf.desc) + "</li>").join("") +
+        "</ul></div>";
+    }
+
+    let snippetsBox = "";
+    if (data.snippets && data.snippets.length) {
+      snippetsBox =
+        '<div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4>' +
+        data.snippets.map((sn) =>
+          '<div class="code-wrap"><div class="code-bar"><span>' + esc(sn.title) + " (" + esc(sn.lang) + ')</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>' + esc(sn.code) + "</code></pre></div>"
+        ).join("") +
+        "</div>";
+    }
+
+    let outputNote = "";
+    if (data.output_files && data.output_files.length) {
+      outputNote =
+        '<p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> ' +
+        data.output_files.map((o) => "<code>" + esc(o) + "</code>").join(", ") +
+        "</p>";
+    }
+
+    let navBottom = '<div class="focus-nav">';
+    navBottom += data.prev_code
+      ? '<a class="btn-secondary" href="#' + esc(data.prev_code) + '" data-switch-code="' + esc(data.prev_code) + '">⬅️ Poprzednia (' + esc(data.prev_code) + ")</a>"
+      : "<span></span>";
+    navBottom += data.next_code
+      ? '<a class="btn-secondary" href="#' + esc(data.next_code) + '" data-switch-code="' + esc(data.next_code) + '">Następna (' + esc(data.next_code) + ") ➡️</a>"
+      : "<span></span>";
+    navBottom += "</div>";
+
+    mount.innerHTML =
+      '<section class="hero keynote-banner">' +
+        '<div class="meta-row" style="margin-top:0;margin-bottom:10px;">' +
+          '<span class="meta-chip">🔑 Kod: ' + esc(data.code) + "</span>" +
+          '<span class="meta-chip">' + esc(data.course_nav) + " · " + esc(data.week) + " (" + data.hours + "h)</span>" +
+          (data.key_cke ? '<span class="meta-chip">★ Ważne na CKE (' + esc(data.qualification) + ")</span>" : '<span class="meta-chip">' + esc(data.qualification) + "</span>") +
+        "</div>" +
+        "<h1>" + esc(data.topic) + "</h1>" +
+        "<p>" + esc(data.summary) + "</p>" +
+      "</section>" +
+      '<article class="week-card print-target">' +
+        '<div class="week-body">' +
+          '<div class="lesson-actions-bar">' + actionsHtml + "</div>" +
+          starterBox +
+          snippetsBox +
+          data.tasks_html +
+          (data.extra_html ? '<div class="extra-tasks">' + data.extra_html + "</div>" : "") +
+          outputNote +
+          navBottom +
+        "</div>" +
+      "</article>";
+
+    wireCopyButtons(mount);
+    const pBtn = mount.querySelector(".print-focus-btn");
+    if (pBtn) {
+      pBtn.addEventListener("click", () => {
+        document.body.classList.add("print-single");
+        const cleanup = () => document.body.classList.remove("print-single");
+        window.addEventListener("afterprint", cleanup, { once: true });
+        window.print();
+        setTimeout(cleanup, 1200);
+      });
+    }
+    mount.querySelectorAll("[data-switch-code]").forEach((lnk) => {
+      lnk.addEventListener("click", (e) => {
+        e.preventDefault();
+        const c = lnk.getAttribute("data-switch-code");
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#" + c);
+        } else {
+          window.location.hash = "#" + c;
+        }
+        renderFocusLesson(c);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+  }
+
+  // 5. Rozwijanie / zwijanie kart na stronach kursów + otwieranie z hasha
   function openCard(card) {
     if (!card) return;
     card.classList.remove("collapsed");
@@ -53,13 +314,6 @@
     card.scrollIntoView({ behavior: "smooth", block: "start" });
     card.classList.add("highlight-pulse");
     setTimeout(() => card.classList.remove("highlight-pulse"), 2200);
-  }
-
-  function normalizeLessonCode(raw) {
-    const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const m = clean.match(/^(PP|U1|U2|W1|W4|TS)(\d{1,2})$/);
-    if (!m) return clean;
-    return m[1] + m[2].padStart(2, "0");
   }
 
   function resolveHashTarget() {
@@ -82,49 +336,14 @@
   }
 
   function handleHashOpen() {
-    const target = resolveHashTarget();
-    if (target) {
-      focusCard(target);
+    if (document.getElementById("focusLessonMount")) {
+      renderFocusLesson();
+      return;
     }
+    const target = resolveHashTarget();
+    if (target) focusCard(target);
   }
 
-  // Lesson code jump forms (on index.html and kursy/*.html)
-  const inKursyDir = window.location.pathname.indexOf("/kursy/") !== -1 || !!document.querySelector(".week-card[data-code]");
-  document.querySelectorAll(".code-jump-form").forEach((form) => {
-    const input = form.querySelector(".code-jump-input");
-    const errEl = form.querySelector(".code-jump-msg");
-    if (!input) return;
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const code = normalizeLessonCode(input.value);
-      const map = window.PZC_CODES || {};
-      const entry = map[code];
-      if (!entry) {
-        if (errEl) {
-          errEl.textContent = "Nieznany kod. Przykład: TS07, W104, W413, PP03, U105, U206.";
-          errEl.classList.add("visible");
-        }
-        input.focus();
-        return;
-      }
-      if (errEl) {
-        errEl.textContent = "";
-        errEl.classList.remove("visible");
-      }
-      const samePageCard = document.querySelector('.week-card[data-code="' + code + '"]');
-      if (samePageCard) {
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, "", "#" + entry.anchor);
-        }
-        focusCard(samePageCard);
-        return;
-      }
-      const prefix = inKursyDir ? "" : "kursy/";
-      window.location.href = prefix + entry.course + ".html#" + entry.anchor;
-    });
-  });
-
-  // Collapsible week/homework cards
   document.querySelectorAll(".week-header").forEach((hdr) => {
     hdr.addEventListener("click", () => {
       const card = hdr.closest(".week-card");
@@ -152,31 +371,23 @@
     });
   }
 
-  // Search filter across week/homework cards or landing course cards
   const searchInput = document.getElementById("searchTasks");
   if (searchInput) {
     searchInput.addEventListener("input", () => {
       const q = searchInput.value.trim().toLowerCase();
-      const cards = document.querySelectorAll(".week-card, .course-card");
-      cards.forEach((card) => {
+      document.querySelectorAll(".week-card").forEach((card) => {
         if (!q) {
           card.classList.remove("hidden-by-filter");
-          card.style.display = "";
           return;
         }
         const code = (card.getAttribute("data-code") || "").toLowerCase();
         const match = card.textContent.toLowerCase().includes(q) || (code && code.includes(q));
-        if (card.classList.contains("week-card")) {
-          card.classList.toggle("hidden-by-filter", !match);
-          if (match) openCard(card);
-        } else {
-          card.style.display = match ? "" : "none";
-        }
+        card.classList.toggle("hidden-by-filter", !match);
+        if (match) openCard(card);
       });
     });
   }
 
-  // Jump pills smoothly open target card
   document.querySelectorAll(".week-pill[href^='#']").forEach((pill) => {
     pill.addEventListener("click", () => {
       const targetId = pill.getAttribute("href").slice(1);
@@ -187,7 +398,6 @@
     });
   });
 
-  // Print single worksheet card
   document.querySelectorAll(".print-card-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".week-card");
@@ -206,7 +416,6 @@
     });
   });
 
-  // Copy code buttons (fallback included)
   function copyText(text, btn, idleText) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
@@ -230,16 +439,8 @@
     setTimeout(() => { btn.textContent = idleText; }, 1400);
   }
 
-  document.querySelectorAll(".copy-btn").forEach((btn) => {
-    const idleText = btn.textContent || "Kopiuj";
-    btn.addEventListener("click", () => {
-      const wrap = btn.closest(".code-wrap");
-      const codeEl = wrap ? wrap.querySelector("pre code") : null;
-      if (!codeEl) return;
-      copyText(codeEl.textContent, btn, idleText);
-    });
-  });
-
+  wireCopyButtons(document);
+  renderRecentCodes();
   window.addEventListener("hashchange", handleHashOpen);
   handleHashOpen();
 })();

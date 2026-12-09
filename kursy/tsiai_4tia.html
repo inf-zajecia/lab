@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tworzenie stron i aplikacji internetowych (TSiAI) — Klasa 4 — przedmiotyzawodowecos</title>
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <style>body:not(.dark) { --accent: #DC2626; --accent-2: #E11D48; --bg-soft: #FEF2F2; }</style>
 </head>
-<body>
+<body data-root="../" data-course-prefix="TS">
   <header class="site-header">
     <div class="nav-inner">
       <a href="../index.html" class="brand">
@@ -15,13 +16,13 @@
       </a>
       <nav class="nav-links" aria-label="Przedmioty">
         <a class="nav-pill" href="../kursy/pp_1tp.html">PP (kl. 1)</a><a class="nav-pill" href="../kursy/utk_1tia.html">UTK (kl. 1)</a><a class="nav-pill" href="../kursy/utk_2tia.html">UTK (kl. 2)</a><a class="nav-pill" href="../kursy/wiai_1tpb.html">WiAI (kl. 1)</a><a class="nav-pill" href="../kursy/wiai_4tia.html">WiAI (kl. 4)</a><a class="nav-pill active" href="../kursy/tsiai_4tia.html">TSiAI (kl. 4)</a>
-        <button type="button" id="themeToggle" class="btn-theme">☀️ Tryb jasny</button>
+        <button type="button" id="themeToggle" class="btn-theme">🌙 Tryb ciemny</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero keynote-banner">
       <div class="meta-row" style="margin-top:0;margin-bottom:8px;">
         <span class="meta-chip">Klasa 4 · INF.03 (pracownia) · 80h (16 tyg.)</span>
         <span class="meta-chip">Semestr 1: T1–T7 · Semestr 2: T8–T16</span>
@@ -30,18 +31,17 @@
       <h1>Tworzenie stron i aplikacji internetowych (TSiAI) — Klasa 4</h1>
       <p>Całoroczna pracownia praktyczna przygotowująca klasę 4 do części praktycznej egzaminu zawodowego INF.03 (150 minut, próg zdawalności 75%). Kurs obejmuje 16 tygodni intensywnych warsztatów (80h, 48 lekcji: T1–T7 Semestr 1 oraz T8–T16 Semestr 2): środowisko XAMPP i folder PESEL, GIMP, HTML5/CSS3 Flexbox i Grid, JavaScript DOM i debugowanie, bazy danych MySQL/phpMyAdmin i kwerendy.txt, PHP 8 mysqli z wzorcem PRG, sesje i ciasteczka, pięć symulacji arkuszy (Portal Wędkarski, Salon Kosmetyczny, Biuro Podróży oraz arkusze treningowe 4–5), CMS WordPress (instalacja i migracja), treningi szybkościowe, sesje naprawcze, dwa sprawdziany oraz egzamin wewnętrzny z indywidualną prognozą gotowości.</p>
       <div class="action-row">
-        <a class="btn-primary" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
+        <a class="btn-secondary" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html">🎞️ Otwórz prezentację (slajdy do lekcji)</a>
         <a class="btn-secondary" href="#prace-domowe">📝 Prace domowe</a>
-        <a class="btn-secondary" href="#pliki-do-pobrania">📥 Pliki zbiorcze</a>
       </div>
     </section>
 
     <div class="toolbar">
       <div class="toolbar-top">
         <input type="search" id="searchTasks" class="search-input" placeholder="🔍 Szukaj po kodzie (np. TS07), temacie lub poleceniu..." aria-label="Szukaj zadań">
-        <form class="code-jump-form" autocomplete="off">
+        <form class="code-jump-form inline-compact" action="javascript:void(0)" onsubmit="return false;" novalidate autocomplete="off">
           <input type="text" class="code-jump-input compact" placeholder="Kod np. TS07" maxlength="6" aria-label="Kod lekcji">
-          <button type="submit" class="btn-secondary">Skocz</button>
+          <button type="button" class="btn-secondary code-jump-btn">Otwórz</button>
           <span class="code-jump-msg" role="alert"></span>
         </form>
         <div style="display:flex;gap:8px;">
@@ -99,7 +99,6 @@
 <a class="week-pill" href="#L47">TS47 ★</a>
 <a class="week-pill" href="#L48">TS48</a>
 <a class="week-pill" href="#prace-domowe">Prace domowe</a>
-<a class="week-pill" href="#pliki-do-pobrania">Pliki</a>
       </div>
     </div>
 
@@ -112,7 +111,8 @@
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS01">🔎 Widok skupienia (TS01)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L01">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Konfiguracja ergonomicznego stanowiska egzaminacyjnego INF.03 (XAMPP, VS Code, GIMP), zasady folderu PESEL w C:\xampp\htdocs\ bez zagnieżdżeń, odróżnienie http://localhost/ od file:/// oraz diagnostyka portów 80/443/3306 i test phpMyAdmin.</p>
     
@@ -137,6 +137,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS02.zip" download>📦 Pobierz paczkę TS02.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS02">🔎 Widok skupienia (TS02)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L02">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Kadrowanie ze stałą proporcją 5:1, skalowanie ze spiętym łańcuszkiem, dodawanie kanału alfa i usuwanie tła Różdżką [U] w GIMP, eksport JPG/PNG bez plików .xcf oraz budowa semantycznego szkieletu HTML5 dwóch powiązanych podstron z walidacją offline.</p>
@@ -164,6 +165,7 @@
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS03.zip" download>📦 Pobierz paczkę TS03.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS03">🔎 Widok skupienia (TS03)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L03">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Przekład schematów blokowych CKE (2- i 3-kolumnowych oraz zagnieżdżonych z flex-direction: column) na CSS3 z * { box-sizing: border-box; }, stylowanie tabel, menu :hover bez konfliktu specyficzności oraz debugowanie 8 błędów CSS w F12 DevTools.</p>
@@ -278,6 +280,7 @@ img { width: 1200px; }</code></pre></div>
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS04.zip" download>📦 Pobierz paczkę TS04.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS04">🔎 Widok skupienia (TS04)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L04">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Budowa interaktywnych kalkulatorów kosztów (malowanie, paliwo, kafelki) zgodnie z 5 zasadami JS na INF.03: &lt;script defer&gt;, odczyt .value wewnątrz funkcji zdarzenia, konwersja Number()/parseFloat(), ochrona przed przeładowaniem formularza, Math.ceil(), toFixed(2) i walidacja.</p>
@@ -337,6 +340,7 @@ img { width: 1200px; }</code></pre></div>
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS05.zip" download>📦 Pobierz paczkę TS05.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS05">🔎 Widok skupienia (TS05)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L05">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Sumowanie zaznaczonych pól checkbox (.checked / :checked), odczyt grupy radio (wspólny name), manipulacja stylami (.style w camelCase + jednostka) i classList.toggle(), obsługa list &lt;select&gt;, dynamiczna galeria zdjęć z zawijaniem modulo oraz zabezpieczenie if (el) we wspólnych skryptach.</p>
@@ -436,6 +440,7 @@ img { width: 1200px; }</code></pre></div>
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS06.zip" download>📦 Pobierz paczkę TS06.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS06">🔎 Widok skupienia (TS06)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L06">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Szybki sprint diagnostyczny w F12 Console: lokalizowanie i naprawa błędów ukrytych (odczyt .value poza zdarzeniem, konkatenacja stringów i priorytet +, przeładowanie &lt;form&gt;) oraz błędów DOM (literówki camelCase, # w getElementById, wywołanie oblicz() zamiast referencji, brak jednostki w .style).</p>
@@ -485,6 +490,7 @@ function oblicz() {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS07.zip" download>📦 Pobierz paczkę TS07.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS07">🔎 Widok skupienia (TS07)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L07">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Podgląd pliku .sql w VS Code przed importem, zakładanie baz w phpMyAdmin z porównywaniem utf8mb4_polish_ci, unikanie błędów #1046/#1050/#1049, analiza relacji PK–FK w zakładce Projektant, typ DECIMAL(8,2) oraz wykonanie wzorowego zrzutu import.png.</p>
@@ -511,6 +517,7 @@ function oblicz() {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS08.zip" download>📦 Pobierz paczkę TS08.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS08">🔎 Widok skupienia (TS08)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L08">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pisanie i testowanie zapytań SQL w phpMyAdmin na poziomie całej bazy: filtrowanie WHERE i sortowanie ORDER BY, złączenia INNER JOIN i LEFT JOIN z COALESCE, agregacje GROUP BY + HAVING (błędy #1111 i #1055), INSERT INTO, UPDATE ... WHERE, CREATE USER/GRANT, formatowanie kwerendy.txt (-- ) oraz zrzuty kw1–kw4.</p>
@@ -540,6 +547,7 @@ SELECT * FROM `produkty` WHERE `nazwa` = &quot;GeForce RTX 4060 8GB&quot;;</code
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS09.zip" download>📦 Pobierz paczkę TS09.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS09">🔎 Widok skupienia (TS09)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L09">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Trening automatyzmu bazodanowego na czas: zamknięcie kompletnej części R1 egzaminu INF.03 (folder PESEL, baza utf8mb4_polish_ci, import .sql, import.png, 4 kwerendy w kwerendy.txt oraz kw1.png–kw4.png) w 30 minut bez błędów składniowych i uciętych zrzutów.</p>
@@ -563,6 +571,7 @@ SELECT * FROM `produkty` WHERE `nazwa` = &quot;GeForce RTX 4060 8GB&quot;;</code
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS10.zip" download>📦 Pobierz paczkę TS10.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS10">🔎 Widok skupienia (TS10)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L10">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">6-etapowy szablon połączenia PHP 8 z MySQL (mysqli_connect, mysqli_set_charset utf8mb4, mysqli_query, mysqli_fetch_assoc/row, htmlspecialchars, mysqli_close na końcu pliku), generowanie dynamicznych list, tabel z INNER JOIN, opcji &lt;select&gt; ze składnią alternatywną oraz obsługa pustych wyników przez mysqli_num_rows.</p>
@@ -637,6 +646,7 @@ SELECT * FROM `produkty` WHERE `nazwa` = &quot;GeForce RTX 4060 8GB&quot;;</code
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS11.zip" download>📦 Pobierz paczkę TS11.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS11">🔎 Widok skupienia (TS11)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L11">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Obsługa formularzy method=&quot;GET&quot; (filtrowanie) i method=&quot;POST&quot; (zapis INSERT i UPDATE), kluczowa rola atrybutu name, unikanie ostrzeżeń PHP 8 przez isset(), bezpieczeństwo danych (htmlspecialchars przeciw XSS oraz mysqli_prepare przeciw SQL Injection) i złota kolejność POST przed SELECT.</p>
@@ -726,6 +736,7 @@ SELECT * FROM `produkty` WHERE `nazwa` = &quot;GeForce RTX 4060 8GB&quot;;</code
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS12.zip" download>📦 Pobierz paczkę TS12.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS12">🔎 Widok skupienia (TS12)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L12">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczny trening błyskawicznego rozpoznawania i naprawiania najczęstszych komunikatów PHP 8 oraz mysqli na egzaminie INF.03: Warning Undefined array key, Fatal error Uncaught mysqli_sql_exception, błędna liczba argumentów w mysqli_stmt_bind_param, krzaki kodowania UTF-8/utf8mb4 oraz białe ekrany przy ukrytym display_errors.</p>
@@ -764,6 +775,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS13.zip" download>📦 Pobierz paczkę TS13.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS13">🔎 Widok skupienia (TS13)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L13">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Eliminacja duplikatów przy F5 wzorcem PRG (Post-Redirect-Get), budowa 3-plikowego modułu uwierzytelniania i koszyka z $_SESSION (session_start, password_verify, ochrona podstron, session_destroy) oraz realizacja zadania CKE na $_COOKIE i setcookie() z wyjaśnieniem paradoksu pierwszego żądania HTTP.</p>
@@ -835,6 +847,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS14.zip" download>📦 Pobierz paczkę TS14.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS14">🔎 Widok skupienia (TS14)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L14">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Poligon diagnostyczny XAMPP i PHP 8: odczyt najnowszych wpisów w apache/logs/error.log, php_error_log i mysql_error.log (Ctrl+End), ustawienie display_errors = On w php.ini, wykrywanie i usuwanie ukrytego znacznika UTF-8 with BOM psującego nagłówki HTTP oraz obsługa wyjątków mysqli_sql_exception w bloku try/catch.</p>
@@ -873,6 +886,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS15.zip" download>📦 Pobierz paczkę TS15.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS15">🔎 Widok skupienia (TS15)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L15">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">45-minutowa praktyczna mini-symulacja łącząca bazę danych MySQL, semantyczny układ 2-kolumnowy HTML5/CSS3 (35%/65% Flexbox) oraz obsługę formularza PHP 8 mysqli (POST + PRG + SELECT + mysqli_close) oceniana 20-punktową kartą CKE (próg 75% = 15 pkt).</p>
@@ -941,6 +955,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS16.zip" download>📦 Pobierz paczkę TS16.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS16">🔎 Widok skupienia (TS16)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L16">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Intensywny warsztat łączący błyskawiczne kodowanie makiety HTML5/CSS3 z dwoma kolumnami zagnieżdżonymi i tabelami oraz pisanie 4 kwerend SQL (w tym JOIN i GROUP BY) z kompletem zrzutów pod presją czasu (2×45 min), jako bezpośrednie przygotowanie do mini-egzaminu w T6.</p>
@@ -1012,6 +1027,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS17.zip" download>📦 Pobierz paczkę TS17.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS17">🔎 Widok skupienia (TS17)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L17">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">90-minutowy mini-egzamin praktyczny w pełnym reżimie CKE (bez internetu, bez rozmów, w płaskim katalogu PESEL) sprawdzający część frontendową: obróbkę 2 grafik w GIMP, zbudowanie dwustronicowego serwisu „Kwiaciarnia Zielony Zakątek” (index.html + wycena.html), stylowanie CSS3 oraz interaktywny kalkulator JS DOM.</p>
@@ -1037,6 +1053,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS18.zip" download>📦 Pobierz paczkę TS18.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS18">🔎 Widok skupienia (TS18)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L18">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Bezwzględna weryfikacja wczorajszego mini-egzaminu (L17) za pomocą zero-jedynkowej karty oceny CKE (30 pkt, próg 75% = 23 pkt): pokazanie różnicy między subiektywnym wrażeniem &#x27;przecież strona działa&#x27; a surowym punktem 0/1 egzaminatora oraz natychmiastowa naprawa utraconych punktów na stanowisku.</p>
@@ -1062,6 +1079,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS19.zip" download>📦 Pobierz paczkę TS19.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS19">🔎 Widok skupienia (TS19)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L19">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Wielkie przekrojowe powtórzenie całego materiału semestru 1 (L1–L11) przed Sprawdzianem 1 (L21): stacje zadaniowe obejmujące konfigurację portów XAMPP i ścieżek PESEL, CSS Flexbox + :hover, naprawę pułapek JS DOM, kwerendy SQL w kwerendy.txt oraz bezpieczny schemat PHP 8 mysqli (GET/POST + PRG).</p>
@@ -1088,7 +1106,8 @@ while ($w = mysqli_fetch_assoc($lista)) {
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS20">🔎 Widok skupienia (TS20)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L20">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Warsztatowa sesja przeglądowa i poprawkowa projektów z semestru 1 (PD1 „Studio Fotograficzne Obiektyw”, mini-symulacja L15 „Rejestr Zgłoszeń”, mini-egzamin L17 „Kwiaciarnia” oraz ćwiczenia T1–T6): indywidualne konsultacje przy stanowiskach, usuwanie zaległych błędów z kodu oraz domykanie ocen cząstkowych przed końcem 1. semestru.</p>
     
@@ -1112,6 +1131,7 @@ while ($w = mysqli_fetch_assoc($lista)) {
   </div>
   <div class="week-body">
     <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS21.zip" download>📦 Pobierz paczkę TS21.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS21">🔎 Widok skupienia (TS21)</a>
 <a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L21">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pisemno-praktyczny sprawdzian wiedzy i umiejętności z modułów L1–L11 (XAMPP, folder PESEL, GIMP, HTML5/CSS3, debugowanie JS DOM, SQL/kwerendy.txt oraz PHP 8 mysqli) w skali 20 pkt (próg zaliczenia 35% = 7 pkt, próg CKE 75% = 15 pkt) wraz z omówieniem klucza.</p>
@@ -1158,11 +1178,95 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS22.zip" download>📦 Pobierz paczkę TS22.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS22">🔎 Widok skupienia (TS22)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L22">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część pełnej symulacji egzaminu CKE INF.03 (Arkusz 01 „Portal Wędkarski”) w trybie egzaminacyjnym: baza wedkowanie (import baza.sql + import.png), 4 kwerendy SQL w kwerendy.txt + kw1–kw4.png, przygotowanie grafik i semantyczna struktura index.php z układem #kolumna-lewa (#lewy1, #lewy2) i #prawy oraz formularzem POST.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS22.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_01_tresc.html</code> — Treść symulacji Arkusza CKE nr 1 „Portal Wędkarski” (specyfikacja R1–R4).</li>
+<li><code>baza.sql</code> — Skrypt SQL tworzący i zasilający bazę wedkowanie (ryby, okres_ochronny, lowisko).</li>
+<li><code>baner_ryby.svg</code> — Grafika banera nagłówka do osadzenia w index.php Arkusza 01.</li>
+<li><code>ryba1.svg</code> — Grafika suma europejskiego do osadzenia w #prawy z alt=&quot;Sum europejski&quot;.</li>
+<li><code>02_obiekt_zrodlo.jpg</code> — Zdjęcie źródłowe (1200×896 px) do ćwiczenia kadrowania i skalowania w GIMP.</li>
+<li><code>sum_pomocniczy.jpg</code> — Przykładowa grafika pomocnicza (400×260 px) do weryfikacji wymiarów w GIMP.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>index.php — Czysty szkielet HTML5 Arkusza 01 (układ #kolumna-lewa i formularz POST, bez PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Wędkowanie&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;img src=&quot;baner_ryby.svg&quot; alt=&quot;Baner portalu wędkarskiego&quot;&gt;
+    &lt;h1&gt;Portal dla wędkarzy&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;div id=&quot;kolumna-lewa&quot;&gt;
+      &lt;section id=&quot;lewy1&quot;&gt;
+        &lt;h2&gt;Ryby zamieszkujące rzeki&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;!-- Skrypt 1: lista &lt;ol&gt; z Zapytania 3 (ryby w rzekach, rodzaj = 3) --&gt;
+        &lt;/ol&gt;
+        &lt;h2&gt;Okresy ochronne&lt;/h2&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Gatunek&lt;/th&gt;&lt;th&gt;Od&lt;/th&gt;&lt;th&gt;Do&lt;/th&gt;&lt;th&gt;Wymiar (cm)&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;!-- Skrypt 2: wiersze z Zapytania 2 (wymiar_ochronny &gt; 0) --&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;section id=&quot;lewy2&quot;&gt;
+        &lt;h2&gt;Ryby drapieżne naszych wód&lt;/h2&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Gatunek&lt;/th&gt;&lt;th&gt;Występowanie&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;!-- Skrypt 3: wiersze z Zapytania 1 (styl_zycia = 1) --&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+
+        &lt;h3&gt;Dodaj nową rybę&lt;/h3&gt;
+        &lt;form method=&quot;POST&quot; action=&quot;index.php&quot;&gt;
+          &lt;label for=&quot;nazwa&quot;&gt;Nazwa:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;nazwa&quot; name=&quot;nazwa&quot; required&gt;
+          &lt;label for=&quot;wyst&quot;&gt;Występowanie:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;wyst&quot; name=&quot;wystepowanie&quot; required&gt;
+          &lt;label for=&quot;styl&quot;&gt;Styl życia:&lt;/label&gt;
+          &lt;select id=&quot;styl&quot; name=&quot;styl_zycia&quot;&gt;
+            &lt;option value=&quot;1&quot;&gt;1 - Drapieżnik&lt;/option&gt;
+            &lt;option value=&quot;2&quot;&gt;2 - Spokojnego żeru&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;button type=&quot;submit&quot; name=&quot;dodaj_rybe&quot;&gt;Dodaj rybę&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;aside id=&quot;prawy&quot;&gt;
+      &lt;img src=&quot;ryba1.svg&quot; alt=&quot;Sum europejski&quot;&gt;
+      &lt;h3&gt;Liczba łowisk wg województw&lt;/h3&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Województwo&lt;/th&gt;&lt;th&gt;Liczba łowisk&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 5: wiersze z Zapytania 4 --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Stronę wykonał: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Baza wedkowanie, kwerendy.txt i komplet 5 zrzutów</h4>
 <p>Zaimportuj <code>pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/baza.sql</code> do bazy <code>wedkowanie</code>, zapisz <code>import.png</code>, a następnie napisz w <code>kwerendy.txt</code> i udokumentuj zrzutami <code>kw1.png</code>–<code>kw4.png</code> wszystkie 4 kwerendy z treści Arkusza 01.</p>
 <h4>Ćwiczenie 2: Semantyczny szkielet index.php i pułapka układu kolumn</h4>
@@ -1171,7 +1275,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Zapisz kod formularza <code>POST</code> w <code>#lewy2</code> (z polami <code>nazwa</code>, <code>wystepowanie</code>, <code>styl_zycia</code>, przycisk <code>dodaj_rybe</code>) oraz osadź grafiki <code>baner_ryby.svg</code> i <code>ryba1.svg</code> (<code>alt=&quot;Sum europejski&quot;</code>) i link do <code>kwerendy.txt</code>.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Przygotowanie zdjęcia ryby 400×260 px w GIMP pod kryterium R2</h4>
 <p>Wykorzystaj <code>02_obiekt_zrodlo.jpg</code> z <code>pliki/tsiai_4tia_t2_gimp/</code>, wykadruj je do proporcji <code>400:260</code> (<code>20:13</code>), przeskaluj w GIMP do dokładnie <code>400 × 260 px</code> i wyeksportuj jako <code>sum_pomocniczy.jpg</code> (JPG <code>85%</code>) bez zostawiania <code>.xcf</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>index.php</code>, <code>sum_pomocniczy.jpg</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L23" data-code="TS23">
@@ -1182,11 +1286,94 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS23.zip" download>📦 Pobierz paczkę TS23.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS23">🔎 Widok skupienia (TS23)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L23">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Druga część symulacji Arkusza 01 „Portal Wędkarski”: odwzorowanie stylów w styl.css (58%/42%, kolory HEX, tabele, :hover), zaprogramowanie 5 skryptów PHP 8 mysqli w index.php (w tym INSERT INTO ryby metodą POST z wzorcem PRG nad HTML oraz mysqli_close na dole) i omówienie 40-punktowej karty oceny CKE.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS23.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_01_tresc.html</code> — Treść symulacji Arkusza CKE nr 1 „Portal Wędkarski” (specyfikacja R1–R4).</li>
+<li><code>baza.sql</code> — Skrypt SQL tworzący i zasilający bazę wedkowanie (ryby, okres_ochronny, lowisko).</li>
+<li><code>baner_ryby.svg</code> — Grafika banera nagłówka do osadzenia w index.php Arkusza 01.</li>
+<li><code>ryba1.svg</code> — Grafika suma europejskiego do osadzenia w #prawy z alt=&quot;Sum europejski&quot;.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>index.php — Awaryjny szkielet HTML5 Arkusza 01 do uzupełnienia o 5 skryptów PHP (zero PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Wędkowanie&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;img src=&quot;baner_ryby.svg&quot; alt=&quot;Baner portalu wędkarskiego&quot;&gt;
+    &lt;h1&gt;Portal dla wędkarzy&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;div id=&quot;kolumna-lewa&quot;&gt;
+      &lt;section id=&quot;lewy1&quot;&gt;
+        &lt;h2&gt;Ryby zamieszkujące rzeki&lt;/h2&gt;
+        &lt;ol&gt;
+          &lt;!-- Skrypt 1: lista &lt;ol&gt; z Zapytania 3 (ryby w rzekach, rodzaj = 3) --&gt;
+        &lt;/ol&gt;
+        &lt;h2&gt;Okresy ochronne&lt;/h2&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Gatunek&lt;/th&gt;&lt;th&gt;Od&lt;/th&gt;&lt;th&gt;Do&lt;/th&gt;&lt;th&gt;Wymiar (cm)&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;!-- Skrypt 2: wiersze z Zapytania 2 (wymiar_ochronny &gt; 0) --&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;section id=&quot;lewy2&quot;&gt;
+        &lt;h2&gt;Ryby drapieżne naszych wód&lt;/h2&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Gatunek&lt;/th&gt;&lt;th&gt;Występowanie&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;!-- Skrypt 3: wiersze z Zapytania 1 (styl_zycia = 1) --&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+
+        &lt;h3&gt;Dodaj nową rybę&lt;/h3&gt;
+        &lt;form method=&quot;POST&quot; action=&quot;index.php&quot;&gt;
+          &lt;label for=&quot;nazwa&quot;&gt;Nazwa:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;nazwa&quot; name=&quot;nazwa&quot; required&gt;
+          &lt;label for=&quot;wyst&quot;&gt;Występowanie:&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;wyst&quot; name=&quot;wystepowanie&quot; required&gt;
+          &lt;label for=&quot;styl&quot;&gt;Styl życia:&lt;/label&gt;
+          &lt;select id=&quot;styl&quot; name=&quot;styl_zycia&quot;&gt;
+            &lt;option value=&quot;1&quot;&gt;1 - Drapieżnik&lt;/option&gt;
+            &lt;option value=&quot;2&quot;&gt;2 - Spokojnego żeru&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;button type=&quot;submit&quot; name=&quot;dodaj_rybe&quot;&gt;Dodaj rybę&lt;/button&gt;
+        &lt;/form&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;aside id=&quot;prawy&quot;&gt;
+      &lt;img src=&quot;ryba1.svg&quot; alt=&quot;Sum europejski&quot;&gt;
+      &lt;h3&gt;Liczba łowisk wg województw&lt;/h3&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Województwo&lt;/th&gt;&lt;th&gt;Liczba łowisk&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 5: wiersze z Zapytania 4 --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Stronę wykonał: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Arkusz styl.css dla Arkusza 01</h4>
 <p>Napisz kluczowe reguły <code>styl.css</code> zapewniające układ <code>58% / 42%</code> w Flexboxie bez spadania kolumny prawej, kolory <code>#4682B4</code>, <code>#E0F2FE</code>, <code>#F0F9FF</code>, <code>#B0C4DE</code>, tabelę z <code>border-collapse: collapse</code> i <code>:hover</code> <code>#BAE6FD</code> oraz przycisk linku z <code>:hover</code> <code>#1E3A8A</code>.</p>
 <h4>Ćwiczenie 2: 5 skryptów PHP mysqli + PRG w index.php</h4>
@@ -1195,7 +1382,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Przetestuj w <code>http://localhost/&lt;PESEL&gt;_ark1/index.php</code> dodanie ryby <code>Boleń</code> (<code>Wisła, Odra</code>, <code>1 - Drapieżnik</code>) oraz naciśnij <code>F5</code>. Ile punktów ma łącznie karta Arkusza 01, ile wynosi próg 75% i za jakie 4 rezultaty są przyznawane punkty?</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Przyjazny komunikat po PRG i walidacja duplikatu w PHP</h4>
 <p>Dodaj w <code>#lewy2</code> nad formularzem obsługę parametru <code>$_GET[&#x27;dodano&#x27;]</code> (komunikat <em>„Dodano nową rybę do bazy!”</em> bez Warningów na czystym wejściu) oraz zabezpiecz skrypt tak, by pusta nazwa ryby lub błędna wartość <code>styl_zycia</code> (inna niż <code>1</code> i <code>2</code>) nie wykonywała <code>INSERT</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>styl.css</code>, <code>index.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L24" data-code="TS24">
@@ -1206,10 +1393,14 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS24.zip" download>📦 Pobierz paczkę TS24.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS24">🔎 Widok skupienia (TS24)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L24">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Bezwzględne punktowanie własnego rozwiązania PESEL_ark1 według kryteriów 0/1 karty Arkusza 01 (40 pkt, próg 75% = 30 pkt), analiza 4 najczęstszych błędów powodujących utratę punktów oraz naprawa wykrytych usterek na stanowisku.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS24.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_01_tresc.html</code> — Treść symulacji Arkusza CKE nr 1 „Portal Wędkarski” (specyfikacja R1–R4).</li>
+<li><code>baza.sql</code> — Skrypt SQL tworzący i zasilający bazę wedkowanie (ryby, okres_ochronny, lowisko).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
     
     <h4>Ćwiczenie 1: Wypełnienie protokołu samooceny 0/1 dla Arkusza 01</h4>
 <p>Sprawdź swoją pracę <code>PESEL_ark1</code> na 40-punktowej karcie R1–R4. Zaznacz uczciwie <code>0 pkt</code> wszędzie tam, gdzie brakuje wymaganego detalu (np. ucięty zrzut, pytajniki zamiast <code>ąęćłńóśźż</code>, duplikat po <code>F5</code>, brak <code>mysqli_close</code>). Podaj wynik procentowy i status względem progu <code>75%</code>.</p>
@@ -1217,7 +1408,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Popraw w swoim projekcie wykryte błędy z listy TOP 4 Arkusza 01 (np. przenieś blok <code>POST</code> nad <code>&lt;!DOCTYPE html&gt;</code>, dopisz <code>mysqli_set_charset($conn, &quot;utf8mb4&quot;)</code>, przenieś <code>mysqli_close($conn)</code> na koniec pliku, uzupełnij spację po <code>-- </code> w <code>kwerendy.txt</code> lub powtórz ucięty zrzut <code>kwX.png</code>).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Podniesienie wyniku z 28/40 na ≥ 36/40 w 10 minut</h4>
 <p>Przeanalizuj hipotetyczną pracę, w której uczeń stracił punkty na: a) braku <code>mysqli_set_charset</code> (-2 pkt), b) <code>INSERT</code> umieszczonym pod <code>SELECT</code> (-3 pkt), c) braku <code>* { box-sizing: border-box; }</code> (-2 pkt), d) braku spacji po <code>--</code> w <code>kwerendy.txt</code> (-2 pkt). Oblicz wynik przed i po wykonaniu tych 4 prostych poprawek.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>index.php</code>, <code>styl.css</code>, <code>kwerendy.txt</code>, <code>import.png</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L25" data-code="TS25">
@@ -1228,11 +1419,126 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS25.zip" download>📦 Pobierz paczkę TS25.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS25">🔎 Widok skupienia (TS25)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L25">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część pełnej symulacji Arkusza 02 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM, bez bazy danych): przygotowanie grafik, budowa dwóch spójnych podstron index.html oraz uslugi.html (tabela pakietów i formularz kalkulatora 5 checkboxów + #stalyKlient) oraz odwzorowanie zagnieżdżonego układu blokowego 25%/75% z dokładnymi kolorami HEX w styl.css.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS25.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_02_tresc.html</code> — Treść symulacji Arkusza CKE nr 2 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM).</li>
+<li><code>salon_logo.svg</code> — Logo salonu „Lilia” do osadzenia w panelu #lewy-foto na obu podstronach.</li>
+<li><code>salon_obraz1.svg</code> — Grafika zabiegu do panelu #lewy-foto w index.html i uslugi.html.</li>
+<li><code>salon_obraz2.svg</code> — Druga grafika salonu do sekcji #prawy-tresc na stronie głównej index.html.</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>index.html — Szkielet HTML5 strony głównej Arkusza 02 (układ C, bez JS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Usługi kosmetyczne&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;kontener&quot;&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;nav id=&quot;lewy-menu&quot;&gt;
+        &lt;h2&gt;W ofercie&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Strona główna&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;uslugi.html&quot;&gt;Kalkulator usług&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Zabiegi na twarz&lt;/li&gt;
+          &lt;li&gt;Pielęgnacja dłoni&lt;/li&gt;
+          &lt;li&gt;Stylizacja oprawy oka&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      &lt;section id=&quot;lewy-foto&quot;&gt;
+        &lt;img src=&quot;salon_logo.svg&quot; alt=&quot;Logo Salonu Kosmetycznego Lilia&quot;&gt;
+        &lt;img src=&quot;salon_obraz1.svg&quot; alt=&quot;Zabieg pielęgnacyjny twarzy&quot;&gt;
+        &lt;p&gt;Recepcja: 58 300 44 12&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/aside&gt;
+
+    &lt;div id=&quot;prawy&quot;&gt;
+      &lt;header id=&quot;prawy-baner&quot;&gt;
+        &lt;h1&gt;Salon Kosmetyczny „Lilia” w Gdańsku&lt;/h1&gt;
+      &lt;/header&gt;
+      &lt;main id=&quot;prawy-tresc&quot;&gt;
+        &lt;h2&gt;O naszym salonie&lt;/h2&gt;
+        &lt;p&gt;Zapraszamy na profesjonalne zabiegi pielęgnacyjne twarzy i dłoni w centrum Gdańska.&lt;/p&gt;
+        &lt;p&gt;Korzystamy wyłącznie ze sprawdzonych kosmetyków dermatologicznych.&lt;/p&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;&lt;th&gt;Pakiet&lt;/th&gt;&lt;th&gt;Czas&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;&lt;td&gt;Relaksacyjny&lt;/td&gt;&lt;td&gt;60 min&lt;/td&gt;&lt;td&gt;120 zł&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Nawilżający&lt;/td&gt;&lt;td&gt;75 min&lt;/td&gt;&lt;td&gt;150 zł&lt;/td&gt;&lt;/tr&gt;
+            &lt;tr&gt;&lt;td&gt;Liftingujący&lt;/td&gt;&lt;td&gt;90 min&lt;/td&gt;&lt;td&gt;210 zł&lt;/td&gt;&lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+        &lt;img src=&quot;salon_obraz2.svg&quot; alt=&quot;Gabinet kosmetyczny Lilia&quot;&gt;
+        &lt;button type=&quot;button&quot; id=&quot;btnPromo&quot;&gt;Pokaż promocję dnia&lt;/button&gt;
+        &lt;p id=&quot;promoKomunikat&quot;&gt;&lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL] | Technikum Cosinus Gdańsk&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span>uslugi.html — Szkielet HTML5 podstrony kalkulatora Arkusza 02 (5 checkboxów + #stalyKlient, bez JS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Usługi kosmetyczne&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;kontener&quot;&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;nav id=&quot;lewy-menu&quot;&gt;
+        &lt;h2&gt;W ofercie&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Strona główna&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;uslugi.html&quot;&gt;Kalkulator usług&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Zabiegi na twarz&lt;/li&gt;
+          &lt;li&gt;Pielęgnacja dłoni&lt;/li&gt;
+          &lt;li&gt;Stylizacja oprawy oka&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      &lt;section id=&quot;lewy-foto&quot;&gt;
+        &lt;img src=&quot;salon_logo.svg&quot; alt=&quot;Logo Salonu Kosmetycznego Lilia&quot;&gt;
+        &lt;img src=&quot;salon_obraz1.svg&quot; alt=&quot;Zabieg pielęgnacyjny twarzy&quot;&gt;
+        &lt;p&gt;Recepcja: 58 300 44 12&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/aside&gt;
+
+    &lt;div id=&quot;prawy&quot;&gt;
+      &lt;header id=&quot;prawy-baner&quot;&gt;
+        &lt;h1&gt;Salon Kosmetyczny „Lilia” w Gdańsku&lt;/h1&gt;
+      &lt;/header&gt;
+      &lt;main id=&quot;prawy-tresc&quot;&gt;
+        &lt;h2&gt;Kalkulator ceny zabiegów&lt;/h2&gt;
+        &lt;form&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;45&quot;&gt; Peeling kawitacyjny (45 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;30&quot;&gt; Maska nawilżająca (30 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;25&quot;&gt; Masaż twarzy (25 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;80&quot;&gt; Manicure hybrydowy (80 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;20&quot;&gt; Regulacja brwi (20 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;hr&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;stalyKlient&quot;&gt; Posiadam Kartę Stałego Klienta (-15%)&lt;/label&gt;&lt;br&gt;
+          &lt;button type=&quot;button&quot; id=&quot;btnOblicz&quot;&gt;Oblicz cenę&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;p id=&quot;wynik&quot;&gt;&lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL] | Technikum Cosinus Gdańsk&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Przygotowanie grafik i struktury PESEL_ark2</h4>
 <p>Przygotuj folder <code>PESEL_ark2</code> z grafikami Arkusza 02 oraz wyjaśnij, jakimi krokami w GIMP wykonuje się z pliku <code>.jpg</code> logo o szerokości <code>180 px</code> z przezroczystym tłem.</p>
 <h4>Ćwiczenie 2: Podstrony index.html i uslugi.html</h4>
@@ -1241,7 +1547,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Napisz <code>styl.css</code> dla Arkusza 02 tak, aby kolumna lewa (<code>25%</code>) i prawa (<code>75%</code>) stały obok siebie bez białych przerw nad stopką, a odsyłacze w <code>#lewy-menu</code> nie miały koloru fioletowego ani podkreślenia.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Kontrola kontrastu WCAG i brak fioletowych linków na obu podstronach</h4>
 <p>Sprawdź w <code>F12 DevTools</code> kolor tekstu oraz kolor linków po kliknięciu (<code>:visited</code>) w <code>#lewy-menu</code> na tle <code>#4A1D3D</code>. Dopisz regułę CSS gwarantującą, że linki zarówno w stanie zwykłym, jak i odwiedzonym (<code>a:visited</code>) zachowują kolor <code>#FCE7F3</code>, a po najechaniu (<code>:hover</code>) tło <code>#DB2777</code> i tekst <code>#FFFFFF</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>index.html</code>, <code>uslugi.html</code>, <code>styl.css</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L26" data-code="TS26">
@@ -1252,11 +1558,69 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS26.zip" download>📦 Pobierz paczkę TS26.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS26">🔎 Widok skupienia (TS26)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L26">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Druga część symulacji Arkusza 02: napisanie wspólnego skryptu skrypt.js bez błędów null na obu podstronach (kalkulator 5 checkboxów z rabatem 15% i walidacją oraz przełącznik promocji na index.html), a następnie wzajemna ocena krzyżowa (Peer Review) według 40-punktowej karty CKE.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS26.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_02_tresc.html</code> — Treść symulacji Arkusza CKE nr 2 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM).</li>
+<li><code>salon_logo.svg</code> — Logo salonu „Lilia” do osadzenia w panelu #lewy-foto na obu podstronach.</li>
+<li><code>salon_obraz1.svg</code> — Grafika zabiegu do panelu #lewy-foto w index.html i uslugi.html.</li>
+<li><code>salon_obraz2.svg</code> — Druga grafika salonu do sekcji #prawy-tresc na stronie głównej index.html.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>uslugi.html — Awaryjny szkielet HTML5 podstrony usług do napisania skrypt.js (zero JS) (html)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Usługi kosmetyczne&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div id=&quot;kontener&quot;&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;nav id=&quot;lewy-menu&quot;&gt;
+        &lt;h2&gt;W ofercie&lt;/h2&gt;
+        &lt;ul&gt;
+          &lt;li&gt;&lt;a href=&quot;index.html&quot;&gt;Strona główna&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;&lt;a href=&quot;uslugi.html&quot;&gt;Kalkulator usług&lt;/a&gt;&lt;/li&gt;
+          &lt;li&gt;Zabiegi na twarz&lt;/li&gt;
+          &lt;li&gt;Pielęgnacja dłoni&lt;/li&gt;
+          &lt;li&gt;Stylizacja oprawy oka&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/nav&gt;
+      &lt;section id=&quot;lewy-foto&quot;&gt;
+        &lt;img src=&quot;salon_logo.svg&quot; alt=&quot;Logo Salonu Kosmetycznego Lilia&quot;&gt;
+        &lt;img src=&quot;salon_obraz1.svg&quot; alt=&quot;Zabieg pielęgnacyjny twarzy&quot;&gt;
+        &lt;p&gt;Recepcja: 58 300 44 12&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/aside&gt;
+
+    &lt;div id=&quot;prawy&quot;&gt;
+      &lt;header id=&quot;prawy-baner&quot;&gt;
+        &lt;h1&gt;Salon Kosmetyczny „Lilia” w Gdańsku&lt;/h1&gt;
+      &lt;/header&gt;
+      &lt;main id=&quot;prawy-tresc&quot;&gt;
+        &lt;h2&gt;Kalkulator ceny zabiegów&lt;/h2&gt;
+        &lt;form&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;45&quot;&gt; Peeling kawitacyjny (45 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;30&quot;&gt; Maska nawilżająca (30 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;25&quot;&gt; Masaż twarzy (25 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;80&quot;&gt; Manicure hybrydowy (80 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; class=&quot;usluga&quot; value=&quot;20&quot;&gt; Regulacja brwi (20 zł)&lt;/label&gt;&lt;br&gt;
+          &lt;hr&gt;
+          &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;stalyKlient&quot;&gt; Posiadam Kartę Stałego Klienta (-15%)&lt;/label&gt;&lt;br&gt;
+          &lt;button type=&quot;button&quot; id=&quot;btnOblicz&quot;&gt;Oblicz cenę&lt;/button&gt;
+        &lt;/form&gt;
+        &lt;p id=&quot;wynik&quot;&gt;&lt;/p&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL] | Technikum Cosinus Gdańsk&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Wspólny skrypt.js dla obu podstron Arkusza 02</h4>
 <p>Napisz kompletny plik <code>skrypt.js</code> obsługujący zarówno kalkulator checkboxów z rabatem <code>-15%</code> na <code>uslugi.html</code>, jak i przełącznik promocji dnia na <code>index.html</code>, tak aby Konsola <code>F12</code> była czysta na obu stronach.</p>
 <h4>Ćwiczenie 2: Zestawy testowe kalkulatora i weryfikacja Konsoli</h4>
@@ -1265,7 +1629,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Wypełnij kartę oceny dla projektu sąsiada z innego rzędu (R1=6, R2=10, R3=10, R4=14). Zapisz wynik względem progu <code>75%</code> (<code>30/40 pkt</code>) oraz dokładne uzasadnienie każdego odjętego punktu.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Podgląd nazwy wybranych zabiegów i oszczędności z Kartą Stałego Klienta</h4>
 <p>Rozbuduj komunikat wynikowy na <code>uslugi.html</code> tak, aby przy zaznaczonej Karcie Stałego Klienta wyświetlał dokładną zaoszczędzoną kwotę obok ceny po rabacie, np.: <code>Cena po rabacie (15%): 131.75 zł (oszczędzasz 23.25 zł)</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>skrypt.js</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L27" data-code="TS27">
@@ -1276,10 +1640,14 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS27.zip" download>📦 Pobierz paczkę TS27.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS27">🔎 Widok skupienia (TS27)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L27">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Rozstrzyganie spornych sytuacji z Peer Review Arkusza 02 według kryteriów CKE (błąd null na index.html, selektor #lewy-menu a vs #lewy-menu, konkatenacja &#x27;04530&#x27;, błędne obliczanie rabatu 15%), poprawa błędów na stanowisku oraz porównanie wyników Arkusz 01 vs Arkusz 02.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS27.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_02_tresc.html</code> — Treść symulacji Arkusza CKE nr 2 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM).</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
     
     <h4>Ćwiczenie 1: Naprawa usterek z karty Peer Review w PESEL_ark2</h4>
 <p>Usuń błąd <code>TypeError: Cannot read properties of null</code> na <code>index.html</code> (owijając obsługę obu podstron warunkiem <code>if</code>), popraw ewentualną konkatenację <code>Number()</code> / rabat <code>suma * 0.85</code> w <code>skrypt.js</code> oraz selektor <code>#lewy-menu a</code> i <code>:hover</code> w <code>styl.css</code>.</p>
@@ -1287,7 +1655,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Zestaw swoje wyniki z Arkusza 01 (PHP+MySQL) i Arkusza 02 (Frontend+JS) względem progu <code>75%</code> (<code>30/40 pkt</code>) i wskaż 2 nawyki do wdrożenia przed Arkuszem 03.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Rozbicie wspólnego skrypt.js na funkcję inicjującą z optional chaining ?.</h4>
 <p>Przepisz podpinanie zdarzenia w <code>skrypt.js</code> z użyciem operatora opcjonalnego łańcuchowania <code>?.</code> lub strażników <code>if (!btn) return;</code> wewnątrz wydzielonych funkcji <code>initUslugi()</code> i <code>initPromo()</code>, aby nawet przy rozbudowie strony uniknąć głębokiego zagnieżdżania <code>if</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>skrypt.js</code>, <code>styl.css</code>, <code>index.html</code>, <code>uslugi.html</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L28" data-code="TS28">
@@ -1298,11 +1666,91 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS28.zip" download>📦 Pobierz paczkę TS28.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS28">🔎 Widok skupienia (TS28)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L28">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część pełnej symulacji Arkusza 03 „Biuro Podróży”: baza podroze (import baza.sql + import.png), 4 zapytania w kwerendy.txt z LEFT JOIN + COALESCE(SUM(...), 0) + kw1–kw4.png, przygotowanie grafik galerii bez błędów 404, szkielet wycieczki.php (formularze GET i POST) oraz układ CSS (galeria flex-wrap + 3 kolumny 25%/45%/30%).</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS28.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_03_tresc.html</code> — Treść symulacji Arkusza CKE nr 3 „Biuro Podróży Horyzont”.</li>
+<li><code>baza.sql</code> — Skrypt SQL tworzący i zasilający bazę podroze (zdjecia, wycieczki, rezerwacje).</li>
+<li><code>bieszczady.svg</code> — Grafika galerii wycieczki (Bieszczady) — skopiuj płasko do folderu roboczego.</li>
+<li><code>gdansk.svg</code> — Grafika galerii wycieczki (Gdańsk) — skopiuj płasko do folderu roboczego.</li>
+<li><code>krakow.svg</code> — Grafika galerii wycieczki (Kraków) — skopiuj płasko do folderu roboczego.</li>
+<li><code>mazury.svg</code> — Grafika galerii wycieczki (Mazury) — skopiuj płasko do folderu roboczego.</li>
+<li><code>tatry.svg</code> — Grafika galerii wycieczki (Tatry) — skopiuj płasko do folderu roboczego.</li>
+<li><code>wroclaw.svg</code> — Grafika galerii wycieczki (Wrocław) — skopiuj płasko do folderu roboczego.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>wycieczki.php — Szkielet HTML5 Arkusza 03 (galeria &lt;figure&gt;, 3 kolumny, formularz GET i POST, bez PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Wycieczki i urlopy&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Biuro Podróży Horyzont&lt;/h1&gt;
+    &lt;p&gt;Odkryj najpiękniejsze regiony Polski&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section id=&quot;galeria&quot;&gt;
+    &lt;h2&gt;Galeria kierunków&lt;/h2&gt;
+    &lt;!-- Skrypt 1: generuj karty &lt;figure&gt; ze zdjęciami z tabeli zdjecia --&gt;
+  &lt;/section&gt;
+
+  &lt;main&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;h2&gt;Statystyki wyjazdów&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Cel&lt;/th&gt;&lt;th&gt;Rezerwacje&lt;/th&gt;&lt;th&gt;Osoby&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 2: wiersze z Zapytania 4 (LEFT JOIN + COALESCE) --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+
+    &lt;section id=&quot;srodek&quot;&gt;
+      &lt;h2&gt;Dostępne wycieczki&lt;/h2&gt;
+      &lt;form method=&quot;GET&quot; action=&quot;wycieczki.php&quot;&gt;
+        &lt;label for=&quot;max_cena&quot;&gt;Maksymalna cena (zł):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;max_cena&quot; name=&quot;max_cena&quot; min=&quot;100&quot; step=&quot;50&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Filtruj&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Data&lt;/th&gt;&lt;th&gt;Cel&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 3: dostępne wycieczki z opcjonalnym filtrem GET max_cena --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;aside id=&quot;prawy&quot;&gt;
+      &lt;h2&gt;Rezerwacja wyjazdu&lt;/h2&gt;
+      &lt;form method=&quot;POST&quot; action=&quot;wycieczki.php&quot;&gt;
+        &lt;label for=&quot;wycieczka&quot;&gt;Wycieczka:&lt;/label&gt;
+        &lt;select id=&quot;wycieczka&quot; name=&quot;wycieczki_id&quot; required&gt;
+          &lt;!-- Skrypt 4: opcje &lt;option value=&quot;ID&quot;&gt;cel (dataWyjazdu)&lt;/option&gt; --&gt;
+        &lt;/select&gt;
+        &lt;label for=&quot;klient&quot;&gt;Imię i nazwisko:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;klient&quot; name=&quot;klient&quot; required&gt;
+        &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+        &lt;label for=&quot;osoby&quot;&gt;Liczba osób (1–10):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;osoby&quot; name=&quot;liczba_osob&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;1&quot; required&gt;
+        &lt;button type=&quot;submit&quot; name=&quot;rezerwuj&quot;&gt;Zarezerwuj&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Stronę wykonał: [Twój numer PESEL] | Biuro Podróży Horyzont&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Baza podroze, kwerendy.txt (LEFT JOIN + COALESCE) i zrzuty</h4>
 <p>Zaimportuj <code>pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/baza.sql</code> do bazy <code>podroze</code>, zapisz <code>import.png</code>, a następnie napisz <code>kwerendy.txt</code> i wykonaj <code>kw1.png</code>–<code>kw4.png</code> dla wszystkich 4 zapytań z Arkusza 03.</p>
 <h4>Ćwiczenie 2: Szkielet wycieczki.php z formularzami GET i POST</h4>
@@ -1311,7 +1759,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Napisz reguły <code>styl.css</code> dla <code>#galeria</code> (Flexbox zawijany <code>flex-wrap: wrap</code>, <code>gap: 16px</code>, ramka <code>2px solid #9A3412</code>, <code>:hover scale(1.03)</code>) oraz dla <code>&lt;main&gt;</code> (3 kolumny <code>25%</code>, <code>45%</code>, <code>30%</code> w kolorach <code>#FDE68A</code>, <code>#FFFBEB</code>, <code>#FED7AA</code>).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Podgląd rzeczywistych nazw plików w tabeli zdjecia i relacji w podroze</h4>
 <p>Wykonaj w phpMyAdmin na bazie <code>podroze</code> zapytanie sprawdzające wszystkie nazwy z tabeli <code>zdjecia</code> (<code>SELECT id, nazwaPliku, podpis FROM zdjecia;</code>) i porównaj je co do znaku z plikami w swoim folderze <code>&lt;PESEL&gt;_ark3</code>. Wyjaśnij, dlaczego w <code>styl.css</code> dla <code>#galeria img</code> warto ustawić <code>transition: transform 0.2s;</code> oraz <code>object-fit: cover;</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>wycieczki.php</code>, <code>styl.css</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L29" data-code="TS29">
@@ -1322,20 +1770,101 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS29.zip" download>📦 Pobierz paczkę TS29.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS29">🔎 Widok skupienia (TS29)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L29">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
-    <p class="lesson-summary">Druga część symulacji Arkusza 03 „Biuro Podróży”: zaprogramowanie 5 skryptów PHP 8 mysqli w wycieczki.php (zapis POST z PRG i filter_var przed HTML, bezpieczny filtr GET max_cena z isset() i mysqli_prepare, dynamiczna galeria &lt;figure&gt; bez 404, statystyki LEFT JOIN w #lewy, tabela dostępnych wyjazdów i &lt;select&gt;, mysqli_close) oraz weryfikacja kartą 40 pkt.</p>
-    
-    
+    <p class="lesson-summary">Druga część symulacji Arkusza 03 „Biuro Podróży”: zaprogramowanie 5 skryptów PHP 8 mysqli w wycieczki.php (zapis POST z PRG i filter_var przed HTML, bezpieczny filtr GET max_cena z isset() i mysqli_prepare, dynamiczna galeria `&lt;figure&gt;` bez 404, statystyki LEFT JOIN w #lewy, tabela dostępnych wyjazdów i `&lt;select&gt;`, mysqli_close) oraz weryfikacja kartą 40 pkt.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS29.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_03_tresc.html</code> — Treść symulacji Arkusza CKE nr 3 „Biuro Podróży Horyzont”.</li>
+<li><code>baza.sql</code> — Skrypt SQL tworzący i zasilający bazę podroze (zdjecia, wycieczki, rezerwacje).</li>
+<li><code>bieszczady.svg</code> — Grafika galerii wycieczki (Bieszczady) — skopiuj płasko do folderu roboczego.</li>
+<li><code>gdansk.svg</code> — Grafika galerii wycieczki (Gdańsk) — skopiuj płasko do folderu roboczego.</li>
+<li><code>krakow.svg</code> — Grafika galerii wycieczki (Kraków) — skopiuj płasko do folderu roboczego.</li>
+<li><code>mazury.svg</code> — Grafika galerii wycieczki (Mazury) — skopiuj płasko do folderu roboczego.</li>
+<li><code>tatry.svg</code> — Grafika galerii wycieczki (Tatry) — skopiuj płasko do folderu roboczego.</li>
+<li><code>wroclaw.svg</code> — Grafika galerii wycieczki (Wrocław) — skopiuj płasko do folderu roboczego.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>wycieczki.php — Awaryjny szkielet HTML5 Arkusza 03 do napisania 5 skryptów PHP (zero PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Wycieczki i urlopy&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Biuro Podróży Horyzont&lt;/h1&gt;
+    &lt;p&gt;Odkryj najpiękniejsze regiony Polski&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section id=&quot;galeria&quot;&gt;
+    &lt;h2&gt;Galeria kierunków&lt;/h2&gt;
+    &lt;!-- Skrypt 1: generuj karty &lt;figure&gt; ze zdjęciami z tabeli zdjecia --&gt;
+  &lt;/section&gt;
+
+  &lt;main&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;h2&gt;Statystyki wyjazdów&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Cel&lt;/th&gt;&lt;th&gt;Rezerwacje&lt;/th&gt;&lt;th&gt;Osoby&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 2: wiersze z Zapytania 4 (LEFT JOIN + COALESCE) --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+
+    &lt;section id=&quot;srodek&quot;&gt;
+      &lt;h2&gt;Dostępne wycieczki&lt;/h2&gt;
+      &lt;form method=&quot;GET&quot; action=&quot;wycieczki.php&quot;&gt;
+        &lt;label for=&quot;max_cena&quot;&gt;Maksymalna cena (zł):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;max_cena&quot; name=&quot;max_cena&quot; min=&quot;100&quot; step=&quot;50&quot;&gt;
+        &lt;button type=&quot;submit&quot;&gt;Filtruj&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Data&lt;/th&gt;&lt;th&gt;Cel&lt;/th&gt;&lt;th&gt;Cena&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt 3: dostępne wycieczki z opcjonalnym filtrem GET max_cena --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/section&gt;
+
+    &lt;aside id=&quot;prawy&quot;&gt;
+      &lt;h2&gt;Rezerwacja wyjazdu&lt;/h2&gt;
+      &lt;form method=&quot;POST&quot; action=&quot;wycieczki.php&quot;&gt;
+        &lt;label for=&quot;wycieczka&quot;&gt;Wycieczka:&lt;/label&gt;
+        &lt;select id=&quot;wycieczka&quot; name=&quot;wycieczki_id&quot; required&gt;
+          &lt;!-- Skrypt 4: opcje &lt;option value=&quot;ID&quot;&gt;cel (dataWyjazdu)&lt;/option&gt; --&gt;
+        &lt;/select&gt;
+        &lt;label for=&quot;klient&quot;&gt;Imię i nazwisko:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;klient&quot; name=&quot;klient&quot; required&gt;
+        &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+        &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+        &lt;label for=&quot;osoby&quot;&gt;Liczba osób (1–10):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;osoby&quot; name=&quot;liczba_osob&quot; min=&quot;1&quot; max=&quot;10&quot; value=&quot;1&quot; required&gt;
+        &lt;button type=&quot;submit&quot; name=&quot;rezerwuj&quot;&gt;Zarezerwuj&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Stronę wykonał: [Twój numer PESEL] | Biuro Podróży Horyzont&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Skrypt 5 (POST + PRG) oraz bezpieczny filtr GET max_cena</h4>
 <p>Napisz kod PHP na górze <code>wycieczki.php</code> obsługujący zapis rezerwacji (<code>POST</code>, <code>filter_var($email, FILTER_VALIDATE_EMAIL)</code>, <code>mysqli_prepare</code>, PRG <code>?rezerwacja=ok</code>) oraz bezwarningowy odczyt opcjonalnego filtra <code>GET max_cena</code> i zapytanie Skryptu 3 (<code>dostepna = 1</code>).</p>
-<h4>Ćwiczenie 2: Dynamiczna galeria &lt;figure&gt; i statystyki LEFT JOIN</h4>
+<h4>Ćwiczenie 2: Dynamiczna galeria `&lt;figure&gt;` i statystyki LEFT JOIN</h4>
 <p>Napisz pętle PHP dla Skryptu 1 (galeria 6 kart <code>&lt;figure&gt;</code> w <code>#galeria</code> z tabeli <code>zdjecia</code>) oraz Skryptu 2 (statystyka popularności w <code>#lewy</code> z <code>LEFT JOIN</code> i <code>COALESCE</code>), a następnie sprawdź w <code>F12 -&gt; Network</code>, czy wszystkie obrazy mają status <code>200</code>.</p>
 <h4>Ćwiczenie 3: Testy akceptacyjne i ocena kartą 40 pkt</h4>
 <p>Przetestuj: 1) wejście na <code>wycieczki.php</code> bez parametrów, 2) filtr <code>max_cena = 1500</code> (czy znika <code>Trójmiasto Weekend</code>, mimo że kosztuje <code>890 zł</code>?), 3) dodanie rezerwacji na 4 osoby i <code>F5</code>. Wyjaśnij punkt 2 i podlicz punkty na karcie 40 pkt.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Zachowanie wartości filtra max_cena w polu input i przycisk Wyczyść</h4>
 <p>Zmodyfikuj formularz <code>GET</code> w <code>#srodek</code> tak, aby po przefiltrowaniu (np. <code>max_cena = 2000</code>) liczba <code>2000</code> pozostała wpisana w polu <code>&lt;input type=&quot;number&quot; name=&quot;max_cena&quot;&gt;</code>, a obok przycisku <code>Filtruj</code> pojawił się link <code>&lt;a href=&quot;wycieczki.php&quot;&gt;Pokaż wszystkie&lt;/a&gt;</code> resetujący filtr.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wycieczki.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L30" data-code="TS30">
@@ -1346,10 +1875,13 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS30.zip" download>📦 Pobierz paczkę TS30.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS30">🔎 Widok skupienia (TS30)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L30">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Podsumowanie trzech pełnych symulacji CKE (Arkusze 01–03): ranking TOP 10 błędów kosztujących najwięcej punktów na egzaminie INF.03, Checklista Anty-Zero przed oddaniem pracy oraz wypełnienie Indywidualnej Karty Diagnostycznej z przydziałem do ścieżki naprawczej (GIMP/CSS, SQL/Zrzuty lub PHP/JS).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS30.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
     
     <h4>Ćwiczenie 1: Indywidualna Karta Diagnostyczna i plan naprawczy</h4>
 <p>Zestaw swoje wyniki z Arkuszy 01–03 względem progu <code>75%</code> (<code>30/40 pkt</code>), wybierz 3 konkretne błędy z listy TOP 10, które zabrały Ci najwięcej punktów lub czasu, oraz przypisz się do Grupy 1 (GIMP/CSS), 2 (SQL/Zrzuty) lub 3 (PHP/JS).</p>
@@ -1357,7 +1889,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Przeglądając projekt przed oddaniem, wykryto: 1) <code>skrypt.js</code> rzuca <code>TypeError: null</code> na <code>index.html</code>, 2) w <code>kwerendy.txt</code> jest <code>--Zapytanie 2</code>, 3) plik graficzny ma nazwę <code>logo.xcf</code>, 4) w <code>index.php</code> brak <code>mysqli_set_charset</code>. Ile łącznie punktów z TOP 10 kosztują te 4 usterki i jak je usuwamy?</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Symulacja &#x27;Ostatnie 10 minut&#x27; — audyt cudzej zepsutej paczki</h4>
 <p>Wyobraź sobie, że sprawdzasz przed oddaniem katalog <code>06210100000</code>, w którym widzisz: <code>06210100000\06210100000\index.php</code>, <code>baner.xcf</code>, <code>kw1.png</code> (tylko sama tabelka bez okna SQL), <code>styl.css</code> bez <code>box-sizing</code>, oraz brak <code>mysqli_close</code>. Wypisz 5 napraw, które wykonasz kolejno w 5 minut dzięki Checkliście Anty-Zero.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>Karta Diagnostyczna L30</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L31" data-code="TS31">
@@ -1368,7 +1900,8 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS31">🔎 Widok skupienia (TS31)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L31">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Kompleksowy warsztat offline systemu CMS WordPress w XAMPP: zakładanie bazy wp_4tia, płaska instalacja w htdocs/cms_PESEL/, konfiguracja wp-config.php (prefiks cos_, stałe DB_*), przyjazne odnośniki (.htaccess), Strony vs Wpisy, wgrywanie motywów i wtyczek .zip offline, menu, shortcode formularza kontaktowego, pełny backup i 5 ról użytkowników.</p>
     
@@ -1381,7 +1914,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Wykonaj archiwum backupu witryny oraz odpowiedz: 1) Jakie 3 elementy składają się na pełny backup? 2) Które wiersze w tabeli <code>cos_options</code> zmieniamy przy przenosinach na inny URL? 3) Która rola może pisać własne szkice wpisów, ale nie może ich sama opublikować?</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Konfiguracja WP_DEBUG w wp-config.php i stron statycznych w Czytaniu</h4>
 <p>Otwórz plik <code>wp-config.php</code> w VS Code, zlokalizuj stałą <code>WP_DEBUG</code> i wyjaśnij, kiedy na pracowni ustawiamy ją na <code>true</code>, a kiedy na produkcji na <code>false</code>. Następnie w kokpicie ustaw w <em>Ustawienia → Czytanie</em>, aby strona główna wyświetlała statyczną stronę <em>Strona główna</em>, a wpisy pojawiały się na stronie <em>Aktualności</em>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wp-config.php</code>, <code>wp_4tia.sql</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L32" data-code="TS32">
@@ -1392,7 +1925,8 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS32">🔎 Widok skupienia (TS32)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L32">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Praktyczny warsztat migracji i odzyskiwania witryny CMS WordPress w XAMPP: pełny eksport bazy wp_4tia.sql i plików witryny, odtworzenie projektu pod nowym adresem URL (htdocs/cms_kopia_&lt;PESEL&gt;/ + nowa baza wp_kopia), aktualizacja rekordów siteurl i home w tabeli cos_options, naprawa wp-config.php oraz podstawowe zabezpieczenie kokpitu WordPressa.</p>
     
@@ -1403,7 +1937,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>W skopiowanej witrynie <code>cms_kopia_&lt;PESEL&gt;</code>: 1) dodaj nowego użytkownika o roli <strong>Redaktor</strong> (i wyjaśnij, dlaczego nie dajemy mu roli Administrator), 2) dopisz w <code>wp-config.php</code> stałą wyłączającą wbudowany edytor plików motywów i wtyczek oraz zweryfikuj ustawienie <code>WP_DEBUG</code>, 3) wymień 3 elementy weryfikowane w pliku <code>.htaccess</code> lub po migracji.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Aktualizacja wewnętrznych odnośników obrazków w cos_posts po zmianie URL</h4>
 <p>Jeśli w treści wpisów w bazie <code>wp_kopia</code> zapisały się bezwzględne adresy zdjęć ze starego folderu (<code>http://localhost/cms_062101/wp-content/...</code>), napisz zapytanie SQL wykorzystujące funkcję <code>REPLACE()</code> na kolumnie <code>post_content</code> tabeli <code>cos_posts</code>, które podmieni stary URL na nowy.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>wp_backup.sql</code>, <code>wp-config.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L33" data-code="TS33">
@@ -1414,7 +1948,8 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS33">🔎 Widok skupienia (TS33)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L33">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">45-minutowy praktyczno-egzaminacyjny quiz podsumowujący blok CMS WordPress (L31–L32) w stylu części pisemnej i praktycznej INF.03: zadania testowe i sytuacyjne dotyczące ról użytkowników, Stron vs Wpisów, instalacji offline motywów/wtyczek .zip, pliku wp-config.php, migracji bazy/URL (siteurl, home) oraz diagnostyki kokpitu.</p>
     
@@ -1430,7 +1965,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>W swoim uruchomionym kokpicie <code>http://localhost/cms_kopia_&lt;PESEL&gt;/wp-admin</code> w 10 minut potwierdź zrzutem lub pokazem na ekranie: 1) przypięte położenie menu, 2) aktywną wtyczkę formularza i wyrenderowany formularz na stronie <em>Kontakt</em>, 3) istnienie konta o roli <em>Redaktor</em> i brak ostrzeżeń <code>WP_DEBUG</code>.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Scenariusz awarii po zmianie bezpośrednich odnośników</h4>
 <p>Po przestawieniu <em>Ustawienia → Bezpośrednie odnośniki</em> na <em>Nazwa wpisu</em> strona główna działa, ale każda podstrona zwraca błąd <code>404 Not Found</code> z serwera Apache. Podaj nazwę ukrytego pliku konfiguracyjnego Apache w głównym folderze CMS oraz nazwę modułu Apache w XAMPP, który musi być włączony, aby te linki działały.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>Rozwiązany quiz CMS L33</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L34" data-code="TS34">
@@ -1441,18 +1976,75 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L34">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS34.zip" download>📦 Pobierz paczkę TS34.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS34">🔎 Widok skupienia (TS34)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L34">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część czwartej symulacji praktycznej opartej bezpośrednio na plikach kursowych z repozytorium (sklep_4tia.sql oraz wariant rozszerzający biblioteka_4tia.sql): import bazy w phpMyAdmin, zrzut import.png, napisanie 4 kwerend w kwerendy.txt (SELECT, INNER JOIN, LEFT JOIN z AVG/COUNT, UPDATE) + kw1–kw4.png oraz budowa semantycznego szkieletu katalog.php z formularzem wyszukiwania GET.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS34.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklepu hardware (kategorie, produkty, zamowienia).</li>
+<li><code>biblioteka_4tia.sql</code> — Skrypt SQL bazy biblioteki (autorzy, ksiazki, wypozyczenia) do wariantu B.</li>
+<li><code>02_obiekt_zrodlo.jpg</code> — Zdjęcie źródłowe (1200×896 px) do ćwiczenia kadrowania i skalowania w GIMP.</li>
+<li><code>produkt_domyslny.jpg</code> — Zapasowa miniatura produktu (240×180 px) używana przez file_exists() w katalog.php.</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>katalog.php — Szkielet HTML5 Arkusza 04 (panel statystyk, wyszukiwarka GET i siatka kart, bez PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Sklep Hardware 4TIa&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Sklep Hardware 4TIa&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;h2&gt;Kategorie i statystyki&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;!-- Wygeneruj listę kategorii z bazy sklep_4tia --&gt;
+      &lt;/ul&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Kategoria&lt;/th&gt;&lt;th&gt;Sztuk&lt;/th&gt;&lt;th&gt;Śr. cena&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Wygeneruj statystyki LEFT JOIN + COALESCE --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/aside&gt;
+
+    &lt;section id=&quot;prawy&quot;&gt;
+      &lt;h2&gt;Wyszukiwarka produktów&lt;/h2&gt;
+      &lt;form method=&quot;GET&quot; action=&quot;katalog.php&quot;&gt;
+        &lt;label for=&quot;fraza&quot;&gt;Szukaj nazwy:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;fraza&quot; name=&quot;fraza&quot; placeholder=&quot;np. SSD&quot;&gt;
+        &lt;label for=&quot;kat_id&quot;&gt;Kategoria:&lt;/label&gt;
+        &lt;select id=&quot;kat_id&quot; name=&quot;kat_id&quot;&gt;
+          &lt;option value=&quot;0&quot;&gt;Wszystkie kategorie&lt;/option&gt;
+          &lt;!-- Wygeneruj opcje kategorii z bazy --&gt;
+        &lt;/select&gt;
+        &lt;button type=&quot;submit&quot;&gt;Szukaj&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;div class=&quot;siatka-kart&quot;&gt;
+        &lt;!-- Wygeneruj karty &lt;article class=&quot;karta&quot;&gt; z file_exists() -&gt; produkt_domyslny.jpg --&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Import sklep_4tia, 4 kwerendy SQL i zrzuty import + kw1–kw4</h4>
 <p>Zaimportuj <code>sklep_4tia.sql</code>, wykonaj <code>import.png</code>, a następnie zapisz w <code>kwerendy.txt</code> i udokumentuj zrzutami <code>kw1.png</code>–<code>kw4.png</code> wszystkie 4 kwerendy z powyższej specyfikacji.</p>
 <h4>Ćwiczenie 2: Szkielet katalog.php z formularzem wyszukiwarki GET i miniaturą 240×180</h4>
 <p>Przygotuj w GIMP <code>produkt_domyslny.jpg</code> (<code>240×180 px</code>) oraz napisz pełny szkielet HTML5 pliku <code>katalog.php</code> (układ <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code> z <code>#lewy</code> i <code>#prawy</code>, formularz <code>method=&quot;GET&quot;</code> z <code>name=&quot;fraza&quot;</code> i <code>name=&quot;kat_id&quot;</code>, <code>&lt;footer&gt;</code>).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Wariant B na bazie biblioteka_4tia.sql</h4>
 <p>Dla szybszych: zaimportuj dodatkowo <code>pliki/wiai_4tia/biblioteka_4tia.sql</code> i napisz zapytanie <code>INNER JOIN</code> łączące wszystkie 3 tabele (<code>wypozyczenia</code>, <code>ksiazki</code>, <code>autorzy</code>), wyświetlające czytelnika, tytuł książki, nazwisko autora oraz datę wypożyczenia, posortowane od najnowszych wypożyczeń.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>produkt_domyslny.jpg</code>, <code>katalog.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L35" data-code="TS35">
@@ -1463,18 +2055,75 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L35">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS35.zip" download>📦 Pobierz paczkę TS35.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS35">🔎 Widok skupienia (TS35)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L35">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Druga część arkusza treningowego nr 4 „Sklep Hardware 4TIa”: stworzenie styl.css (układ Flexbox 30%/70%, responsywna siatka kart produktów z flex-wrap, kolory HEX) oraz pełna implementacja wyszukiwarki PHP 8 mysqli łączącej opcjonalny filtr tekstowy LIKE i filtr kategorii kat_id w jednym bezpiecznym mysqli_prepare.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS35.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklepu hardware (kategorie, produkty, zamowienia).</li>
+<li><code>produkt_domyslny.jpg</code> — Zapasowa miniatura produktu (240×180 px) używana przez file_exists() w katalog.php.</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>katalog.php — Awaryjny szkielet HTML5 Arkusza 04 do implementacji wyszukiwarki GET (zero PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Sklep Hardware 4TIa&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Sklep Hardware 4TIa&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;h2&gt;Kategorie i statystyki&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;!-- Wygeneruj listę kategorii z bazy sklep_4tia --&gt;
+      &lt;/ul&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;Kategoria&lt;/th&gt;&lt;th&gt;Sztuk&lt;/th&gt;&lt;th&gt;Śr. cena&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Wygeneruj statystyki LEFT JOIN + COALESCE --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/aside&gt;
+
+    &lt;section id=&quot;prawy&quot;&gt;
+      &lt;h2&gt;Wyszukiwarka produktów&lt;/h2&gt;
+      &lt;form method=&quot;GET&quot; action=&quot;katalog.php&quot;&gt;
+        &lt;label for=&quot;fraza&quot;&gt;Szukaj nazwy:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;fraza&quot; name=&quot;fraza&quot; placeholder=&quot;np. SSD&quot;&gt;
+        &lt;label for=&quot;kat_id&quot;&gt;Kategoria:&lt;/label&gt;
+        &lt;select id=&quot;kat_id&quot; name=&quot;kat_id&quot;&gt;
+          &lt;option value=&quot;0&quot;&gt;Wszystkie kategorie&lt;/option&gt;
+          &lt;!-- Wygeneruj opcje kategorii z bazy --&gt;
+        &lt;/select&gt;
+        &lt;button type=&quot;submit&quot;&gt;Szukaj&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;div class=&quot;siatka-kart&quot;&gt;
+        &lt;!-- Wygeneruj karty &lt;article class=&quot;karta&quot;&gt; z file_exists() -&gt; produkt_domyslny.jpg --&gt;
+      &lt;/div&gt;
+      &lt;p&gt;&lt;a href=&quot;kwerendy.txt&quot;&gt;Pobierz kwerendy&lt;/a&gt;&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Styl CSS (30%/70% + siatka kart flex-wrap)</h4>
 <p>Napisz <code>styl.css</code> dla <code>katalog.php</code>: nagłówek i stopka <code>#0F172A</code> (tekst <code>#FFFFFF</code>), <code>#lewy</code> (<code>30%</code>, <code>#F1F5F9</code>), <code>#prawy</code> (<code>70%</code>, <code>#FFFFFF</code>), tabela z <code>border-collapse: collapse</code> oraz elastyczne karty <code>.karta</code> w <code>.siatka-kart</code> (<code>flex-wrap: wrap</code>, <code>gap: 16px</code>, obrazki <code>max-width: 100%</code>).</p>
 <h4>Ćwiczenie 2: Dwukryterialna wyszukiwarka PHP 8 mysqli i zachowanie stanu pól</h4>
 <p>Zaimplementuj w <code>katalog.php</code> wyszukiwarkę łączącą <code>fraza</code> (<code>LIKE</code>) i <code>kat_id</code> przez <code>mysqli_prepare</code>, zachowującą wybraną kategorię (<code>selected</code>) i wpisaną frazę (<code>value</code>), z komunikatem <em>„Brak produktów spełniających kryteria”</em> gdy <code>mysqli_num_rows($res) === 0</code>.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Sortowanie wyników GET (cena rosnąco / malejąco) przez białą listę</h4>
 <p>Dodaj do formularza <code>GET</code> w <code>katalog.php</code> listę <code>&lt;select name=&quot;sort&quot;&gt;</code> z dwiema opcjami: <code>asc</code> (<em>Cena rosnąco</em>) i <code>desc</code> (<em>Cena malejąco</em>). Ponieważ kierunku sortowania (<code>ASC</code>/<code>DESC</code>) nie można przekazać przez <code>?</code> w <code>mysqli_prepare</code>, zastosuj bezpieczną <strong>białą listę</strong> w PHP.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>styl.css</code>, <code>katalog.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L36" data-code="TS36">
@@ -1485,10 +2134,13 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L36">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS36.zip" download>📦 Pobierz paczkę TS36.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS36">🔎 Widok skupienia (TS36)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L36">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">45-minutowy warsztat audytu kodu wygenerowanego przez serwer (`Ctrl+U` w przeglądarce) oraz testowania odporności aplikacji na błędne i złośliwe dane wejściowe (XSS, SQL Injection, brakujące tagi zamykające, rozbite atrybuty HTML przy cudzysłowach, statusy 404/500 w Network).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS36.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklepu hardware (kategorie, produkty, zamowienia).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
     
     <h4>Ćwiczenie 1: Rentgen Ctrl+U i 5 testów destrukcyjnych na własnym katalog.php</h4>
 <p>Przeprowadź na swojej aplikacji <code>katalog.php</code> z L35 wszystkie 5 testów z tabeli (<code>czyste wejście</code>, <code>&#x27; OR 1=1 --</code>, <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, cudzysłów <code>&quot;</code>, oraz <code>Network Ctrl+F5</code>). Zanotuj dokładny zapis zwrócony przez <code>Ctrl+U</code> dla wpisu <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> w polu <code>fraza</code>.</p>
@@ -1499,7 +2151,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 &quot;&gt;</code></pre></div>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Kontrola zamknięcia &lt;/tr&gt; i kodowania encji w pętli while</h4>
 <p>Dlaczego błąd <code>echo &quot;&lt;tr&gt;&lt;td&gt;&quot; . $w[&#x27;nazwa&#x27;] . &quot;&lt;/td&gt;&quot;;</code> (brak <code>&lt;/tr&gt;</code>) na ekranie może wyglądać niemal normalnie, a w <code>Ctrl+U</code> oraz przy walidacji HTML5 jest błędem? Jak wygląda to w zakładce <em>Elements</em> vs <code>Ctrl+U</code>?</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>katalog.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L37" data-code="TS37">
@@ -1510,11 +2162,67 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L37">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS37.zip" download>📦 Pobierz paczkę TS37.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS37">🔎 Widok skupienia (TS37)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L37">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część piątej symulacji łączącej nowoczesny układ CSS Grid/Flexbox, formularz z walidacją JavaScript DOM przed wysłaniem oraz przygotowanie bazy z pliku kursowego ogloszenia_4tia.sql: stworzenie katalogu PESEL_ark5, import bazy ogloszenia_4tia, zaprojektowanie układu Grid/Flexbox strony ogloszenia.php (tablica ogłoszeń + kalkulator prowizji/walidacja formularza JS) oraz czysty test w F12 Console.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS37.zip</code> (wypakuj przed pracą):</strong><ul><li><code>ogloszenia_4tia.sql</code> — Skrypt SQL tworzący i zasilający bazę ogloszenia_4tia (tabela ogloszenia).</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>ogloszenia.php — Szkielet HTML5 Arkusza 05 (CSS Grid, formularz POST + kalkulator JS, bez PHP/JS) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Tablica Ogłoszeń 4TIa&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Tablica Ogłoszeń 4TIa&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main id=&quot;uklad&quot;&gt;
+    &lt;section id=&quot;lista-ogloszen&quot;&gt;
+      &lt;h2&gt;Statystyki i aktualne ogłoszenia&lt;/h2&gt;
+      &lt;!-- Skrypty PHP w L38: tabela GROUP BY oraz karty ogłoszeń --&gt;
+    &lt;/section&gt;
+
+    &lt;aside id=&quot;panel-boczny&quot;&gt;
+      &lt;h2&gt;Dodaj ogłoszenie&lt;/h2&gt;
+      &lt;form id=&quot;formDodaj&quot; method=&quot;POST&quot; action=&quot;ogloszenia.php&quot;&gt;
+        &lt;label for=&quot;tytul&quot;&gt;Tytuł (min. 5 znaków):&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;tytul&quot; name=&quot;tytul&quot;&gt;
+        &lt;label for=&quot;kategoria&quot;&gt;Kategoria:&lt;/label&gt;
+        &lt;select id=&quot;kategoria&quot; name=&quot;kategoria&quot;&gt;
+          &lt;option value=&quot;Elektronika&quot;&gt;Elektronika&lt;/option&gt;
+          &lt;option value=&quot;Edukacja&quot;&gt;Edukacja&lt;/option&gt;
+          &lt;option value=&quot;Sport&quot;&gt;Sport&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;label for=&quot;cena&quot;&gt;Cena (zł):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;cena&quot; name=&quot;cena&quot; step=&quot;0.01&quot;&gt;
+        &lt;p id=&quot;bladJs&quot; class=&quot;komunikat-blad&quot;&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot; name=&quot;dodaj&quot;&gt;Dodaj ogłoszenie&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;hr&gt;
+      &lt;h2&gt;Kalkulator wyróżnienia (JS)&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for=&quot;dni&quot;&gt;Liczba dni (4.50 zł/dzień):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;dni&quot; min=&quot;1&quot; value=&quot;7&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;glowna&quot;&gt; Strona główna (+12 zł)&lt;/label&gt;
+        &lt;button type=&quot;button&quot; id=&quot;btnWycena&quot;&gt;Oblicz koszt&lt;/button&gt;
+        &lt;p id=&quot;wynikWyceny&quot;&gt;&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Układ CSS Grid (2fr 1fr) i szkielet ogloszenia.php</h4>
 <p>Napisz układ CSS Grid w <code>styl.css</code> dzielący <code>&lt;main id=&quot;uklad&quot;&gt;</code> na 2 kolumny (<code>2fr</code> i <code>1fr</code> z <code>gap: 20px</code>), reagujący na szerokości <code>1366 px</code> i <code>1920 px</code> oraz z bezpiecznym zwinięciem do 1 kolumny poniżej <code>800 px</code>, wraz z klasami <code>.pole-blad</code> (<code>border: 2px solid #DC2626</code>) i <code>.komunikat-blad</code>.</p>
 <h4>Ćwiczenie 2: Warunkowa walidacja submit i kalkulator wyróżnienia w skrypt.js</h4>
@@ -1522,7 +2230,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <ol><li>Walidacja <code>submit</code> formularza <code>#formDodaj</code>: tytuł min. <code>5</code> znaków (<code>trim()</code>), cena większa od <code>0</code>. Przy błędzie <code>e.preventDefault()</code>, dodaj klasę <code>.pole-blad</code> i wypisz opis w <code>#bladForm</code>.</li><li>Kalkulator wyróżnienia po kliknięciu <code>#btnPromuj</code>: liczba dni <code>1..30</code> (<code>Number.isInteger</code>), stawka <code>4.50 zł/dzień</code>, opcjonalny checkbox <code>#naGlownej</code> (<code>+12 zł</code>), wynik <code>.toFixed(2)</code> zł.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Podgląd liczby znaków tytułu na żywo (zdarzenie input)</h4>
 <p>Dodaj pod polem <code>#tytul</code> mały licznik <code>&lt;small id=&quot;licznikZnakow&quot;&gt;0 / 100&lt;/small&gt;</code> i w <code>skrypt.js</code> podłącz zdarzenie <code>input</code>, które w czasie rzeczywistym aktualizuje liczbę wpisanych znaków (zmienia kolor na zielony przy <code>&gt;= 5</code> znaków).</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>ogloszenia.php</code>, <code>styl.css</code>, <code>skrypt.js</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L38" data-code="TS38">
@@ -1533,18 +2241,73 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L38">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS38.zip" download>📦 Pobierz paczkę TS38.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS38">🔎 Widok skupienia (TS38)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L38">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
-    <p class="lesson-summary">Druga część arkusza treningowego nr 5 „Tablica Ogłoszeń 4TIa”: napisanie 4 kwerend SQL w kwerendy.txt na bazie ogloszenia_4tia z wykonaniem pełnych zrzutów import.png i kw1–kw4.png oraz implementacja w ogloszenia.php kompletnego backendu PHP 8 mysqli (POST INSERT INTO z mysqli_prepare i wzorcem PRG nad &lt;!DOCTYPE html&gt;, statystyki COUNT/AVG per kategoria, lista ogłoszeń ORDER BY data_dodania DESC oraz mysqli_close).</p>
-    
-    
+    <p class="lesson-summary">Druga część arkusza treningowego nr 5 „Tablica Ogłoszeń 4TIa”: napisanie 4 kwerend SQL w kwerendy.txt na bazie ogloszenia_4tia z wykonaniem pełnych zrzutów import.png i kw1–kw4.png oraz implementacja w ogloszenia.php kompletnego backendu PHP 8 mysqli (POST INSERT INTO z mysqli_prepare i wzorcem PRG nad `&lt;!DOCTYPE html&gt;`, statystyki COUNT/AVG per kategoria, lista ogłoszeń ORDER BY data_dodania DESC oraz mysqli_close).</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS38.zip</code> (wypakuj przed pracą):</strong><ul><li><code>ogloszenia_4tia.sql</code> — Skrypt SQL tworzący i zasilający bazę ogloszenia_4tia (tabela ogloszenia).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>ogloszenia.php — Awaryjny szkielet HTML5 Arkusza 05 do implementacji POST + PRG i statystyk (zero PHP/JS) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Tablica Ogłoszeń 4TIa&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Tablica Ogłoszeń 4TIa&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main id=&quot;uklad&quot;&gt;
+    &lt;section id=&quot;lista-ogloszen&quot;&gt;
+      &lt;h2&gt;Statystyki i aktualne ogłoszenia&lt;/h2&gt;
+      &lt;!-- Skrypty PHP w L38: tabela GROUP BY oraz karty ogłoszeń --&gt;
+    &lt;/section&gt;
+
+    &lt;aside id=&quot;panel-boczny&quot;&gt;
+      &lt;h2&gt;Dodaj ogłoszenie&lt;/h2&gt;
+      &lt;form id=&quot;formDodaj&quot; method=&quot;POST&quot; action=&quot;ogloszenia.php&quot;&gt;
+        &lt;label for=&quot;tytul&quot;&gt;Tytuł (min. 5 znaków):&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;tytul&quot; name=&quot;tytul&quot;&gt;
+        &lt;label for=&quot;kategoria&quot;&gt;Kategoria:&lt;/label&gt;
+        &lt;select id=&quot;kategoria&quot; name=&quot;kategoria&quot;&gt;
+          &lt;option value=&quot;Elektronika&quot;&gt;Elektronika&lt;/option&gt;
+          &lt;option value=&quot;Edukacja&quot;&gt;Edukacja&lt;/option&gt;
+          &lt;option value=&quot;Sport&quot;&gt;Sport&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;label for=&quot;cena&quot;&gt;Cena (zł):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;cena&quot; name=&quot;cena&quot; step=&quot;0.01&quot;&gt;
+        &lt;p id=&quot;bladJs&quot; class=&quot;komunikat-blad&quot;&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot; name=&quot;dodaj&quot;&gt;Dodaj ogłoszenie&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;hr&gt;
+      &lt;h2&gt;Kalkulator wyróżnienia (JS)&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for=&quot;dni&quot;&gt;Liczba dni (4.50 zł/dzień):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;dni&quot; min=&quot;1&quot; value=&quot;7&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;glowna&quot;&gt; Strona główna (+12 zł)&lt;/label&gt;
+        &lt;button type=&quot;button&quot; id=&quot;btnWycena&quot;&gt;Oblicz koszt&lt;/button&gt;
+        &lt;p id=&quot;wynikWyceny&quot;&gt;&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: kwerendy.txt (ogloszenia_4tia) i zrzuty import + kw1–kw4</h4>
 <p>Zapisz w <code>kwerendy.txt</code> (ze spacją po <code>-- </code>) i udokumentuj pełnymi zrzutami <code>import.png</code> oraz <code>kw1.png</code>–<code>kw4.png</code> wszystkie 4 kwerendy dla bazy <code>ogloszenia_4tia</code>.</p>
 <h4>Ćwiczenie 2: Backend PHP 8 mysqli (POST + PRG + odczyt kart i statystyk)</h4>
 <p>Napisz blok <code>POST</code> z <code>mysqli_prepare</code> (<code>&quot;ssd&quot;</code>) i PRG przed <code>&lt;!DOCTYPE html&gt;</code> w <code>ogloszenia.php</code> oraz wyświetl w <code>#lista-ogloszen</code> tabelę kategorii i listę ogłoszeń z <code>htmlspecialchars()</code>.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Przycisk usuwania ogłoszenia POST z potwierdzeniem JS confirm()</h4>
 <p>Dodaj na każdej karcie ogłoszenia mały formularz <code>POST</code> z ukrytym polem <code>&lt;input type=&quot;hidden&quot; name=&quot;usun_id&quot; value=&quot;...&quot;&gt;</code> oraz zdarzeniem <code>onsubmit=&quot;return confirm(&#x27;Czy na pewno usunąć?&#x27;);&quot;</code>, obsłużony na górze PHP przez <code>DELETE FROM ogloszenia WHERE id = ?</code> i PRG.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>ogloszenia.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L39" data-code="TS39">
@@ -1555,16 +2318,20 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L39">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS39.zip" download>📦 Pobierz paczkę TS39.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS39">🔎 Widok skupienia (TS39)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L39">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">45-minutowa lekcja treningowa na czas (35 minut kodowania + 10 minut weryfikacji), mająca na celu zautomatyzowanie warstwy prezentacyjnej egzaminu INF.03: obróbka 2 grafik w GIMP (baner 5:1 + logo PNG z kanałem alfa), wygenerowanie szkieletu HTML5 Emmetem i pełna stylizacja CSS3 Flexbox/Grid w 35 minut bez błędów.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS39.zip</code> (wypakuj przed pracą):</strong><ul><li><code>01_baner_zrodlo.jpg</code> — Zdjęcie źródłowe banera (1376×768 px) do wykadrowania 5:1 i przeskalowania w GIMP.</li>
+<li><code>03_logo_zrodlo.jpg</code> — Grafika źródłowa logo (800×800 px) do dodania kanału alfa, wycięcia tła i eksportu PNG.</li>
+<li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li></ul></div>
     
     <h4>Ćwiczenie 1: Sprint 35 minut — „Kino Gwiazda” (GIMP + HTML5 + CSS3)</h4>
 <p>Wykonaj w czasie max. <code>35:00</code> pełną warstwę graficzną, <code>index.html</code> oraz <code>styl.css</code> dla projektu „Kino Gwiazda” (<code>baner.jpg</code> <code>1000×200</code>, <code>logo.png</code> <code>160×160</code> z kanałem alfa, układ <code>20% / 60% / 20%</code>, kolory <code>#1E1B4B</code>, <code>#E0E7FF</code>, <code>#FFFFFF</code>, <code>#C7D2FE</code>).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Kontrola dokładności wymiarów i audyt 1-linijkowy w Konsoli</h4>
 <p>Po zatrzymaniu stopera wklej w <code>F12 Console</code> jedną linijkę sprawdzającą wszystkie obrazy i szerokość <code>scrollWidth &lt;= innerWidth</code>, i zapisz wynik testu przy <code>1366 px</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>baner.jpg</code>, <code>logo.png</code>, <code>index.html</code>, <code>styl.css</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L40" data-code="TS40">
@@ -1575,10 +2342,16 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L40">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS40.zip" download>📦 Pobierz paczkę TS40.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS40">🔎 Widok skupienia (TS40)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L40">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">2-godzinna spersonalizowana sesja naprawcza oparta na wynikach z Karty Diagnostycznej (L30) i arkuszy treningowych 04–05: podział klasy na 3 grupy warsztatowe przy stanowiskach (Grupa 1: GIMP &amp; CSS, Grupa 2: SQL &amp; Zrzuty, Grupa 3: PHP mysqli &amp; JS DOM) oraz indywidualne konsultacje 1-na-1 z nauczycielem.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS40.zip</code> (wypakuj przed pracą):</strong><ul><li><code>01_baner_zrodlo.jpg</code> — Zdjęcie źródłowe banera (1376×768 px) do wykadrowania 5:1 i przeskalowania w GIMP.</li>
+<li><code>03_logo_zrodlo.jpg</code> — Grafika źródłowa logo (800×800 px) do dodania kanału alfa, wycięcia tła i eksportu PNG.</li>
+<li><code>podroze_baza.sql</code> — Skrypt SQL bazy podroze do ćwiczeń naprawczych Grupy 2 (LEFT JOIN + COALESCE + HAVING).</li>
+<li><code>wadliwy.php</code> — Plik diagnostyczny do sesji naprawczej L40 z 3 celowymi usterkami (box-sizing, INSERT, ??).</li>
+<li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklepu hardware (kategorie, produkty, zamowienia).</li></ul></div>
     
     <h4>Ćwiczenie 1: Mikro-zadanie naprawcze — Grupa 1 (GIMP &amp; CSS) / Grupa 2 (SQL) / Grupa 3 (PHP &amp; JS)</h4>
 <p>Wykonaj zadanie ze swojej ścieżki z L24:</p>
@@ -1587,7 +2360,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Po zaliczeniu swojej pierwszej ścieżki z Ćw. 1 pobierz drugi zestaw naprawczy (np. z Grupy 3 dla osób z Grupy 1 i odwrotnie): popraw plik <code>wadliwy.php</code> zawierający brak <code>box-sizing</code>, <code>INSERT</code> pod tabelą <code>SELECT</code> i brak <code>??</code> w <code>$_GET</code>.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Autodiagnoza — napisanie własnej 3-punktowej listy kontrolnej</h4>
 <p>Zapisz w pliku <code>moje_3_zasady.txt</code> w swoim folderze roboczym 3 konkretne błędy, które w przeszłości zabierały Ci punkty, oraz dokładny sposób ich sprawdzania w ostatnich 10 minutach egzaminu.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>baner_800.jpg</code>, <code>logo_alfa.png</code>, <code>kwerendy.txt</code>, <code>wadliwy.php</code>, <code>moje_3_zasady.txt</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L41" data-code="TS41">
@@ -1598,18 +2371,53 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L41">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS41.zip" download>📦 Pobierz paczkę TS41.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS41">🔎 Widok skupienia (TS41)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L41">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">2-godzinny warsztat szybkościowy składający się z właściwego 45-minutowego sprintu na czas („Baza + 4 kwerendy + zrzuty + kompletny skrypt PHP 8 mysqli w 45 minut” na Zestawie B „Portal Wędkarski Mini”), a następnie dogrywki z analizą błędów czasowych, optymalizacją szablonu PHP i powtórzeniem sprintu dla chętnych/wymagających poprawy.</p>
-    
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS41.zip</code> (wypakuj przed pracą):</strong><ul><li><code>wedkowanie_baza.sql</code> — Skrypt SQL bazy wedkowanie (do zaimportowania jako sprint_b / wedkowanie w sprincie 45-minutowym).</li>
+<li><code>sklep_4tia.sql</code> — Skrypt SQL bazy sklepu hardware (kategorie, produkty, zamowienia).</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>raport.php — Minimalny szkielet HTML5 pod 45-minutowy sprint PHP mysqli (zero PHP) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Sprint B — Portal Wędkarski Mini&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Lista ryb (baza sprint_b)&lt;/h1&gt;
+  &lt;table&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Gatunek&lt;/th&gt;&lt;th&gt;Występowanie&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;!-- Skrypt odczytu rekordów z tabeli ryby --&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+
+  &lt;h2&gt;Dodaj rybę (POST + PRG)&lt;/h2&gt;
+  &lt;form method=&quot;POST&quot; action=&quot;raport.php&quot;&gt;
+    &lt;label for=&quot;nazwa&quot;&gt;Nazwa:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;nazwa&quot; name=&quot;nazwa&quot; required&gt;
+    &lt;label for=&quot;wyst&quot;&gt;Występowanie:&lt;/label&gt;
+    &lt;input type=&quot;text&quot; id=&quot;wyst&quot; name=&quot;wystepowanie&quot; required&gt;
+    &lt;label for=&quot;styl&quot;&gt;Styl życia:&lt;/label&gt;
+    &lt;select id=&quot;styl&quot; name=&quot;styl_zycia&quot;&gt;
+      &lt;option value=&quot;1&quot;&gt;1 - Drapieżnik&lt;/option&gt;
+      &lt;option value=&quot;2&quot;&gt;2 - Spokojnego żeru&lt;/option&gt;
+    &lt;/select&gt;
+    &lt;button type=&quot;submit&quot; name=&quot;dodaj&quot;&gt;Zapisz&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
     <h4>Ćwiczenie 1: Sprint 45 min — Zestaw B „Portal Wędkarski Mini” (SQL + PHP mysqli)</h4>
 <p>W 45 minut w <code>sprintB_&lt;PESEL&gt;</code>: 1) załóż bazę <code>sprint_b</code> z <code>baza.sql</code> Arkusza 01 i wykonaj <code>import.png</code>, 2) napisz w <code>kwerendy.txt</code> i udokumentuj zrzutami <code>kw1–kw4.png</code> 4 zapytania (<code>styl_zycia = 2 ORDER BY nazwa DESC</code>, <code>INNER JOIN okres_ochronny WHERE wymiar_ochronny &gt;= 30</code>, <code>GROUP BY wojewodztwo ORDER BY ile DESC</code>, <code>INNER JOIN lowisko WHERE rodzaj = 2</code>), 3) napisz <code>raport.php</code> wyświetlający tabelę ryb z Zapytania 1 oraz obsługujący <code>POST</code> <code>INSERT INTO ryby</code> z <code>mysqli_prepare</code> i PRG.</p>
 <h4>Ćwiczenie 2: Runda dogrywkowa — analiza wąskich gardeł i powtórka szybkiego PRG</h4>
 <p>Zapisz, który etap sprintu zajął Ci więcej czasu niż przewidywał budżet (<code>05 / 15 / 18 / 7 min</code>), a następnie w <code>15 minut</code> napisz od zera bliźniaczy mini-skrypt <code>szybki_sklep.php</code> dla bazy <code>sklep_4tia</code> (sama tabela <code>produkty</code> + dodawanie nazwy i ceny metodą <code>POST</code> z PRG).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Skróty VS Code przyspieszające kodowanie PHP/SQL o połowę</h4>
 <p>Wymień 4 skróty klawiszowe lub techniki w VS Code i Windows, które realnie oszczędzają czas w trakcie 45-minutowego sprintu SQL+PHP.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>raport.php</code>, <code>szybki_sklep.php</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L42" data-code="TS42">
@@ -1620,7 +2428,8 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L42">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS42">🔎 Widok skupienia (TS42)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L42">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">45-minutowy przegląd techniczny i higiena katalogów oddawczych PESEL przed Sprawdzianem 2 i Egzaminem Wewnętrznym: weryfikacja płaskiej struktury w C:\xampp\htdocs\, kontrola obecności i niezerowej wagi zrzutów, brak plików .xcf oraz próbne spakowanie i test archiwum PESEL.zip.</p>
     
@@ -1631,7 +2440,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Skompresuj wybrany ukończony arkusz (np. <code>&lt;PESEL&gt;_ark4</code> lub <code>&lt;PESEL&gt;_ark5</code>) razem z wyeksportowanym plikiem <code>.sql</code> do <code>test_&lt;PESEL&gt;.zip</code>, sprawdź rozmiar archiwum oraz przetestuj rozpakowanie go do nowego katalogu <code>sprawdzenie_&lt;PESEL&gt;</code> i uruchomienie w przeglądarce.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Szybkie wyszukiwanie plików .xcf i pustych plików z wiersza poleceń</h4>
 <p>Napisz jedno krótkie polecenie w PowerShell (uruchomionym w <code>C:\xampp\htdocs</code>), które wypisze wszystkie pliki <code>.xcf</code> lub pliki o rozmiarze <code>0</code> bajtów ukryte w podfolderach.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>PESEL.zip</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L43" data-code="TS43">
@@ -1642,10 +2451,13 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L43">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS43.zip" download>📦 Pobierz paczkę TS43.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS43">🔎 Widok skupienia (TS43)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L43">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">2-godzinna przekrojowa powtórka zakresu Sprawdzianu 2 (L13 oraz L22–L30): sesje $_SESSION i wyloguj.php, ciasteczka $_COOKIE i paradoks pierwszego żądania, wzorzec PRG (302 → 200), logi XAMPP i ukryty UTF-8 with BOM, obsługa błędów PHP 8, wnioski z Arkuszy 01–03 (wspólny skrypt.js, kolejność POST przed SELECT, LEFT JOIN + COALESCE) oraz TOP 10 błędów zabójców.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS43.zip</code> (wypakuj przed pracą):</strong><ul><li><code>sciaga_html5_css3_flexbox_grid.html</code> — Ściąga offline HTML5, CSS3 Flexbox i CSS Grid.</li>
+<li><code>sciaga_js_dom_php_mysqli.html</code> — Ściąga offline JavaScript DOM i PHP 8 mysqli (prepare, PRG, htmlspecialchars).</li></ul></div>
     
     <h4>Ćwiczenie 1: Trening bloków 1 i 2 (Sesje, Cookie, PRG, BOM, logi PHP 8)</h4>
 <p>Odpowiedz na 3 pytania:</p>
@@ -1654,7 +2466,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <ol><li>Napisz bezpieczny wzorzec wspólnego pliku <code>skrypt.js</code> dla dwóch podstron (<code>#btnOblicz</code> na <code>uslugi.html</code> i <code>#btnPromo</code> na <code>index.html</code>).</li><li>Na bazie <code>podroze</code> napisz zapytanie <code>LEFT JOIN + COALESCE(SUM(r.liczba_osob), 0)</code> oraz w PHP <code>mysqli_prepare</code> z typem <code>&quot;d&quot;</code> dla filtra <code>$maxCena</code>.</li></ol>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Symulacja szybkiej kartkówki (3 min na 3 trudne detale)</h4>
 <p>Podaj z pamięci bez zaglądania do kodu: 1) kod statusu HTTP przy przekierowaniu PRG, 2) argument czasowy usuwający ciasteczko sprzed godziny, 3) typ w <code>bind_param</code> dla pary <code>(int $id, float $cena, string $cel)</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>Notatki powtórkowe przed Sprawdzianem 2</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L44" data-code="TS44">
@@ -1665,18 +2477,73 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L44">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS44.zip" download>📦 Pobierz paczkę TS44.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS44">🔎 Widok skupienia (TS44)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L44">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
-    <p class="lesson-summary">2-godzinna próba generalna przed Egzaminem Wewnętrznym (L46–L47): 65 minut samodzielnej realizacji skondensowanego zadania full-stack („Wypożyczalnia Sprzętu Górskiego Szczyt” na bazie lokalnej, z kwerendami, styl.css, JS i PHP PRG) w folderze PESEL oraz 25 minut krzyżowej oceny koleżeńskiej za pomocą oficjalnej 20-punktowej karty punktacji.</p>
-    
-    
-    <h4>Ćwiczenie 1: Realizacja warsztatu „Wypożyczalnia Szczyt” (65 min)</h4>
-<p>Wykonaj w <code>C:\xampp\htdocs\&lt;PESEL&gt;_proba\</code> kompletną bazę <code>szczyt_proba</code>, <code>kwerendy.txt</code>, 3 zrzuty (<code>import.png</code>, <code>kw1.png</code>, <code>kw2.png</code>), <code>szczyt.php</code>, <code>styl.css</code> i <code>skrypt.js</code> zgodnie ze specyfikacją powyżej.</p>
+    <p class="lesson-summary">2-godzinna próba generalna przed Egzaminem Wewnętrznym (L46–L47): 65 minut samodzielnej realizacji skondensowanego zadania full-stack („Wypożyczalnia Sprzętu Górskiego Szczyt” na bazie importowanej z pliku `szczyt_baza.sql` z paczki `TS44.zip`, z kwerendami, `styl.css`, JS i PHP PRG) w folderze PESEL oraz 25 minut krzyżowej oceny koleżeńskiej za pomocą oficjalnej 20-punktowej karty punktacji.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS44.zip</code> (wypakuj przed pracą):</strong><ul><li><code>szczyt_baza.sql</code> — Skrypt SQL startowy dla bazy szczyt_proba (tabela sprzet z 3 rekordami startowymi).</li></ul></div>
+    <div class="snippets-box"><h4>📋 Kody startowe (tylko do odczytu)</h4><div class="code-wrap"><div class="code-bar"><span>szczyt.php — Szkielet HTML5 próby generalnej „Wypożyczalnia Szczyt” (bez PHP i JS) (php)</span><button type="button" class="copy-btn">Kopiuj kod</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pl&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Wypożyczalnia Sprzętu Górskiego Szczyt&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;styl.css&quot;&gt;
+  &lt;script src=&quot;skrypt.js&quot; defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Wypożyczalnia Sprzętu Górskiego „Szczyt”&lt;/h1&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;aside id=&quot;lewy&quot;&gt;
+      &lt;h2&gt;Kalkulator wypożyczenia (JS)&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;label for=&quot;cenaDoba&quot;&gt;Cena za dobę (zł):&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;cenaDoba&quot; value=&quot;45&quot; min=&quot;1&quot;&gt;
+        &lt;label for=&quot;dni&quot;&gt;Liczba dni:&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;dni&quot; value=&quot;3&quot; min=&quot;1&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;kask&quot;&gt; Kask ochronny (+15 zł)&lt;/label&gt;
+        &lt;button type=&quot;button&quot; id=&quot;btnOblicz&quot;&gt;Oblicz koszt&lt;/button&gt;
+      &lt;/form&gt;
+      &lt;p id=&quot;wynikJs&quot;&gt;&lt;/p&gt;
+    &lt;/aside&gt;
+
+    &lt;section id=&quot;prawy&quot;&gt;
+      &lt;h2&gt;Dostępny sprzęt&lt;/h2&gt;
+      &lt;table&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;&lt;th&gt;ID&lt;/th&gt;&lt;th&gt;Nazwa sprzętu&lt;/th&gt;&lt;th&gt;Cena / doba&lt;/th&gt;&lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;!-- Skrypt PHP: wypisz dostępne pozycje z tabeli sprzet --&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+
+      &lt;h3&gt;Dodaj nowy sprzęt (POST + PRG)&lt;/h3&gt;
+      &lt;form method=&quot;POST&quot; action=&quot;szczyt.php&quot;&gt;
+        &lt;label for=&quot;nazwa&quot;&gt;Nazwa:&lt;/label&gt;
+        &lt;input type=&quot;text&quot; id=&quot;nazwa&quot; name=&quot;nazwa&quot; required&gt;
+        &lt;label for=&quot;cena&quot;&gt;Cena za dobę:&lt;/label&gt;
+        &lt;input type=&quot;number&quot; id=&quot;cena&quot; name=&quot;cena_doba&quot; step=&quot;0.01&quot; min=&quot;1&quot; required&gt;
+        &lt;button type=&quot;submit&quot; name=&quot;dodaj&quot;&gt;Dodaj sprzęt&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;Autor: [Twój numer PESEL]&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div></div>
+    <h4>Ćwiczenie 1: Realizacja warsztatu „Wypożyczalnia Szczyt” z importem szczyt_baza.sql (65 min)</h4>
+<p>Wykonaj w <code>C:\xampp\htdocs\&lt;PESEL&gt;_proba\</code> bazę <code>szczyt_proba</code> (przez import <code>szczyt_baza.sql</code> z paczki <code>TS44.zip</code>), <code>kwerendy.txt</code>, 3 zrzuty (<code>import.png</code>, <code>kw1.png</code>, <code>kw2.png</code>), <code>szczyt.php</code>, <code>styl.css</code> i <code>skrypt.js</code> zgodnie ze specyfikacją.</p>
 <h4>Ćwiczenie 2: Ocena koleżeńska na 20-punktowej karcie CKE</h4>
 <p>Na stanowisku sąsiada przeprowadź 5 testów (zrzuty i <code>kwerendy.txt</code>, układ <code>1366 px</code>, kalkulator JS <code>3 dni × 45 zł + kask 15 zł = 150.00 zł</code>, zapis nowego sprzętu <code>POST</code> + <code>F5</code>, brak Warningów w <code>Ctrl+U</code> i <code>F12 Console</code>). Przyznaj punkty <code>0</code> lub max w każdym obszarze R1–R4 i wpisz 1 główne zalecenie.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Eksport bazy szczyt_proba po testach jako baza_oddana.sql</h4>
 <p>Przećwicz końcowy krok procedury Egzaminu Wewnętrznego (L47): wyeksportuj z phpMyAdmin bazę <code>szczyt_proba</code> do <code>PESEL_proba\baza_oddana.sql</code> i sprawdź spakowanie całości do <code>PESEL_proba.zip</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>szczyt.php</code>, <code>styl.css</code>, <code>skrypt.js</code>, <code>baza_oddana.sql</code>, <code>PESEL_proba.zip</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L45" data-code="TS45">
@@ -1687,7 +2554,8 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L45">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-mini" href="../lekcja.html#TS45">🔎 Widok skupienia (TS45)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L45">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Drugi sprawdzian wiedzy z modułów L13–L24 (sesje, ciasteczka, wzorzec PRG, logi XAMPP i UTF-8 with BOM, obsługa błędów PHP 8, wnioski z Arkuszy CKE 01–03: wspólny skrypt.js, kolejność POST przed SELECT, LEFT JOIN + COALESCE i TOP 10 błędów) w skali 20 pkt (4 zadania × 5 pkt, próg zaliczenia 35% = 7 pkt, próg CKE 75% = 15 pkt).</p>
     
@@ -1702,7 +2570,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>a) Napisz zapytanie SQL dla bazy <code>podroze</code> obliczające dla każdej wycieczki (<code>wycieczki w</code>) jej <code>cel</code>, liczbę rezerwacji oraz sumę osób (<code>lacznie_osob</code>, jako <code>0</code> gdy brak rezerwacji), tak aby <strong>nie zgubić wycieczek z 0 rezerwacji</strong>. b) Zapisz w PHP 8 przygotowanie i bindowanie zapytania <code>SELECT</code> filtrującego dostępne wycieczki do podanej ceny maksymalnej <code>$maxCena</code> (zmiennoprzecinkowej).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Autokorekta zapytań LEFT JOIN + mysqli_prepare po sprawdzianie</h4>
 <p>Zapisz po sprawdzianie, dlaczego w <code>GROUP BY w.id, w.cel</code> z Arkusza 03 grupowanie po samym <code>w.cel</code> byłoby ryzykowne (gdyby biuro miało dwie różne wycieczki do <code>&#x27;Rzym&#x27;</code> w różnych terminach) oraz jak w <code>mysqli_prepare</code> zbindować dwie zmienne (<code>string</code> i <code>double</code>).</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>Rozwiązany arkusz Sprawdzianu 2 (Zad. 1–4)</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L46" data-code="TS46">
@@ -1713,10 +2581,13 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L46">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS46.zip" download>📦 Pobierz paczkę TS46.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS46">🔎 Widok skupienia (TS46)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L46">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Pierwsza część finałowego praktycznego egzaminu wewnętrznego „Wypożyczalnia Rowerów BałtykRide Gdańsk” w reżimie CKE: założenie katalogu PESEL w htdocs, baza rowery (import + import.png), 4 kwerendy w kwerendy.txt + kw1–kw4.png, obróbka banera 900×180 px w GIMP oraz szkielet rowery.php i layout styl.css (35%/65%).</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS46.zip</code> (wypakuj przed pracą):</strong><ul><li><code>rowery_baza.sql</code> — Skrypt SQL tworzący i zasilający bazę rowery (typy, rowery, wypozyczenia).</li>
+<li><code>baner_rowery_zrodlo.jpg</code> — Zdjęcie źródłowe do wykadrowania 5:1 i przeskalowania na baner.jpg (900×180 px) w GIMP.</li></ul></div>
     
     <h4>Ćwiczenie 1: Baza rowery, kwerendy.txt i zrzuty import + kw1–kw4</h4>
 <p>Załóż bazę <code>rowery</code> (<code>utf8mb4_polish_ci</code>), wykonaj zrzut <code>import.png</code>, a następnie napisz w <code>kwerendy.txt</code> i udokumentuj zrzutami <code>kw1.png</code>–<code>kw4.png</code> wszystkie 4 kwerendy z egzaminu „BałtykRide Gdańsk”.</p>
@@ -1726,7 +2597,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Napisz <code>styl.css</code> dla „BałtykRide Gdańsk” (<code>box-sizing: border-box</code>, <code>Tahoma</code>, <code>#0E7490</code> dla banera/stopki/nagłówka tabeli, <code>#ECFEFF</code> dla <code>#lewy</code> <code>35%</code>, <code>#FFFFFF</code> dla <code>#prawy</code> <code>65%</code>, <code>border-collapse: collapse</code>, <code>:hover</code> <code>#CFFAFE</code>).</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Kontrola gotowości po Części 1 przed przerwą</h4>
 <p>W ostatnich 5 minutach Części 1 sprawdź 4 rzeczy bez otwierania nowych plików: 1) wklejenie całego <code>kwerendy.txt</code> w phpMyAdmin, 2) wymiary <code>baner.jpg</code> (<code>900 × 180</code>) w Eksploratorze i brak <code>.xcf</code>, 3) poprawność atrybutów <code>id</code> (JS) i <code>name</code> (PHP POST) w <code>rowery.php</code>, 4) układ <code>35%/65%</code> w <code>Ctrl+Shift+M</code> przy <code>1366 px</code>.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>import.png</code>, <code>kwerendy.txt</code>, <code>kw1.png</code>, <code>kw2.png</code>, <code>kw3.png</code>, <code>kw4.png</code>, <code>baner.jpg</code>, <code>rowery.php</code>, <code>styl.css</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L47" data-code="TS47">
@@ -1737,10 +2608,13 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L47">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS47.zip" download>📦 Pobierz paczkę TS47.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS47">🔎 Widok skupienia (TS47)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L47">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
-    <p class="lesson-summary">Druga część egzaminu wewnętrznego „BałtykRide Gdańsk”: implementacja połączenia PHP 8 mysqli (utf8mb4, POST zapisu wypożyczenia z mysqli_prepare i PRG przed HTML, statystyki LEFT JOIN w #lewy, tabela dostępnych rowerów i &lt;select&gt; w #prawy, mysqli_close), kalkulatora JS w #lewy (stawka × godziny + kask +10 zł), 5 testów kontrolnych oraz eksportu baza_oddana.sql i paczki PESEL.zip.</p>
-    
+    <p class="lesson-summary">Druga część egzaminu wewnętrznego „BałtykRide Gdańsk”: implementacja połączenia PHP 8 mysqli (utf8mb4, POST zapisu wypożyczenia z mysqli_prepare i PRG przed HTML, statystyki LEFT JOIN w #lewy, tabela dostępnych rowerów i `&lt;select&gt;` w #prawy, mysqli_close), kalkulatora JS w #lewy (stawka × godziny + kask +10 zł), 5 testów kontrolnych oraz eksportu baza_oddana.sql i paczki PESEL.zip.</p>
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS47.zip</code> (wypakuj przed pracą):</strong><ul><li><code>rowery_baza.sql</code> — Skrypt SQL tworzący i zasilający bazę rowery (typy, rowery, wypozyczenia).</li>
+<li><code>baner_rowery_zrodlo.jpg</code> — Zdjęcie źródłowe do wykadrowania 5:1 i przeskalowania na baner.jpg (900×180 px) w GIMP.</li></ul></div>
     
     <h4>Ćwiczenie 1: Skrypty PHP mysqli i kalkulator JS w rowery.php</h4>
 <p>Napisz blok <code>POST</code> zapisujący wypożyczenie (<code>mysqli_prepare</code> + PRG) przed <code>&lt;!DOCTYPE html&gt;</code> w <code>rowery.php</code> oraz funkcję JS dla <code>#btnWycena</code> obliczającą koszt (<code>stawka * godziny + (kask ? 10 : 0)</code>) z walidacją i <code>toFixed(2)</code>.</p>
@@ -1750,7 +2624,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Wykonaj eksport bazy <code>rowery</code> w phpMyAdmin do <code>PESEL\baza_oddana.sql</code>, usuń pliki tymczasowe <code>.xcf</code> i skompresuj katalog do <code>PESEL.zip</code>. Jakie pliki muszą znaleźć się w <code>PESEL.zip</code>?</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Kontrola rozpakowanej paczki PESEL.zip przed oddaniem do komisji</h4>
 <p>Po utworzeniu pliku <code>PESEL.zip</code> otwórz go dwuklikiem i upewnij się, że w środku znajduje się dokładnie lista 9–10 wymaganych plików (bez <code>.xcf</code> i bez pustych plików <code>0 KB</code>). Wymień po kolei pełną zawartość oddawanej paczki.</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>rowery.php</code>, <code>skrypt.js</code>, <code>baza_oddana.sql</code>, <code>PESEL.zip</code></p>
   </div>
 </article>
 <article class="week-card collapsed" id="L48" data-code="TS48">
@@ -1761,10 +2635,14 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     </div>
   </div>
   <div class="week-body">
-    <div class="lesson-actions-bar"><a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L48">🖥️ Slajdy lekcji</a>
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS48.zip" download>📦 Pobierz paczkę TS48.zip</a>
+<a class="btn-mini" href="../lekcja.html#TS48">🔎 Widok skupienia (TS48)</a>
+<a class="btn-mini" href="../prezentacje/Prezentacja_TSiAI_4TIa_Uczniowska.html#L48">🖥️ Slajdy lekcji</a>
 <button type="button" class="btn-mini print-card-btn">🖨️ Drukuj kartę pracy</button></div>
     <p class="lesson-summary">Podsumowanie całego całorocznego kursu pracowni TSiAI (16 tygodni, 48 lekcji, 80h): analiza progresu klasy z obu semestrów, omówienie progów państwowego egzaminu INF.03 (pisemna 50%, praktyczna 75%), indywidualne rozmowy 1-na-1 z prognozą gotowości (bezpiecznie powyżej 75%, strefa ryzyka 65–74%, poniżej 65%) oraz wystawienie i uzasadnienie ocen rocznych.</p>
-    
+    <div class="starter-files-box"><strong>📂 Pliki zawarte w paczce <code>TS48.zip</code> (wypakuj przed pracą):</strong><ul><li><code>arkusz_01_tresc.html</code> — Treść symulacji Arkusza CKE nr 1 „Portal Wędkarski” (specyfikacja R1–R4).</li>
+<li><code>arkusz_02_tresc.html</code> — Treść symulacji Arkusza CKE nr 2 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM).</li>
+<li><code>arkusz_03_tresc.html</code> — Treść symulacji Arkusza CKE nr 3 „Biuro Podróży Horyzont”.</li></ul></div>
     
     <h4>Ćwiczenie 1: Autodiagnoza progresu całorocznego (T1–T16)</h4>
 <p>Porównaj swoje procentowe wyniki ze Sprawdzianu 1 (T7), Arkuszy 01–05 (T8–T13), Sprawdzianu 2 (T15) oraz Egzaminu Wewnętrznego (T16). Przypisz swój wynik końcowy do odpowiedniego przedziału ze skali ocen (<code>1–6</code>) i wskaż, czy znajdujesz się bezpiecznie powyżej progu <code>75%</code>, czy w strefie ryzyka (<code>65–74%</code>).</p>
@@ -1772,7 +2650,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <p>Na podstawie swojej prognozy wybierz z repozytorium <code>pliki/tsiai_4tia_arkusze/</code> odpowiedni arkusz do powtórzenia ze stoperem (150 min) oraz zapisz 3 konkretne punkty kontrolne do sprawdzenia w ostatnich 15 minutach egzaminu.</p>
     <div class="extra-tasks"><h4>⭐ Zadanie dodatkowe: Ćwiczenie dodatkowe ⭐: Ostatni trening domowy — symulacja 150 minut ze stoperem</h4>
 <p>Ułóż w 3 punktach własny harmonogram 150 minut na dzień egzaminu państwowego CKE INF.03 (podział na R1 baza+SQL+zrzuty, R2 GIMP+HTML5, R3 CSS3, R4 PHP/JS oraz Checklistę Anty-Zero).</p></div>
-    
+    <p class="output-files-note">💾 <strong>Pliki, które tworzysz samodzielnie na lekcji:</strong> <code>Indywidualny plan powtórkowy przed CKE INF.03</code></p>
   </div>
 </article>
 
@@ -1783,6 +2661,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS_PD1.zip" download>📦 Pobierz pliki do pracy domowej (TS_PD1.zip)</a></div>
     <p>W katalogu <code>C:\xampp\htdocs\pd1_&lt;PESEL&gt;\</code> (płasko, bez zagnieżdżeń) wykonaj dwukolumnowy mini-arkusz egzaminacyjny łączący grafikę, HTML5, CSS3 Flexbox oraz kalkulator JS DOM:</p>
 <ol><li><strong>Grafika (GIMP):</strong> z pliku <code>01_baner_zrodlo.jpg</code> wykadruj (<code>16:9</code>) i przeskaluj <code>baner.jpg</code> do dokładnie <strong><code>800 × 450 px</code></strong> (JPG, jakość 85%); z <code>03_logo_zrodlo.jpg</code> usuń tło (kanał alfa + Różdżka <code>[U]</code>) i wyeksportuj <code>studio.png</code> o wymiarze <strong><code>240 × 240 px</code></strong>. <em>(Zero plików <code>.xcf</code> w folderze oddawczym!)</em></li><li><strong>HTML5 (<code>index.html</code>):</strong> <code>lang=&quot;pl&quot;</code>, <code>UTF-8</code>, <code>&lt;title&gt;Pracownia Fotograficzna Obiektyw&lt;/title&gt;</code>, zewnętrzne <code>styl.css</code> oraz <code>skrypt.js</code> (<code>defer</code>). Sekcje: <code>&lt;header&gt;</code> (<code>baner.jpg</code> z <code>alt</code>), <code>&lt;main&gt;</code> z dwiema kolumnami (<code>#lewy</code> 35% z listą specjalizacji <code>&lt;ul&gt;</code> i <code>studio.png</code>; <code>#prawy</code> 65% z tabelą cennika <code>&lt;thead&gt;</code>/<code>&lt;tbody&gt;</code> oraz formularzem wyceny sesji), <code>&lt;footer&gt;</code> z numerem PESEL.</li><li><strong>CSS3 (<code>styl.css</code>):</strong> <code>* { box-sizing: border-box; }</code>, <code>body { margin: 0; font-family: Verdana, sans-serif; }</code>, <code>#lewy</code> (<code>35%</code>, <code>#E5E7EB</code>) i <code>#prawy</code> (<code>65%</code>, <code>#FFFFFF</code>) obok siebie w Flexboxie, baner/stopka <code>#1F2937</code> (tekst <code>#F9FAFB</code>), tabela <code>border-collapse: collapse</code> z <code>:hover</code> <code>#F3F4F6</code>.</li><li><strong>JavaScript DOM (<code>skrypt.js</code>):</strong> w formularzu użytkownik wpisuje liczbę ujęć (min. <code>1</code>), wybiera pakiet polami <code>radio</code> (<code>name=&quot;pakiet&quot;</code>: <code>Portret 45 zł/ujęcie</code> lub <code>Biznes 70 zł/ujęcie</code>) oraz opcjonalny checkbox <code>retusz</code> (<code>+50 zł</code> jednorazowo). Przycisk <code>type=&quot;button&quot;</code> oblicza w funkcji zdarzenia koszt całkowity (<code>toFixed(2)</code> zł), waliduje błędne/puste dane (czerwony komunikat błędu) i nie przeładowuje strony.</li></ol>
     <h4>Wymagania na ocenę (2–6)</h4>
@@ -1796,6 +2675,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    
     <p>W katalogu <code>C:\xampp\htdocs\pd2_&lt;PESEL&gt;\</code> wykonaj kompletny mini-arkusz bazodanowo-backendowy:</p>
 <ol><li><strong>Baza danych <code>weterynarz</code> (<code>utf8mb4_polish_ci</code>):</strong> zaimportuj tabele <code>wlasciciele(id, imie_nazwisko, telefon)</code> oraz <code>zwierzeta(id, wlasciciele_id, imie, gatunek, wiek, szczepienie)</code> (min. 3 właścicieli i 5 zwierząt) i wykonaj pełnoekranowy zrzut <strong><code>import.png</code></strong>.</li><li><strong>Plik <code>kwerendy.txt</code> i zrzuty <code>kw1.png</code>–<code>kw4.png</code>:</strong> napisz (z komentarzami <code>-- Zapytanie 1..4</code> ze spacją i średnikami <code>;</code>) oraz udokumentuj zrzutami:</li></ol>
 <ul><li><em>Zapytanie 1:</em> psy (<code>gatunek = &#x27;pies&#x27;</code>) w wieku <code>&gt;= 5</code>, malejąco po wieku;</li><li><em>Zapytanie 2:</em> <code>INNER JOIN</code> wypisujący imię zwierzęcia, gatunek oraz imię, nazwisko i telefon właściciela;</li><li><em>Zapytanie 3:</em> liczba pacjentów według gatunku (<code>COUNT(*) AS liczba_pacjentow</code> + <code>GROUP BY gatunek</code>);</li><li><em>Zapytanie 4:</em> <code>UPDATE zwierzeta SET szczepienie = 1 WHERE id = 3;</code>.</li></ul>
@@ -1811,6 +2691,7 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
     <button type="button" class="week-toggle">Zwiń ▲</button>
   </div>
   <div class="week-body">
+    <div class="lesson-actions-bar"><a class="btn-zip" href="../paczki/TS_PD3.zip" download>📦 Pobierz pliki do pracy domowej (TS_PD3.zip)</a></div>
     <p>W katalogu <code>C:\xampp\htdocs\pd3_&lt;PESEL&gt;\</code> (płasko, bez zagnieżdżeń) wykonaj zadanie scalające umiejętności Semestru 2:</p>
 <ol><li><strong>Baza danych <code>biblioteka_4tia</code> (<code>utf8mb4_polish_ci</code>):</strong> zaimportuj <code>pliki/wiai_4tia/biblioteka_4tia.sql</code> i wykonaj pełnoekranowy zrzut <code>import.png</code>. W pliku <code>kwerendy.txt</code> (spacja po <code>-- </code>, średniki <code>;</code>) napisz i udokumentuj zrzutami <code>kw1.png</code>–<code>kw3.png</code>: 1) książki wydane od 2000 r. z nazwiskiem autora (<code>INNER JOIN</code>), 2) liczbę wypożyczeń każdej książki z zachowaniem niewypożyczonych (<code>LEFT JOIN</code> + <code>COUNT(w.id)</code>), 3) dodanie nowego wypożyczenia <code>INSERT INTO wypozyczenia</code>.</li><li><strong>Aplikacja <code>biblioteka.php</code> + <code>styl.css</code>:</strong> połączenie <code>mysqli</code> z <code>utf8mb4</code>, układ CSS Grid <code>1fr 2fr</code> (<code>#lewy</code> z formularzem wyszukiwania <code>GET</code> po tytule lub nazwisku autora oraz statystyką <code>LEFT JOIN</code>; <code>#prawy</code> z tabelą wyników i formularzem <code>POST</code> nowego wypożyczenia chronionym wzorcem PRG nad <code>&lt;!DOCTYPE html&gt;</code>), brak Warningów PHP 8 (<code>?? &#x27;&#x27;</code>), <code>htmlspecialchars()</code>, <code>mysqli_close($conn)</code> za <code>&lt;/html&gt;</code>.</li><li><strong>Kontrola <code>Ctrl+U</code> i krótka notatka CMS (<code>cms_check.txt</code>):</strong> sprawdź brak surowych tagów <code>&lt;?php</code> oraz odporność wyszukiwarki na <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>, a w pliku <code>cms_check.txt</code> wypisz 4 elementy pełnego backupu WordPressa oraz 2 rekordy aktualizowane przy migracji w <code>*_options</code>.</li></ol>
     <h4>Wymagania na ocenę (2–6)</h4>
@@ -1818,24 +2699,10 @@ while ($w = mysqli_fetch_assoc($res)) { echo $w[&#x27;Nazwa&#x27;]; }
 <ul><li><strong>1. Baza <code>biblioteka_4tia</code>, <code>kwerendy.txt</code> i zrzuty <code>import</code>, <code>kw1–kw3</code> (5 pkt):</strong> poprawne <code>INNER JOIN</code> i <code>LEFT JOIN</code> z <code>COUNT(w.id)</code>, spacje po <code>-- </code>, pełne zrzuty.</li><li><strong>2. Układ CSS Grid <code>1fr 2fr</code> i walidacja <code>Ctrl+U</code> (4 pkt):</strong> <code>* { box-sizing: border-box; }</code>, poprawne kolumny przy <code>1366 px</code>, brak czerwonych tagów w <code>Ctrl+U</code>.</li><li><strong>3. Wyszukiwarka <code>GET</code> i zapis <code>POST</code> + PRG w PHP 8 <code>mysqli</code> (8 pkt):</strong> <code>utf8mb4</code>, <code>mysqli_prepare</code>, <code>htmlspecialchars</code>, brak <code>Undefined array key</code>, brak duplikatu przy <code>F5</code>, <code>mysqli_close</code> na końcu.</li><li><strong>4. Plik <code>cms_check.txt</code> (3 pkt):</strong> poprawne 4 składniki backupu CMS oraz rekordy <code>siteurl</code> i <code>home</code>.</li></ul>
   </div>
 </article>
-
-    <section class="info-panel" id="pliki-do-pobrania">
-      <h2>Pliki pomocnicze i ściągi kursowe</h2>
-      <ul>
-        <li><a href="../pliki/tsiai_4tia_t2_gimp/01_baner_zrodlo.jpg" download>01_baner_zrodlo.jpg</a> — Zdjęcie źródłowe do kadrowania 5:1 i skalowania na baner 1000×200 px / 900×180 px w GIMP (L2, L25, L39, L46, PD1).</li>
-<li><a href="../pliki/tsiai_4tia_t2_gimp/02_obiekt_zrodlo.jpg" download>02_obiekt_zrodlo.jpg</a> — Zdjęcie obiektu (1200×896 px) do proporcjonalnego skalowania w GIMP na szerokość 300 px lub 240×180 px (L2, L22, L34).</li>
-<li><a href="../pliki/tsiai_4tia_t2_gimp/03_logo_zrodlo.jpg" download>03_logo_zrodlo.jpg</a> — Grafika źródłowa logo (800×800 px) do dodania kanału alfa, wycięcia tła Różdżką [U] i eksportu PNG (L2, L17, L39, L40, PD1).</li>
-<li><a href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/arkusz_01_tresc.html" download>arkusz_01_tresc.html</a> — Treść symulacji Arkusza CKE nr 1 „Portal Wędkarski” (PHP + MySQL + GIMP).</li>
-<li><a href="../pliki/tsiai_4tia_arkusze/arkusz_01_wedkarstwo/baza.sql" download>baza.sql (Arkusz 01 — Portal Wędkarski)</a> — Skrypt SQL tworzący i zasilający bazę wedkowanie (tabele ryby, okres_ochronny, lowisko) dla L7, L22–L23 i sprintu L41.</li>
-<li><a href="../pliki/tsiai_4tia_arkusze/arkusz_02_salon_kosmetyczny/arkusz_02_tresc.html" download>arkusz_02_tresc.html</a> — Treść symulacji Arkusza CKE nr 2 „Salon Kosmetyczny” (HTML5 + CSS3 + JS DOM + Peer Review).</li>
-<li><a href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/arkusz_03_tresc.html" download>arkusz_03_tresc.html</a> — Treść symulacji Arkusza CKE nr 3 „Biuro Podróży Horyzont” (PHP + POST + GET + Galeria MySQL).</li>
-<li><a href="../pliki/tsiai_4tia_arkusze/arkusz_03_biuro_podrozy/baza.sql" download>baza.sql (Arkusz 03 — Biuro Podróży)</a> — Skrypt SQL bazy podroze (tabele zdjecia, wycieczki, rezerwacje) dla symulacji L28–L29 i zadań naprawczych L40.</li>
-      </ul>
-    </section>
   </main>
 
   <footer class="site-footer">Technikum Cosinus Gdańsk · TSiAI (kl. 4)</footer>
-  <script src="../assets/codes.js"></script>
-  <script src="../assets/app.js"></script>
+  <script src="../assets/codes.js?v=3"></script>
+  <script src="../assets/app.js?v=3"></script>
 </body>
 </html>
