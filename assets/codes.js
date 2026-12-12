@@ -122,7 +122,7 @@ window.PZC_CODES = {
   "U109": {
     "course": "utk_1tia",
     "anchor": "L09",
-    "title": "Laboratorium identyfikacji złączy, pinów Front Panel i slotów na fizycznych płytach głównych"
+    "title": "Identyfikacja złączy, pinów Front Panel i slotów na płycie głównej (mapa PCB)"
   },
   "U110": {
     "course": "utk_1tia",
@@ -387,37 +387,37 @@ window.PZC_CODES = {
   "W112": {
     "course": "wiai_1tpb",
     "anchor": "L12",
-    "title": "Układ strony w CSS Flexbox (display: flex, justify-content, align-items, flex-wrap, gap)"
+    "title": "Układ strony w CSS Flexbox (`display: flex`, `justify-content`, `align-items`, `flex-wrap`, `gap`)"
   },
   "W113": {
     "course": "wiai_1tpb",
     "anchor": "L13",
-    "title": "Budowanie klasycznych układów blokowych CKE INF.03 w Flexboxie (baner, kolumny, stopka)"
+    "title": "Budowanie klasycznych układów blokowych CKE INF.03 w Flexboxie (baner, kolumny, stopka / Sticky Footer)"
   },
   "W114": {
     "course": "wiai_1tpb",
     "anchor": "L14",
-    "title": "Powtórzenie Semestru 1 (HTML5/GIMP/CSS3/Box Model) i Sprawdzian 1 (L1–L9)"
+    "title": "Powtórzenie Semestru 1 (Sieć, HTML5, GIMP, CSS3, Box Model) i Sprawdzian 1 (L1–L9)"
   },
   "W115": {
     "course": "wiai_1tpb",
     "anchor": "L15",
-    "title": "Pozycjonowanie elementów w CSS (relative, absolute, fixed, sticky) i warstwy z-index"
+    "title": "Pozycjonowanie elementów w CSS (`static`, `relative`, `absolute`, `fixed`, `sticky`) i warstwy `z-index`"
   },
   "W116": {
     "course": "wiai_1tpb",
     "anchor": "L16",
-    "title": "CSS Grid cz. 1 – siatki dwuwymiarowe (grid-template-columns, fr, repeat, gap)"
+    "title": "CSS Grid cz. 1 – siatki dwuwymiarowe (`display: grid`, `grid-template-columns`, `fr`, `repeat()`, `gap`, `span`)"
   },
   "W117": {
     "course": "wiai_1tpb",
     "anchor": "L17",
-    "title": "CSS Grid cz. 2 – grid-template-areas, minmax(), auto-fit i responsywne galerie"
+    "title": "CSS Grid cz. 2 – `grid-template-areas`, `minmax()`, `auto-fit` i responsywne galerie"
   },
   "W118": {
     "course": "wiai_1tpb",
     "anchor": "L18",
-    "title": "Responsive Web Design (RWD) – viewport, elastyczne obrazy i zapytania @media (Mobile First)"
+    "title": "Responsive Web Design (RWD) – `viewport`, elastyczne obrazy i zapytania `@media` (Mobile First)"
   },
   "W119": {
     "course": "wiai_1tpb",
@@ -427,17 +427,17 @@ window.PZC_CODES = {
   "W120": {
     "course": "wiai_1tpb",
     "anchor": "L20",
-    "title": "Walidacja kodu W3C (HTML i CSS) oraz podstawy optymalizacji SEO"
+    "title": "Walidacja kodu W3C (HTML5 i CSS3) oraz podstawy optymalizacji SEO"
   },
   "W121": {
     "course": "wiai_1tpb",
     "anchor": "L21",
-    "title": "Dostępność cyfrowa WCAG 2.1 (kontrast 4.5:1, nawigacja klawiaturą, alt, label, ARIA)"
+    "title": "Dostępność cyfrowa WCAG 2.1 (zasady POUR, kontrast `4.5:1`, nawigacja klawiaturą, `alt`, `label`, ARIA)"
   },
   "W122": {
     "course": "wiai_1tpb",
     "anchor": "L22",
-    "title": "Wprowadzenie do JavaScript – podpinanie skryptu (defer), zmienne (let/const), typy i konsola"
+    "title": "Wprowadzenie do JavaScript od zera – podpinanie skryptu (`defer`), zmienne (`let`/`const`), typy i konsola"
   },
   "W123": {
     "course": "wiai_1tpb",
@@ -502,52 +502,52 @@ window.PZC_CODES = {
   "W402": {
     "course": "wiai_4tia",
     "anchor": "L02",
-    "title": "JavaScript dla INF.03 cz. 1 – let/const, typy, ===, konwersje, warunki i pętle"
+    "title": "JavaScript dla INF.03 cz. 1 – `let`/`const`, typy, `===`, konwersje, warunki i pętle (od zera)"
   },
   "W403": {
     "course": "wiai_4tia",
     "anchor": "L03",
-    "title": "Funkcje, funkcje strzałkowe, tablice oraz obiekty Math i String w JavaScript"
+    "title": "Funkcje, funkcje strzałkowe (`=>`), tablice ES6+ oraz obiekty `Math` i `String` w JavaScript"
   },
   "W404": {
     "course": "wiai_4tia",
     "anchor": "L04",
-    "title": "Model DOM w JavaScript – getElementById, querySelector, textContent/innerHTML/value, .classList"
+    "title": "Model DOM w JavaScript – `getElementById`, `querySelector`, `textContent`/`innerHTML`/`value`, `.classList`"
   },
   "W405": {
     "course": "wiai_4tia",
     "anchor": "L05",
-    "title": "Obsługa zdarzeń (onclick, addEventListener, preventDefault) i kalkulatory CKE (radio/checkbox/select)"
+    "title": "Obsługa zdarzeń (`onclick`, `addEventListener`, `preventDefault`) i kalkulatory CKE (`radio`/`checkbox`/`select`)"
   },
   "W406": {
     "course": "wiai_4tia",
     "anchor": "L06",
-    "title": "Walidacja formularzy w JS (RegExp) i dynamiczne galerie zdjęć"
+    "title": "Walidacja formularzy w JS (`RegExp`) i dynamiczne galerie zdjęć"
   },
   "W407": {
     "course": "wiai_4tia",
     "anchor": "L07",
-    "title": "Serwer lokalny XAMPP (htdocs), HTTP GET vs POST i podstawy składni PHP 8"
+    "title": "Serwer lokalny XAMPP (htdocs), HTTP GET vs POST i podstawy PHP 8 od zera"
   },
   "W408": {
     "course": "wiai_4tia",
     "anchor": "L08",
-    "title": "Tablice indeksowane i asocjacyjne (foreach) oraz funkcje własne w PHP 8"
+    "title": "Tablice indeksowane i asocjacyjne (`foreach`) oraz funkcje własne w PHP 8"
   },
   "W409": {
     "course": "wiai_4tia",
     "anchor": "L09",
-    "title": "Obsługa formularzy w PHP 8 ($_POST, $_GET, isset, empty, htmlspecialchars)"
+    "title": "Obsługa formularzy w PHP 8 (`$_POST`, `$_GET`, `isset`, `empty`, `htmlspecialchars`)"
   },
   "W410": {
     "course": "wiai_4tia",
     "anchor": "L10",
-    "title": "Ciasteczka (setcookie, $_COOKIE) i sesje (session_start, $_SESSION, session_destroy) w PHP"
+    "title": "Ciasteczka (`setcookie`, `$_COOKIE`) i sesje (`session_start`, `$_SESSION`, `session_destroy`) w PHP"
   },
   "W411": {
     "course": "wiai_4tia",
     "anchor": "L11",
-    "title": "Operacje na plikach tekstowych w PHP (fopen, fwrite, file_get_contents, fclose)"
+    "title": "Operacje na plikach tekstowych w PHP (`fopen`, `fwrite`, `file_get_contents`, `fclose`)"
   },
   "W412": {
     "course": "wiai_4tia",
@@ -662,7 +662,7 @@ window.PZC_CODES = {
   "TS01": {
     "course": "tsiai_4tia",
     "anchor": "L01",
-    "title": "Środowisko egzaminacyjne CKE, XAMPP (htdocs), folder PESEL i diagnoza portów"
+    "title": "Środowisko egzaminacyjne CKE, XAMPP (`htdocs`), folder PESEL i diagnoza portów"
   },
   "TS02": {
     "course": "tsiai_4tia",
@@ -672,32 +672,32 @@ window.PZC_CODES = {
   "TS03": {
     "course": "tsiai_4tia",
     "anchor": "L03",
-    "title": "Odwzorowywanie układu blokowego CKE w CSS3 (Flexbox, HEX, :hover) i DevTools"
+    "title": "Odwzorowywanie układu blokowego CKE w CSS3 (Flexbox, HEX, `:hover`) i DevTools"
   },
   "TS04": {
     "course": "tsiai_4tia",
     "anchor": "L04",
-    "title": "Warsztat JS DOM cz. 1 – kalkulatory kosztów i wycen z arkuszy CKE"
+    "title": "Warsztat JS DOM cz. 1 – kalkulatory kosztów i wycen od zera pod arkusze CKE"
   },
   "TS05": {
     "course": "tsiai_4tia",
     "anchor": "L05",
-    "title": "Warsztat JS DOM cz. 2 – obsługa radio, checkbox, select i dynamiczne galerie"
+    "title": "Warsztat JS DOM cz. 2 – obsługa `radio`, `checkbox`, `select`, stylów i dynamicznych galerii"
   },
   "TS06": {
     "course": "tsiai_4tia",
     "anchor": "L06",
-    "title": "Debugowanie najczęstszych pułapek JS (NaN, konkatenacja, preventDefault) w Konsoli"
+    "title": "Debugowanie najczęstszych pułapek JS (`NaN`, konkatenacja, `preventDefault`) w Konsoli `F12`"
   },
   "TS07": {
     "course": "tsiai_4tia",
     "anchor": "L07",
-    "title": "Warsztat Bazy Danych cz. 1 – baza w phpMyAdmin, import .sql i zrzut import.png"
+    "title": "Warsztat Bazy Danych cz. 1 – baza w phpMyAdmin od zera, import `.sql`, relacje PK/FK i zrzut `import.png`"
   },
   "TS08": {
     "course": "tsiai_4tia",
     "anchor": "L08",
-    "title": "Warsztat Bazy Danych cz. 2 – kwerendy.txt (SELECT, JOIN, GROUP BY, INSERT, UPDATE) i zrzuty kw1–kw4"
+    "title": "Warsztat Bazy Danych cz. 2 – `kwerendy.txt` (`SELECT`, `JOIN`, `GROUP BY`, `INSERT`, `UPDATE`) i zrzuty `kw1`–`kw4`"
   },
   "TS09": {
     "course": "tsiai_4tia",
@@ -707,22 +707,22 @@ window.PZC_CODES = {
   "TS10": {
     "course": "tsiai_4tia",
     "anchor": "L10",
-    "title": "Warsztat PHP + MySQL cz. 1 – mysqli_connect, UTF-8 i odczyt danych do tabel/list"
+    "title": "Warsztat PHP + MySQL cz. 1 – PHP 8 od zera, `mysqli_connect`, UTF-8 i odczyt danych do tabel/list"
   },
   "TS11": {
     "course": "tsiai_4tia",
     "anchor": "L11",
-    "title": "Warsztat PHP + MySQL cz. 2 – formularze POST/GET, filtrowanie WHERE i zapis INSERT INTO"
+    "title": "Warsztat PHP + MySQL cz. 2 – formularze `POST`/`GET`, filtrowanie `WHERE` i bezpieczny zapis `INSERT`/`UPDATE`"
   },
   "TS12": {
     "course": "tsiai_4tia",
     "anchor": "L12",
-    "title": "Debugowanie błędów PHP 8 + mysqli (Undefined array key, kodowanie znaków)"
+    "title": "Debugowanie błędów PHP 8 + `mysqli` (`Undefined array key`, `mysqli_sql_exception`, kodowanie UTF-8)"
   },
   "TS13": {
     "course": "tsiai_4tia",
     "anchor": "L13",
-    "title": "Warsztat PHP: sesje ($_SESSION), ciasteczka ($_COOKIE) i wzorzec PRG po zapisie do bazy"
+    "title": "Warsztat PHP: sesje (`$_SESSION`), ciasteczka (`$_COOKIE`) i wzorzec PRG po zapisie do bazy"
   },
   "TS14": {
     "course": "tsiai_4tia",
@@ -762,17 +762,17 @@ window.PZC_CODES = {
   "TS21": {
     "course": "tsiai_4tia",
     "anchor": "L21",
-    "title": "Sprawdzian 1 (L1–L11)"
+    "title": "Sprawdzian 1 (`L1–L11`)"
   },
   "TS22": {
     "course": "tsiai_4tia",
     "anchor": "L22",
-    "title": "Symulacja Arkusza CKE nr 1 „Portal Wędkarski” cz. 1 (baza, kwerendy.txt, zrzuty, GIMP, HTML)"
+    "title": "Symulacja Arkusza CKE nr 1 „Portal Wędkarski” cz. 1 (baza, `kwerendy.txt`, zrzuty, GIMP, HTML)"
   },
   "TS23": {
     "course": "tsiai_4tia",
     "anchor": "L23",
-    "title": "Symulacja Arkusza CKE nr 1 „Portal Wędkarski” cz. 2 (CSS + PHP mysqli + karta oceny)"
+    "title": "Symulacja Arkusza CKE nr 1 „Portal Wędkarski” cz. 2 (CSS + PHP `mysqli` + karta oceny)"
   },
   "TS24": {
     "course": "tsiai_4tia",
@@ -787,7 +787,7 @@ window.PZC_CODES = {
   "TS26": {
     "course": "tsiai_4tia",
     "anchor": "L26",
-    "title": "Symulacja Arkusza CKE nr 2 „Salon Kosmetyczny” cz. 2 (skrypt.js + peer review)"
+    "title": "Symulacja Arkusza CKE nr 2 „Salon Kosmetyczny” cz. 2 (`skrypt.js` + peer review)"
   },
   "TS27": {
     "course": "tsiai_4tia",
@@ -797,12 +797,12 @@ window.PZC_CODES = {
   "TS28": {
     "course": "tsiai_4tia",
     "anchor": "L28",
-    "title": "Symulacja Arkusza CKE nr 3 „Biuro Podróży” cz. 1 (baza, JOIN, zrzuty, układ wycieczki.php)"
+    "title": "Symulacja Arkusza CKE nr 3 „Biuro Podróży” cz. 1 (baza, JOIN, zrzuty, układ `wycieczki.php`)"
   },
   "TS29": {
     "course": "tsiai_4tia",
     "anchor": "L29",
-    "title": "Symulacja Arkusza CKE nr 3 „Biuro Podróży” cz. 2 (galeria PHP + POST + weryfikacja)"
+    "title": "Symulacja Arkusza CKE nr 3 „Biuro Podróży” cz. 2 (galeria PHP + `POST` + weryfikacja)"
   },
   "TS30": {
     "course": "tsiai_4tia",
@@ -837,7 +837,7 @@ window.PZC_CODES = {
   "TS36": {
     "course": "tsiai_4tia",
     "anchor": "L36",
-    "title": "Test błędów i kontrola kodu źródłowego Ctrl+U"
+    "title": "Test błędów i kontrola kodu źródłowego `Ctrl+U`"
   },
   "TS37": {
     "course": "tsiai_4tia",

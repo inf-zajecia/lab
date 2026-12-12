@@ -51,6 +51,12 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatInlineSimple(s) {
+    return esc(s)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+
   function normalizeLessonCode(raw) {
     const clean = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const m = clean.match(/^(PP|U1|U2|W1|W4|TS)(\d{1,2})$/);
@@ -214,7 +220,38 @@
     }
     actionsHtml += '<a class="btn-mini" href="' + esc(data.pres_href) + '">🖥️ Otwórz prezentację (Slajdy)</a>';
     actionsHtml += '<a class="btn-mini" href="kursy/' + esc(data.course) + ".html#" + esc(data.anchor) + '">📚 Cały kurs i prace domowe</a>';
-    actionsHtml += '<button type="button" class="btn-mini print-focus-btn">🖨️ Drukuj kartę pracy</button>';
+    actionsHtml += '<button type="button" class="btn-mini print-worksheet-btn">🖨️ Drukuj kartę pracy (zadania)</button>';
+    actionsHtml += '<button type="button" class="btn-mini print-focus-btn">🖨️ Drukuj lekcję z teorią</button>';
+
+    const tocLinks = [];
+    if (data.theory_html) tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-teoria">📘 Teoria</a>');
+    if (data.examples_html) tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-przyklady">💡 Przykłady ★</a>');
+    if (data.glossary_html) tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-slowniczek">📖 Słowniczek</a>');
+    if ((data.starter_files && data.starter_files.length) || (data.snippets && data.snippets.length)) {
+      tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-startery">📂 Startery</a>');
+    }
+    tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-cwiczenia">🛠️ Ćwiczenia</a>');
+    if (data.grading_html) tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-oceny">🎯 Oceny 2–5</a>');
+    if (data.extra_html) tocLinks.push('<a class="toc-pill" href="javascript:void(0)" data-scroll-to="sec-dodatkowe">🚀 Dodatkowe</a>');
+    const tocHtml = tocLinks.length > 1
+      ? '<nav class="lesson-toc" aria-label="Sekcje lekcji">' + tocLinks.join("") + "</nav>"
+      : "";
+
+    const analogyBox = data.analogy
+      ? '<div class="analogy-box">💡 <strong>Analogia na start:</strong> ' + formatInlineSimple(data.analogy) + "</div>"
+      : "";
+
+    const theoryBox = data.theory_html
+      ? '<section class="textbook-section" id="sec-teoria"><h3>📘 Teoria — Podręcznik lekcji</h3>' + data.theory_html + "</section>"
+      : "";
+
+    const examplesBox = data.examples_html
+      ? '<section class="examples-section" id="sec-przyklady"><h3>💡 Przykłady z omówieniem</h3><p class="examples-lead">Przykłady oznaczone <strong>★</strong> to trzon 20-minutowego wstępu na lekcji; pozostałe służą jako pogłębienie lub materiał na dodatkowy czas.</p>' + data.examples_html + "</section>"
+      : "";
+
+    const glossaryBox = data.glossary_html
+      ? '<details class="glossary-box" id="sec-slowniczek"><summary>📖 Słowniczek pojęć użytych na lekcji (kliknij, aby rozwinąć)</summary>' + data.glossary_html + "</details>"
+      : "";
 
     let starterBox = "";
     if (data.starter_files && data.starter_files.length) {
@@ -233,6 +270,26 @@
         ).join("") +
         "</div>";
     }
+
+    const startersWrap = (starterBox || snippetsBox)
+      ? '<section class="starters-section" id="sec-startery">' + starterBox + snippetsBox + "</section>"
+      : "";
+
+    const worksheetPrintHeader =
+      '<div class="print-worksheet-header">' +
+        '<div><strong>Karta pracy · ' + esc(data.code) + "</strong> — " + esc(data.topic) + "</div>" +
+        '<div class="print-fields">Imię i nazwisko: ........................................... &nbsp;|&nbsp; Klasa: ............ &nbsp;|&nbsp; Data: ................. &nbsp;|&nbsp; Ocena: .........</div>' +
+      "</div>";
+
+    const exercisesBox =
+      '<section class="exercises-section" id="sec-cwiczenia">' +
+        '<h3>🛠️ Ćwiczenia na ocenę (praca na lekcji)</h3>' +
+        data.tasks_html +
+      "</section>";
+
+    const gradingBox = data.grading_html
+      ? '<section class="grading-section" id="sec-oceny"><h3>🎯 Kryteria oceniania (2 / 3 / 4 / 5)</h3>' + data.grading_html + "</section>"
+      : "";
 
     let outputNote = "";
     if (data.output_files && data.output_files.length) {
@@ -257,6 +314,7 @@
           '<span class="meta-chip">🔑 Kod: ' + esc(data.code) + "</span>" +
           '<span class="meta-chip">' + esc(data.course_nav) + " · " + esc(data.week) + " (" + data.hours + "h)</span>" +
           (data.key_cke ? '<span class="meta-chip">★ Ważne na CKE (' + esc(data.qualification) + ")</span>" : '<span class="meta-chip">' + esc(data.qualification) + "</span>") +
+          (data.work_mode ? '<span class="meta-chip work-mode-chip">' + esc(data.work_mode) + "</span>" : "") +
         "</div>" +
         "<h1>" + esc(data.topic) + "</h1>" +
         "<p>" + esc(data.summary) + "</p>" +
@@ -264,26 +322,49 @@
       '<article class="week-card print-target">' +
         '<div class="week-body">' +
           '<div class="lesson-actions-bar">' + actionsHtml + "</div>" +
-          starterBox +
-          snippetsBox +
-          data.tasks_html +
-          (data.extra_html ? '<div class="extra-tasks">' + data.extra_html + "</div>" : "") +
+          tocHtml +
+          worksheetPrintHeader +
+          analogyBox +
+          theoryBox +
+          examplesBox +
+          glossaryBox +
+          startersWrap +
+          exercisesBox +
+          gradingBox +
+          (data.extra_html ? '<div class="extra-tasks" id="sec-dodatkowe">' + data.extra_html + "</div>" : "") +
           outputNote +
           navBottom +
         "</div>" +
       "</article>";
 
     wireCopyButtons(mount);
-    const pBtn = mount.querySelector(".print-focus-btn");
-    if (pBtn) {
-      pBtn.addEventListener("click", () => {
-        document.body.classList.add("print-single");
-        const cleanup = () => document.body.classList.remove("print-single");
-        window.addEventListener("afterprint", cleanup, { once: true });
-        window.print();
-        setTimeout(cleanup, 1200);
+    mount.querySelectorAll("[data-scroll-to]").forEach((lnk) => {
+      lnk.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.getElementById(lnk.getAttribute("data-scroll-to"));
+        if (target) {
+          if (target.tagName === "DETAILS") target.open = true;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
-    }
+    });
+
+    const triggerPrint = (worksheetOnly) => {
+      document.body.classList.add("print-single");
+      if (worksheetOnly) document.body.classList.add("print-worksheet-only");
+      const cleanup = () => {
+        document.body.classList.remove("print-single");
+        document.body.classList.remove("print-worksheet-only");
+      };
+      window.addEventListener("afterprint", cleanup, { once: true });
+      window.print();
+      setTimeout(cleanup, 1200);
+    };
+
+    const pBtn = mount.querySelector(".print-focus-btn");
+    if (pBtn) pBtn.addEventListener("click", () => triggerPrint(false));
+    const pwBtn = mount.querySelector(".print-worksheet-btn");
+    if (pwBtn) pwBtn.addEventListener("click", () => triggerPrint(true));
     mount.querySelectorAll("[data-switch-code]").forEach((lnk) => {
       lnk.addEventListener("click", (e) => {
         e.preventDefault();
@@ -406,8 +487,10 @@
       document.querySelectorAll(".week-card.print-target").forEach((el) => el.classList.remove("print-target"));
       card.classList.add("print-target");
       document.body.classList.add("print-single");
+      document.body.classList.add("print-worksheet-only");
       const cleanup = () => {
         document.body.classList.remove("print-single");
+        document.body.classList.remove("print-worksheet-only");
         card.classList.remove("print-target");
       };
       window.addEventListener("afterprint", cleanup, { once: true });

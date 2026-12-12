@@ -636,13 +636,186 @@ tr:last-child td { border-bottom: none; }
 }
 
 @media print {
-  .site-header, .toolbar, .copy-btn, .week-toggle, .print-card-btn, .code-jump-form, .lesson-actions-bar, .focus-nav { display: none !important; }
-  body { background: #fff; color: #000; }
+  .site-header, .toolbar, .copy-btn, .week-toggle, .print-card-btn, .code-jump-form, .lesson-actions-bar, .lesson-toc, .focus-nav { display: none !important; }
+  body { background: #fff; color: #000; font-size: 10.5pt; line-height: 1.45; }
   .week-card.collapsed .week-body { display: block !important; }
+  .glossary-box[open] > *:not(summary), .glossary-box > * { display: block !important; }
   body.print-single .hero,
   body.print-single .section-title,
   body.print-single .info-panel,
   body.print-single .site-footer,
   body.print-single .week-card:not(.print-target) { display: none !important; }
   body.print-single .week-card.print-target { border: none; box-shadow: none; margin: 0; }
+  body.print-worksheet-only .lesson-summary,
+  body.print-worksheet-only .analogy-box,
+  body.print-worksheet-only .textbook-section,
+  body.print-worksheet-only .examples-section,
+  body.print-worksheet-only .glossary-box { display: none !important; }
+  .print-worksheet-header { display: block !important; }
+  .example-card, .grading-section, .starter-files-box, .extra-tasks { break-inside: avoid; }
+}
+
+/* Podręcznik, Przykłady ★, Słowniczek i Rubryka ocen 2-5 */
+.work-mode-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.lesson-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.toc-pill {
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.toc-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.analogy-box {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-2);
+  background: var(--bg-soft);
+  font-size: 0.95rem;
+}
+.textbook-section, .examples-section, .exercises-section, .grading-section {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.textbook-section { border-top: 4px solid var(--accent); }
+.examples-section { border-top: 4px solid var(--warn); }
+.exercises-section { border-top: 4px solid var(--ok); }
+.grading-section { border-top: 4px solid var(--accent-2); background: var(--bg-soft); }
+
+.textbook-section > h3,
+.examples-section > h3,
+.exercises-section > h3,
+.grading-section > h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.examples-lead {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.example-card {
+  margin: 12px 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.example-card.example-key {
+  border-color: rgba(217, 119, 6, 0.55);
+  border-left: 5px solid var(--warn);
+  background: rgba(254, 243, 199, 0.35);
+}
+body.dark .example-card.example-key {
+  background: rgba(251, 191, 36, 0.08);
+}
+.example-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.example-head h4 {
+  margin: 0 !important;
+  font-size: 1.02rem;
+}
+.ex-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+.ex-badge-key {
+  background: #FEF3C7;
+  color: #B45309;
+  border: 1px solid #F59E0B;
+}
+body.dark .ex-badge-key {
+  background: rgba(251, 191, 36, 0.22);
+  color: var(--warn);
+}
+.ex-badge-opt {
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.glossary-box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.glossary-box summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--accent);
+  font-size: 0.96rem;
+}
+.glossary-box[open] summary { margin-bottom: 10px; }
+.starters-section { margin-top: 16px; }
+.grade-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+.grade-2 { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+.grade-3 { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.grade-4 { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+.grade-5 { background: #D1FAE5; color: #065F46; border: 1px solid #6EE7B7; }
+body.dark .grade-2 { background: rgba(248, 113, 113, 0.2); color: #FCA5A5; border-color: rgba(248, 113, 113, 0.4); }
+body.dark .grade-3 { background: rgba(251, 191, 36, 0.2); color: #FDE68A; border-color: rgba(251, 191, 36, 0.4); }
+body.dark .grade-4 { background: rgba(56, 189, 248, 0.2); color: #BAE6FD; border-color: rgba(56, 189, 248, 0.4); }
+body.dark .grade-5 { background: rgba(52, 211, 153, 0.2); color: #A7F3D0; border-color: rgba(52, 211, 153, 0.4); }
+
+.print-worksheet-header {
+  display: none;
+  border: 2px solid #334155;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+.print-worksheet-header .print-fields {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #64748b;
+  font-size: 0.86rem;
 }
